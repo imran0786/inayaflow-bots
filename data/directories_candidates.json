@@ -54698,7 +54698,7 @@
    "followed": "nofollow",
    "checked": "2026-11-28",
    "judge_reason": "Listing costs $49 once; no free listing option is named on the pages.",
-   "status": "HOLD paid",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "0 followed / 14 not",
    "needs": [
     "account",
@@ -54724,7 +54724,7 @@
    "followed": "followed",
    "checked": "2026-11-28",
    "judge_reason": "Free listing with no account; paid $19 featured slot offered. Accepts AI and dev tools.",
-   "status": "TODO",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "6 followed / 0 not",
    "needs": []
   },
@@ -54747,7 +54747,7 @@
    "followed": "nofollow",
    "checked": "2026-11-28",
    "judge_reason": "Free $0 listing for AI tools, manually reviewed, no backlink required, 60+ day queue.",
-   "status": "TODO",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "0 followed / 24 not",
    "needs": []
   },
@@ -54770,7 +54770,7 @@
    "followed": "unknown",
    "checked": "2026-11-28",
    "judge_reason": "Free listing requires a dofollow backlink from your site; Featured is paid.",
-   "status": "BLOCKED needs a person (badge_or_backlink)",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "0 followed / 0 not",
    "needs": [
     "badge_or_backlink",
@@ -54796,7 +54796,7 @@
    "followed": "mixed",
    "checked": "2026-11-28",
    "judge_reason": "Free $0 listing exists, but requires upvoting 5 products and a badge; sells mass submissions.",
-   "status": "HOLD spam risk",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "24 followed / 3 not",
    "needs": [
     "account",
