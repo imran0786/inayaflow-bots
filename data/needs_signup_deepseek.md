@@ -4,6 +4,11 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| The Hub (Nordic startup community) | https://thehub.io/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-28 |
+| Micro.so | https://micro.so/ | communities_profiles | deepseek | UNKNOWN | 2026-11-28 |
+| Google Workspace Marketplace | https://workspace.google.com/marketplace | saas_review_platforms | deepseek | FOLLOWED | 2026-11-28 |
+| Slack App Directory | https://slack.com/apps | saas_review_platforms | deepseek | UNKNOWN | 2026-11-28 |
+| Firefox Add-ons | https://addons.mozilla.org/ | saas_review_platforms | deepseek | UNKNOWN | 2026-11-28 |
 | Fáilte Ireland | https://www.failteireland.ie/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-28 |
 | The Currency | https://thecurrency.news/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-28 |
 | Enterprise Ireland | https://www.enterprise-ireland.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-28 |
