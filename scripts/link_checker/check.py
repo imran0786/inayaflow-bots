@@ -17,7 +17,9 @@ MAX_REQ_PER_SITE = 24
 OURS = ("inayaflow.ai",)
 SEED = ["aitoolsdirectory.com", "thesaasdir.com", "tinylaunch.com", "launchingnext.com", "alternativeto.net",
         "saashub.com", "sourceforge.net", "starterstory.com", "startupstash.com", "uneed.best",
-        "sideprojectors.com", "producthunt.com", "crunchbase.com", "peerlist.io", "indiehackers.com"]
+        "sideprojectors.com", "producthunt.com", "crunchbase.com", "peerlist.io", "indiehackers.com",
+        # 29 Nov: seen in Imran's own Google brand search (InayaFlow listed there), added to the daily check
+        "aixlist.com", "altern.ai", "tracxn.com", "newtoolsweekly.com", "ai-powered.com", "freeaidirectories.com"]
 SEED_NOTES = {"thesaasdir.com": "slug inayaflow", "tinylaunch.com": "launch 21 Dec"}
 GUESS = ["/tool/inayaflow", "/tools/inayaflow", "/product/inayaflow", "/products/inayaflow", "/startup/inayaflow",
          "/ai/inayaflow", "/projects/inayaflow", "/project/inayaflow", "/p/inayaflow", "/item/inayaflow",
