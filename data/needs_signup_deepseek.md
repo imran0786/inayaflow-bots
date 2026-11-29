@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Founder Institute Istanbul | https://fi.co/istanbul | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
+| Discourse Meta | https://meta.discourse.org/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
+| Twitter/X (not single profile) | https://x.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
+| CreatorKit Community | https://creatorkit.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
+| Micro.blog | https://micro.blog/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
+| Awesome Free Software | https://github.com/johnjago/awesome-free-software | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
 | Europages Italy | https://www.europages.it/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-29 |
 | Cribis Business Directory | https://www.cribis.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
 | Cruscotto Startup (Italian Ministry) | https://startup.registroimprese.it/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
