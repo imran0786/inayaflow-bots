@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Europages Italy | https://www.europages.it/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-29 |
+| Cribis Business Directory | https://www.cribis.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
+| Cruscotto Startup (Italian Ministry) | https://startup.registroimprese.it/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
+| Springshare LibGuides | https://www.springshare.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-29 |
+| PressQueue | https://pressqueue.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-29 |
+| The Unstoppable Show | https://www.sigrun.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-29 |
+| Creative Mornings Podcast | https://creativemornings.com/podcast | podcasts_creators | deepseek | UNKNOWN | 2026-11-29 |
+| AI Collection | https://github.com/ai-collection/ai-collection | ai_saas_directories | deepseek | FOLLOWED | 2026-11-29 |
 | The Heart Warsaw | https://theheart.tech/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
 | Hub Hub Warsaw | https://hubhub.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
 | Infor.pl | https://infor.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
