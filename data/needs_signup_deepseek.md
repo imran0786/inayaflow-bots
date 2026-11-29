@@ -4,6 +4,19 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| The Heart Warsaw | https://theheart.tech/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
+| Hub Hub Warsaw | https://hubhub.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
+| Infor.pl | https://infor.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
+| My Company Polska | https://mycompanypolska.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
+| MicroMentor | https://www.micromentor.org/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
+| The Balance Small Business | https://www.thebalancesmb.com/ | resource_pages | deepseek | UNKNOWN | 2026-11-29 |
+| Squarespace Resources | https://www.squarespace.com/blog | resource_pages | deepseek | FOLLOWED | 2026-11-29 |
+| awesome-chatgpt | https://github.com/sindresorhus/awesome-chatgpt | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
+| awesome-generative-ai-guide | https://github.com/aishwaryanr/awesome-generative-ai-guide | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
+| awesome-production-ml | https://github.com/EthicalML/awesome-production-machine-learning | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
+| awesome-ai-sdks | https://github.com/e2b-dev/awesome-ai-sdks | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
+| Awesome-Prompt-Engineering | https://github.com/promptslab/Awesome-Prompt-Engineering | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
+| Tailwind Blog | https://www.tailwindapp.com/blog | tool_roundups | deepseek | FOLLOWED | 2026-11-29 |
 | The Hub (Nordic startup community) | https://thehub.io/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-28 |
 | Micro.so | https://micro.so/ | communities_profiles | deepseek | UNKNOWN | 2026-11-28 |
 | Google Workspace Marketplace | https://workspace.google.com/marketplace | saas_review_platforms | deepseek | FOLLOWED | 2026-11-28 |
