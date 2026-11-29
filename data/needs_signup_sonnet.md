@@ -4,6 +4,29 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| MENA Startup Hub | https://menastartuphub.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
+| inDubai.city | https://indubai.city/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
+| BizList.ae | https://www.bizlist.ae/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
+| Yellow Pages UAE (yellowpagesae.com) | https://yellowpagesae.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
+| Business Listings UAE | https://business-listings.websitemaker.ae/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
+| Dubai Business Directory | https://dubai-businessdirectory.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
+| GetListedUAE | https://www.getlisteduae.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
+| UAEThrive | https://uaethrive.com/add-your-free-business-listing-uaethrive/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
+| DXBStart | https://www.dxbstart.com/submit | startup_directories_by_country | sonnet | FOLLOWED | 2026-11-29 |
+| Madison College – Digital Portfolios | https://libguides.madisoncollege.edu/digitalportolio | edu_library_guides | sonnet | UNKNOWN | 2026-11-29 |
+| LaunchMeLoud News | https://www.launchmeloud.com/solutions/news | journalist_platforms | sonnet | UNKNOWN | 2026-11-29 |
+| Innerspace | https://joininnerspace.com/request | podcasts_creators | sonnet | UNKNOWN | 2026-11-29 |
+| Product Launchify | https://www.productlaunchify.com/sign-up | communities_profiles | sonnet | FOLLOWED | 2026-11-29 |
+| IndieFounders | https://www.indiefounders.club/ | communities_profiles | sonnet | UNKNOWN | 2026-11-29 |
+| TikImpact Community | https://tikimpact.com/community/ | communities_profiles | sonnet | UNKNOWN | 2026-11-29 |
+| awesome-tiktok-tools (LMSlay) | https://github.com/LMSlay/awesome-tiktok-tools | resource_pages | sonnet | FOLLOWED | 2026-11-29 |
+| Moodle Marketplace | https://marketplace.moodle.com/ | saas_review_platforms | sonnet | UNKNOWN | 2026-11-29 |
+| FreeNoSignup | https://freenosignup.com/ | saas_review_platforms | sonnet | FOLLOWED | 2026-11-29 |
+| SaasTrac | https://saastrac.com/add-your-product/ | saas_review_platforms | sonnet | UNKNOWN | 2026-11-29 |
+| tomaserben/awesome-ai-marketing-tools | https://github.com/tomaserben/awesome-ai-marketing-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-29 |
+| ClapStorm | https://www.clapstorm.com/product-hunt-alternatives | launch_sites | sonnet | FOLLOWED | 2026-11-29 |
+| AI Made Easy | https://aimadeeasy.app/submit-tool/ | launch_sites | sonnet | UNKNOWN | 2026-11-29 |
+| AI Central Resources Directory Comparison | https://www.aicentralresources.com/best-ai-tool-directories-submission-fees-comparison-list | ai_saas_directories | sonnet | FOLLOWED | 2026-11-29 |
 | Find Business Hub | https://findbusinesshub.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
 | PodcasterPlus Guest Network | https://www.podcasterplus.com/guest-network | journalist_platforms | sonnet | FOLLOWED | 2026-11-29 |
 | CrowdUltra Podcast Guest Directory | https://crowdultra.com/findapodcastguest.php | journalist_platforms | sonnet | UNKNOWN | 2026-11-29 |
