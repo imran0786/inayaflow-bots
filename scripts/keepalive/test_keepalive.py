@@ -303,8 +303,11 @@ class WorstCase(unittest.TestCase):
         # NOT in the sum, on purpose: the job runner's other jobs (Director-submitted QA, research and code helper jobs) are not robots; they sit under
         # the runner's OWN $20/day cap (job-runner.yml DAILY_COST_CAP; raised from $15 on 27 Nov, Imran: "7 days, $100"), which is separate. The hunter jobs also run through that runner.
         jr = open(os.path.join(ROOT, ".github", "workflows", "job-runner.yml"), encoding="utf8").read()
-        self.assertIn('DAILY_COST_CAP: "45.00"', jr)
-        self.assertIn('TOTAL_COST_CAP: "100.00"', jr)
+        # 29 Nov: ceilings instead of exact values, so a Director cap change (27 Nov 45 -> 6, 29 Nov 6 -> 10) no longer stops the report robot.
+        daily = float(re.search(r'DAILY_COST_CAP: "([\d.]+)"', jr).group(1))
+        total_cap = float(re.search(r'TOTAL_COST_CAP: "([\d.]+)"', jr).group(1))
+        self.assertLessEqual(daily, 45.0)
+        self.assertLessEqual(total_cap, 100.0)
         self.assertEqual(ir.REPORT_AI_PER_DAY, 160)
         self.assertEqual(ag.USD_CAP, 7.10)
         self.assertEqual(hu.DAILY_CAP, 3.0)
