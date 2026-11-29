@@ -4,6 +4,21 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Find Business Hub | https://findbusinesshub.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
+| PodcasterPlus Guest Network | https://www.podcasterplus.com/guest-network | journalist_platforms | sonnet | FOLLOWED | 2026-11-29 |
+| CrowdUltra Podcast Guest Directory | https://crowdultra.com/findapodcastguest.php | journalist_platforms | sonnet | UNKNOWN | 2026-11-29 |
+| SPEAK.Studio Podcast Guest Booking | https://speak.studio/booking | podcasts_creators | sonnet | UNKNOWN | 2026-11-29 |
+| Make: Community | https://make.co/ | communities_profiles | sonnet | UNKNOWN | 2026-11-29 |
+| CoolHack TikTok Tools | https://coolhack.site/tools | resource_pages | sonnet | FOLLOWED | 2026-11-29 |
+| CreatorTools | https://creatortools.us/tools/ | resource_pages | sonnet | FOLLOWED | 2026-11-29 |
+| Creator AI Hub Free Tools | https://creatoraihub.io/free-tools | resource_pages | sonnet | UNKNOWN | 2026-11-29 |
+| Digital Firefly Marketing | https://digitalfireflymarketing.com/guest-post-submission-guidelines/ | guest_post_pages | sonnet | UNKNOWN | 2026-11-29 |
+| Niche Advertiser | https://nicheadvertiser.com/write-for-us/ | guest_post_pages | sonnet | UNKNOWN | 2026-11-29 |
+| SoftwareReviews (Info-Tech) | https://b2bsaasreviews.com/best-software-review-sites-softwarereviews/ | saas_review_platforms | sonnet | UNKNOWN | 2026-11-29 |
+| hmontazeri/awesome-content-creation | https://github.com/hmontazeri/awesome-content-creation | github_awesome_lists | sonnet | FOLLOWED | 2026-11-29 |
+| cporter202/social-growth-apis-for-creators | https://github.com/cporter202/social-growth-apis-for-creators | github_awesome_lists | sonnet | FOLLOWED | 2026-11-29 |
+| dsampaolo/awesome-marketing | https://github.com/dsampaolo/awesome-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-11-29 |
+| Sorank Blog | https://www.sorank.com/blog-geo-seo/best-influencer-marketing-tools | tool_roundups | sonnet | UNKNOWN | 2026-11-29 |
 | Hotfrog Netherlands | https://hotfrog.nl/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-28 |
 | Vinderr | https://vinderr.nl/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-28 |
 | SamenZakelijk | https://samenzakelijk.nl/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-28 |

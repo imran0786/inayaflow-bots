@@ -1,11 +1,12 @@
 {
- "cursor": 108,
+ "cursor": 120,
  "spent": {
   "2026-11-24": 2.9261,
   "2026-11-25": 2.9326,
   "2026-11-26": 2.8165,
   "2026-11-27": 2.8843,
-  "2026-11-28": 2.8237
+  "2026-11-28": 2.8237,
+  "2026-11-29": 1.4335
  },
  "days": {
   "2026-11-24": {
@@ -180,6 +181,44 @@
    "category_summary": "list-builder: +82 new (total 3031; by category startup_directories_by_country 15, guest_post_pages 11, tool_roundups 11, resource_pages 9, communities_profiles 8, github_awesome_lists 6, ai_saas_directories 5, edu_library_guides 5, launch_sites 4, journalist_platforms 3, podcasts_creators 3, saas_review_platforms 2)",
    "summary": "list-builder: sonnet +82 new (14 followed, $2.82) | deepseek +52 new (3 followed, $0.04)",
    "total": 3031
+  },
+  "2026-11-29": {
+   "added": 50,
+   "by_category": {
+    "ai_saas_directories": 4,
+    "launch_sites": 2,
+    "tool_roundups": 9,
+    "github_awesome_lists": 3,
+    "saas_review_platforms": 2,
+    "guest_post_pages": 5,
+    "resource_pages": 8,
+    "communities_profiles": 2,
+    "podcasts_creators": 4,
+    "journalist_platforms": 2,
+    "edu_library_guides": 3,
+    "startup_directories_by_country": 6
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.4335,
+     "proposed": 188,
+     "spam": 2,
+     "dup": 131,
+     "dead": 5,
+     "added": 50,
+     "followed": 15,
+     "nofollow": 2,
+     "noindex": 0,
+     "unknown": 33,
+     "needs_signup": 16
+    }
+   },
+   "category_summary": "list-builder: +50 new (total 3104; by category tool_roundups 9, resource_pages 8, startup_directories_by_country 6, guest_post_pages 5, ai_saas_directories 4, podcasts_creators 4, edu_library_guides 3, github_awesome_lists 3, communities_profiles 2, journalist_platforms 2, launch_sites 2, saas_review_platforms 2)",
+   "summary": "list-builder: sonnet +50 new (15 followed, $1.43)",
+   "total": 3104
   }
  },
  "rejected": [
@@ -328,7 +367,13 @@
   "cylex.nl",
   "kompass.com",
   "yalwa.nl",
-  "opendi.nl"
+  "opendi.nl",
+  "12testers.eu",
+  "lastdream.space",
+  "youreverydayai.com",
+  "podcastersdirectory.com",
+  "destinali.com",
+  "sgbusiness.app"
  ],
- "last_summary": "list-builder: sonnet +82 new (14 followed, $2.82) | deepseek +52 new (3 followed, $0.04)"
+ "last_summary": "list-builder: sonnet +50 new (15 followed, $1.43)"
 }
