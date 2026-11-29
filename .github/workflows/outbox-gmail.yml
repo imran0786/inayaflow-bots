@@ -1,0 +1,34 @@
+name: Outbox Gmail (one-off promo batches from a Gmail work account)
+
+# Public repo: the script prints counts only. Jobs: PRIVATE repo imran0786/genie, branch ops-outbox, outbox_gmail/pending/.
+# Does nothing until the secrets GMAIL_SENDER and GMAIL_APP_PASSWORD exist (exits 0, no failure mails).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: outbox-gmail
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send pending mail
+        env:
+          GMAIL_SENDER: ${{ secrets.GMAIL_SENDER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          echo "::add-mask::$GMAIL_SENDER"
+          cd scripts/outbox && python3 send_gmail.py
