@@ -1,5 +1,5 @@
 {
- "cursor": 144,
+ "cursor": 156,
  "spent": {
   "2026-11-24": 2.9261,
   "2026-11-25": 2.9326,
@@ -7,7 +7,7 @@
   "2026-11-27": 2.8843,
   "2026-11-28": 2.8237,
   "2026-11-29": 2.8877,
-  "2026-11-30": 1.407
+  "2026-11-30": 2.8438
  },
  "days": {
   "2026-11-24": {
@@ -222,42 +222,42 @@
    "total": 3220
   },
   "2026-11-30": {
-   "added": 58,
+   "added": 104,
    "by_category": {
-    "ai_saas_directories": 7,
-    "launch_sites": 2,
-    "tool_roundups": 10,
-    "github_awesome_lists": 7,
+    "ai_saas_directories": 13,
+    "launch_sites": 3,
+    "tool_roundups": 15,
+    "github_awesome_lists": 14,
     "saas_review_platforms": 2,
-    "guest_post_pages": 1,
-    "resource_pages": 6,
-    "communities_profiles": 5,
-    "podcasts_creators": 4,
+    "guest_post_pages": 4,
+    "resource_pages": 7,
+    "communities_profiles": 15,
+    "podcasts_creators": 7,
     "journalist_platforms": 4,
     "edu_library_guides": 1,
-    "startup_directories_by_country": 9
+    "startup_directories_by_country": 19
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 24,
    "providers": {
     "claude": {
-     "calls": 12,
-     "cost": 1.407,
-     "proposed": 199,
-     "spam": 3,
-     "dup": 131,
-     "dead": 7,
-     "added": 58,
-     "followed": 14,
+     "calls": 24,
+     "cost": 2.8438,
+     "proposed": 405,
+     "spam": 6,
+     "dup": 282,
+     "dead": 13,
+     "added": 104,
+     "followed": 30,
      "nofollow": 1,
      "noindex": 1,
-     "unknown": 42,
-     "needs_signup": 34
+     "unknown": 72,
+     "needs_signup": 61
     }
    },
-   "category_summary": "list-builder: +58 new (total 3301; by category tool_roundups 10, startup_directories_by_country 9, ai_saas_directories 7, github_awesome_lists 7, resource_pages 6, communities_profiles 5, journalist_platforms 4, podcasts_creators 4, launch_sites 2, saas_review_platforms 2, edu_library_guides 1, guest_post_pages 1)",
-   "summary": "list-builder: sonnet +58 new (14 followed, $1.41)",
-   "total": 3301
+   "category_summary": "list-builder: +104 new (total 3363; by category startup_directories_by_country 19, communities_profiles 15, tool_roundups 15, github_awesome_lists 14, ai_saas_directories 13, podcasts_creators 7, resource_pages 7, guest_post_pages 4, journalist_platforms 4, launch_sites 3, saas_review_platforms 2, edu_library_guides 1)",
+   "summary": "list-builder: sonnet +104 new (30 followed, $2.84) | deepseek +16 new (3 followed, $0.02)",
+   "total": 3363
   }
  },
  "rejected": [
@@ -440,7 +440,15 @@
   "indieworldwide.co",
   "pigeonhack.com",
   "finditinsaudi.com",
-  "ksadirectoryonline.com"
+  "ksadirectoryonline.com",
+  "startupperks.co",
+  "superlore.ai",
+  "github.com/codetomex/awesome-indies",
+  "ctstatelibrary.org",
+  "foundrsos.com",
+  "github.com/liviamags/beth123",
+  "ia.br",
+  "diariodastartup.com.br"
  ],
- "last_summary": "list-builder: sonnet +58 new (14 followed, $1.41)"
+ "last_summary": "list-builder: sonnet +104 new (30 followed, $2.84) | deepseek +16 new (3 followed, $0.02)"
 }

@@ -4,6 +4,33 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Sebrae Startups | https://programas.sebraestartups.com.br/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-30 |
+| Startup Base (ABStartups) | https://startupbase.app/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-11-30 |
+| ShowMyProduct | https://showmyproduct.com/ | communities_profiles | sonnet | UNKNOWN | 2026-11-30 |
+| IndieProfile | https://www.indieprofile.in/ | communities_profiles | sonnet | FOLLOWED | 2026-11-30 |
+| Open Makers | https://openmakers.io/register | communities_profiles | sonnet | FOLLOWED | 2026-11-30 |
+| ShowInPublic | https://showinpublic.com/ | communities_profiles | sonnet | UNKNOWN | 2026-11-30 |
+| MakerLinks | https://makerlinks.page/ | communities_profiles | sonnet | UNKNOWN | 2026-11-30 |
+| Adalo Community Forum | https://forum.adalo.com/ | communities_profiles | sonnet | UNKNOWN | 2026-11-30 |
+| Thunkable Community | https://community.thunkable.com/ | communities_profiles | sonnet | UNKNOWN | 2026-11-30 |
+| DeepLearning.AI Community Forum | https://community.deeplearning.ai/ | communities_profiles | sonnet | UNKNOWN | 2026-11-30 |
+| AI-Forums.net | https://ai-forums.net/ | communities_profiles | sonnet | UNKNOWN | 2026-11-30 |
+| Awesome TikTok Tools (GitHub) | https://github.com/muke1838-cloud/awesome-tiktok-tools | resource_pages | sonnet | FOLLOWED | 2026-11-30 |
+| GoForPost | https://www.goforpost.com/write-for-us/ | guest_post_pages | sonnet | UNKNOWN | 2026-11-30 |
+| social-media-scraping-apis | https://github.com/cporter202/social-media-scraping-apis | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| free-tools for Startups and Makers (MeetChopra) | https://github.com/MeetChopra/free-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| awesome-free-tools (abdessamadbettal) | https://github.com/abdessamadbettal/awesome-free-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| awesome-creator-tools (Jamailar) | https://github.com/Jamailar/awesome-creator-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| awesome-free-web-utilities-for-creators | https://github.com/songwenlei/awesome-free-web-utilities-for-creators | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| Low-Code-No-Code-Platforms (Mintahandrews) | https://github.com/Mintahandrews/Low-Code-No-Code-Platforms | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| awesome-nocode-lowcode (mikehasa) | https://github.com/mikehasa/awesome-nocode-lowcode | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| Slam Media Lab | https://www.slammedialab.com/post/creator-tools | tool_roundups | sonnet | UNKNOWN | 2026-11-30 |
+| Viral.new Blog | https://viral.new/blog/tiktok-content-creation-tools | tool_roundups | sonnet | UNKNOWN | 2026-11-30 |
+| SaaSBottle | https://www.saasbottle.com/ | launch_sites | sonnet | FOLLOWED | 2026-11-30 |
+| Tiny Tool Hub | https://tinytoolhub.com/ | ai_saas_directories | sonnet | FOLLOWED | 2026-11-30 |
+| Tools Under Radar | https://toolsunderradar.com/ | ai_saas_directories | sonnet | FOLLOWED | 2026-11-30 |
+| Submit by Hand | https://submitbyhand.com/submit/productivity-directory | ai_saas_directories | sonnet | UNKNOWN | 2026-11-30 |
+| AI Valley | https://www.position.digital/blog/saas-directories/ | ai_saas_directories | sonnet | UNKNOWN | 2026-11-30 |
 | Salalym MENA Startup Directory | https://salalym.com/pro/mena-startup-directory/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-30 |
 | Saudi Bizness | https://www.saudibizness.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-30 |
 | Fahras | https://fahras.biz/en/join | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-30 |
