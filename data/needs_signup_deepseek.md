@@ -4,6 +4,13 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Startup PH | https://www.startup.ph/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-30 |
+| Blubrry Podcast Directory | https://blubrry.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-30 |
+| Exit Five (B2B marketing community) | https://www.exitfive.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-30 |
+| IndieHackers-style Hackerstash | https://hackerstash.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-30 |
+| Awesome Social Media - GitHub | https://github.com/topics/awesome-social-media | tool_roundups | deepseek | FOLLOWED | 2026-11-30 |
+| uTest | https://www.utest.com/ | launch_sites | deepseek | UNKNOWN | 2026-11-30 |
+| TLDR AI | https://tldr.tech/ai | ai_saas_directories | deepseek | UNKNOWN | 2026-11-30 |
 | AngelList | https://www.angellist.com/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-30 |
 | DailySocial | https://dailysocial.id/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-30 |
 | TinySeed Launch | https://tinyseed.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-30 |
