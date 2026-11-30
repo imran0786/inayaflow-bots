@@ -347,6 +347,7 @@ class Config(unittest.TestCase):
         "keepalive-check.yml": "this check itself",
         "keepalive.yml": "monthly commit that keeps the schedules enabled; nothing to catch up",
         "app-scan.yml": "manual / long scan, not a timed robot",
+        "outbox-gmail.yml": "OFF on purpose until Imran adds GMAIL_SENDER + GMAIL_APP_PASSWORD (exits 0 without them)",
     }
 
     def test_readme_and_workflows_say_what_the_14_98_covers(self):
