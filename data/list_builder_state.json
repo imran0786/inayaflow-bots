@@ -1,12 +1,13 @@
 {
- "cursor": 132,
+ "cursor": 144,
  "spent": {
   "2026-11-24": 2.9261,
   "2026-11-25": 2.9326,
   "2026-11-26": 2.8165,
   "2026-11-27": 2.8843,
   "2026-11-28": 2.8237,
-  "2026-11-29": 2.8877
+  "2026-11-29": 2.8877,
+  "2026-11-30": 1.407
  },
  "days": {
   "2026-11-24": {
@@ -219,6 +220,44 @@
    "category_summary": "list-builder: +95 new (total 3220; by category startup_directories_by_country 19, resource_pages 11, tool_roundups 11, ai_saas_directories 10, saas_review_platforms 7, communities_profiles 6, edu_library_guides 6, guest_post_pages 6, podcasts_creators 6, launch_sites 5, github_awesome_lists 4, journalist_platforms 4)",
    "summary": "list-builder: sonnet +95 new (27 followed, $2.89) | deepseek +71 new (13 followed, $0.05)",
    "total": 3220
+  },
+  "2026-11-30": {
+   "added": 58,
+   "by_category": {
+    "ai_saas_directories": 7,
+    "launch_sites": 2,
+    "tool_roundups": 10,
+    "github_awesome_lists": 7,
+    "saas_review_platforms": 2,
+    "guest_post_pages": 1,
+    "resource_pages": 6,
+    "communities_profiles": 5,
+    "podcasts_creators": 4,
+    "journalist_platforms": 4,
+    "edu_library_guides": 1,
+    "startup_directories_by_country": 9
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.407,
+     "proposed": 199,
+     "spam": 3,
+     "dup": 131,
+     "dead": 7,
+     "added": 58,
+     "followed": 14,
+     "nofollow": 1,
+     "noindex": 1,
+     "unknown": 42,
+     "needs_signup": 34
+    }
+   },
+   "category_summary": "list-builder: +58 new (total 3301; by category tool_roundups 10, startup_directories_by_country 9, ai_saas_directories 7, github_awesome_lists 7, resource_pages 6, communities_profiles 5, journalist_platforms 4, podcasts_creators 4, launch_sites 2, saas_review_platforms 2, edu_library_guides 1, guest_post_pages 1)",
+   "summary": "list-builder: sonnet +58 new (14 followed, $1.41)",
+   "total": 3301
   }
  },
  "rejected": [
@@ -391,7 +430,17 @@
   "wichita.edu",
   "launchdub.ai",
   "yallapages.ae",
-  "yellowpages-uae.com"
+  "yellowpages-uae.com",
+  "parallax.kr",
+  "tiktoolbox.com",
+  "techsmartinfo.com",
+  "explainervideoly.com",
+  "score.org",
+  "business.org",
+  "indieworldwide.co",
+  "pigeonhack.com",
+  "finditinsaudi.com",
+  "ksadirectoryonline.com"
  ],
- "last_summary": "list-builder: sonnet +95 new (27 followed, $2.89) | deepseek +71 new (13 followed, $0.05)"
+ "last_summary": "list-builder: sonnet +58 new (14 followed, $1.41)"
 }

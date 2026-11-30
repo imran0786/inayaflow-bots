@@ -4,6 +4,39 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Salalym MENA Startup Directory | https://salalym.com/pro/mena-startup-directory/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-30 |
+| Saudi Bizness | https://www.saudibizness.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-30 |
+| Fahras | https://fahras.biz/en/join | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-30 |
+| ListInSaudi | https://listinsaudi.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-30 |
+| Find Saudi | https://www.findsaudi.com/en/ArtView/0/84/List_Your_Business.aspx | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-30 |
+| Send2Press | https://send2press.com/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-30 |
+| PPN World | https://www.ppnworld.com/blog/where-to-send-press-releases | journalist_platforms | sonnet | UNKNOWN | 2026-11-30 |
+| Media List | https://medialist.com/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-30 |
+| Pitch Podcasts - Small Business Shows | https://pitchpodcasts.com/small%20business/podcasts-looking-for-guests | podcasts_creators | sonnet | UNKNOWN | 2026-11-30 |
+| B2B Marketing Unlocked | https://www.jonystudios.com/b2b-marketing-podcast-guest | podcasts_creators | sonnet | UNKNOWN | 2026-11-30 |
+| Small Business Success Talk | https://smallbusinesssuccesstalk.biz/contact-2/ | podcasts_creators | sonnet | UNKNOWN | 2026-11-30 |
+| Local Search Forum | https://localsearchforum.com/ | communities_profiles | sonnet | UNKNOWN | 2026-11-30 |
+| WebmasterWorld | https://www.webmasterworld.com/ | communities_profiles | sonnet | UNKNOWN | 2026-11-30 |
+| Digital Point Forums | https://forums.digitalpoint.com/ | communities_profiles | sonnet | UNKNOWN | 2026-11-30 |
+| Marketing Hack4U Community | https://marketinghack4u.com/community/ | communities_profiles | sonnet | UNKNOWN | 2026-11-30 |
+| Fit Small Business Social Media Tools | https://fitsmallbusiness.com/best-social-media-marketing-tools/ | resource_pages | sonnet | UNKNOWN | 2026-11-30 |
+| B2B SaaS Market | https://b2bsaasmarket.com/ | saas_review_platforms | sonnet | FOLLOWED | 2026-11-30 |
+| Build in Public guide (buildinginpublic) | https://github.com/buildinginpublic/buildinpublic | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| Awesome Creator Economy LATAM | https://github.com/GeminiGeorge22/awesome-creator-economy-latam | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| Best Micro SaaS Tools (andersmyrmel) | https://github.com/andersmyrmel/Best-Micro-SaaS-Tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| SaaS4Devs (merklefruit) | https://github.com/merklefruit/SaaS4Devs | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| Awesome Founder Stack (awesomedirectory) | https://github.com/awesomedirectory/awesome-founder-stack | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| Awesome Micro-SaaS (toofast1) | https://github.com/toofast1/awesome-micro-saas | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| Awesome Startup Resources (StartupSums) | https://github.com/StartupSums/awesome-startup-resources | github_awesome_lists | sonnet | FOLLOWED | 2026-11-30 |
+| Turbologo Articles | https://turbologo.com/articles/social-media-scheduling-tools/ | tool_roundups | sonnet | UNKNOWN | 2026-11-30 |
+| Uplift GTM | https://upliftgtm.com/blog/7-best-social-media-scheduling-tools-in-2026 | tool_roundups | sonnet | FOLLOWED | 2026-11-30 |
+| Hot Source Creative | https://www.hotsourcecreative.com/best-social-media-scheduling-tools-2027-ranked/ | tool_roundups | sonnet | UNKNOWN | 2026-11-30 |
+| Swetrix Blog | https://swetrix.com/blog/best-social-media-management-tools | tool_roundups | sonnet | UNKNOWN | 2026-11-30 |
+| LeadsBridge | https://leadsbridge.com/blog/best-social-media-management-tools/ | tool_roundups | sonnet | UNKNOWN | 2026-11-30 |
+| TrueLaunch | https://truelaunch.app/ | launch_sites | sonnet | FOLLOWED | 2026-11-30 |
+| My AI Tools Directory | https://www.myaitoolsdirectory.com/ | ai_saas_directories | sonnet | FOLLOWED | 2026-11-30 |
+| AIToolsBox | https://theaitoolsbox.com/submit-tool/ | ai_saas_directories | sonnet | FOLLOWED | 2026-11-30 |
+| The AI Agent Index | https://theaiagentindex.com/submit | ai_saas_directories | sonnet | UNKNOWN | 2026-11-30 |
 | MENA Startup Hub | https://menastartuphub.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
 | inDubai.city | https://indubai.city/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
 | BizList.ae | https://www.bizlist.ae/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-29 |
