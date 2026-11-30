@@ -55,6 +55,11 @@ ROBOTS = [
 ]
 
 
+# PAUSED on purpose (workflow disabled in GitHub): never dispatched, never judged. 30 Nov 2026: Anthropic API credit down to $26,
+# Imran: "Yes, pause them" (list builders Sonnet, prospect hunter, directory agent, DEV poster). Remove a name here when it is switched back on.
+PAUSED = {"list-builder.yml", "hunter.yml", "directory-agent.yml", "dev-poster.yml"}
+
+
 # Real SLOTS (UTC "HH:MM", copied from each workflow's cron; a test checks they match). Robots listed here are judged by slots.
 SLOTS = {
     "hunter.yml": ["%02d:17" % h for h in range(0, 24, 3)],
@@ -212,6 +217,9 @@ def main(now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc)
     started = errors = 0
     for wf, interval, inputs in ROBOTS:
+        if wf in PAUSED:
+            print("keepalive: %s PAUSED (switched off on purpose)" % wf)
+            continue
         try:
             runs = fetch_runs(token, wf)
             action, why = decide(interval, runs, now, wf)
@@ -223,7 +231,8 @@ def main(now=None):
             errors += 1
             print("keepalive: %s ERROR %s" % (wf, type(e).__name__))
     print("keepalive: started %d errors %d" % (started, errors))
-    return 1 if errors == len(ROBOTS) else 0     # every robot failed (bad token, rate limit): make the check itself go red
+    active = [r for r in ROBOTS if r[0] not in PAUSED]
+    return 1 if active and errors == len(active) else 0     # every robot failed (bad token, rate limit): make the check itself go red
 
 
 if __name__ == "__main__":

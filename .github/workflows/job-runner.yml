@@ -44,7 +44,7 @@ jobs:
           # NOTE: this $15/day cap is the runner's OWN cap (Director-submitted helper jobs + the hunter jobs); it is separate from, and not part of, the $16.98 hard cap of the listed robots (README).
           # 27 Nov 2026, Imran: "we only have say 6 to 7 days and we have at least $100 credit ... So 7 days, $100." / "Why are you doing everything so miserly"
           # 27 Nov ~18:00 UK, Imran: "we need to now be a little bit more careful with the number of amount that we spend every day. It has come down to 66."
-          DAILY_COST_CAP: "6.00"          # 30 Nov: back to 6 (API credit only $26 left, Imran 30 Nov)
+          DAILY_COST_CAP: "3.00"          # 30 Nov: $3 a day for code checks only (API credit $26, Imran: "Yes, pause them")
           TOTAL_COST_CAP: "70.00"      # no new job starts once spend since TOTAL_CAP_FROM reaches this (Imran's own purchased credit is not touched)
           TOTAL_CAP_FROM: "2026-11-27"
           HARD_JOB_COST_CAP: "5.00"

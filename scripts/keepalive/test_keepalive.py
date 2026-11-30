@@ -107,7 +107,9 @@ class Main(unittest.TestCase):
         k.dispatch = lambda token, wf, inputs, repo=None: self.sent.append(wf)
         code, out = self.quiet()
         self.assertEqual(code, 0)
-        self.assertEqual(len(self.sent), len(k.ROBOTS) - 1)
+        self.assertEqual(len(self.sent), len([r for r in k.ROBOTS if r[0] not in k.PAUSED]) - 1)
+        for wf in k.PAUSED:
+            self.assertNotIn(wf, self.sent)                     # paused robots are never started
         self.assertNotIn("outbox.yml", self.sent)
         self.assertIn("outbox.yml ERROR RuntimeError", out)
         self.assertNotIn("boom", out)                           # only the class name is printed
