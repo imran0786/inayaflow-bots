@@ -324,7 +324,10 @@ def load_sites():
     for line in read(man).splitlines():
         m = re.match(r"\s*[-*]\s*([a-z0-9.-]+\.[a-z]{2,})\b", line, re.I)
         if m:
-            add(m.group(1))
+            # a full listing URL on the line (e.g. "- saashub.com https://www.saashub.com/inayaflow") is checked first
+            urls = [u for u in URL_RE.findall(line)
+                    if reg_domain(urllib.parse.urlparse(u).hostname or "") == reg_domain(m.group(1))]
+            add(m.group(1), urls)
     return list(sites.values()), unresolved
 
 

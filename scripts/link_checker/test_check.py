@@ -45,6 +45,21 @@ class OwnPosts(unittest.TestCase):
         finally:
             check.get = orig
 
+    def test_manual_line_listing_url(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        old_ops = check.OPS
+        try:
+            check.OPS = d
+            open(os.path.join(d, "manual_submissions.md"), "w", encoding="utf-8").write(
+                "- saashub.com https://www.saashub.com/inayaflow - followed 29 Nov\n- fazier.com\n")
+            sites, _ = check.load_sites()
+            by = {s["domain"]: s for s in sites}
+            self.assertIn("https://www.saashub.com/inayaflow", by["saashub.com"]["logged"])
+            self.assertIn("fazier.com", by)
+        finally:
+            check.OPS = old_ops
+
     def test_data_file_valid(self):
         own = check.load_own()
         self.assertGreaterEqual(len(own), 39)
