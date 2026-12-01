@@ -4,6 +4,20 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Africa Tech Summit | https://www.africatechsummit.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
+| BusinessList Kenya | https://www.businesslist.co.ke/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
+| DEV Community (ShowDEV) | https://dev.to/t/showdev | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
+| Lnk.Bio | https://lnk.bio/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
+| Mastodon | https://joinmastodon.org/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
+| Bsky (Bluesky) | https://bsky.app/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
+| Awesome Digital Marketing | https://github.com/topics/digital-marketing | resource_pages | deepseek | FOLLOWED | 2026-12-01 |
+| Loomly Blog | https://www.loomly.com/blog | guest_post_pages | deepseek | UNKNOWN | 2026-12-01 |
+| MavSocial Blog | https://mavsocial.com/blog/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-01 |
+| free-programming-books | https://github.com/EbookFoundation/free-programming-books | github_awesome_lists | deepseek | FOLLOWED | 2026-12-01 |
+| awesome-mcp-servers | https://github.com/punkpeye/awesome-mcp-servers | github_awesome_lists | deepseek | FOLLOWED | 2026-12-01 |
+| awesome-growth | https://github.com/sindresorhus/awesome-nodejs | github_awesome_lists | deepseek | FOLLOWED | 2026-12-01 |
+| awesome-tools | https://github.com/pbnj/awesome-podcasts | github_awesome_lists | deepseek | FOLLOWED | 2026-12-01 |
+| awesome-marketing | https://github.com/search?q=awesome-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-01 |
 | Pakistan Software Export Board | https://www.pseb.org.pk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
 | edX | https://www.edx.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-01 |
 | EurekAlert (AAAS) | https://www.eurekalert.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-01 |
