@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Yellow NZ | https://www.yellow.co.nz/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
+| Finda | https://www.finda.co.nz/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-01 |
+| Georgia State University Library — Research Guides | https://research.library.gsu.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-01 |
+| Mastodon (tech instances) | https://mastodon.social/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
+| Sourcehut | https://sr.ht/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
+| public-apis | https://github.com/public-apis/public-apis | github_awesome_lists | deepseek | FOLLOWED | 2026-12-01 |
 | Terkel | https://terkel.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-30 |
 | OnStartups | https://www.onstartups.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-30 |
 | Wave.video Blog | https://wave.video/blog | resource_pages | deepseek | FOLLOWED | 2026-11-30 |
