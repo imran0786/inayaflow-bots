@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Pakistan Software Export Board | https://www.pseb.org.pk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
+| edX | https://www.edx.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-01 |
+| EurekAlert (AAAS) | https://www.eurekalert.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-01 |
+| The Conversation | https://theconversation.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-01 |
+| Makerlog | https://makers.dev/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
+| Kickstarter Startups | https://www.thingiverse.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-01 |
 | Israel Tech Directory | https://www.israeltech.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
 | Startup Genome | https://startupgenome.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
 | Israel Innovation Authority | https://innovationisrael.org.il/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
