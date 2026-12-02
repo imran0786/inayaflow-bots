@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Journalist's Resource | https://journalistsresource.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-02 |
+| LaunchBase | https://www.launchbase.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-02 |
 | Media Education Lab | https://mediaeducationlab.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-02 |
 | Podcast Ally | https://podcastally.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-02 |
 | CMSWire | https://www.cmswire.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-02 |
