@@ -60175,6 +60175,56 @@
    "found_by": "sonnet",
    "proof": "UNKNOWN",
    "needs_signup": false
+  },
+  {
+   "name": "Submit Here",
+   "domain": "seodirectory.io",
+   "submit_url": "https://seodirectory.io/submit",
+   "source": "list-builder: theshubh77/awesome-saas-directories",
+   "their_category": "",
+   "their_auto_flag": "",
+   "their_notes": "",
+   "their_status": null,
+   "http": 200,
+   "final_url": "https://seodirectory.io/",
+   "free_check": "free_with_paid_option",
+   "captcha_words_on_page": false,
+   "has_form_on_page": false,
+   "quality": "not relevant",
+   "usable": false,
+   "followed": "followed",
+   "checked": "2026-12-02",
+   "judge_reason": "Free listing exists but requires a permanent SEO Directory backlink badge; paid options too.",
+   "status": "HOLD spam risk",
+   "followed_sample": "1 followed / 0 not",
+   "needs": [
+    "badge_or_backlink"
+   ]
+  },
+  {
+   "name": "Submit Here",
+   "domain": "aiwebsitedirectory.com",
+   "submit_url": "https://aiwebsitedirectory.com/submit",
+   "source": "list-builder: theshubh77/awesome-saas-directories",
+   "their_category": "",
+   "their_auto_flag": "",
+   "their_notes": "",
+   "their_status": null,
+   "http": 200,
+   "final_url": "https://aiwebsitedirectory.com/",
+   "free_check": "paid",
+   "captcha_words_on_page": false,
+   "has_form_on_page": true,
+   "quality": "not relevant",
+   "usable": false,
+   "followed": "followed",
+   "checked": "2026-12-02",
+   "judge_reason": "Listings cost $4.50+ after a 50% discount; the free UGC video is a paid-package perk, not a free listing.",
+   "status": "HOLD spam risk",
+   "followed_sample": "30 followed / 0 not",
+   "needs": [
+    "payment"
+   ]
   }
  ]
 }
