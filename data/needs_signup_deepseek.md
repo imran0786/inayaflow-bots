@@ -4,6 +4,15 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Silicon Milkroundabout | https://www.siliconmilkroundabout.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
+| GOV.UK Business Support | https://www.gov.uk/business | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
+| UK Business Forums | https://www.ukbusinessforums.co.uk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
+| University of Notre Dame Libraries | https://www.library.nd.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-02 |
+| Folk App | https://folk.app/ | communities_profiles | deepseek | FOLLOWED | 2026-12-02 |
+| Women's Business Enterprise National Council | https://www.wbenc.org/ | resource_pages | deepseek | UNKNOWN | 2026-12-02 |
+| BusinessUSA | https://business.usa.gov/ | resource_pages | deepseek | UNKNOWN | 2026-12-02 |
+| Capterra Germany | https://www.capterra.de/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-02 |
+| Awesome Developer First | https://github.com/agamm/awesome-developer-first | github_awesome_lists | deepseek | FOLLOWED | 2026-12-02 |
 | Journalist's Resource | https://journalistsresource.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-02 |
 | LaunchBase | https://www.launchbase.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-02 |
 | Media Education Lab | https://mediaeducationlab.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-02 |
