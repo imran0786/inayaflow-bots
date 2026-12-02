@@ -1,5 +1,5 @@
 {
- "cursor": 324,
+ "cursor": 336,
  "spent": {
   "2026-11-24": 0.0586,
   "2026-11-25": 0.1457,
@@ -8,7 +8,8 @@
   "2026-11-28": 0.0648,
   "2026-11-29": 0.0703,
   "2026-11-30": 0.0709,
-  "2026-12-01": 0.0914
+  "2026-12-01": 0.0914,
+  "2026-12-02": 0.0261
  },
  "days": {
   "2026-11-24": {
@@ -298,6 +299,40 @@
    "category_summary": "list-builder: +85 new (total 3493; by category startup_directories_by_country 31, podcasts_creators 11, communities_profiles 9, guest_post_pages 9, github_awesome_lists 6, tool_roundups 5, edu_library_guides 3, journalist_platforms 3, launch_sites 3, resource_pages 3, ai_saas_directories 2)",
    "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +85 new (10 followed, $0.09)",
    "total": 3493
+  },
+  "2026-12-02": {
+   "added": 23,
+   "by_category": {
+    "ai_saas_directories": 1,
+    "launch_sites": 1,
+    "tool_roundups": 1,
+    "guest_post_pages": 3,
+    "communities_profiles": 1,
+    "podcasts_creators": 4,
+    "edu_library_guides": 4,
+    "startup_directories_by_country": 8
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "deepseek": {
+     "calls": 12,
+     "cost": 0.0261,
+     "proposed": 393,
+     "spam": 2,
+     "dup": 341,
+     "dead": 27,
+     "added": 23,
+     "followed": 0,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 23,
+     "needs_signup": 4
+    }
+   },
+   "category_summary": "list-builder: +23 new (total 3516; by category startup_directories_by_country 8, edu_library_guides 4, podcasts_creators 4, guest_post_pages 3, ai_saas_directories 1, communities_profiles 1, launch_sites 1, tool_roundups 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +23 new (0 followed, $0.03)",
+   "total": 3516
   }
  },
  "rejected": [
@@ -1241,7 +1276,35 @@
   "safaricom.co.ke",
   "or.ke",
   "greenhousecapital.co",
-  "itwebafrica.com"
+  "itwebafrica.com",
+  "github.com/gettechstack/awesome-saas",
+  "erlibird.com",
+  "github.com/ryanburgess/awesome-growth-marketing",
+  "github.com/andrewcav/awesome-open-source-marketing-tools",
+  "github.com/awesome-ai-marketing/awesome-ai-marketing",
+  "github.com/andrewning/awesome-social-media-tools",
+  "github.com/teambit/awesome-video-tools",
+  "github.com/lappleapple/awesome-leading-and-managing",
+  "github.com/sanketgandhi/awesome-marketing",
+  "github.com/chhantyal/awesome-startup-resources",
+  "github.com/startup-resources/awesome-founder-resources",
+  "github.com/growthhackers/awesome-growth",
+  "github.com/awesome-ads/awesome-ads",
+  "github.com/awesome-video/awesome-video",
+  "github.com/awesome-opensource-saas/awesome-open-source-saas",
+  "github.com/awesome-creator/awesome-creator-tools",
+  "github.com/awesome-ui-tools/awesome-ui-tools",
+  "github.com/awesome-free/awesome-free",
+  "github.com/awesome-saas/awesome-saas-tools",
+  "github.com/awesome-social/awesome-social-tools",
+  "lucidcontentmarketing.com",
+  "reddit.com/r/indiegames",
+  "reddit.com/r/maker",
+  "matchedbypodcast.com",
+  "marketergizmo.com",
+  "portugalstartups.com",
+  "startuplisboa.com",
+  "portuguesechamber.com"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +85 new (10 followed, $0.09)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +23 new (0 followed, $0.03)"
 }

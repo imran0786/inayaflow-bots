@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Media Education Lab | https://mediaeducationlab.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-02 |
+| Podcast Ally | https://podcastally.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-02 |
+| CMSWire | https://www.cmswire.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-02 |
+| F5Bot | https://f5bot.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-02 |
 | Africa Tech Summit | https://www.africatechsummit.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
 | BusinessList Kenya | https://www.businesslist.co.ke/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
 | DEV Community (ShowDEV) | https://dev.to/t/showdev | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
