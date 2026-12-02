@@ -60195,7 +60195,7 @@
    "followed": "followed",
    "checked": "2026-12-02",
    "judge_reason": "Free listing exists but requires a permanent SEO Directory backlink badge; paid options too.",
-   "status": "HOLD spam risk",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "1 followed / 0 not",
    "needs": [
     "badge_or_backlink"
@@ -60220,7 +60220,7 @@
    "followed": "followed",
    "checked": "2026-12-02",
    "judge_reason": "Listings cost $4.50+ after a 50% discount; the free UGC video is a paid-package perk, not a free listing.",
-   "status": "HOLD spam risk",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "30 followed / 0 not",
    "needs": [
     "payment"
