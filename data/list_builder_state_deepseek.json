@@ -1,5 +1,5 @@
 {
- "cursor": 360,
+ "cursor": 372,
  "spent": {
   "2026-11-24": 0.0586,
   "2026-11-25": 0.1457,
@@ -9,7 +9,8 @@
   "2026-11-29": 0.0703,
   "2026-11-30": 0.0709,
   "2026-12-01": 0.0914,
-  "2026-12-02": 0.0695
+  "2026-12-02": 0.0695,
+  "2026-12-03": 0.0236
  },
  "days": {
   "2026-11-24": {
@@ -337,6 +338,40 @@
    "category_summary": "list-builder: +53 new (total 3548; by category startup_directories_by_country 18, edu_library_guides 7, podcasts_creators 5, resource_pages 5, guest_post_pages 4, ai_saas_directories 3, communities_profiles 3, tool_roundups 3, launch_sites 2, github_awesome_lists 1, journalist_platforms 1, saas_review_platforms 1)",
    "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +53 new (5 followed, $0.07)",
    "total": 3548
+  },
+  "2026-12-03": {
+   "added": 30,
+   "by_category": {
+    "tool_roundups": 1,
+    "guest_post_pages": 1,
+    "resource_pages": 1,
+    "communities_profiles": 1,
+    "podcasts_creators": 6,
+    "journalist_platforms": 3,
+    "edu_library_guides": 9,
+    "startup_directories_by_country": 8
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "deepseek": {
+     "calls": 12,
+     "cost": 0.0236,
+     "proposed": 353,
+     "spam": 0,
+     "dup": 283,
+     "dead": 40,
+     "added": 30,
+     "followed": 2,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 28,
+     "needs_signup": 9
+    }
+   },
+   "category_summary": "list-builder: +30 new (total 3578; by category edu_library_guides 9, startup_directories_by_country 8, podcasts_creators 6, journalist_platforms 3, communities_profiles 1, guest_post_pages 1, resource_pages 1, tool_roundups 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +30 new (2 followed, $0.02)",
+   "total": 3578
   }
  },
  "rejected": [
@@ -1346,7 +1381,47 @@
   "businessmatters.net",
   "thestartupmagazine.co.uk",
   "british-business-bank.co.uk",
-  "ukri.org"
+  "ukri.org",
+  "appsmafia.com",
+  "microsaas.pro",
+  "microsaaslist.com",
+  "aimgroup.com",
+  "github.com/paulcalvano/awesome-productivity",
+  "github.com/awesome-marketing-tools/awesome-marketing-tools",
+  "github.com/growth-hackers/awesome-growth",
+  "github.com/content-marketing-community/awesome-content-marketing",
+  "github.com/awesome-seo/awesome-seo-tools",
+  "github.com/email-marketing-tools/awesome-email-marketing",
+  "github.com/creator-tools/awesome-tools-for-creators",
+  "github.com/video-marketing/awesome-video-marketing",
+  "github.com/b2b-marketing/awesome-b2b-marketing",
+  "github.com/saas-marketing/awesome-saas-marketing",
+  "github.com/ai-startups/awesome-ai-startups",
+  "github.com/community-tools/awesome-community-tools",
+  "github.com/newsletter-tools/awesome-newsletter-tools",
+  "github.com/ai-for-marketers/awesome-ai-for-marketers",
+  "github.com/podcast-tools/awesome-podcast-tools",
+  "github.com/digital-creators/awesome-digital-creators",
+  "seohacker.com",
+  "razorsocial.com",
+  "tinymarketingpodcast.com",
+  "bloggergenius.com",
+  "rachhollis.com",
+  "marketingspark.net",
+  "pgcc.edu",
+  "ccsf.edu",
+  "b2bdirectory.ca",
+  "canadabusinessdirectory.ca",
+  "ifd.ca",
+  "listedcanada.ca",
+  "411.ca",
+  "cylex-canada.ca",
+  "cdnbusiness.ca",
+  "goodbusinesscanada.ca",
+  "vancouverbusiness.ca",
+  "mtlnewtech.com",
+  "manta.com",
+  "halifaxinnovation.ca"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +53 new (5 followed, $0.07)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +30 new (2 followed, $0.02)"
 }

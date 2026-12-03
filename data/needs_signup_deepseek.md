@@ -4,6 +4,15 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Toronto Region Board of Trade | https://www.bot.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-03 |
+| University of Nevada Reno Libraries LibGuides | https://guides.library.unr.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-03 |
+| Wake Forest University LibGuides | https://guides.zsr.wfu.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-03 |
+| MediaSource | https://www.mediasource.net/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-03 |
+| PressPlanner | https://pressplanner.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-03 |
+| The Ziglar Show | https://www.ziglar.com/podcast | podcasts_creators | deepseek | FOLLOWED | 2026-12-03 |
+| SpeakerHub | https://speakerhub.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-03 |
+| Publish0x | https://www.publish0x.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-03 |
+| Croak It | https://www.croakit.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-03 |
 | Silicon Milkroundabout | https://www.siliconmilkroundabout.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
 | GOV.UK Business Support | https://www.gov.uk/business | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
 | UK Business Forums | https://www.ukbusinessforums.co.uk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
