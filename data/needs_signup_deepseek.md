@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Inside Small Business | https://www.insidesmallbusiness.com.au/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-03 |
+| Pioneer | https://pioneer.app/ | communities_profiles | deepseek | UNKNOWN | 2026-12-03 |
+| Awesome Creator Economy | https://github.com/creator-economy | resource_pages | deepseek | FOLLOWED | 2026-12-03 |
+| Nuclino Software Directory | https://www.nuclino.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-03 |
+| awesome-ai-tooling | https://github.com/ai-for-developers/awesome-ai-coding-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-03 |
+| awesome-devtools | https://github.com/devtoolsd/awesome-devtools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-03 |
+| Marketer Milk | https://www.marketermilk.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-03 |
+| Product Hype | https://www.producthype.co/ | launch_sites | deepseek | UNKNOWN | 2026-12-03 |
 | Toronto Region Board of Trade | https://www.bot.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-03 |
 | University of Nevada Reno Libraries LibGuides | https://guides.library.unr.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-03 |
 | Wake Forest University LibGuides | https://guides.zsr.wfu.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-03 |
