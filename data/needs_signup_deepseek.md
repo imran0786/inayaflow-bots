@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| GitHub Discussions | https://github.com/discussions | communities_profiles | deepseek | FOLLOWED | 2026-12-03 |
+| DEV Community r/coding | https://dev.to/t/coding | communities_profiles | deepseek | UNKNOWN | 2026-12-03 |
+| Outbrain Blog | https://www.outbrain.com/blog/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-03 |
+| Awesome Content Marketing | https://github.com/marketinguys/awesome-content-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-03 |
 | Inside Small Business | https://www.insidesmallbusiness.com.au/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-03 |
 | Pioneer | https://pioneer.app/ | communities_profiles | deepseek | UNKNOWN | 2026-12-03 |
 | Awesome Creator Economy | https://github.com/creator-economy | resource_pages | deepseek | FOLLOWED | 2026-12-03 |
