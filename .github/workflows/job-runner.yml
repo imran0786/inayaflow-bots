@@ -44,7 +44,7 @@ jobs:
           # NOTE: this $15/day cap is the runner's OWN cap (Director-submitted helper jobs + the hunter jobs); it is separate from, and not part of, the $16.98 hard cap of the listed robots (README).
           # 27 Nov 2026, Imran: "we only have say 6 to 7 days and we have at least $100 credit ... So 7 days, $100." / "Why are you doing everything so miserly"
           # 27 Nov ~18:00 UK, Imran: "we need to now be a little bit more careful with the number of amount that we spend every day. It has come down to 66."
-          DAILY_COST_CAP: "20.00"         # 4 Dec: API credit back to ~$224, Imran: "we have 200 and something credit over there, so let's use that" (Opus only)
+          DAILY_COST_CAP: "40.00"         # 4 Dec PM: 20 -> 40 for today on Imran's yes ("Yes, raise to $40"; est. $7-11, max $15 for app code QA + iOS research); back to 20 on 5 Dec. Earlier 4 Dec: API credit back to ~$224, Imran: "we have 200 and something credit over there, so let's use that" (Opus only)
           TOTAL_COST_CAP: "200.00"     # no new job starts once spend since TOTAL_CAP_FROM reaches this (leaves ~$24 of the ~$224 credit)
           TOTAL_CAP_FROM: "2026-12-04"
           HARD_JOB_COST_CAP: "5.00"
