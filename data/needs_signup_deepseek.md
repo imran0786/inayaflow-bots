@@ -4,6 +4,16 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Shine | https://www.shine.fr/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-04 |
+| FrenchWeb | https://www.frenchweb.fr/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-04 |
+| Canvas Commons | https://www.instructure.com/canvas | edu_library_guides | deepseek | UNKNOWN | 2026-12-04 |
+| HP LIFE | https://www.life-global.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-04 |
+| Hunter PR | https://hunter.io/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-04 |
+| Creators.Club | https://creators.club/ | communities_profiles | deepseek | UNKNOWN | 2026-12-04 |
+| Greenbook | https://www.greenbook.org/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-04 |
+| Refind | https://refind.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-04 |
+| Inbox Reads | https://inboxreads.co/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-04 |
+| AI Tool Directory | https://aitool.directory/ | ai_saas_directories | deepseek | UNKNOWN | 2026-12-04 |
 | Trusted Shops | https://www.trustedshops.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-03 |
 | Das Telefonbuch | https://www.dastelefonbuch.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-03 |
 | Podcasts.com Guest | https://podcasts.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-03 |
