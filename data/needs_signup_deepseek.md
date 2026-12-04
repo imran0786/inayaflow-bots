@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Autónomos y Emprendedores | https://www.autonomosyemprendedor.es/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-04 |
+| Library Journal | https://www.libraryjournal.com/ | edu_library_guides | deepseek | FOLLOWED | 2026-12-04 |
+| School Library Journal | https://www.slj.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-04 |
+| Ask GaryVee Podcast | https://www.garyvaynerchuk.com/podcast | podcasts_creators | deepseek | UNKNOWN | 2026-12-04 |
 | Shine | https://www.shine.fr/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-04 |
 | FrenchWeb | https://www.frenchweb.fr/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-04 |
 | Canvas Commons | https://www.instructure.com/canvas | edu_library_guides | deepseek | UNKNOWN | 2026-12-04 |

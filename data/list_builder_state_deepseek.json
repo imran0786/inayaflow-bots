@@ -1,5 +1,5 @@
 {
- "cursor": 420,
+ "cursor": 432,
  "spent": {
   "2026-11-24": 0.0586,
   "2026-11-25": 0.1457,
@@ -11,7 +11,7 @@
   "2026-12-01": 0.0914,
   "2026-12-02": 0.0695,
   "2026-12-03": 0.0868,
-  "2026-12-04": 0.0215
+  "2026-12-04": 0.043
  },
  "days": {
   "2026-11-24": {
@@ -379,37 +379,40 @@
    "total": 3621
   },
   "2026-12-04": {
-   "added": 20,
+   "added": 41,
    "by_category": {
-    "ai_saas_directories": 2,
+    "ai_saas_directories": 3,
     "guest_post_pages": 4,
     "communities_profiles": 1,
-    "podcasts_creators": 2,
+    "podcasts_creators": 5,
     "journalist_platforms": 1,
-    "edu_library_guides": 2,
-    "startup_directories_by_country": 8
+    "edu_library_guides": 4,
+    "startup_directories_by_country": 17,
+    "tool_roundups": 1,
+    "saas_review_platforms": 4,
+    "resource_pages": 1
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 24,
    "providers": {
     "deepseek": {
-     "calls": 12,
-     "cost": 0.0215,
-     "proposed": 328,
-     "spam": 2,
-     "dup": 275,
-     "dead": 31,
-     "added": 20,
-     "followed": 0,
-     "nofollow": 0,
+     "calls": 24,
+     "cost": 0.043,
+     "proposed": 652,
+     "spam": 3,
+     "dup": 545,
+     "dead": 63,
+     "added": 41,
+     "followed": 1,
+     "nofollow": 1,
      "noindex": 0,
-     "unknown": 20,
-     "needs_signup": 10
+     "unknown": 39,
+     "needs_signup": 14
     }
    },
-   "category_summary": "list-builder: +20 new (total 3641; by category startup_directories_by_country 8, guest_post_pages 4, ai_saas_directories 2, edu_library_guides 2, podcasts_creators 2, communities_profiles 1, journalist_platforms 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +20 new (0 followed, $0.02)",
-   "total": 3641
+   "category_summary": "list-builder: +41 new (total 3662; by category startup_directories_by_country 17, podcasts_creators 5, edu_library_guides 4, guest_post_pages 4, saas_review_platforms 4, ai_saas_directories 3, communities_profiles 1, journalist_platforms 1, resource_pages 1, tool_roundups 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +41 new (1 followed, $0.04)",
+   "total": 3662
   }
  },
  "rejected": [
@@ -1551,7 +1554,40 @@
   "marseillefrenchtech.com",
   "toulousefrenchtech.fr",
   "nantesfrenchtech.fr",
-  "choisirmonentreprise.fr"
+  "choisirmonentreprise.fr",
+  "github.com/kingflamez/awesome-llm",
+  "aihub.org",
+  "adamenfroy.com",
+  "github.com/pixelbracket/awesome-social-media",
+  "github.com/nikitavoloboev/awesome-ai-tools",
+  "github.com/ibexian/awesome-startup-tools",
+  "github.com/nikolay-kosarev/awesome-marketing-tools",
+  "github.com/taliabyte/awesome-content-marketing",
+  "github.com/nicedoc/awesome-productivity",
+  "github.com/gopinav/awesome-startup-resources",
+  "github.com/ratulhasan/awesome-creator-tools",
+  "github.com/nicknochnack/awesome-ai-startups",
+  "github.com/themeselection/awesome-social-media-tools",
+  "github.com/voidbunny/awesome-growth",
+  "github.com/vinhkhuc/awesome-video-marketing",
+  "github.com/sindresorhus/awesome-tiktok",
+  "github.com/tokyo-vapor/awesome-business",
+  "upwork.com",
+  "amylporter.com",
+  "marketingshift.com",
+  "brandingbusiness.com",
+  "marketingtrendspod.com",
+  "nanotoolsforlibraries.com",
+  "eleconomista.es",
+  "guiaempresas.es",
+  "elpais.com",
+  "southsummit.co",
+  "guia-empresas.net",
+  "empresasdeespana.es",
+  "elconfidencialautonomos.com",
+  "emprendedores.es",
+  "hipages.es",
+  "guiadeempresas.es"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +20 new (0 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +41 new (1 followed, $0.04)"
 }
