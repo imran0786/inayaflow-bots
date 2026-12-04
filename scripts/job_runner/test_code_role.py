@@ -98,7 +98,7 @@ class CodeRole(unittest.TestCase):
 
     def test_brief(self):
         j = r.parse_brief(BRIEF)
-        self.assertEqual((j["model"], j["max_cost"], j["branch"]), ("sonnet", 2.0, "robot/2026-11-19-code-x"))   # always Sonnet, $2 default
+        self.assertEqual((j["model"], j["max_cost"], j["branch"]), ("opus", 2.0, "robot/2026-11-19-code-x"))   # Opus since 4 Dec (was Sonnet), $2 default
         self.assertIsNone(r.validate(j))
         self.assertEqual(r.MODELS["sonnet"]["id"], "claude-sonnet-5-5")
         self.assertEqual(r.validate(r.parse_brief(BRIEF.replace("model: haiku", "branch: main"))), "code jobs work only on a new branch named robot/<name>")

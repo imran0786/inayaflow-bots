@@ -1,4 +1,5 @@
 import json, os, shutil, sys, tempfile, unittest
+from unittest import mock
 
 TMP = tempfile.mkdtemp(prefix="jobs_test_")
 os.environ["JOBS_WORK"] = os.path.join(TMP, "work")
@@ -47,7 +48,10 @@ class Brief(unittest.TestCase):
         self.assertEqual(j["allowed"], ["read", "web", "write_result"])
         self.assertEqual(j["refused_actions"], ["send_email"])   # outward actions are never granted
         self.assertEqual(j["output"], "my-result")
-        self.assertIsNone(r.validate(j))
+        with mock.patch.object(r, "CLOUD_MODELS", {"opus"}):
+            self.assertEqual(r.validate(j), "only opus may run in the cloud (Imran 4 Dec)")   # brief asks for haiku
+        with mock.patch.object(r, "CLOUD_MODELS", set(r.MODELS)):
+            self.assertIsNone(r.validate(j))
 
     def test_defaults_and_caps(self):
         j = r.parse_brief("---\nid: a\nmax_cost: 99\n---\nDo this job please, thank you.")
@@ -61,7 +65,11 @@ class Brief(unittest.TestCase):
         self.assertEqual(r.validate(r.parse_brief("---\nid: a\nrole: hacker\n---\n" + "x" * 30)), "unknown role")
         self.assertEqual(r.validate(r.parse_brief("---\nid: a\nmodel: gpt\n---\n" + "x" * 30)), "unknown model")
         self.assertEqual(r.validate(r.parse_brief("---\nid: a\n---\nshort")), "empty job text")
-        self.assertIsNone(r.validate(r.parse_brief("---\nid: a\nrole: qa\nmodel: sonnet\n---\n" + "x" * 30)))
+        with mock.patch.object(r, "CLOUD_MODELS", {"opus"}):   # Imran 4 Dec: Opus only in the cloud
+            for m in ("sonnet", "haiku", "fable"):
+                self.assertEqual(r.validate(r.parse_brief("---\nid: a\nrole: qa\nmodel: %s\n---\n" % m + "x" * 30)), "only opus may run in the cloud (Imran 4 Dec)")
+            self.assertIsNone(r.validate(r.parse_brief("---\nid: a\nrole: qa\nmodel: opus\n---\n" + "x" * 30)))
+            self.assertIsNone(r.validate(r.parse_brief("---\nid: a\nrole: qa\n---\n" + "x" * 30)))   # no model line = opus
 
 
 class Tools(unittest.TestCase):
@@ -235,7 +243,8 @@ class ModelsAndCaps(unittest.TestCase):
         for name, mid, pin, pout in (("opus", "claude-opus-5-5", 4.0, 20.0), ("fable", "claude-fable-5-2", 8.0, 40.0)):
             j = r.parse_brief(self.brief(model=name, max_cost=3))
             self.assertEqual(j["model"], name)
-            self.assertIsNone(r.validate(j))
+            with mock.patch.object(r, "CLOUD_MODELS", set(r.MODELS)):
+                self.assertIsNone(r.validate(j))
             self.assertEqual((r.MODELS[name]["id"], r.MODELS[name]["in"], r.MODELS[name]["out"]), (mid, pin, pout))
         m = r.Meter("fable")
         m.add({"input_tokens": 1000000, "output_tokens": 1000000})

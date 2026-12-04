@@ -37,6 +37,9 @@ DAILY_CAP = float(os.environ.get("DAILY_COST_CAP", "20.00"))
 TOTAL_CAP = float(os.environ.get("TOTAL_COST_CAP", "100.00"))            # stop starting jobs once spend since TOTAL_CAP_FROM reaches this
 TOTAL_CAP_FROM = os.environ.get("TOTAL_CAP_FROM", "2026-11-27")          # first day counted (YYYY-MM-DD)
 DEFAULT_MODEL = os.environ.get("DEFAULT_JOB_MODEL", "opus")   # Imran 27 Nov: "I don't trust Haiku or Sonnet. I think we should put Opus"
+# Imran 4 Dec 2026: "we are going to use Fable only for our Ultra package ... and Opus for the cloud". Only these models may run
+# a cloud job; a brief that asks for any other model (Fable, Sonnet, Haiku) is refused as a bad brief.
+CLOUD_MODELS = {m.strip().lower() for m in os.environ.get("CLOUD_JOB_MODELS", "opus").split(",") if m.strip()}
 CODE_HARD_CAP = float(os.environ.get("CODE_HARD_COST_CAP", "5.00"))
 DEFAULT_JOB_CAP = float(os.environ.get("DEFAULT_JOB_COST_CAP", "0.20"))
 HARD_JOB_CAP = float(os.environ.get("HARD_JOB_COST_CAP", "5.00"))
@@ -139,7 +142,7 @@ def parse_brief(text, fallback_id=""):
     jid = meta.get("id") or fallback_id
     role = meta.get("role", "research").lower()
     is_code = role == "code"
-    model = "sonnet" if is_code else meta.get("model", DEFAULT_MODEL).lower()   # code is always written by Sonnet
+    model = DEFAULT_MODEL if is_code else meta.get("model", DEFAULT_MODEL).lower()   # code: Opus since 4 Dec (was Sonnet)
     default_cap = CODE_JOB_CAP if is_code else DEFAULT_JOB_CAP
     try:
         cap = float(meta.get("max_cost", default_cap))
@@ -166,6 +169,8 @@ def validate(job):
         return "unknown role"
     if job["model"] not in MODELS:
         return "unknown model"
+    if job["model"] not in CLOUD_MODELS:
+        return "only %s may run in the cloud (Imran 4 Dec)" % ", ".join(sorted(CLOUD_MODELS))
     if len(job["body"]) < 20:
         return "empty job text"
     if job["role"] == "code":

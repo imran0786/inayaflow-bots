@@ -9,6 +9,8 @@ os.environ.pop("JOB_DEEPSEEK_FALLBACK", None)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import runner as r
 
+r.CLOUD_MODELS = set(r.MODELS)   # these tests use cheap Haiku briefs on purpose; the Opus-only lock (4 Dec) is tested in test_runner
+
 BRIEF = """---
 id: 2026-11-19-qa-1
 role: research
