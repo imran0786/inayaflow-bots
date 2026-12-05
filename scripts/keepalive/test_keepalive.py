@@ -309,7 +309,8 @@ class WorstCase(unittest.TestCase):
         daily = float(re.search(r'DAILY_COST_CAP: "([\d.]+)"', jr).group(1))
         total_cap = float(re.search(r'TOTAL_COST_CAP: "([\d.]+)"', jr).group(1))
         self.assertLessEqual(daily, 45.0)
-        self.assertLessEqual(total_cap, 100.0)
+        # 4 Dec: total cap raised to $200 (API credit ~$224, Imran 3-4 Dec); ceiling = the credit, so the next cap change does not stop the report robot again (5 Dec: it failed 27 h).
+        self.assertLessEqual(total_cap, 224.0)
         self.assertEqual(ir.REPORT_AI_PER_DAY, 160)
         self.assertEqual(ag.USD_CAP, 7.10)
         self.assertEqual(hu.DAILY_CAP, 3.0)
