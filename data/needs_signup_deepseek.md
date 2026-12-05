@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| TeachersFirst | https://www.teachersfirst.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-05 |
+| Edshelf | https://edshelf.com/ | edu_library_guides | deepseek | FOLLOWED | 2026-12-05 |
+| iKeepSafe | https://ikeepsafe.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-05 |
+| NetSmartz - NCMEC | https://www.missingkids.org/netsmartz | edu_library_guides | deepseek | UNKNOWN | 2026-12-05 |
+| Tech & Learning | https://www.techlearning.com/ | edu_library_guides | deepseek | FOLLOWED | 2026-12-05 |
+| The AI Breakdown | https://theaibreakdown.beehiiv.com/ | podcasts_creators | deepseek | FOLLOWED | 2026-12-05 |
+| Lemmy | https://join-lemmy.org/ | communities_profiles | deepseek | FOLLOWED | 2026-12-05 |
+| Famous Bloggers | https://famousbloggers.net/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-05 |
 | AstroLabs | https://www.astrolabs.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-05 |
 | Dubai Silicon Oasis | https://www.dsoa.ae/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-05 |
 | Dynamite Circle | https://www.dynamitecircle.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-05 |
