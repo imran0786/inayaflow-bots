@@ -4,6 +4,11 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| 24-7PressRelease | https://www.24-7pressrelease.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-05 |
+| MediaHQ | https://www.mediahq.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-05 |
+| awesome-macos | https://github.com/iCHAIT/awesome-macOS | github_awesome_lists | deepseek | FOLLOWED | 2026-12-05 |
+| awesome-stock-resources | https://github.com/neutraltone/awesome-stock-resources | github_awesome_lists | deepseek | FOLLOWED | 2026-12-05 |
+| awesome-openai | https://github.com/elyase/awesome-gpt3 | github_awesome_lists | deepseek | FOLLOWED | 2026-12-05 |
 | Autónomos y Emprendedores | https://www.autonomosyemprendedor.es/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-04 |
 | Library Journal | https://www.libraryjournal.com/ | edu_library_guides | deepseek | FOLLOWED | 2026-12-04 |
 | School Library Journal | https://www.slj.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-04 |
