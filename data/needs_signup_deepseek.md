@@ -4,6 +4,15 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| AstroLabs | https://www.astrolabs.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-05 |
+| Dubai Silicon Oasis | https://www.dsoa.ae/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-05 |
+| Dynamite Circle | https://www.dynamitecircle.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-05 |
+| Whole Whale Blog | https://www.wholewhale.com/blog/ | resource_pages | deepseek | UNKNOWN | 2026-12-05 |
+| awesome-ml | https://github.com/ujjwalkarn/Machine-Learning-Tutorials | github_awesome_lists | deepseek | FOLLOWED | 2026-12-05 |
+| awesome-llmops | https://github.com/tensorchord/Awesome-LLMOps | github_awesome_lists | deepseek | FOLLOWED | 2026-12-05 |
+| Awesome ChatGPT repositories | https://github.com/awesome-chatgpt/awesome-chatgpt | github_awesome_lists | deepseek | FOLLOWED | 2026-12-05 |
+| awesome-mlops | https://github.com/visenger/awesome-mlops | github_awesome_lists | deepseek | FOLLOWED | 2026-12-05 |
+| awesome-deep-learning | https://github.com/ChristosChristofidis/awesome-deep-learning | github_awesome_lists | deepseek | FOLLOWED | 2026-12-05 |
 | TechNode Global | https://technode.global/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-05 |
 | awesome-startup-resources | https://github.com/startup-resources/awesome-startup | github_awesome_lists | deepseek | FOLLOWED | 2026-12-05 |
 | 24-7PressRelease | https://www.24-7pressrelease.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-05 |
