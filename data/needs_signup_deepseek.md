@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| TechNode Global | https://technode.global/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-05 |
+| awesome-startup-resources | https://github.com/startup-resources/awesome-startup | github_awesome_lists | deepseek | FOLLOWED | 2026-12-05 |
 | 24-7PressRelease | https://www.24-7pressrelease.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-05 |
 | MediaHQ | https://www.mediahq.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-05 |
 | awesome-macos | https://github.com/iCHAIT/awesome-macOS | github_awesome_lists | deepseek | FOLLOWED | 2026-12-05 |

@@ -1,5 +1,5 @@
 {
- "cursor": 444,
+ "cursor": 456,
  "spent": {
   "2026-11-24": 0.0586,
   "2026-11-25": 0.1457,
@@ -12,7 +12,7 @@
   "2026-12-02": 0.0695,
   "2026-12-03": 0.0868,
   "2026-12-04": 0.043,
-  "2026-12-05": 0.0227
+  "2026-12-05": 0.0463
  },
  "days": {
   "2026-11-24": {
@@ -416,37 +416,37 @@
    "total": 3662
   },
   "2026-12-05": {
-   "added": 14,
+   "added": 25,
    "by_category": {
     "tool_roundups": 2,
-    "github_awesome_lists": 3,
+    "github_awesome_lists": 4,
     "saas_review_platforms": 2,
-    "resource_pages": 2,
-    "podcasts_creators": 2,
+    "resource_pages": 4,
+    "podcasts_creators": 3,
     "journalist_platforms": 2,
-    "startup_directories_by_country": 1
+    "startup_directories_by_country": 8
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 24,
    "providers": {
     "deepseek": {
-     "calls": 12,
-     "cost": 0.0227,
-     "proposed": 341,
-     "spam": 0,
-     "dup": 313,
-     "dead": 14,
-     "added": 14,
-     "followed": 3,
+     "calls": 24,
+     "cost": 0.0463,
+     "proposed": 698,
+     "spam": 2,
+     "dup": 640,
+     "dead": 31,
+     "added": 25,
+     "followed": 5,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 11,
-     "needs_signup": 5
+     "unknown": 20,
+     "needs_signup": 7
     }
    },
-   "category_summary": "list-builder: +14 new (total 3676; by category github_awesome_lists 3, journalist_platforms 2, podcasts_creators 2, resource_pages 2, saas_review_platforms 2, tool_roundups 2, startup_directories_by_country 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +14 new (3 followed, $0.02)",
-   "total": 3676
+   "category_summary": "list-builder: +25 new (total 3687; by category startup_directories_by_country 8, github_awesome_lists 4, resource_pages 4, podcasts_creators 3, journalist_platforms 2, saas_review_platforms 2, tool_roundups 2)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +25 new (5 followed, $0.05)",
+   "total": 3687
   }
  },
  "rejected": [
@@ -1635,7 +1635,26 @@
   "matthewdavella.com",
   "creatoreconomy.substack.com",
   "newspage.co.nz",
-  "dmlhub.net"
+  "dmlhub.net",
+  "microsaas.ninja",
+  "aitoolreport.com",
+  "github.com/content-marketing/awesome-content-marketing",
+  "github.com/online-tools/awesome-online-tools",
+  "github.com/marketing-ai/awesome-marketing-ai",
+  "github.com/video-tools/awesome-video",
+  "github.com/marketing-resources/awesome-marketing",
+  "thesaasclub.com",
+  "grindkit.com",
+  "indiehackers.land",
+  "ramenclub.co",
+  "growthmarketingtoday.com",
+  "demandgenreport.com",
+  "podcastguestworld.com",
+  "thesocialmediapodcast.co",
+  "ecommerce-marketing-podcast.com",
+  "podcast.co",
+  "sge.io",
+  "tribeaccelerator.com"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +14 new (3 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +25 new (5 followed, $0.05)"
 }
