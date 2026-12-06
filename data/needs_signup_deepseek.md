@@ -4,6 +4,9 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| WomEng | https://www.womeng.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-06 |
+| University of Alberta Library | https://www.library.ualberta.ca/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-06 |
+| Contentive / Digital Marketing Magazine | https://digitalmarketingmagazine.co.uk/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-06 |
 | Community College LibGuides - Pierce College | https://libguides.pierce.ctc.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-06 |
 | Blogger Outreach | https://www.bloggeroutreach.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-06 |
 | Loom community? (skip) | https://www.loom.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-06 |
