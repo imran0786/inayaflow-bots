@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| NDRC | https://www.ndrc.ie/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-06 |
+| Dogpatch Labs | https://dogpatchlabs.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-06 |
+| Authory | https://authory.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-06 |
+| Contra | https://contra.com/ | communities_profiles | deepseek | FOLLOWED | 2026-12-06 |
+| Tools Directory (tool.directory) | https://tool.directory/ | resource_pages | deepseek | UNKNOWN | 2026-12-06 |
+| Nordic APIs | https://nordicapis.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-06 |
 | WomEng | https://www.womeng.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-06 |
 | University of Alberta Library | https://www.library.ualberta.ca/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-06 |
 | Contentive / Digital Marketing Magazine | https://digitalmarketingmagazine.co.uk/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-06 |
