@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Community College LibGuides - Pierce College | https://libguides.pierce.ctc.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-06 |
+| Blogger Outreach | https://www.bloggeroutreach.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-06 |
+| Loom community? (skip) | https://www.loom.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-06 |
+| GitHub Discussions | https://github.com/features/discussions | communities_profiles | deepseek | FOLLOWED | 2026-12-06 |
+| Dev.to (organizations) | https://dev.to/organizations | communities_profiles | deepseek | UNKNOWN | 2026-12-06 |
+| awesome-newsletters | https://github.com/zudochkin/awesome-newsletters | github_awesome_lists | deepseek | FOLLOWED | 2026-12-06 |
 | Finep | https://finep.gov.br/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-06 |
 | Hotmart | https://hotmart.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-06 |
 | Google Workspace Marketplace | https://developers.google.com/workspace/marketplace | saas_review_platforms | deepseek | FOLLOWED | 2026-12-06 |
