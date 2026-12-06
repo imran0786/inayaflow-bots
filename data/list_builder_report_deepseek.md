@@ -4,6 +4,7 @@ One row per UTC day. calls, cost in USD, proposed URLs, dropped (dead / spam / d
 
 | Date | calls | cost | proposed | dead | spam | dup | added | followed | nofollow | noindex | unknown | needs_signup |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-06 | 12 | 0.02 | 328 | 24 | 1 | 283 | 20 | 3 | 0 | 0 | 17 | 5 |
 | 2026-12-05 | 48 | 0.09 | 1313 | 60 | 3 | 1184 | 66 | 16 | 0 | 0 | 50 | 24 |
 | 2026-12-04 | 24 | 0.04 | 652 | 63 | 3 | 545 | 41 | 1 | 1 | 0 | 39 | 14 |
 | 2026-12-03 | 48 | 0.09 | 1306 | 94 | 4 | 1135 | 73 | 9 | 0 | 0 | 64 | 25 |

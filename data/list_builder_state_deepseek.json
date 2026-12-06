@@ -1,5 +1,5 @@
 {
- "cursor": 480,
+ "cursor": 492,
  "spent": {
   "2026-11-24": 0.0586,
   "2026-11-25": 0.1457,
@@ -12,7 +12,8 @@
   "2026-12-02": 0.0695,
   "2026-12-03": 0.0868,
   "2026-12-04": 0.043,
-  "2026-12-05": 0.087
+  "2026-12-05": 0.087,
+  "2026-12-06": 0.0215
  },
  "days": {
   "2026-11-24": {
@@ -451,6 +452,39 @@
    "category_summary": "list-builder: +66 new (total 3728; by category startup_directories_by_country 18, edu_library_guides 17, github_awesome_lists 9, podcasts_creators 5, resource_pages 5, journalist_platforms 3, communities_profiles 2, launch_sites 2, saas_review_platforms 2, tool_roundups 2, guest_post_pages 1)",
    "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +66 new (16 followed, $0.09)",
    "total": 3728
+  },
+  "2026-12-06": {
+   "added": 20,
+   "by_category": {
+    "github_awesome_lists": 1,
+    "saas_review_platforms": 2,
+    "resource_pages": 1,
+    "communities_profiles": 1,
+    "journalist_platforms": 1,
+    "edu_library_guides": 4,
+    "startup_directories_by_country": 10
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "deepseek": {
+     "calls": 12,
+     "cost": 0.0215,
+     "proposed": 328,
+     "spam": 1,
+     "dup": 283,
+     "dead": 24,
+     "added": 20,
+     "followed": 3,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 17,
+     "needs_signup": 5
+    }
+   },
+   "category_summary": "list-builder: +20 new (total 3748; by category startup_directories_by_country 10, edu_library_guides 4, saas_review_platforms 2, communities_profiles 1, github_awesome_lists 1, journalist_platforms 1, resource_pages 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +20 new (3 followed, $0.02)",
+   "total": 3748
   }
  },
  "rejected": [
@@ -1691,7 +1725,33 @@
   "mubasher.info",
   "afdal.com",
   "saudiexpat.com",
-  "zawya.com"
+  "zawya.com",
+  "saas-hub.io",
+  "aihelperhub.com",
+  "github.com/icodebynight/awesome-no-code",
+  "github.com/nickschot/awesome-productivity",
+  "github.com/guillermodlpa/awesome-social-media",
+  "writersincharge.com",
+  "publer.io",
+  "napolify.com",
+  "tipsographic.com",
+  "presshunter.com",
+  "pressranger.com",
+  "acestartups.com.br",
+  "startupfarm.com.br",
+  "startup.google.com/br",
+  "impacta.com.br",
+  "bndesgaragem.com.br",
+  "startuprilo.com.br",
+  "sanpedrovalley.org",
+  "startupms.com.br",
+  "startuppr.com.br",
+  "startupce.com.br",
+  "startupe.com.br",
+  "startupba.com.br",
+  "startuprs.com.br",
+  "sebraesc.com.br",
+  "startupagro.com.br"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +66 new (16 followed, $0.09)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +20 new (3 followed, $0.02)"
 }

@@ -4,6 +4,11 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Finep | https://finep.gov.br/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-06 |
+| Hotmart | https://hotmart.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-06 |
+| Google Workspace Marketplace | https://developers.google.com/workspace/marketplace | saas_review_platforms | deepseek | FOLLOWED | 2026-12-06 |
+| Monday Apps Marketplace | https://monday.com/marketplace | saas_review_platforms | deepseek | FOLLOWED | 2026-12-06 |
+| Awesome Startup | https://github.com/KotlinBy/awesome-kotlin | github_awesome_lists | deepseek | FOLLOWED | 2026-12-06 |
 | TeachersFirst | https://www.teachersfirst.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-05 |
 | Edshelf | https://edshelf.com/ | edu_library_guides | deepseek | FOLLOWED | 2026-12-05 |
 | iKeepSafe | https://ikeepsafe.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-05 |
