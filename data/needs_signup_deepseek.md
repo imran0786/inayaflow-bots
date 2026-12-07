@@ -4,6 +4,13 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Norrsken | https://www.norrsken.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-07 |
+| Digitala Sverige | https://digitalasverige.se/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-07 |
+| Startup Sweden | https://www.startupsweden.se/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-07 |
+| MediaBistro | https://www.mediabistro.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-07 |
+| Guesting.io | https://guesting.io/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-07 |
+| DMOZ successor - Curlie | https://curlie.org/ | resource_pages | deepseek | UNKNOWN | 2026-12-07 |
+| awesome-tools | https://github.com/cjbarber/ToolsOfTheTrade | github_awesome_lists | deepseek | FOLLOWED | 2026-12-07 |
 | NDRC | https://www.ndrc.ie/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-06 |
 | Dogpatch Labs | https://dogpatchlabs.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-06 |
 | Authory | https://authory.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-06 |
