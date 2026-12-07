@@ -4,6 +4,9 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Prezly | https://www.prezly.com/ | journalist_platforms | deepseek | FOLLOWED | 2026-12-07 |
+| Awesome Lists | https://github.com/topics/awesome | saas_review_platforms | deepseek | FOLLOWED | 2026-12-07 |
+| Uplisting | https://www.uplisting.io/ | launch_sites | deepseek | UNKNOWN | 2026-12-07 |
 | Warsaw Startup Ecosystem | https://startupwarsaw.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-07 |
 | News Literacy Project | https://newslit.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-07 |
 | The AI Breakdown | https://aidailybrief.beehiiv.com/ | podcasts_creators | deepseek | FOLLOWED | 2026-12-07 |
