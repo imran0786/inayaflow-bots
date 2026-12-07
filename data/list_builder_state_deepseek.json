@@ -1,5 +1,5 @@
 {
- "cursor": 540,
+ "cursor": 552,
  "spent": {
   "2026-11-24": 0.0586,
   "2026-11-25": 0.1457,
@@ -14,7 +14,7 @@
   "2026-12-04": 0.043,
   "2026-12-05": 0.087,
   "2026-12-06": 0.085,
-  "2026-12-07": 0.0213
+  "2026-12-07": 0.0432
  },
  "days": {
   "2026-11-24": {
@@ -491,35 +491,38 @@
    "total": 3789
   },
   "2026-12-07": {
-   "added": 15,
+   "added": 31,
    "by_category": {
-    "github_awesome_lists": 1,
+    "github_awesome_lists": 3,
     "resource_pages": 2,
-    "podcasts_creators": 2,
+    "podcasts_creators": 6,
     "journalist_platforms": 1,
-    "startup_directories_by_country": 9
+    "startup_directories_by_country": 14,
+    "guest_post_pages": 1,
+    "communities_profiles": 1,
+    "edu_library_guides": 3
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 24,
    "providers": {
     "deepseek": {
-     "calls": 12,
-     "cost": 0.0213,
-     "proposed": 322,
-     "spam": 1,
-     "dup": 277,
-     "dead": 29,
-     "added": 15,
-     "followed": 1,
+     "calls": 24,
+     "cost": 0.0432,
+     "proposed": 651,
+     "spam": 3,
+     "dup": 571,
+     "dead": 46,
+     "added": 31,
+     "followed": 6,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 14,
-     "needs_signup": 7
+     "unknown": 25,
+     "needs_signup": 12
     }
    },
-   "category_summary": "list-builder: +15 new (total 3804; by category startup_directories_by_country 9, podcasts_creators 2, resource_pages 2, github_awesome_lists 1, journalist_platforms 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +15 new (1 followed, $0.02)",
-   "total": 3804
+   "category_summary": "list-builder: +31 new (total 3820; by category startup_directories_by_country 14, podcasts_creators 6, edu_library_guides 3, github_awesome_lists 3, resource_pages 2, communities_profiles 1, guest_post_pages 1, journalist_platforms 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +31 new (6 followed, $0.04)",
+   "total": 3820
   }
  },
  "rejected": [
@@ -1885,7 +1888,26 @@
   "eniro.se",
   "ratsit.se",
   "proff.se",
-  "nordicstartupnews.com"
+  "nordicstartupnews.com",
+  "github.com/adrianhajdin/awesome-saas",
+  "startupbasecamp.com",
+  "reddit.com/r/betatests",
+  "github.com/hungpham-agilityio/awesome-ai-tools",
+  "github.com/notion-ai/awesome-ai",
+  "github.com/hannob/awesome-llm",
+  "github.com/techwithtim/awesome-ai-tools",
+  "github.com/mrsaeeddev/awesome-saas",
+  "producthunt.com/topics/podcasts",
+  "podcastingwire.com",
+  "poddirectory.com",
+  "radiopublic.com",
+  "dmlcentral.net",
+  "pfr.pl",
+  "autsajderzy.pl",
+  "inwestorzystartupow.pl",
+  "bazafirm.pl",
+  "startupawards.pl",
+  "gdziebyc.pl"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +15 new (1 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +31 new (6 followed, $0.04)"
 }

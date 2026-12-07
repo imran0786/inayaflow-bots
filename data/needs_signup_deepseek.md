@@ -4,6 +4,11 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Warsaw Startup Ecosystem | https://startupwarsaw.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-07 |
+| News Literacy Project | https://newslit.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-07 |
+| The AI Breakdown | https://aidailybrief.beehiiv.com/ | podcasts_creators | deepseek | FOLLOWED | 2026-12-07 |
+| Awesome AI Marketing | https://github.com/tomaserben/awesome-ai-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-07 |
+| awesome-diffusion-models | https://github.com/diff-usion/awesome-diffusion-models | github_awesome_lists | deepseek | FOLLOWED | 2026-12-07 |
 | Norrsken | https://www.norrsken.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-07 |
 | Digitala Sverige | https://digitalasverige.se/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-07 |
 | Startup Sweden | https://www.startupsweden.se/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-07 |
