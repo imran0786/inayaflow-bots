@@ -61,6 +61,7 @@ jobs:
         run: |
           if [ -d /tmp/outbox/.git ]; then export OUTBOX_DIR=/tmp/outbox; fi
           python3 scripts/backlink_watchdog/watchdog.py 2>/dev/null
+          mkdir -p /tmp/watchdog_report && cp /tmp/logs/ops/backlink_watchdog.md /tmp/logs/ops/backlink_watchdog_section.md /tmp/watchdog_report/ 2>/dev/null || true
 
       - name: Hand follow-ups to the outbox (only when switched on and not a dry run)
         # before the memory is saved: if this push fails the job fails, and the next run sees no job file (no double mail)
@@ -81,8 +82,9 @@ jobs:
           if [ "$ok" != "1" ]; then echo "outbox push FAILED"; exit 1; fi
           echo "follow-ups handed to the outbox"
 
-      - name: Save results to the private repo (never here)
-        if: always()
+      # QA 8 Dec: the memory (incl. follow-up dates) is saved ONLY after the outbox step succeeded (or was skipped),
+      # and a failed push fails the job, so a sent mail is always counted (max 3 per site holds).
+      - name: Save results + memory to the private repo (never here)
         env:
           GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
         run: |
@@ -93,5 +95,25 @@ jobs:
           git add ops/backlink_watchdog* 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "ops: backlink watchdog"
-          for i in 1 2 3; do git pull -q --rebase origin ops-directory-logs 2>/dev/null; git push -q origin ops-directory-logs && break; done
+          ok=0
+          for i in 1 2 3; do git pull -q --rebase origin ops-directory-logs 2>/dev/null; if git push -q origin ops-directory-logs; then ok=1; break; fi; done
+          if [ "$ok" != "1" ]; then echo "state push FAILED"; exit 1; fi
           echo "results saved"
+
+      - name: On failure, save only the report (never the memory)
+        if: failure()
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          [ -d /tmp/logs/.git ] || exit 0
+          cd /tmp/logs
+          git config user.name "inayaflow-bot"
+          git config user.email "contact@inayaflow.ai"
+          git reset -q --hard origin/ops-directory-logs 2>/dev/null || true
+          [ -f /tmp/watchdog_report/backlink_watchdog.md ] || { echo "no report"; exit 0; }
+          cp /tmp/watchdog_report/backlink_watchdog.md /tmp/watchdog_report/backlink_watchdog_section.md ops/ 2>/dev/null || true
+          git add ops/backlink_watchdog.md ops/backlink_watchdog_section.md 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "ops: backlink watchdog report (run failed, memory not saved)"
+          git pull -q --rebase origin ops-directory-logs 2>/dev/null; git push -q origin ops-directory-logs || true

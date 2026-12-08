@@ -21,6 +21,12 @@ def load(path):
         return json.load(f)
 
 
+def step(e, prev, o, today=T):
+    """One run as main() does it: carry the miss counter, then the rules."""
+    o = w.carry(prev, o, e, today.isoformat())
+    return o, [c for c, _ in w.issues_for(e, prev, o, today)]
+
+
 def codes(e, prev, o, today=T):
     return [c for c, _ in w.issues_for(e, prev, o, today)]
 
@@ -46,6 +52,16 @@ class RelParser(unittest.TestCase):
         self.assertEqual(p["rel"], "ugc")
         self.assertEqual(p["n_links"], 1)
 
+    def test_page_level_nofollow_or_none_makes_every_link_nofollow(self):
+        link = '<a href="https://inayaflow.ai/" rel="noopener">x</a>'
+        for meta in ('<meta name="robots" content="nofollow">', '<meta name="robots" content="index, nofollow">',
+                     '<meta name="robots" content="none">', '<meta name="googlebot" content="NONE">'):
+            self.assertEqual(w.parse_page(meta.lower() + link)["rel"], "nofollow", meta)
+            self.assertEqual(w.classify(200, meta + link, {}, False)["state"], "NOFOLLOW", meta)
+        self.assertEqual(w.parse_page(link, {"X-Robots-Tag": "nofollow"})["rel"], "nofollow")
+        self.assertTrue(w.parse_page('<meta name="robots" content="none">' + link)["noindex"])
+        self.assertEqual(w.parse_page('<meta name="robots" content="index, follow">' + link)["rel"], "followed")
+
     def test_noindex_meta_and_header(self):
         self.assertTrue(w.parse_page('<meta name="robots" content="noindex, follow"><a href="https://inayaflow.ai">x</a>')["noindex"])
         self.assertTrue(w.parse_page('<a href="https://inayaflow.ai">x</a>', {"X-Robots-Tag": "noindex"})["noindex"])
@@ -57,7 +73,11 @@ class RelParser(unittest.TestCase):
     def test_classify(self):
         self.assertEqual(w.classify(200, '<a href="https://inayaflow.ai">x</a>', {}, False)["state"], "FOLLOWED")
         self.assertEqual(w.classify(200, '<a href="https://inayaflow.ai" rel="nofollow">x</a>', {}, False)["state"], "NOFOLLOW")
-        self.assertEqual(w.classify(200, "<p>nothing</p>", {}, False)["state"], "NO_LINK")
+        self.assertEqual(w.classify(200, "<p>nothing</p>", {}, False)["state"], "UNSURE")
+        r = w.classify(200, '<a href="/out?url=https%3A%2F%2Finayaflow.ai%2F">x</a>', {}, False)
+        self.assertEqual((r["state"], r["why"]), ("UNSURE", "link goes through a redirect"))
+        r = w.classify(200, '<div id="app" data-name="InayaFlow"></div>', {}, False)
+        self.assertIn("JavaScript", r["why"])
         self.assertEqual(w.classify(404, "", {}, False)["state"], "NOT_FOUND")
         self.assertEqual(w.classify(403, "", {}, True)["state"], "BLOCKED")
         self.assertEqual(w.classify(0, "", {}, False)["state"], "UNREACHABLE")
@@ -73,18 +93,39 @@ class RelParser(unittest.TestCase):
 class Rules(unittest.TestCase):
     E = {"domain": "s.com", "expected": "LIVE", "expected_rel": "followed"}
 
-    def test_lost(self):
-        self.assertIn("LOST", codes(self.E, obs("FOLLOWED"), obs("NO_LINK")))
-        self.assertIn("LOST", codes(self.E, obs("FOLLOWED"), obs("NOT_FOUND", http=404)))
-        still = dict(obs("NO_LINK"), lost_since="2026-12-01")
-        self.assertIn("LOST", codes(self.E, still, obs("NO_LINK")))                      # stays open while missing
-        self.assertNotIn("LOST", codes(self.E, still, obs("FOLLOWED")))
+    def test_lost_needs_two_misses_in_a_row(self):
+        day1 = w.carry(None, obs("FOLLOWED"), self.E, "2026-12-07")
+        o2, c2 = step(self.E, day1, obs("NOT_FOUND", http=404))
+        self.assertEqual((o2["misses"], c2), (1, ["MISSING"]))                           # first miss: re-check, no LOST
+        o3, c3 = step(self.E, o2, obs("NOT_FOUND", http=404))
+        self.assertIn("LOST", c3)
+        self.assertEqual(o3["misses"], 2)
+        o4, c4 = step(self.E, dict(o3, lost_since="2026-12-09"), obs("NOT_FOUND", http=404))
+        self.assertIn("LOST", c4)                                                        # stays open while gone
+        _o, c5 = step(self.E, o3, obs("FOLLOWED"))
+        self.assertNotIn("LOST", c5)
+        # a miss, then the page is back, then a miss again: the counter starts over
+        back = w.carry(o2, obs("FOLLOWED"), self.E, "2026-12-09")
+        self.assertEqual(step(self.E, back, obs("NOT_FOUND", http=404))[1], ["MISSING"])
 
-    def test_first_check_of_a_live_followed_row_that_is_missing(self):
-        self.assertIn("LOST", codes(self.E, None, obs("NO_LINK")))
-        self.assertNotIn("LOST", codes(dict(self.E, own=True), None, obs("NO_LINK")))
-        self.assertNotIn("LOST", codes(dict(self.E, expected_rel="nofollow"), None, obs("NO_LINK")))
-        self.assertNotIn("LOST", codes(self.E, None, obs("BLOCKED")))
+    def test_page_ok_without_link_is_unsure_never_lost(self):
+        day1 = w.carry(None, obs("FOLLOWED"), self.E, "2026-12-07")
+        o2, c2 = step(self.E, day1, obs("UNSURE"))
+        o3, c3 = step(self.E, o2, obs("UNSURE"))
+        self.assertEqual((c2, c3), (["UNSURE"], ["UNSURE"]))
+        self.assertEqual(o3["misses"], 0)
+
+    def test_never_lost_on_the_first_check_of_a_row(self):
+        self.assertEqual(step(self.E, None, obs("UNSURE"))[1], ["UNSURE"])
+        self.assertEqual(step(self.E, None, obs("NOT_FOUND", http=404))[1], ["MISSING"])
+        self.assertEqual(step(dict(self.E, own=True), None, obs("UNSURE"))[1], [])
+        self.assertEqual(step(dict(self.E, expected_rel="nofollow"), None, obs("UNSURE"))[1], [])
+        self.assertEqual(step(self.E, None, obs("BLOCKED"))[1], [])
+
+    def test_not_checked_raises_no_scheduled_passed(self):
+        e = {"domain": "s.com", "expected": "SCHEDULED", "live_date": "2026-12-01"}
+        self.assertNotIn("SCHEDULED_PASSED", codes(e, None, obs("NOT_CHECKED", http=0)))
+        self.assertIn("SCHEDULED_PASSED", codes(e, None, obs("NOT_FOUND", http=404)))
 
     def test_turned_nofollow_not_double_counted(self):
         c = codes(self.E, obs("FOLLOWED"), obs("NOFOLLOW", "nofollow"))
@@ -224,9 +265,12 @@ class EndToEnd(unittest.TestCase):
         "https://nomail.com/p": (200, '<a href="https://inayaflow.ai/" rel="nofollow">x</a>'),
         "https://inayaflow.ai/": (200, '<a href="https://late.com"><img></a><a href="https://lost.com">b</a>'),
         "https://inayaflow.ai/featured": (200, ""),
+        "https://gone.com/p": (404, ""),
+        "https://gone.com/": (200, "<p>Questions? hello@gone.com</p>"),
     }
+    GONE = {"domain": "gone.com", "listing_url": "https://gone.com/p", "expected": "LIVE", "expected_rel": "followed"}
 
-    def run_main(self, env, prev_state=None, outbox=True):
+    def run_main(self, env, prev_state=None, outbox=True, extra=(), outbox_files=None):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)
         ops = os.path.join(tmp, "logs", "ops")
@@ -235,12 +279,15 @@ class EndToEnd(unittest.TestCase):
             {"domain": "lost.com", "listing_url": "https://lost.com/p", "expected": "LIVE", "expected_rel": "followed"},
             {"domain": "late.com", "listing_url": "https://late.com/p", "expected": "SCHEDULED", "expected_rel": "followed",
              "live_date": "2026-11-20"},
-            {"domain": "nomail.com", "listing_url": "https://nomail.com/p", "expected": "LIVE", "expected_rel": "followed"}]}
+            {"domain": "nomail.com", "listing_url": "https://nomail.com/p", "expected": "LIVE", "expected_rel": "followed"}] + list(extra)}
         dump(wl, os.path.join(ops, "backlink_watchlist.json"))
         if prev_state:
             dump(prev_state, os.path.join(ops, "backlink_watchdog_state.json"))
         ob = os.path.join(tmp, "outbox")
         os.makedirs(os.path.join(ob, "outbox", "pending"))
+        for rel, job in (outbox_files or {}).items():
+            os.makedirs(os.path.dirname(os.path.join(ob, rel)), exist_ok=True)
+            dump(job, os.path.join(ob, rel))
         os.environ.update({"LOGS_DIR": os.path.join(tmp, "logs"), "OUTBOX_DIR": ob if outbox else "", "REQ_GAP": "0"})
         os.environ.update(env)
         mod = importlib.reload(w)
@@ -266,7 +313,8 @@ class EndToEnd(unittest.TestCase):
                          "sites" in load(os.path.join(ops, "backlink_watchdog_state.json")))
         with open(os.path.join(ops, "backlink_watchdog.md"), encoding="utf-8") as f:
             rep = f.read()
-        self.assertIn("LOST", rep)
+        self.assertIn("| UNSURE | lost.com", rep)              # page loads, no link: browser check, never LOST
+        self.assertNotIn("| LOST |", rep)
         self.assertIn("SCHEDULED_PASSED", rep)
         self.assertIn("nomail.com", rep)                    # NOFOLLOW_BUT_PROMISED, no e-mail on site -> Chrome job
         with open(os.path.join(ops, "backlink_watchdog_section.md"), encoding="utf-8") as f:
@@ -287,9 +335,58 @@ class EndToEnd(unittest.TestCase):
         mod, ops2, ob2 = self.run_main(env, st)
         self.assertEqual(os.listdir(os.path.join(ob2, "outbox", "pending")), [])
 
+    def test_unsure_and_first_miss_go_to_chrome_never_mail(self):
+        env = {"DRY_RUN": "false", "WATCHDOG_FOLLOWUPS": "1"}
+        prev = {"obs": dict(self.PREV["obs"], **{"https://gone.com/p": {"state": "FOLLOWED", "rel": "followed", "target": "/",
+                                                                          "noindex": False, "http": 200, "last_followed": "2026-12-01"}})}
+        mod, ops, ob = self.run_main(env, prev, extra=[self.GONE])
+        jobs = [load(os.path.join(ob, "outbox", "pending", f))["to"][0] for f in os.listdir(os.path.join(ob, "outbox", "pending"))]
+        self.assertEqual(jobs, ["support@late.com"])        # no mail to lost.com (UNSURE) or gone.com (first miss)
+        with open(os.path.join(ops, "backlink_watchdog.md"), encoding="utf-8") as f:
+            rep = f.read()
+        chrome = rep.split("## Chrome jobs")[1].split("##")[0]
+        self.assertIn("| lost.com | UNSURE", chrome)
+        self.assertIn("| gone.com | MISSING", chrome)
+        st = load(os.path.join(ops, "backlink_watchdog_state.json"))
+        self.assertEqual(st["obs"]["https://gone.com/p"]["misses"], 1)
+        # next run: second miss in a row -> LOST, and only now a mail
+        mod, ops2, ob2 = self.run_main(env, st, extra=[self.GONE])
+        jobs2 = [load(os.path.join(ob2, "outbox", "pending", f)) for f in os.listdir(os.path.join(ob2, "outbox", "pending"))]
+        self.assertEqual([j["to"] for j in jobs2], [["hello@gone.com"]])
+        self.assertEqual(jobs2[0]["kind"], "LOST")
+
+    def test_outbox_jobs_count_even_when_memory_was_lost(self):
+        env = {"DRY_RUN": "false", "WATCHDOG_FOLLOWUPS": "1"}
+        files = {"outbox/sent/watchdog-late-com-2026-11-0%d.json" % i: {"to": ["support@late.com"], "source": "backlink-watchdog"}
+                 for i in (1, 2, 3)}
+        self.assertEqual(sorted(w.outbox_followup_dates(None, "late.com")), [])
+        mod, ops, ob = self.run_main(env, self.PREV, outbox_files=files)
+        self.assertEqual(sorted(mod.outbox_followup_dates(ob, "late.com")), ["2026-11-01", "2026-11-02", "2026-11-03"])
+        self.assertEqual(os.listdir(os.path.join(ob, "outbox", "pending")), [])    # max 3 holds without memory
+        with open(os.path.join(ops, "backlink_watchdog.md"), encoding="utf-8") as f:
+            rep = f.read()
+        self.assertIn("| late.com | SCHEDULED_PASSED | needs Director", rep)
+
     def test_on_but_dry_sends_nothing(self):
         mod, ops, ob = self.run_main({"DRY_RUN": "true", "WATCHDOG_FOLLOWUPS": "1"}, self.PREV)
         self.assertEqual(os.listdir(os.path.join(ob, "outbox", "pending")), [])
+
+
+class Workflow(unittest.TestCase):
+    """QA 8 Dec item 4: memory is saved only after the outbox push, and a failed state push fails the job."""
+
+    def test_memory_after_outbox_and_push_failure_fails(self):
+        with open(os.path.join(HERE, "..", "..", ".github", "workflows", "backlink-watchdog.yml"), encoding="utf-8") as f:
+            y = f.read()
+        out_i, save_i = y.index("- name: Hand follow-ups to the outbox"), y.index("- name: Save results + memory")
+        self.assertLess(out_i, save_i)
+        save = y[save_i:y.index("- name: On failure")]
+        self.assertNotIn("always()", save)
+        self.assertIn('echo "state push FAILED"; exit 1', save)
+        self.assertIn('echo "outbox push FAILED"; exit 1', y[out_i:save_i])
+        fail = y[y.index("- name: On failure"):]
+        self.assertIn("if: failure()", fail)
+        self.assertNotIn("backlink_watchdog_state", fail)
 
 
 if __name__ == "__main__":
