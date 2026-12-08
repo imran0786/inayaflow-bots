@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Tecnológico de Monterrey Entrepreneurship | https://tec.mx/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-08 |
+| The Toolbox | https://thetoolbox.com/ | podcasts_creators | deepseek | FOLLOWED | 2026-12-08 |
+| Podcast Guest Academy | https://podcastguestacademy.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-08 |
+| Glitch | https://glitch.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-08 |
+| awesome-content-marketing | https://github.com/topics/awesome-list | github_awesome_lists | deepseek | FOLLOWED | 2026-12-08 |
+| awesome-opensource-ai | https://github.com/alvinreal/awesome-opensource-ai | github_awesome_lists | deepseek | FOLLOWED | 2026-12-08 |
+| LaunchVault | https://launchvault.io/ | launch_sites | deepseek | UNKNOWN | 2026-12-08 |
+| Product Hive | https://producthive.io/ | launch_sites | deepseek | UNKNOWN | 2026-12-08 |
 | Restream Blog | https://restream.io/blog | resource_pages | deepseek | UNKNOWN | 2026-12-08 |
 | Million Insights | https://www.millioninsights.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-08 |
 | Kissflow Blog | https://kissflow.com/blog/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-08 |
