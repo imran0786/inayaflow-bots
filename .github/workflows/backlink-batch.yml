@@ -60,7 +60,7 @@ jobs:
           MAX_NEW_SITES: ${{ github.event.inputs.max_new_sites || '40' }}
           MAX_AI_CALLS: ${{ github.event.inputs.max_ai_calls || '80' }}
           MAX_SENDS_PER_DAY: "15"
-          MAX_SENDS_PER_RUN: "2"
+          MAX_SENDS_PER_RUN: "0"   # OUTREACH OFF 8 Dec 2026 (Imran: "we need to stop the outreach emails as they keep asking for $ which is totally useless"); list builder (A/B) keeps running
           MIN_GAP_HOURS: "0.5"
         run: |
           echo "::add-mask::$GENIE_LOGS_TOKEN"
