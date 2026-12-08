@@ -103,6 +103,15 @@ class Report(unittest.TestCase):
         more = dict(INPUTS, live_links_new=LIVE_NEW + "| 2026-11-20 | z.com | nofollow | https://z.com/x |\n")
         self.assertEqual(ir.build(more, st2)[2]["live_new"], 1)
 
+    def test_backlink_watchdog_section_embedded_when_present(self):
+        rep = ir.build(INPUTS, {})[0]
+        self.assertNotIn("## BACKLINKS", rep)
+        more = dict(INPUTS, backlink_watchdog="## BACKLINKS (watchdog 2026-12-09, follow-ups OFF)" + chr(10) + "- Outside sites with a live FOLLOWED link now: **20**")
+        rep = ir.build(more, {})[0]
+        self.assertIn("## BACKLINKS (watchdog 2026-12-09", rep)
+        self.assertLess(rep.index("## BACKLINKS"), rep.index("## Replies from people"))
+        self.assertIn("backlink_watchdog", ir.OPTIONAL_INPUTS)
+
     def test_digest_fit_and_retry(self):
         dig = [("k1", "Peter <p@sourceofsources.com>", "[SOS] Morning", "d", "query text")]
         ok = lambda s, u, m=0: '{"fits": [{"title": "TikTok creators wanted", "outlet": "X", "deadline": "Fri", "why": "our topic"}]}'

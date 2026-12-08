@@ -1,0 +1,810 @@
+"""BACKLINK WATCHDOG (8 Dec 2026). Daily, cloud, $0 for the checks (plain GET requests, no AI).
+
+Imran, 8 Dec ~22:50 UTC: "i need a watchdog especially for our backlinks who can keep an eye on the already backlinks,
+keep messaging them until they are following done, report us if anything has been taken off, suggest us update us
+everything about it".
+
+What it does each run (GitHub Actions only; LOGS_DIR = checkout of the PRIVATE repo imran0786/genie, branch ops-directory-logs):
+  1. Watch list = ops/backlink_watchlist.json (curated facts: listing URL, target page, expected state/rel, submitted and
+     scheduled dates, support contact) + every site in the link checker's daily ops/live_links.md (added automatically).
+  2. Opens each listing URL once (browser user agent, polite gap, timeout) and reads the page code: link to inayaflow.ai /
+     viralrocket.ai present? rel followed / nofollow / ugc / sponsored? which of our pages? meta robots / X-Robots-Tag noindex?
+  3. Alerts vs the last run: LOST, TURNED_NOFOLLOW, NEW_FOLLOWED, SCHEDULED_PASSED, REVIEW_OVERDUE, NOFOLLOW_BUT_PROMISED,
+     PAGE_NOINDEX, TARGET_CHANGED.
+  4. Badges / swaps: reads our live homepage + /featured, lists every outbound badge/swap link and flags partners that do not
+     give us a live followed link (SWAP RULE).
+  5. Follow-ups: for sites with an account/listing (watch list only, never cold prospects) and a support e-mail printed on
+     the site's own pages, writes a short fixed-template job file for the outbox robot (ops-outbox outbox/pending/):
+     max 1 per site per 6 days, max 3 per site in total (then "needs Director"), max FOLLOWUP_MAX_PER_RUN per run.
+     OFF unless WATCHDOG_FOLLOWUPS=1 and DRY_RUN=false. Dashboard-only sites go to a Chrome-job list for the Director.
+  6. Writes ops/backlink_watchdog.md (full report), ops/backlink_watchdog_section.md (short BACKLINKS section that the
+     inbox + backlinks report embeds) and ops/backlink_watchdog_state.json (memory; not written on a dry run).
+Never: signs up, fills forms, solves CAPTCHAs, pays, sends mail itself. PUBLIC stdout = counts only.
+"""
+import datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+from html.parser import HTMLParser
+
+LOGS = os.environ.get("LOGS_DIR", "/tmp/logs")
+OPS = os.path.join(LOGS, "ops")
+OUTBOX = os.environ.get("OUTBOX_DIR", "")            # checkout of ops-outbox (only needed when follow-ups are on)
+WATCHLIST = os.path.join(OPS, "backlink_watchlist.json")
+STATE = os.path.join(OPS, "backlink_watchdog_state.json")
+REPORT = os.path.join(OPS, "backlink_watchdog.md")
+SECTION = os.path.join(OPS, "backlink_watchdog_section.md")
+DRY = os.environ.get("DRY_RUN", "true").strip().lower() != "false"
+FOLLOWUPS_ON = os.environ.get("WATCHDOG_FOLLOWUPS", "0").strip() == "1"     # kill switch: default OFF
+REVIEW_DAYS = int(os.environ.get("REVIEW_DAYS", "21"))
+SCHEDULE_GRACE_DAYS = int(os.environ.get("SCHEDULE_GRACE_DAYS", "2"))
+FOLLOWUP_GAP_DAYS = 6
+FOLLOWUP_MAX_PER_SITE = 3
+FOLLOWUP_MAX_PER_RUN = int(os.environ.get("FOLLOWUP_MAX_PER_RUN", "5"))
+CONTACT_REFRESH_DAYS = 30
+MAX_DISCOVER = int(os.environ.get("MAX_DISCOVER", "25"))   # sites whose support contact is looked up per run (5 GETs each at most)
+GAP = float(os.environ.get("REQ_GAP", "1.5"))
+TIMEOUT = 20
+MAX_CHECKS = int(os.environ.get("MAX_CHECKS", "400"))
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+OURS = ("inayaflow.ai", "viralrocket.ai")
+HOME_PAGES = ("https://inayaflow.ai/", "https://inayaflow.ai/featured")
+# own platforms (RULEBOOK §0): pages we write ourselves are "own posts", never counted as outside backlinks
+OWN = {"blogspot.com", "medium.com", "dev.to", "wordpress.com", "notion.site", "gitbook.io", "linkedin.com", "site123.me",
+       "rentry.co", "google.com", "wixsite.com", "hashnode.dev", "telegra.ph", "write.as", "codepen.io", "diigo.com",
+       "pearltrees.com", "flipboard.com", "about.me", "gravatar.com", "lnk.bio", "neocities.org", "tumblr.com", "substack.com",
+       "x.com", "twitter.com", "github.io", "github.com", "my.canva.site", "canva.site", "figshare.com", "zenodo.org",
+       "weebly.com", "strikingly.com", "carrd.co", "tiktok.com", "youtube.com", "instagram.com", "facebook.com", "reddit.com",
+       "quora.com", "pinterest.com"}
+# outbound links on our homepage that are not badges/swaps
+NOT_BADGE = {"chatgpt.com", "openai.com", "x.com", "twitter.com", "tiktok.com", "instagram.com", "youtube.com", "facebook.com",
+             "linkedin.com", "apple.com", "google.com", "stripe.com", "github.com", "vercel.com", "supabase.co", "viralrocket.ai",
+             "inayaflow.ai", "apps.apple.com", "play.google.com"}
+SLD = {"co.uk", "org.uk", "com.au", "co.in", "com.br", "co.nz", "co.za"}
+FOLLOW_KINDS = ("LOST", "TURNED_NOFOLLOW", "NOFOLLOW_BUT_PROMISED", "SCHEDULED_PASSED", "REVIEW_OVERDUE")
+NEW_ONLY = ("TURNED_NOFOLLOW", "NEW_FOLLOWED", "TARGET_CHANGED")   # change alerts: shown on the day they happen
+MONEY_RE = re.compile(r"\$|£|€|\bpay|\bpaid\b|\bprice|\bpricing|\bsponsor|\bfee\b|\bfees\b|\bcost|\bpremium|\bupgrade|\bbuy\b|"
+                      r"\bpurchase|\binvoice|\bdiscount|\bcoupon|\bplan\b|\bplans\b|\bfast.?track", re.I)
+FIRST_PERSON_RE = re.compile(r"\bI\b|\bI'm\b|\bI've\b|\bI'll\b|\bme\b|\bmy\b|\bmine\b|\bmyself\b")
+URL_RE = re.compile(r"https?://[^\s<>\"')\]]+")
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+_last = [0.0]
+
+
+# ---------- small helpers ----------
+def reg_domain(s):
+    s = (s or "").strip().lower()
+    if not s:
+        return ""
+    if "//" not in s:
+        s = "http://" + s
+    h = (urllib.parse.urlparse(s).hostname or "").lower()
+    h = re.sub(r"^www\.", "", h)
+    p = h.split(".")
+    if len(p) <= 2:
+        return h
+    return ".".join(p[-3:]) if ".".join(p[-2:]) in SLD else ".".join(p[-2:])
+
+
+def is_own(domain, url=""):
+    d = reg_domain(domain or url)
+    host = (urllib.parse.urlparse(url).hostname or "").lower() if url else ""
+    return d in OWN or host.endswith(".notion.site") or host.endswith(".canva.site") or host.endswith(".github.io")
+
+
+def is_ours(href):
+    try:
+        h = (urllib.parse.urlparse(href).hostname or "").lower()
+    except Exception:
+        return False
+    return any(h == o or h.endswith("." + o) for o in OURS)
+
+
+def norm_path(url_or_path):
+    path = urllib.parse.urlparse(url_or_path or "").path or "/"
+    return "/" if path.strip("/") == "" else "/" + path.strip("/")
+
+
+def d(s):
+    try:
+        return datetime.date.fromisoformat(str(s)[:10])
+    except Exception:
+        return None
+
+
+def load_json(p, default):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def read(p):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return f.read()
+    except Exception:
+        return ""
+
+
+def write(p, text):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def cell(s, n=120):
+    s = re.sub(r"\s+", " ", str(s or "")).replace("|", "/").strip()
+    return s if len(s) <= n else s[: n - 1] + "…"
+
+
+# ---------- page code ----------
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []          # (href, rel, has_img)
+        self.robots = []         # meta robots / googlebot content
+        self._a = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "a" and a.get("href"):
+            self._a = [a["href"], (a.get("rel") or "").lower(), False]
+            self.links.append(self._a)
+        elif tag == "img" and self._a is not None:
+            self._a[2] = True
+        elif tag == "meta" and (a.get("name") or "").lower() in ("robots", "googlebot"):
+            self.robots.append((a.get("content") or "").lower())
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self._a = None
+
+
+def rel_kind(rel):
+    toks = set((rel or "").lower().split())
+    for k in ("sponsored", "ugc", "nofollow"):
+        if k in toks:
+            return k
+    return "followed"
+
+
+def best_rel(rels):
+    """Strongest of our links on the page: one followed link is enough."""
+    if not rels:
+        return None
+    kinds = [rel_kind(r) for r in rels]
+    if "followed" in kinds:
+        return "followed"
+    for k in ("nofollow", "ugc", "sponsored"):
+        if k in kinds:
+            return k
+    return "nofollow"
+
+
+def parse_page(html, headers=None, base=""):
+    """-> dict(rel, target, noindex, n_links). rel None = no link to us in the page code."""
+    p = Page()
+    try:
+        p.feed(html or "")
+    except Exception:
+        pass
+    ours = [(urllib.parse.urljoin(base, h), r) for h, r, _img in p.links if is_ours(urllib.parse.urljoin(base, h))]
+    rel = best_rel([r for _h, r in ours])
+    target = ""
+    if rel:
+        for h, r in ours:
+            if rel_kind(r) == rel:
+                target = norm_path(h)
+                break
+    xrt = str((headers or {}).get("X-Robots-Tag", "") or (headers or {}).get("x-robots-tag", "")).lower()
+    noindex = any("noindex" in c for c in p.robots) or "noindex" in xrt
+    return {"rel": rel, "target": target, "noindex": noindex, "n_links": len(ours)}
+
+
+def outbound_badges(html, base):
+    """Outbound links on our own page (badges / swaps): {partner domain: dict(href, rel, img)}."""
+    p = Page()
+    try:
+        p.feed(html or "")
+    except Exception:
+        pass
+    out = {}
+    for h, r, img in p.links:
+        full = urllib.parse.urljoin(base, h)
+        if not full.startswith("http") or is_ours(full):
+            continue
+        dom = reg_domain(full)
+        if not dom or dom in NOT_BADGE:
+            continue
+        cur = out.get(dom)
+        if cur is None or (rel_kind(r) == "followed" and rel_kind(cur["rel"]) != "followed"):
+            out[dom] = {"href": full, "rel": r, "img": img or (cur or {}).get("img", False)}
+    return out
+
+
+# ---------- fetch ----------
+def fetch(url):
+    """-> (status, body, headers, blocked). Polite gap, timeout, never raises."""
+    wait = GAP - (time.time() - _last[0])
+    if wait > 0:
+        time.sleep(wait)
+    _last[0] = time.time()
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+                                               "Accept-Language": "en-US,en;q=0.9"})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            body = r.read(3_000_000).decode("utf-8", "replace")
+            status, hdr = r.status, dict(r.headers)
+    except urllib.error.HTTPError as e:
+        status, hdr = e.code, dict(e.headers or {})
+        try:
+            body = e.read(300_000).decode("utf-8", "replace")
+        except Exception:
+            body = ""
+    except Exception:
+        return 0, "", {}, False
+    low = body.lower()
+    hs = " ".join("%s:%s" % kv for kv in hdr.items()).lower()
+    cf = "cloudflare" in hs or "cf-ray" in hs or "cf-mitigated" in hs
+    blocked = (status in (403, 429, 503) and (cf or "just a moment" in low or "captcha" in low)) or \
+              (status == 200 and "just a moment" in low[:3000] and "cloudflare" in low[:8000])
+    return status, body, hdr, blocked
+
+
+def observe(url):
+    """One listing page -> observation dict(state, rel, target, noindex, http)."""
+    if not url:
+        return {"state": "NO_URL", "rel": "", "target": "", "noindex": False, "http": 0}
+    st, body, hdr, blocked = fetch(url)
+    return classify(st, body, hdr, blocked, url)
+
+
+def classify(status, body, headers, blocked, url=""):
+    if blocked:
+        return {"state": "BLOCKED", "rel": "", "target": "", "noindex": False, "http": status}
+    if status == 0 or status >= 500:
+        return {"state": "UNREACHABLE", "rel": "", "target": "", "noindex": False, "http": status}
+    if status in (404, 410):
+        return {"state": "NOT_FOUND", "rel": "", "target": "", "noindex": False, "http": status}
+    if status != 200:
+        return {"state": "UNREACHABLE", "rel": "", "target": "", "noindex": False, "http": status}
+    p = parse_page(body, headers, url)
+    if not p["rel"]:
+        return {"state": "NO_LINK", "rel": "", "target": "", "noindex": p["noindex"], "http": status}
+    return {"state": "FOLLOWED" if p["rel"] == "followed" else "NOFOLLOW", "rel": p["rel"], "target": p["target"],
+            "noindex": p["noindex"], "http": status}
+
+
+# ---------- watch list ----------
+def entry_key(e):
+    return e.get("listing_url") or (e["domain"] + "#" + (e.get("target") or "/"))
+
+
+def parse_live_links(text):
+    """Link checker rows: site | status | link rel | listing URL | first seen | last checked | our page."""
+    rows = []
+    for line in (text or "").splitlines():
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if len(c) >= 6 and c[0] not in ("site", "---") and not c[0].startswith(("-", "#")) and "." in c[0]:
+            rows.append({"site": c[0], "status": c[1], "rel": c[2], "url": c[3], "first": c[4], "page": c[6] if len(c) > 6 else ""})
+    return rows
+
+
+def build_watch(watchlist, live_rows):
+    """Curated entries + every link-checker site that is not on the list yet. Link checker URLs fill missing listing URLs."""
+    entries, by_domain = [], {}
+    for e in watchlist.get("entries", []) if isinstance(watchlist, dict) else []:
+        if not isinstance(e, dict) or not e.get("domain"):
+            continue
+        e = dict(e)
+        e["domain"] = reg_domain(e["domain"]) or e["domain"]
+        e.setdefault("source", "watchlist")
+        entries.append(e)
+        by_domain.setdefault(e["domain"], []).append(e)
+    for r in live_rows:
+        url = r["url"] if r["url"].startswith("http") else ""
+        dom = reg_domain(url) if url else reg_domain(r["site"])
+        if dom in OURS or not dom:
+            continue
+        mine = by_domain.get(dom, [])
+        if url and any(norm_url(x.get("listing_url")) == norm_url(url) for x in mine):
+            continue
+        no_url = [x for x in mine if not x.get("listing_url")]
+        if url and no_url:
+            no_url[0]["listing_url"] = url            # the link checker found the page we were waiting for
+            no_url[0]["url_from"] = "link checker"
+            continue
+        if mine and not url:
+            continue
+        exp = "LIVE" if r["status"] in ("LIVE", "GONE") else "PENDING"
+        rel = r["rel"] if r["rel"] in ("followed", "nofollow", "ugc", "sponsored") else "unknown"
+        e = {"domain": dom, "listing_url": url, "target": r.get("page") or "", "expected": exp, "expected_rel": rel,
+             "submitted": "", "live_date": "", "support": "", "source": "link checker", "first_live": r.get("first", "")}
+        entries.append(e)
+        by_domain.setdefault(dom, []).append(e)
+    for e in entries:
+        e["own"] = bool(e.get("own")) or is_own(e["domain"], e.get("listing_url", ""))
+    return entries
+
+
+def norm_url(u):
+    return re.sub(r"^https?://(www\.)?", "", (u or "").strip().lower()).rstrip("/")
+
+
+# ---------- rules ----------
+def issues_for(entry, prev, obs, today):
+    """-> list of (code, detail). prev = last observation dict or None. Pure."""
+    out = []
+    st, pst = obs["state"], (prev or {}).get("state")
+    cant = st in ("BLOCKED", "UNREACHABLE")
+    if pst == "FOLLOWED" and st in ("NO_LINK", "NOT_FOUND"):
+        out.append(("LOST", "was followed, now %s" % ("page gone (HTTP %s)" % obs["http"] if st == "NOT_FOUND" else "no link to us")))
+    elif prev is None and st in ("NO_LINK", "NOT_FOUND") and entry.get("expected") == "LIVE"             and entry.get("expected_rel") == "followed" and not entry.get("own"):
+        out.append(("LOST", "watch list says live + followed, but %s on the first check" % human_state(obs)))
+    elif (prev or {}).get("lost_since") and st in ("NO_LINK", "NOT_FOUND", "NOFOLLOW"):
+        out.append(("LOST", "followed link missing since %s, now %s" % (prev["lost_since"], human_state(obs))))
+    if pst == "FOLLOWED" and st == "NOFOLLOW":
+        out.append(("TURNED_NOFOLLOW", "rel now %s" % obs["rel"]))
+    unknown_before = pst in (None, "BLOCKED", "UNREACHABLE", "NOT_CHECKED")
+    if st == "FOLLOWED" and ((not unknown_before and pst != "FOLLOWED")
+                             or (unknown_before and entry.get("expected") in ("PENDING", "SCHEDULED"))):
+        out.append(("NEW_FOLLOWED", "followed link to %s" % (obs["target"] or "/")))
+    if st == "FOLLOWED" and prev and prev.get("target") and obs["target"] and prev["target"] != obs["target"]:
+        out.append(("TARGET_CHANGED", "%s -> %s" % (prev["target"], obs["target"])))
+    live_date = d(entry.get("live_date"))
+    before_launch = live_date is not None and today < live_date
+    if st == "NOFOLLOW" and entry.get("expected_rel") == "followed" and not before_launch             and not any(k == "TURNED_NOFOLLOW" for k, _ in out):
+        out.append(("NOFOLLOW_BUT_PROMISED", "rel %s, we expected followed%s" % (obs["rel"], " (%s)" % entry["promise_note"] if entry.get("promise_note") else "")))
+    if live_date and st != "FOLLOWED" and not cant and today >= live_date + datetime.timedelta(days=SCHEDULE_GRACE_DAYS):
+        out.append(("SCHEDULED_PASSED", "date %s passed %d days ago, %s" % (live_date, (today - live_date).days, human_state(obs))))
+    sub = d(entry.get("submitted"))
+    if (entry.get("expected") == "PENDING" and not live_date and sub and st in ("NO_URL", "NO_LINK", "NOT_FOUND")
+            and (today - sub).days > REVIEW_DAYS):
+        out.append(("REVIEW_OVERDUE", "submitted %s (%d days), %s" % (sub, (today - sub).days, human_state(obs))))
+    if obs.get("noindex") and st in ("FOLLOWED", "NOFOLLOW"):
+        out.append(("PAGE_NOINDEX", "listing page says noindex"))
+    return out
+
+
+def human_state(obs):
+    return {"FOLLOWED": "followed link", "NOFOLLOW": "link is " + (obs.get("rel") or "nofollow"), "NO_LINK": "page has no link to us",
+            "NOT_FOUND": "listing page not found", "NO_URL": "no listing page known yet", "BLOCKED": "bot wall",
+            "UNREACHABLE": "site did not answer"}.get(obs["state"], obs["state"].lower())
+
+
+def followup_kind(codes):
+    for k in FOLLOW_KINDS:
+        if k in codes:
+            return k
+    return None
+
+
+def may_follow_up(site_mem, today):
+    """site_mem: {"followups": [iso dates]}. -> (ok, reason)."""
+    sent = sorted(x for x in (site_mem or {}).get("followups", []) if d(x))
+    if len(sent) >= FOLLOWUP_MAX_PER_SITE:
+        return False, "needs Director (%d follow-ups sent, no fix)" % len(sent)
+    if sent and (today - d(sent[-1])).days < FOLLOWUP_GAP_DAYS:
+        return False, "last follow-up %s (gap %d days)" % (sent[-1], FOLLOWUP_GAP_DAYS)
+    return True, ""
+
+
+def recent_outbox_mail(outbox_dir, domain, today, days=FOLLOWUP_GAP_DAYS):
+    """True when any outbox job (sent / pending / failed) to this domain is younger than `days` (hand mails count too)."""
+    if not outbox_dir:
+        return False
+    for sub in ("sent", "pending", "failed"):
+        p = os.path.join(outbox_dir, "outbox", sub)
+        if not os.path.isdir(p):
+            continue
+        for fn in os.listdir(p):
+            if not fn.endswith(".json"):
+                continue
+            raw = load_json(os.path.join(p, fn), {})
+            if not isinstance(raw, dict):
+                continue
+            job = raw.get("job") if isinstance(raw.get("job"), dict) else raw
+            to = " ".join(x for x in (job.get("to") or []) + (job.get("cc") or []) if isinstance(x, str))
+            if not any(reg_domain(a.split("@")[-1]) == domain for a in EMAIL_RE.findall(to)):
+                continue
+            stamp = str(raw.get("sent_at") or raw.get("failed_at") or "")
+            m = re.match(r"(\d{4})(\d{2})(\d{2})T", stamp)
+            when = d("%s-%s-%s" % m.groups()) if m else None
+            if when is None or sub == "pending" or (today - when).days < days:
+                return True                                   # no date known: be careful, count it as recent
+    return False
+
+
+# ---------- follow-up mail (fixed template; no AI) ----------
+def render_followup(site, kind, f):
+    """f: facts dict(listing_url, submitted, live_date, days, rel, badge, promise, target). Only true facts are used."""
+    name = site
+    url = f.get("listing_url") or ""
+    sub = f.get("submitted") or ""
+    lines = {
+        "SCHEDULED_PASSED": "Our listing was scheduled to go live on %s, and we cannot find a followed link to inayaflow.ai on it yet%s." % (
+            f.get("live_date"), " (we checked %s)" % url if url else ""),
+        "REVIEW_OVERDUE": "We submitted InayaFlow%s and we cannot find the listing live yet%s." % (
+            " on %s" % sub if sub else "", " (we checked %s)" % url if url else ""),
+        "NOFOLLOW_BUT_PROMISED": "Thank you for listing InayaFlow at %s. The link to inayaflow.ai on that page is marked %s, and we expected a followed link." % (
+            url, f.get("rel") or "nofollow"),
+        "TURNED_NOFOLLOW": "Thank you for listing InayaFlow at %s. The link to inayaflow.ai on that page changed to %s recently." % (url, f.get("rel") or "nofollow"),
+        "LOST": "Our listing at %s no longer shows a link to inayaflow.ai." % url,
+    }
+    ask = {"SCHEDULED_PASSED": "Could you let us know if anything is still needed from our side for the listing to go live?",
+           "REVIEW_OVERDUE": "Could you let us know if anything is still needed from our side for the review?",
+           "NOFOLLOW_BUT_PROMISED": "Could you let us know if anything is still needed from our side for the link to be followed?",
+           "TURNED_NOFOLLOW": "Could you let us know if anything is needed from our side for the link to be followed again?",
+           "LOST": "Could you let us know if the listing was changed on purpose, or if anything is needed from our side?"}
+    body = ["Hello %s team," % name, "", lines[kind]]
+    if f.get("badge"):
+        body.append("Your badge is live on our homepage: https://inayaflow.ai/")
+    if f.get("promise"):
+        body.append('Your site says: "%s"' % f["promise"])
+    body += ["", ask[kind], "", "Thank you,", "The InayaFlow team", "contact@inayaflow.ai"]
+    subj = {"SCHEDULED_PASSED": "InayaFlow listing on %s: scheduled date passed" % name,
+            "REVIEW_OVERDUE": "InayaFlow listing on %s: review status" % name,
+            "LOST": "InayaFlow listing on %s: link missing" % name}.get(kind, "InayaFlow listing on %s: link status" % name)
+    return subj, "\n".join(body) + "\n"
+
+
+def guardrail(subject, body, site_domain):
+    """-> list of problems (empty = ok). No money words, no I/me/my, links only to inayaflow.ai or the site's own domain."""
+    bad = []
+    text = subject + "\n" + body
+    if MONEY_RE.search(text):
+        bad.append("money word")
+    if FIRST_PERSON_RE.search(text):
+        bad.append("first person")
+    for u in URL_RE.findall(text):
+        dom = reg_domain(u.rstrip(".,;:"))
+        if dom not in ("inayaflow.ai", site_domain):
+            bad.append("link to " + dom)
+    if len(body) > 1400 or len(subject) > 120:
+        bad.append("too long")
+    if "\n" in subject:
+        bad.append("bad subject")
+    return bad
+
+
+def safe_mail(site, kind, facts):
+    """Template + guardrail. When the quoted promise trips the guardrail it is dropped once; still bad -> None."""
+    subj, body = render_followup(site, kind, facts)
+    bad = guardrail(subj, body, site)
+    if bad and facts.get("promise"):
+        facts = dict(facts, promise="")
+        subj, body = render_followup(site, kind, facts)
+        bad = guardrail(subj, body, site)
+    return (subj, body, []) if not bad else (None, None, bad)
+
+
+# ---------- support contact + dofollow promise from the site's OWN pages ----------
+PREFERRED = ("support", "hello", "contact", "team", "help", "info", "admin", "founder")
+PROMISE_RE = re.compile(r"[^.<>\n]{0,140}\bdo-?follow\b[^.<>\n]{0,140}", re.I)
+
+
+def pick_email(texts, domain):
+    found = []
+    for t in texts:
+        for m in EMAIL_RE.findall(t or ""):
+            m = m.strip(".").lower()
+            if reg_domain(m.split("@")[-1]) == domain and not re.match(r"(no-?reply|donotreply|mailer-daemon|bounce)", m) \
+                    and not re.search(r"\.(png|jpe?g|svg|webp|gif)$", m) and m not in found:
+                found.append(m)
+    found.sort(key=lambda a: next((i for i, p in enumerate(PREFERRED) if a.startswith(p)), 99))
+    return found[0] if found else ""
+
+
+def find_promise(texts):
+    for t in texts:
+        plain = re.sub(r"<[^>]+>", " ", t or "")
+        plain = re.sub(r"\s+", " ", plain)
+        m = PROMISE_RE.search(plain)
+        if m:
+            return m.group(0).strip()[:200]
+    return ""
+
+
+def discover_contact(domain):
+    """GETs on the site's own pages only. -> dict(email, promise, checked)."""
+    texts = []
+    for path in ("/", "/contact", "/about", "/faq", "/terms"):
+        st, body, _h, bl = fetch("https://" + domain + path)
+        if st == 200 and not bl:
+            texts.append(body)
+        if pick_email(texts, domain) and find_promise(texts):
+            break
+    return {"email": pick_email(texts, domain), "promise": find_promise(texts)}
+
+
+# ---------- totals / report ----------
+def totals(entries, obs):
+    """Outside followed SITES (distinct domains, own platforms left out) and other counts."""
+    fol, nof, own_fol = set(), set(), set()
+    for e in entries:
+        o = obs.get(entry_key(e), {})
+        if o.get("state") == "FOLLOWED":
+            (own_fol if e.get("own") else fol).add(e["domain"])
+        elif o.get("state") == "NOFOLLOW" and not e.get("own"):
+            nof.add(e["domain"])
+    nof -= fol
+    states = {}
+    for e in entries:
+        s = obs.get(entry_key(e), {}).get("state", "NOT_CHECKED")
+        states[s] = states.get(s, 0) + 1
+    return {"followed_sites": len(fol), "nofollow_sites": len(nof), "own_followed": len(own_fol), "states": states,
+            "followed_list": sorted(fol)}
+
+
+def delta(history, today, days, now_val):
+    want = (today - datetime.timedelta(days=days)).isoformat()
+    older = [h for h in history if h.get("date", "") <= want]
+    if not older:
+        return "n/a"
+    v = now_val - older[-1].get("followed_sites", 0)
+    return "%+d" % v
+
+
+def suggestions(alerts, chrome_jobs, badge_flags, today):
+    """3 short next steps, most useful first (pure)."""
+    out = []
+    by = {}
+    for a in alerts:
+        by.setdefault(a["code"], []).append(a)
+    for code, msg in (("LOST", "%s lost its followed link: open the listing and the site's dashboard, then decide (re-submit or ask)."),
+                      ("TURNED_NOFOLLOW", "%s turned nofollow: check if their badge rule changed and if our badge is still on the homepage."),
+                      ("SCHEDULED_PASSED", "%s: scheduled date passed, no followed link: check the dashboard (Chrome job)."),
+                      ("NOFOLLOW_BUT_PROMISED", "%s: live but nofollow although we expected followed: check badge verification in the dashboard.")):
+        for a in by.get(code, [])[:2]:
+            out.append(msg % a["domain"])
+    for b in badge_flags[:2]:
+        out.append("We show the %s badge but get %s from them: keep it only while their listing is pending; remove it if they refuse a followed link." % (
+            b["domain"], b["why"]))
+    if by.get("REVIEW_OVERDUE"):
+        out.append("%d submissions are past %d days with no listing: let the follow-ups ask (switch on) or close the oldest as dead." % (
+            len(by["REVIEW_OVERDUE"]), REVIEW_DAYS))
+    if not out:
+        out.append("No problems today. Keep the badges of pending launches on the homepage until each one is live and followed.")
+    seen, final = set(), []
+    for s in out:
+        if s not in seen:
+            seen.add(s)
+            final.append(s)
+    return final[:3]
+
+
+def table(head, rows):
+    if not rows:
+        return "None.\n"
+    t = "| " + " | ".join(head) + " |\n|" + "---|" * len(head) + "\n"
+    for r in rows:
+        t += "| " + " | ".join(cell(x) for x in r) + " |\n"
+    return t
+
+
+# ---------- main ----------
+def main():
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    t_iso = today.isoformat()
+    watchlist = load_json(WATCHLIST, {"entries": []})
+    live_rows = parse_live_links(read(os.path.join(OPS, "live_links.md")))
+    entries = build_watch(watchlist, live_rows)
+    state = load_json(STATE, {})
+    prev_obs = state.get("obs", {})
+    site_mem = state.get("sites", {})
+    contacts = state.get("contacts", {})
+    history = state.get("history", [])
+
+    # 1-3: check every listing once (same URL is fetched once)
+    obs, cache, alerts, checked = {}, {}, [], 0
+    for e in entries:
+        k, url = entry_key(e), e.get("listing_url", "")
+        if url and url not in cache and checked < MAX_CHECKS:
+            cache[url] = observe(url)
+            checked += 1
+        o = cache.get(url) if url else observe("")
+        if o is None:
+            o = {"state": "NOT_CHECKED", "rel": "", "target": "", "noindex": False, "http": 0}
+        p = prev_obs.get(k)
+        if o["state"] in ("BLOCKED", "UNREACHABLE") and p:
+            o = dict(p, could_not_check=o["state"])                 # keep the last known state; no alert from a bot wall
+        o["checked"] = t_iso
+        obs[k] = o
+        if o.get("could_not_check"):
+            continue
+        found = issues_for(e, p, o, today)
+        if any(c_ == "LOST" for c_, _ in found) and o["state"] != "FOLLOWED":
+            o["lost_since"] = (p or {}).get("lost_since") or t_iso     # stays open until the followed link is back
+        for code, detail in found:
+            alerts.append({"code": code, "domain": e["domain"], "url": url, "detail": detail, "key": k})
+
+    # open issues: remember the first day each was seen; change alerts are "new" only today
+    open_prev = state.get("open", {})
+    open_now, new_alerts = {}, []
+    for a in alerts:
+        ik = a["code"] + "|" + a["key"]
+        first = open_prev.get(ik, t_iso) if a["code"] not in NEW_ONLY else t_iso
+        a["first"] = first
+        if a["code"] not in NEW_ONLY:
+            open_now[ik] = first
+        if first == t_iso:
+            new_alerts.append(a)
+
+    # 4: badges / swaps on our homepage
+    badges, home_ok = {}, 0
+    for u in HOME_PAGES:
+        st, body, _h, bl = fetch(u)
+        if st == 200 and not bl:
+            home_ok += 1
+            for dom, b in outbound_badges(body, u).items():
+                badges.setdefault(dom, dict(b, page=norm_path(u)))
+    dom_best = {}
+    rank = {"FOLLOWED": 0, "NOFOLLOW": 1, "NO_LINK": 2, "NOT_FOUND": 3, "NO_URL": 4}
+    for e in entries:
+        o = obs.get(entry_key(e), {})
+        cur = dom_best.get(e["domain"])
+        if cur is None or rank.get(o.get("state"), 9) < rank.get(cur.get("state"), 9):
+            dom_best[e["domain"]] = dict(o, entry=e)
+    badge_rows, badge_flags = [], []
+    for dom in sorted(badges):
+        b, best = badges[dom], dom_best.get(dom)
+        if best is None:
+            why, theirs = "not on our watch list", "unknown"
+        else:
+            theirs = human_state(best) if best.get("state") else "not checked"
+            why = "" if best.get("state") == "FOLLOWED" else theirs
+        sched = (best or {}).get("entry", {}).get("live_date", "")
+        badge_rows.append([dom, b["page"], rel_kind(b["rel"]), theirs, sched or "-", "OK" if not why else "FLAG"])
+        if why:
+            badge_flags.append({"domain": dom, "why": why, "date": sched})
+
+    # 5: follow-ups (watch-list sites only; never cold prospects)
+    queued, would, held, chrome, director = [], [], [], [], []
+    discovered = 0
+    by_site = {}
+    for a in alerts:
+        if a["code"] in FOLLOW_KINDS:
+            by_site.setdefault(a["domain"], []).append(a)
+    entry_by_key = {entry_key(e): e for e in entries}
+    for site in sorted(by_site, key=lambda s_: (FOLLOW_KINDS.index(followup_kind([a_["code"] for a_ in by_site[s_]])), s_)):
+        group = by_site[site]
+        e = entry_by_key[group[0]["key"]]
+        if e.get("own"):
+            continue
+        kind = followup_kind([a["code"] for a in group])
+        a = next(x for x in group if x["code"] == kind)
+        if kind in ("REVIEW_OVERDUE", "SCHEDULED_PASSED") and e.get("expected_rel") in ("nofollow", "ugc", "sponsored") \
+                and not e.get("promise_note"):
+            continue                                                 # chasing a nofollow-only site is no use
+        ok, why = may_follow_up(site_mem.get(site), today)
+        if not ok:
+            if "needs Director" in why:
+                director.append([site, kind, why])
+            else:
+                held.append([site, kind, why])
+            continue
+        c = contacts.get(site)
+        if (e.get("support") or "").lower().startswith("dashboard"):
+            chrome.append([site, kind, a["detail"], e.get("dashboard") or e.get("listing_url") or "https://" + site])
+            continue
+        email = e.get("support") if EMAIL_RE.fullmatch(e.get("support") or "") else ""
+        if not email:
+            if c is None or (d(c.get("checked")) and (today - d(c["checked"])).days > CONTACT_REFRESH_DAYS):
+                if discovered >= MAX_DISCOVER:
+                    held.append([site, kind, "support contact not looked up yet (run cap %d), next run" % MAX_DISCOVER])
+                    continue
+                discovered += 1
+                c = dict(discover_contact(site), checked=t_iso)
+                contacts[site] = c
+            email = c.get("email", "")
+        if not email:
+            chrome.append([site, kind, a["detail"], e.get("dashboard") or e.get("listing_url") or "https://" + site])
+            continue
+        o = obs.get(a["key"], {})
+        facts = {"listing_url": a["url"], "submitted": e.get("submitted", ""), "live_date": e.get("live_date", ""),
+                 "rel": o.get("rel", ""), "badge": site in badges, "promise": (c or {}).get("promise", "")}
+        subj, body, bad = safe_mail(site, kind, facts)
+        if bad:
+            held.append([site, kind, "guardrail: " + ", ".join(bad)])
+            continue
+        if OUTBOX and recent_outbox_mail(OUTBOX, site, today):
+            held.append([site, kind, "we wrote to them in the last %d days (outbox)" % FOLLOWUP_GAP_DAYS])
+            continue
+        item = {"site": site, "kind": kind, "to": email, "subject": subj, "body": body}
+        if len(queued) + len(would) >= FOLLOWUP_MAX_PER_RUN:
+            held.append([site, kind, "run cap %d reached, next run" % FOLLOWUP_MAX_PER_RUN])
+            continue
+        if FOLLOWUPS_ON and not DRY and OUTBOX:
+            jid = "watchdog-%s-%s" % (re.sub(r"[^a-z0-9]", "-", site)[:40], t_iso)
+            job = {"id": jid, "to": [email], "subject": subj, "body": body, "source": "backlink-watchdog", "kind": kind}
+            write(os.path.join(OUTBOX, "outbox", "pending", jid + ".json"), json.dumps(job, indent=2, ensure_ascii=False))
+            site_mem.setdefault(site, {}).setdefault("followups", []).append(t_iso)
+            queued.append(item)
+        else:
+            would.append(item)
+
+    # 6: report
+    tot = totals(entries, obs)
+    d1, d7 = delta(history, today, 1, tot["followed_sites"]), delta(history, today, 7, tot["followed_sites"])
+    sugg = suggestions(alerts, chrome, badge_flags, today)
+    mode = "DRY RUN (nothing queued, memory not saved)" if DRY else ("follow-ups ON" if FOLLOWUPS_ON else "follow-ups OFF (WATCHDOG_FOLLOWUPS=0)")
+    pend = sum(1 for e in entries if obs.get(entry_key(e), {}).get("state") in ("NO_URL", "NO_LINK", "NOT_FOUND"))
+    head = ["## BACKLINKS (watchdog %s, %s)" % (t_iso, mode), "",
+            "- Outside sites with a live FOLLOWED link now: **%d** (vs yesterday %s, vs 7 days %s). Live nofollow-only sites: %d. Own posts followed: %d." % (
+                tot["followed_sites"], d1, d7, tot["nofollow_sites"], tot["own_followed"]),
+            "- Watched listings: %d (pages checked %d; waiting / no link yet %d; bot wall or no answer, last state kept: %d)." % (
+                len(entries), checked, pend, sum(1 for o in obs.values() if o.get("could_not_check"))),
+            "- New alerts today: %d. Open issues: %d (%s)." % (len(new_alerts), len(alerts), ", ".join(
+                "%s %d" % (k, n) for k, n in sorted(count_codes(alerts).items())) or "none"),
+            "- Badges/swaps on our homepage: %d, flagged (no followed link back): %d." % (len(badge_rows), len(badge_flags)),
+            "- Follow-ups: queued %d, would send (switch off or dry run) %d, waiting for the 6-day gap %d, needs Director %d, Chrome jobs %d." % (
+                len(queued), len(would), len(held), len(director), len(chrome)), "", "Next steps:"]
+    head += ["%d. %s" % (i + 1, s) for i, s in enumerate(sugg)] + [""]
+    imp = [a for a in new_alerts if a["code"] in ("LOST", "TURNED_NOFOLLOW", "NEW_FOLLOWED", "SCHEDULED_PASSED", "NOFOLLOW_BUT_PROMISED")]
+    if imp:
+        head += ["New today:", ""] + ["- %s %s: %s" % (a["code"], a["domain"], a["detail"]) for a in imp[:12]] + [""]
+    head += ["Full list: genie ops-directory-logs ops/backlink_watchdog.md", ""]
+    section = "\n".join(head)
+    L = ["# Backlink watchdog", "", "Made %s UTC. Read-only checks (GET, browser user agent, %.1f s gap). Mode: %s." % (
+        datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"), GAP, mode), "",
+        section.replace("## BACKLINKS", "## Summary: BACKLINKS", 1),
+        "## New alerts today", "", table(["alert", "site", "detail", "listing"], [[a["code"], a["domain"], a["detail"], a["url"]] for a in new_alerts]),
+        "## All open issues", "", table(["alert", "site", "first seen", "detail", "listing"],
+                                       [[a["code"], a["domain"], a["first"], a["detail"], a["url"]] for a in sorted(alerts, key=lambda x: (FOLLOW_ORDER(x["code"]), x["domain"]))]),
+        "## Badges / swaps on our homepage (SWAP RULE: a badge stays only while they give a followed link or the launch is pending)", "",
+        table(["partner", "our page", "our link rel", "their link to us", "their scheduled date", "check"], badge_rows),
+        "## Follow-ups queued for the outbox (sent from contact@ by the outbox robot)", "",
+        table(["site", "kind", "to", "subject"], [[q["site"], q["kind"], q["to"], q["subject"]] for q in queued]),
+        "## Follow-ups it WOULD send (switch off or dry run)", "",
+        table(["site", "kind", "to", "subject"], [[q["site"], q["kind"], q["to"], q["subject"]] for q in would]),
+    ]
+    if would:
+        L += ["Example (first one, exact text):", "", "```", "Subject: " + would[0]["subject"], "", would[0]["body"].rstrip(), "```", ""]
+    L += ["## Waiting (6-day gap, guardrail, recent mail)", "", table(["site", "kind", "why"], held),
+          "## Needs Director (3 follow-ups sent, still not fixed)", "", table(["site", "kind", "why"], director),
+          "## Chrome jobs for the Director (no support e-mail on their site, or dashboard only)", "",
+          table(["site", "kind", "what is wrong", "where to look"], chrome),
+          "## Followed sites now", "", ", ".join(tot["followed_list"]) or "none", "",
+          "## Every watched listing", "",
+          table(["site", "expected", "state", "rel", "our page", "noindex", "scheduled", "submitted", "listing", "source"],
+                [[e["domain"] + (" (own)" if e.get("own") else ""), e.get("expected", ""), obs.get(entry_key(e), {}).get("state", ""),
+                  obs.get(entry_key(e), {}).get("rel", ""), obs.get(entry_key(e), {}).get("target", "") or e.get("target", ""),
+                  "yes" if obs.get(entry_key(e), {}).get("noindex") else "", e.get("live_date", ""), e.get("submitted", ""),
+                  e.get("listing_url", ""), e.get("source", "")] for e in sorted(entries, key=lambda x: x["domain"])]),
+          "## How it works", "",
+          "Sources: ops/backlink_watchlist.json (curated: dates, support contact, expected rel) + ops/live_links.md (link checker, daily). "
+          "Alerts: LOST, TURNED_NOFOLLOW, NEW_FOLLOWED, TARGET_CHANGED (change vs last run); SCHEDULED_PASSED (%d-day grace), "
+          "REVIEW_OVERDUE (> %d days, no listing), NOFOLLOW_BUT_PROMISED, PAGE_NOINDEX (open until fixed). "
+          "Follow-ups: max 1 per site per %d days, max %d per site, max %d per run, kill switch WATCHDOG_FOLLOWUPS=0." % (
+              SCHEDULE_GRACE_DAYS, REVIEW_DAYS, FOLLOWUP_GAP_DAYS, FOLLOWUP_MAX_PER_SITE, FOLLOWUP_MAX_PER_RUN), ""]
+    write(REPORT, "\n".join(L))
+    write(SECTION, section)
+    if not DRY:
+        history = [h for h in history if h.get("date") != t_iso] + [{"date": t_iso, "followed_sites": tot["followed_sites"],
+                                                                      "nofollow_sites": tot["nofollow_sites"]}]
+        write(STATE, json.dumps({"obs": obs, "open": open_now, "sites": site_mem, "contacts": contacts, "history": history[-60:],
+                                 "last_run": t_iso}, indent=1, ensure_ascii=False, sort_keys=True))
+    print("watchdog: watched=%d checked=%d followed_sites=%d nofollow_sites=%d new_alerts=%d open=%d badges=%d badge_flags=%d "
+          "queued=%d would=%d held=%d director=%d chrome=%d home_pages=%d dry=%s followups=%s" % (
+              len(entries), checked, tot["followed_sites"], tot["nofollow_sites"], len(new_alerts), len(alerts), len(badge_rows),
+              len(badge_flags), len(queued), len(would), len(held), len(director), len(chrome), home_ok, DRY, FOLLOWUPS_ON))
+    return 0
+
+
+def count_codes(alerts):
+    c = {}
+    for a in alerts:
+        c[a["code"]] = c.get(a["code"], 0) + 1
+    return c
+
+
+def FOLLOW_ORDER(code):
+    order = ["LOST", "TURNED_NOFOLLOW", "SCHEDULED_PASSED", "NOFOLLOW_BUT_PROMISED", "PAGE_NOINDEX", "NEW_FOLLOWED", "TARGET_CHANGED", "REVIEW_OVERDUE"]
+    return order.index(code) if code in order else 99
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as e:
+        print("watchdog: FAILED %s" % type(e).__name__)
+        sys.exit(1)

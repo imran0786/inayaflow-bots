@@ -256,6 +256,9 @@ def build(inputs, state, digests=(), digest_note="", ai=c.haiku):
                               c.now().date()).split(chr(10))
     except Exception as e:
         L += ["## Backlink targets today", "", "Not built this run (%s)." % type(e).__name__, ""]
+    wd = (inputs.get("backlink_watchdog") or "").strip()
+    if wd.startswith("## BACKLINKS"):   # 8 Dec 2026: the backlink watchdog's short section (full list in ops-directory-logs)
+        L += wd.split(chr(10)) + [""]
     L += ["## Replies from people, last 24 hours (whatever the label)", "",
           "Every 'Re:' mail from a real person to contact@ in the last 24 h (no-reply senders and out-of-office left out). The Director reads each one.", "",
           table(["date (UTC)", "from", "subject", "router label"], people),
@@ -311,7 +314,11 @@ def read_inputs():
         "live_links_new": c.fetch_file("ops-directory-logs", "ops/live_links_new.md"),
         "directory_agent_state": c.fetch_file("ops-directory-logs", "ops/directory_agent_state.json"),
         "batch_state": c.fetch_file(c.REPORT_BRANCH, "ops/backlink_batch_state.json"),
+        "backlink_watchdog": c.fetch_file("ops-directory-logs", "ops/backlink_watchdog_section.md"),
     }
+
+
+OPTIONAL_INPUTS = {"backlink_watchdog"}   # 8 Dec 2026: absent until the backlink watchdog's first run; never a "missing input"
 
 
 def prune_history(d, keep=80):
@@ -344,7 +351,7 @@ def main():
     try:
         state = c.read_json(os.path.join(work, STATE), {})
         inputs = read_inputs()
-        missing = [k for k, v in inputs.items() if not v]
+        missing = [k for k, v in inputs.items() if not v and k not in OPTIONAL_INPUTS]
         try:
             digests, note = fetch_journalist_digests(set(state.get("digests", [])))
         except Exception as e:

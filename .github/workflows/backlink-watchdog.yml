@@ -1,0 +1,97 @@
+name: Backlink watchdog (are our backlinks still live and followed; polite follow-ups)
+
+# Daily, after the link checker (07:53). GET requests only: no sign-ups, no forms, no CAPTCHAs, no payments, no AI.
+# Watch list + results live in the PRIVATE repo (imran0786/genie, branch ops-directory-logs):
+#   reads  ops/backlink_watchlist.json (curated facts), ops/live_links.md (link checker), ops/backlink_watchdog_state.json
+#   writes ops/backlink_watchdog.md, ops/backlink_watchdog_section.md (embedded in the inbox + backlinks report),
+#          ops/backlink_watchdog_state.json (not on a dry run)
+# Follow-up mails: only when the repo VARIABLE WATCHDOG_FOLLOWUPS is "1" AND the run is not a dry run. They are job files in
+# ops-outbox outbox/pending/ (the outbox robot sends them from contact@ via Namecheap). Default: OFF.
+# Public log = counts only.
+on:
+  schedule:
+    - cron: "41 8 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = report only: no follow-up queued, memory not saved"
+        default: "true"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backlink-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DRY_RUN: ${{ github.event.inputs.dry_run || (github.event_name == 'schedule' && 'false') || 'true' }}
+      WATCHDOG_FOLLOWUPS: ${{ vars.WATCHDOG_FOLLOWUPS || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests (a failure stops the run)
+        run: python3 -W ignore scripts/backlink_watchdog/test_watchdog.py
+
+      - name: Restore watch list and memory from the private repo
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          rm -rf /tmp/logs /tmp/outbox
+          git clone -q --branch ops-directory-logs --depth 1 "https://x-access-token:${GENIE_LOGS_TOKEN}@github.com/imran0786/genie.git" /tmp/logs 2>/dev/null
+          echo "logs restored"
+          if [ "$WATCHDOG_FOLLOWUPS" = "1" ] && [ "$DRY_RUN" = "false" ]; then
+            git clone -q --branch ops-outbox --depth 1 "https://x-access-token:${GENIE_LOGS_TOKEN}@github.com/imran0786/genie.git" /tmp/outbox 2>/dev/null && echo "outbox restored"
+          fi
+
+      - name: Check backlinks
+        env:
+          LOGS_DIR: /tmp/logs
+        run: |
+          if [ -d /tmp/outbox/.git ]; then export OUTBOX_DIR=/tmp/outbox; fi
+          python3 scripts/backlink_watchdog/watchdog.py 2>/dev/null
+
+      - name: Hand follow-ups to the outbox (only when switched on and not a dry run)
+        # before the memory is saved: if this push fails the job fails, and the next run sees no job file (no double mail)
+        if: env.WATCHDOG_FOLLOWUPS == '1' && env.DRY_RUN == 'false'
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          [ -d /tmp/outbox/.git ] || { echo "no outbox checkout"; exit 0; }
+          cd /tmp/outbox
+          git config user.name "inayaflow-bot"
+          git config user.email "contact@inayaflow.ai"
+          git add outbox/pending
+          if git diff --cached --quiet; then echo "no follow-ups"; exit 0; fi
+          git commit -q -m "outbox: backlink watchdog follow-ups"
+          ok=0
+          for i in 1 2 3; do git pull -q --rebase origin ops-outbox 2>/dev/null; if git push -q origin ops-outbox; then ok=1; break; fi; done
+          if [ "$ok" != "1" ]; then echo "outbox push FAILED"; exit 1; fi
+          echo "follow-ups handed to the outbox"
+
+      - name: Save results to the private repo (never here)
+        if: always()
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          cd /tmp/logs
+          git config user.name "inayaflow-bot"
+          git config user.email "contact@inayaflow.ai"
+          git add ops/backlink_watchdog* 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "ops: backlink watchdog"
+          for i in 1 2 3; do git pull -q --rebase origin ops-directory-logs 2>/dev/null; git push -q origin ops-directory-logs && break; done
+          echo "results saved"
