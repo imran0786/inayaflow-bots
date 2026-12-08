@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Sourced | https://www.sourcedpr.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-08 |
+| Publicize | https://www.publicize.co/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-08 |
+| The Brand Ballers Podcast | https://brandballers.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-08 |
+| Small Biz Survival | https://smallbizsurvival.com/ | resource_pages | deepseek | UNKNOWN | 2026-12-08 |
 | Prezly | https://www.prezly.com/ | journalist_platforms | deepseek | FOLLOWED | 2026-12-07 |
 | Awesome Lists | https://github.com/topics/awesome | saas_review_platforms | deepseek | FOLLOWED | 2026-12-07 |
 | Uplisting | https://www.uplisting.io/ | launch_sites | deepseek | UNKNOWN | 2026-12-07 |
