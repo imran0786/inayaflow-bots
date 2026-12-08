@@ -4,6 +4,9 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Restream Blog | https://restream.io/blog | resource_pages | deepseek | UNKNOWN | 2026-12-08 |
+| Million Insights | https://www.millioninsights.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-08 |
+| Kissflow Blog | https://kissflow.com/blog/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-08 |
 | Cnbc Indonesia | https://www.cnbcindonesia.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-08 |
 | Talking Influence | https://talkinginfluence.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-08 |
 | IndieHackers alternative: Farcaster | https://farcaster.xyz/ | communities_profiles | deepseek | UNKNOWN | 2026-12-08 |
