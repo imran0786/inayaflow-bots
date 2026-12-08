@@ -4,6 +4,9 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Cnbc Indonesia | https://www.cnbcindonesia.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-08 |
+| Talking Influence | https://talkinginfluence.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-08 |
+| IndieHackers alternative: Farcaster | https://farcaster.xyz/ | communities_profiles | deepseek | UNKNOWN | 2026-12-08 |
 | Sourced | https://www.sourcedpr.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-08 |
 | Publicize | https://www.publicize.co/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-08 |
 | The Brand Ballers Podcast | https://brandballers.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-08 |

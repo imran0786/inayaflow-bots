@@ -1,5 +1,5 @@
 {
- "cursor": 576,
+ "cursor": 588,
  "spent": {
   "2026-11-25": 0.1457,
   "2026-11-26": 0.0952,
@@ -14,7 +14,7 @@
   "2026-12-05": 0.087,
   "2026-12-06": 0.085,
   "2026-12-07": 0.0641,
-  "2026-12-08": 0.0215
+  "2026-12-08": 0.043
  },
  "days": {
   "2026-11-25": {
@@ -503,35 +503,37 @@
    "total": 3831
   },
   "2026-12-08": {
-   "added": 12,
+   "added": 22,
    "by_category": {
     "ai_saas_directories": 2,
     "resource_pages": 2,
-    "podcasts_creators": 4,
+    "podcasts_creators": 5,
     "journalist_platforms": 2,
-    "startup_directories_by_country": 2
+    "startup_directories_by_country": 9,
+    "guest_post_pages": 1,
+    "communities_profiles": 1
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 24,
    "providers": {
     "deepseek": {
-     "calls": 12,
-     "cost": 0.0215,
-     "proposed": 330,
+     "calls": 24,
+     "cost": 0.043,
+     "proposed": 653,
      "spam": 4,
-     "dup": 297,
-     "dead": 17,
-     "added": 12,
-     "followed": 0,
+     "dup": 587,
+     "dead": 40,
+     "added": 22,
+     "followed": 1,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 12,
-     "needs_signup": 4
+     "unknown": 21,
+     "needs_signup": 7
     }
    },
-   "category_summary": "list-builder: +12 new (total 3843; by category podcasts_creators 4, ai_saas_directories 2, journalist_platforms 2, resource_pages 2, startup_directories_by_country 2)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +12 new (0 followed, $0.02)",
-   "total": 3843
+   "category_summary": "list-builder: +22 new (total 3853; by category startup_directories_by_country 9, podcasts_creators 5, ai_saas_directories 2, journalist_platforms 2, resource_pages 2, communities_profiles 1, guest_post_pages 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +22 new (1 followed, $0.04)",
+   "total": 3853
   }
  },
  "rejected": [
@@ -1965,7 +1967,31 @@
   "marketinghappyhour.com",
   "theuncommon.io",
   "virginia.edu",
-  "iastate.edu"
+  "iastate.edu",
+  "github.com/abhionlyone/useful-tools-for-marketing",
+  "github.com/johnjbarry/awesome-marketing-tools",
+  "github.com/this-is-dhruv/awesome-saas-ideas",
+  "github.com/smirnov-am/awesome-saas-boilerplates",
+  "github.com/creator-tools/awesome",
+  "github.com/enigmali/awesome-saas-marketing",
+  "github.com/digitalmarketingtool/awesome-marketing",
+  "github.com/paulbradshaw/socialmedia",
+  "github.com/joonshakya/awesome-startup-tools",
+  "github.com/dmytrolitvinov/awesome-saas",
+  "github.com/antoinejaussoin/awesome-marketing",
+  "goaldiggerpodcast.com",
+  "socialpros.co",
+  "paddle.com",
+  "lii.org",
+  "initiator.id",
+  "bisnis.com",
+  "startupbisnis.com",
+  "katadata.co.id",
+  "indotech.org",
+  "tempo.co",
+  "detik.com",
+  "asianbusinessdirectory.com",
+  "ideareview.co"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +12 new (0 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +22 new (1 followed, $0.04)"
 }
