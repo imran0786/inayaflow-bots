@@ -4,6 +4,16 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| SaaS Genie | https://saasgenie.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-09 |
+| Techmeme | https://www.techmeme.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-09 |
+| PR Undeground | https://prunderground.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-09 |
+| Small Bets | https://smallbets.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-09 |
+| Indie Hackers YouTube | https://www.youtube.com/@indiehackers | communities_profiles | deepseek | UNKNOWN | 2026-12-09 |
+| Forekast | https://forekast.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-09 |
+| Obsidian Community Plugins | https://docs.obsidian.md/Plugins/Getting+started/Build+a+plugin | saas_review_platforms | deepseek | UNKNOWN | 2026-12-09 |
+| Raycast Store | https://developers.raycast.com/ | saas_review_platforms | deepseek | FOLLOWED | 2026-12-09 |
+| Zoom App Marketplace | https://marketplace.zoom.us/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-09 |
+| Shopify App Store | https://shopify.dev/apps | saas_review_platforms | deepseek | FOLLOWED | 2026-12-09 |
 | EdTech Magazine | https://edtechmagazine.com/k12/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-09 |
 | eSpeakers | https://www.espeakers.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-09 |
 | Rest of World | https://restofworld.org/ | resource_pages | deepseek | UNKNOWN | 2026-12-09 |
