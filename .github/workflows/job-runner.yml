@@ -51,7 +51,7 @@ jobs:
           CODE_HARD_COST_CAP: "5.00"
           MAX_SEARCHES_CEILING: "15"
           DEFAULT_JOB_MODEL: "opus"     # Imran 27 Nov: "I don't trust Haiku or Sonnet. I think we should put Opus for that."
-          CLOUD_JOB_MODELS: "opus"      # Imran 4 Dec: "Fable only for our Ultra package ... and Opus for the cloud" - other models are refused
+          CLOUD_JOB_MODELS: "opus,sonnet"   # Imran 4 Dec: Opus for the cloud; 9 Dec: "Yes, Sonnet for writing" (code stays Opus)
           DEFAULT_JOB_COST_CAP: "1.00"   # Opus default: 0.20 would stop most jobs
           CODE_JOB_COST_CAP: "2.00"
           CODE_ROLE_ON: "true"
