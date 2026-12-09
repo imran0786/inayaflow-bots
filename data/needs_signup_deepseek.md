@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Pakistan Business Directory | https://pakistanbusinessdirectory.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-09 |
+| awesome-scraping | https://github.com/lorien/awesome-web-scraping | github_awesome_lists | deepseek | FOLLOWED | 2026-12-09 |
+| awesome-ai-art | https://github.com/altryne/awesome-ai-art-image-synthesis | github_awesome_lists | deepseek | FOLLOWED | 2026-12-09 |
+| LaunchVaults | https://launchvaults.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-09 |
 | SaaS Genie | https://saasgenie.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-09 |
 | Techmeme | https://www.techmeme.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-09 |
 | PR Undeground | https://prunderground.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-09 |
