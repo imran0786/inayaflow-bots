@@ -2,6 +2,13 @@ import datetime, importlib, json, os, shutil, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+
+# The workflow job sets these for the real run (DRY_RUN=false on the daily schedule). The tests must not inherit
+# them: each test sets exactly the switches it means. 9 Dec 2026 fix: every real (non-dry) run failed its own tests.
+ENV_SWITCHES = ("DRY_RUN", "WATCHDOG_FOLLOWUPS", "LOGS_DIR", "OUTBOX_DIR", "REQ_GAP")
+for _k in ENV_SWITCHES:
+    os.environ.pop(_k, None)
+
 import watchdog as w
 
 T = datetime.date(2026, 12, 9)
@@ -288,6 +295,8 @@ class EndToEnd(unittest.TestCase):
         for rel, job in (outbox_files or {}).items():
             os.makedirs(os.path.dirname(os.path.join(ob, rel)), exist_ok=True)
             dump(job, os.path.join(ob, rel))
+        for k in ENV_SWITCHES:
+            os.environ.pop(k, None)
         os.environ.update({"LOGS_DIR": os.path.join(tmp, "logs"), "OUTBOX_DIR": ob if outbox else "", "REQ_GAP": "0"})
         os.environ.update(env)
         mod = importlib.reload(w)
