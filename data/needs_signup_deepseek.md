@@ -4,6 +4,9 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| EdTech Magazine | https://edtechmagazine.com/k12/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-09 |
+| eSpeakers | https://www.espeakers.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-09 |
+| Rest of World | https://restofworld.org/ | resource_pages | deepseek | UNKNOWN | 2026-12-09 |
 | Tecnológico de Monterrey Entrepreneurship | https://tec.mx/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-08 |
 | The Toolbox | https://thetoolbox.com/ | podcasts_creators | deepseek | FOLLOWED | 2026-12-08 |
 | Podcast Guest Academy | https://podcastguestacademy.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-08 |

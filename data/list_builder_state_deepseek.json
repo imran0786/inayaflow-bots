@@ -1,7 +1,6 @@
 {
- "cursor": 612,
+ "cursor": 624,
  "spent": {
-  "2026-11-25": 0.1457,
   "2026-11-26": 0.0952,
   "2026-11-27": 0.0926,
   "2026-11-28": 0.0648,
@@ -14,47 +13,10 @@
   "2026-12-05": 0.087,
   "2026-12-06": 0.085,
   "2026-12-07": 0.0641,
-  "2026-12-08": 0.0856
+  "2026-12-08": 0.0856,
+  "2026-12-09": 0.0211
  },
  "days": {
-  "2026-11-25": {
-   "added": 208,
-   "by_category": {
-    "startup_directories_by_country": 34,
-    "ai_saas_directories": 4,
-    "launch_sites": 4,
-    "tool_roundups": 10,
-    "github_awesome_lists": 18,
-    "saas_review_platforms": 10,
-    "guest_post_pages": 19,
-    "resource_pages": 10,
-    "communities_profiles": 15,
-    "podcasts_creators": 36,
-    "journalist_platforms": 12,
-    "edu_library_guides": 36
-   },
-   "runs": 5,
-   "calls": 60,
-   "providers": {
-    "deepseek": {
-     "calls": 60,
-     "cost": 0.1457,
-     "proposed": 1307,
-     "spam": 36,
-     "dup": 809,
-     "dead": 171,
-     "added": 208,
-     "followed": 37,
-     "nofollow": 0,
-     "noindex": 3,
-     "unknown": 168,
-     "needs_signup": 97
-    }
-   },
-   "category_summary": "list-builder: +208 new (total 2336; by category edu_library_guides 36, podcasts_creators 36, startup_directories_by_country 34, guest_post_pages 19, github_awesome_lists 18, communities_profiles 15, journalist_platforms 12, resource_pages 10, saas_review_platforms 10, tool_roundups 10, ai_saas_directories 4, launch_sites 4)",
-   "summary": "list-builder: sonnet +171 new (66 followed, $2.93) | deepseek +208 new (37 followed, $0.15)",
-   "total": 2336
-  },
   "2026-11-26": {
    "added": 151,
    "by_category": {
@@ -537,6 +499,39 @@
    "category_summary": "list-builder: +48 new (total 3879; by category startup_directories_by_country 20, podcasts_creators 10, resource_pages 4, guest_post_pages 3, ai_saas_directories 2, communities_profiles 2, github_awesome_lists 2, journalist_platforms 2, launch_sites 2, edu_library_guides 1)",
    "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +48 new (4 followed, $0.09)",
    "total": 3879
+  },
+  "2026-12-09": {
+   "added": 13,
+   "by_category": {
+    "saas_review_platforms": 1,
+    "guest_post_pages": 1,
+    "resource_pages": 1,
+    "podcasts_creators": 2,
+    "journalist_platforms": 2,
+    "edu_library_guides": 4,
+    "startup_directories_by_country": 2
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "deepseek": {
+     "calls": 12,
+     "cost": 0.0211,
+     "proposed": 317,
+     "spam": 2,
+     "dup": 278,
+     "dead": 24,
+     "added": 13,
+     "followed": 2,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 11,
+     "needs_signup": 3
+    }
+   },
+   "category_summary": "list-builder: +13 new (total 3892; by category edu_library_guides 4, journalist_platforms 2, podcasts_creators 2, startup_directories_by_country 2, guest_post_pages 1, resource_pages 1, saas_review_platforms 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +13 new (2 followed, $0.02)",
+   "total": 3892
   }
  },
  "rejected": [
@@ -2019,7 +2014,33 @@
   "org.mx",
   "amexcap.com",
   "uventures.mx",
-  "mountainnazca.com"
+  "mountainnazca.com",
+  "aicollection.ai",
+  "croaknew.com",
+  "github.com/rajikaimal/awesome-startup-tools",
+  "github.com/paulross/awesome-productivity",
+  "github.com/dhruvildave/awesome-growth-hacking",
+  "github.com/rafaelescrich/awesome-digital-marketing",
+  "github.com/jensdev/awesome-content-marketing",
+  "github.com/socialmedia/awesome-social-media-tools",
+  "github.com/steven-tey/awesome-nocode",
+  "github.com/terkelg/awesome-makers",
+  "github.com/tolgaatam/awesome-ai-tools",
+  "github.com/4bite/awesome-startup-tools",
+  "github.com/leadgen/awesome-marketing-automation",
+  "github.com/marketingai/awesome-ai-for-marketing",
+  "github.com/videomarketing/awesome-video-marketing",
+  "github.com/creatortools/awesome-creator-tools",
+  "github.com/tiktoktools/awesome-tiktok-tools",
+  "github.com/marketingtrends/awesome-marketing-tools",
+  "github.com/aimarketingtools/awesome-ai-tools",
+  "marketingagainsthegrain.com",
+  "aibrainstormer.com",
+  "pitchpod.co",
+  "podcastguestspot.com",
+  "kiwilandingpad.com",
+  "cennz.org.nz",
+  "neighbourly.co.nz"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +48 new (4 followed, $0.09)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +13 new (2 followed, $0.02)"
 }
