@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Flippa | https://flippa.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-10 |
+| Microns | https://www.microns.io/ | communities_profiles | deepseek | UNKNOWN | 2026-12-10 |
+| Seth Godin Blog | https://seths.blog/ | resource_pages | deepseek | UNKNOWN | 2026-12-10 |
+| Social Media College | https://www.socialmediacollege.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-10 |
 | Fábrica de Startups | https://www.fabricadestartups.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-10 |
 | Podsqueeze | https://podsqueeze.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-10 |
 | Stan Store Blog | https://blog.stan.store/ | resource_pages | deepseek | UNKNOWN | 2026-12-10 |
