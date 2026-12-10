@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Canada 411 | https://www.canada411.ca/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-10 |
+| Digital Main Street | https://digitalmainstreet.ca/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-10 |
+| Pipedream | https://pipedream.com/apps | saas_review_platforms | deepseek | UNKNOWN | 2026-12-10 |
+| Databox Blog | https://databox.com/blog | tool_roundups | deepseek | UNKNOWN | 2026-12-10 |
 | Federation of Small Businesses | https://www.fsb.org.uk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-10 |
 | AI Dungeon Tavern | https://play.aidungeon.io/ | communities_profiles | deepseek | UNKNOWN | 2026-12-10 |
 | Carrd Directory | https://carrd.co/ | communities_profiles | deepseek | UNKNOWN | 2026-12-10 |
