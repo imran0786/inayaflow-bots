@@ -1,7 +1,6 @@
 {
- "cursor": 660,
+ "cursor": 672,
  "spent": {
-  "2026-11-26": 0.0952,
   "2026-11-27": 0.0926,
   "2026-11-28": 0.0648,
   "2026-11-29": 0.0703,
@@ -14,47 +13,10 @@
   "2026-12-06": 0.085,
   "2026-12-07": 0.0641,
   "2026-12-08": 0.0856,
-  "2026-12-09": 0.0865
+  "2026-12-09": 0.0865,
+  "2026-12-10": 0.0227
  },
  "days": {
-  "2026-11-26": {
-   "added": 151,
-   "by_category": {
-    "ai_saas_directories": 7,
-    "launch_sites": 1,
-    "tool_roundups": 6,
-    "guest_post_pages": 22,
-    "resource_pages": 11,
-    "communities_profiles": 3,
-    "podcasts_creators": 30,
-    "journalist_platforms": 7,
-    "edu_library_guides": 21,
-    "startup_directories_by_country": 37,
-    "github_awesome_lists": 3,
-    "saas_review_platforms": 3
-   },
-   "runs": 4,
-   "calls": 48,
-   "providers": {
-    "deepseek": {
-     "calls": 48,
-     "cost": 0.0952,
-     "proposed": 1392,
-     "spam": 17,
-     "dup": 1055,
-     "dead": 169,
-     "added": 151,
-     "followed": 22,
-     "nofollow": 0,
-     "noindex": 1,
-     "unknown": 128,
-     "needs_signup": 45
-    }
-   },
-   "category_summary": "list-builder: +151 new (total 2630; by category startup_directories_by_country 37, podcasts_creators 30, guest_post_pages 22, edu_library_guides 21, resource_pages 11, ai_saas_directories 7, journalist_platforms 7, tool_roundups 6, communities_profiles 3, github_awesome_lists 3, saas_review_platforms 3, launch_sites 1)",
-   "summary": "list-builder: sonnet +141 new (44 followed, $2.82) | deepseek +151 new (22 followed, $0.10)",
-   "total": 2630
-  },
   "2026-11-27": {
    "added": 125,
    "by_category": {
@@ -537,6 +499,36 @@
    "category_summary": "list-builder: +66 new (total 3945; by category startup_directories_by_country 14, edu_library_guides 10, podcasts_creators 10, resource_pages 7, journalist_platforms 6, saas_review_platforms 6, tool_roundups 5, communities_profiles 2, github_awesome_lists 2, guest_post_pages 2, ai_saas_directories 1, launch_sites 1)",
    "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +66 new (7 followed, $0.09)",
    "total": 3945
+  },
+  "2026-12-10": {
+   "added": 5,
+   "by_category": {
+    "saas_review_platforms": 2,
+    "resource_pages": 1,
+    "podcasts_creators": 1,
+    "startup_directories_by_country": 1
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "deepseek": {
+     "calls": 12,
+     "cost": 0.0227,
+     "proposed": 344,
+     "spam": 1,
+     "dup": 314,
+     "dead": 24,
+     "added": 5,
+     "followed": 0,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 5,
+     "needs_signup": 4
+    }
+   },
+   "category_summary": "list-builder: +5 new (total 3950; by category saas_review_platforms 2, podcasts_creators 1, resource_pages 1, startup_directories_by_country 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +5 new (0 followed, $0.02)",
+   "total": 3950
   }
  },
  "rejected": [
@@ -2100,7 +2092,32 @@
   "beautifulindie.com",
   "dlnet.tech",
   "vconnect.com",
-  "kenyaonline.co.ke"
+  "kenyaonline.co.ke",
+  "openfuturelist.com",
+  "launchwaala.com",
+  "github.com/microsoft/awesome-saas",
+  "github.com/bentossell/awesome-growth-hacking",
+  "github.com/valentinvieriu/awesome-saas-starter-kits",
+  "github.com/lukasz-madon/awesome-tools",
+  "github.com/nicedoc/awesome-productivity-tools",
+  "github.com/augustoproiete/awesome-social-media",
+  "github.com/gokulkrishh/awesome-make-money-online",
+  "github.com/barryclark/awesome-bootstrappers",
+  "github.com/mxschmitt/awesome-saas-boilerplates",
+  "github.com/maximization/awesome-digital-marketing",
+  "github.com/hackers-and-founders/awesome-indie-hackers",
+  "seosherpa.com",
+  "incomediary.com",
+  "publishpress.co",
+  "podcastindex.org",
+  "audry.com",
+  "thepodcastproducers.com",
+  "creatordigest.co",
+  "publicityhelpers.com",
+  "querybooks.com",
+  "sourcedrop.com",
+  "presspoint.co",
+  "beta-i.pt"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +66 new (7 followed, $0.09)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +5 new (0 followed, $0.02)"
 }

@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Fábrica de Startups | https://www.fabricadestartups.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-10 |
+| Podsqueeze | https://podsqueeze.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-10 |
+| Stan Store Blog | https://blog.stan.store/ | resource_pages | deepseek | UNKNOWN | 2026-12-10 |
+| AlternativeTo Alternatives: FileHorse | https://www.filehorse.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-10 |
 | Startup Africa | https://www.startupafrica.net/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-09 |
 | David Lee King | https://www.davidleeking.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-09 |
 | The Podcast Academy | https://thepodcastacademy.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-09 |
