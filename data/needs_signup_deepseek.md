@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Federation of Small Businesses | https://www.fsb.org.uk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-10 |
+| AI Dungeon Tavern | https://play.aidungeon.io/ | communities_profiles | deepseek | UNKNOWN | 2026-12-10 |
+| Carrd Directory | https://carrd.co/ | communities_profiles | deepseek | UNKNOWN | 2026-12-10 |
+| Writtent | https://writtent.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-10 |
+| Awesome Digital Nomad | https://github.com/brandonhimpfen/awesome-digital-nomads | github_awesome_lists | deepseek | FOLLOWED | 2026-12-10 |
+| Pineapple Tools | https://pineappletools.com/ | ai_saas_directories | deepseek | FOLLOWED | 2026-12-10 |
 | Flippa | https://flippa.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-10 |
 | Microns | https://www.microns.io/ | communities_profiles | deepseek | UNKNOWN | 2026-12-10 |
 | Seth Godin Blog | https://seths.blog/ | resource_pages | deepseek | UNKNOWN | 2026-12-10 |
