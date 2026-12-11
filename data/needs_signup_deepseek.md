@@ -4,6 +4,7 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| EuroQuity | https://www.euroquity.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-11 |
 | Firmenregister | https://www.firmenregister.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-11 |
 | Appgefahren | https://www.appgefahren.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-11 |
 | Propel | https://www.propelmypr.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-11 |
