@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Firmenregister | https://www.firmenregister.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-11 |
+| Appgefahren | https://www.appgefahren.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-11 |
+| Propel | https://www.propelmypr.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-11 |
+| Creator Economy Report | https://thecreatorreport.com/ | guest_post_pages | deepseek | FOLLOWED | 2026-12-11 |
+| Rocketium Blog | https://rocketium.com/blog | guest_post_pages | deepseek | UNKNOWN | 2026-12-11 |
+| awesome-free-software | https://github.com/ibraheemdev/modern-unix | github_awesome_lists | deepseek | FOLLOWED | 2026-12-11 |
 | Startup Karnataka | https://startupkarnataka.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-11 |
 | Tradeindia | https://www.tradeindia.com/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-11 |
 | TikTok Creator Marketplace | https://creatormarketplace.tiktok.com/ | communities_profiles | deepseek | FOLLOWED | 2026-12-11 |
