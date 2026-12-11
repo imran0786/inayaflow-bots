@@ -4,6 +4,13 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Startup Karnataka | https://startupkarnataka.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-11 |
+| Tradeindia | https://www.tradeindia.com/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-11 |
+| TikTok Creator Marketplace | https://creatormarketplace.tiktok.com/ | communities_profiles | deepseek | FOLLOWED | 2026-12-11 |
+| awesome-creative-coding | https://github.com/terkelg/awesome-creative-coding | github_awesome_lists | deepseek | FOLLOWED | 2026-12-11 |
+| awesome-bigdata | https://github.com/onurakpolat/awesome-bigdata | github_awesome_lists | deepseek | FOLLOWED | 2026-12-11 |
+| awesome-free-for-dev | https://github.com/jixserver/free-for-dev | github_awesome_lists | deepseek | FOLLOWED | 2026-12-11 |
+| awesome-awesome | https://github.com/emijrp/awesome-awesome | github_awesome_lists | deepseek | FOLLOWED | 2026-12-11 |
 | Control Alt Achieve | https://www.controlaltachieve.com/ | edu_library_guides | deepseek | FOLLOWED | 2026-12-11 |
 | Bitbucket | https://bitbucket.org/ | communities_profiles | deepseek | FOLLOWED | 2026-12-11 |
 | Codesandbox | https://codesandbox.io/ | communities_profiles | deepseek | UNKNOWN | 2026-12-11 |
