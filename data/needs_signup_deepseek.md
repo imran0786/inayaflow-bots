@@ -4,6 +4,13 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Control Alt Achieve | https://www.controlaltachieve.com/ | edu_library_guides | deepseek | FOLLOWED | 2026-12-11 |
+| Bitbucket | https://bitbucket.org/ | communities_profiles | deepseek | FOLLOWED | 2026-12-11 |
+| Codesandbox | https://codesandbox.io/ | communities_profiles | deepseek | UNKNOWN | 2026-12-11 |
+| Sourcegraph | https://sourcegraph.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-11 |
+| awesome-openai | https://github.com/reworkd/AgentGPT | github_awesome_lists | deepseek | FOLLOWED | 2026-12-11 |
+| awesome-ai-tools (alternate list) | https://github.com/tensorflow/tensorflow | github_awesome_lists | deepseek | FOLLOWED | 2026-12-11 |
+| awesome-llm-apps (alternate) | https://github.com/run-llama/llama_index | github_awesome_lists | deepseek | FOLLOWED | 2026-12-11 |
 | Canada 411 | https://www.canada411.ca/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-10 |
 | Digital Main Street | https://digitalmainstreet.ca/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-10 |
 | Pipedream | https://pipedream.com/apps | saas_review_platforms | deepseek | UNKNOWN | 2026-12-10 |
