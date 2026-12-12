@@ -10,6 +10,9 @@ from email import policy
 from email.message import EmailMessage
 from email.utils import parseaddr, formatdate, make_msgid
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mail_router"))
+from bounce import is_bounce, bounce_details, dsn_text      # 12 Dec 2026: shared with the mail router
+
 KEYWORD = "IFBotHandled"
 CATEGORIES = ["YES_SWAP", "NO_SWAP_OR_PAID", "WRONG_ROUTE", "AUTO_ACK",
               "MONEY_DEAL_OTHER", "PERSONAL_OR_CREATOR", "UNCLEAR"]
@@ -183,16 +186,34 @@ def earlier_swap_offer_in_thread(msg, sent, quoted=""):
 
 
 def answered_by_hand(msg, sent, quoted=""):
-    """True if we already replied in this thread after the sender's quoted content.
-    Sent-folder copies: any of our messages whose id is in the thread and which is a reply.
-    Gmail-sent follow-ups are not on this server, so also: 2+ ids in References and the
-    quote (their view of the thread) holds our signature/InayaFlow text beyond the first pitch."""
-    for pid in thread_parent_ids(msg):
-        s = sent.get(pid)
-        if s and s["is_reply"]:
+    """True only if one of OUR sent mails answers THIS message: its In-Reply-To/References hold this message's id,
+    or it is in the same thread and was sent after this message arrived.
+    12 Dec 2026: before, ANY earlier reply of ours in the thread (or 3+ References with InayaFlow in the quote) counted,
+    so a NEW message in a thread we once answered (agrowth 12 Dec, favoured 9 Dec, affmaven + smartpostly 8 Dec) was
+    marked handled and dropped. Our earlier replies are parents of the new message, i.e. OLDER than it: never an answer to it.
+    All contact@ mail goes out through Namecheap since 19 Nov (outbox robot saves a Sent copy), so the Sent folder is the truth."""
+    mid = str(msg.get("Message-ID", "") or "").strip()
+    thread = thread_parent_ids(msg) | ({mid} if mid else set())
+    ts = received_ts(msg)
+    for sid, s in sent.items():
+        parents = s.get("parents") or set()
+        if mid and mid in parents:
             return True
-    n = len(extract_ids(str(msg.get("References", ""))))
-    return n >= 3 and "inayaflow" in (quoted or "").lower()
+        if ts and s.get("ts", 0.0) > ts and (parents | {sid}) & thread:
+            return True
+    return False
+
+
+def bounce_row(msg):
+    """ops/for_imran.md row for a delivery failure: | date (UTC) | failed recipient | BOUNCE | reason |."""
+    try:
+        when = datetime.datetime.fromtimestamp(received_ts(msg), datetime.timezone.utc).strftime("%Y-%m-%d %H:%M")
+    except Exception:
+        when = datetime.date.today().isoformat()
+    if when.startswith("1970"):
+        when = datetime.date.today().isoformat()
+    rcpt, reason = bounce_details(dsn_text(msg), OWN_DOMAIN, domain_of(str(msg.get("From", ""))))
+    return "| %s | %s | BOUNCE | not delivered: %s |" % (when, rcpt or "unknown recipient", reason)
 
 
 def sent_context(msg, sent, quoted=""):
@@ -381,7 +402,8 @@ def load_sent(imap, sent_folder, days=60):
             continue
         mid = str(m.get("Message-ID", "") or "").strip()
         if mid:
-            out[mid] = {"text": body_text(m), "is_reply": bool(m.get("In-Reply-To"))}
+            out[mid] = {"text": body_text(m), "is_reply": bool(m.get("In-Reply-To")),
+                        "parents": thread_parent_ids(m), "ts": received_ts(m)}
     return out
 
 # ---------- main ----------
@@ -447,7 +469,7 @@ def main():
     uids = d[0].split() if d and d[0] else []
     print("candidates: %d, sends today so far: %d" % (len(uids), sent_today))
     log, drafts, imran = [], [], []
-    sends = 0
+    sends = bounces = 0
     stamp = today.isoformat()
     checked = 0
     for uid in uids:
@@ -458,11 +480,6 @@ def main():
         checked += 1
         full = body_text(msg)
         quoted = quoted_text(full)
-        if OWN_DOMAIN in sender or not matches_our_outreach(msg, sent.keys(), quoted, DOMAINS):
-            continue  # not a reply to our outreach: leave untouched
-        dom = domain_of(sender)
-        if GO_LIVE_TS and received_ts(msg) < GO_LIVE_TS:
-            continue  # received before go-live: never touched
 
         def mark(answered, uid=uid):
             if CFG["dry"]:
@@ -470,6 +487,20 @@ def main():
             imap.uid("STORE", uid, "+FLAGS", "(%s)" % KEYWORD)
             if answered:
                 imap.uid("STORE", uid, "+FLAGS", "(\\Answered)")
+
+        if OWN_DOMAIN not in sender and is_bounce(str(msg.get("From", "")), str(msg.get("Subject", ""))):
+            if GO_LIVE_TS and received_ts(msg) < GO_LIVE_TS:
+                continue
+            # 12 Dec 2026: a delivery failure is never an auto-ack: one line for Imran (recipient, date, reason), no reply
+            imran.append(bounce_row(msg))
+            bounces += 1
+            mark(False)
+            continue
+        if OWN_DOMAIN in sender or not matches_our_outreach(msg, sent.keys(), quoted, DOMAINS):
+            continue  # not a reply to our outreach: leave untouched
+        dom = domain_of(sender)
+        if GO_LIVE_TS and received_ts(msg) < GO_LIVE_TS:
+            continue  # received before go-live: never touched
 
         if is_automated(msg):
             log.append("| %s | %s | AUTO_ACK | no reply | automated sender/headers |" % (stamp, dom))
@@ -535,7 +566,7 @@ def main():
     append("ops/for_imran.md", "# For Imran (replier did not answer)\n\n| date | from domain | category | summary |\n|---|---|---|---|\n", imran)
     append("ops/email_replier_drafts.md", "# Dry-run drafts (our text only)\n\n", drafts)
     print("model_used haiku=%d deepseek=%d" % (MODEL_USED["haiku"], MODEL_USED["deepseek"]))
-    print("checked=%d handled=%d replied=%d for_imran=%d" % (checked, len(log), sends, len(imran)))
+    print("checked=%d handled=%d replied=%d for_imran=%d bounces=%d" % (checked, len(log), sends, len(imran), bounces))
     return 0
 
 

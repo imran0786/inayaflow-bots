@@ -65,11 +65,37 @@ class T(unittest.TestCase):
         self.assertFalse(r.matches_our_outreach(fresh, [], "", {"klap.app"}))
 
     def test_answered_by_hand(self):
+        # 12 Dec 2026: only a reply of ours to THIS message (or newer than it, same thread) counts as handled
         m = mk(refs="<a@x> <b@y> <c@mail.gmail.com>")
-        self.assertTrue(r.answered_by_hand(m, {}, "InayaFlow swap"))
+        self.assertFalse(r.answered_by_hand(m, {}, "InayaFlow swap"))        # old Gmail heuristic dropped: a quote of us is OLDER than their mail
         self.assertFalse(r.answered_by_hand(mk(refs="<c@mail.gmail.com>"), {}, "InayaFlow"))
         sent = {"<a@inayaflow.ai>": {"text": "x", "is_reply": True}}
-        self.assertTrue(r.answered_by_hand(mk(), sent, ""))
+        self.assertFalse(r.answered_by_hand(mk(), sent, ""))                 # our earlier reply is a PARENT of this mail: not an answer to it
+
+    def test_new_message_in_thread_we_answered_before_is_not_dropped(self):
+        # pitch P -> their R1 -> our reply S1 -> their NEW R2 (agrowth 12 Dec, favoured 9 Dec, affmaven + smartpostly 8 Dec)
+        r2 = mk(irt="<s1@inayaflow.ai>", refs="<p@inayaflow.ai> <r1@site.com> <s1@inayaflow.ai>", mid="<r2@site.com>",
+                Date="Sat, 12 Dec 2026 10:00:00 +0000")
+        t = lambda d: r.received_ts(mk(Date=d))
+        sent = {"<p@inayaflow.ai>": {"text": "pitch", "is_reply": False, "parents": set(), "ts": t("Mon, 07 Dec 2026 09:00:00 +0000")},
+                "<s1@inayaflow.ai>": {"text": "reply", "is_reply": True, "parents": {"<p@inayaflow.ai>", "<r1@site.com>"},
+                                      "ts": t("Tue, 08 Dec 2026 09:00:00 +0000")}}
+        self.assertFalse(r.answered_by_hand(r2, sent))
+        # our answer TO R2 (In-Reply-To / References hold R2's id) = handled
+        sent["<s2@inayaflow.ai>"] = {"text": "x", "is_reply": True, "parents": {"<r2@site.com>"}, "ts": 0.0}
+        self.assertTrue(r.answered_by_hand(r2, sent))
+        del sent["<s2@inayaflow.ai>"]
+        # a mail of ours in the same thread sent AFTER R2 arrived = handled
+        sent["<s3@inayaflow.ai>"] = {"text": "x", "is_reply": True, "parents": {"<r1@site.com>"}, "ts": t("Sat, 12 Dec 2026 11:00:00 +0000")}
+        self.assertTrue(r.answered_by_hand(r2, sent))
+        # ... but a later mail of ours in ANOTHER thread is not
+        sent["<s3@inayaflow.ai>"]["parents"] = {"<other@x.com>"}
+        self.assertFalse(r.answered_by_hand(r2, sent))
+
+    def test_is_bounce(self):
+        self.assertTrue(r.is_bounce("Mail Delivery System <MAILER-DAEMON@bounces.jellyfish.systems>", "Undelivered Mail Returned to Sender"))
+        self.assertTrue(r.is_bounce("postmaster@outlook.com", "Undeliverable: hello"))
+        self.assertFalse(r.is_bounce("Jo <jo@site.com>", "Re: hello"))
 
     def test_go_live(self):
         self.assertEqual(r.parse_go_live(""), 0.0)
@@ -326,6 +352,73 @@ class HaikuRoom26Nov(unittest.TestCase):
         self.assertEqual(r.ai_calls_today(), 2)          # both asks counted against the daily cap
         self.assertIn("stop=max_tokens", out.getvalue())
 
+
+class ThreadAndBounce12Dec(unittest.TestCase):
+    """End to end through main(): a new message in a thread we answered before reaches the model / for_imran.md;
+    a bounce is listed for Imran (recipient, date, reason), never AUTO_ACK, never a reply, never in stdout."""
+    def _run(self, raw, sent_map, llm_json='{"category":"MONEY_DEAL_OTHER","summary":"wants a paid deal","draft":""}'):
+        import io, tempfile, contextlib, unittest.mock as mock
+        stores, calls, smtp = [], [], []
+        class Rec(FakeImap):
+            def uid(self, cmd, *a):
+                if cmd == "STORE":
+                    stores.append(a)
+                    return "OK", []
+                return FakeImap.uid(self, cmd, *a)
+        class NoSmtp:
+            def __init__(self, *a, **k): smtp.append(1)
+        out, files = io.StringIO(), {}
+        old = os.getcwd()
+        with tempfile.TemporaryDirectory() as d:
+            os.chdir(d)
+            try:
+                with mock.patch.dict(os.environ, {"CONTACT_EMAIL_PASSWORD": "x"}), \
+                     mock.patch.object(r.imaplib, "IMAP4_SSL", lambda *a, **k: Rec(raw)), \
+                     mock.patch.object(r, "load_sent", lambda *a, **k: sent_map), \
+                     mock.patch.object(r.smtplib, "SMTP_SSL", NoSmtp), \
+                     mock.patch.object(r, "llm_call", lambda *a: calls.append(a) or llm_json), \
+                     mock.patch.object(r, "GO_LIVE_TS", 1700000000.0), \
+                     mock.patch.dict(r.CFG, {"dry": False}), \
+                     contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                    rc = r.safe_main()
+                for f in ("email_replier_log.md", "for_imran.md"):
+                    p = os.path.join("ops", f)
+                    files[f] = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+            finally:
+                os.chdir(old)
+        return rc, stores, calls, smtp, out.getvalue(), files
+
+    def test_new_message_in_answered_thread_goes_to_model_and_for_imran(self):
+        m = mk(frm="Ann <ann@agency-example.org>", irt="<s1@inayaflow.ai>", refs="<p@inayaflow.ai> <r1@agency-example.org> <s1@inayaflow.ai>",
+               mid="<r2@agency-example.org>", Date="Sat, 12 Dec 2026 10:00:00 +0000")
+        sent = {"<p@inayaflow.ai>": {"text": "pitch", "is_reply": False, "parents": set(), "ts": 1.0},
+                "<s1@inayaflow.ai>": {"text": "our reply", "is_reply": True, "parents": {"<p@inayaflow.ai>", "<r1@agency-example.org>"}, "ts": 2.0}}
+        rc, stores, calls, smtp, out, files = self._run(m.as_bytes(), sent)
+        self.assertEqual(rc, 0)
+        self.assertEqual(len(calls), 1)                                   # before the fix: HANDLED_BY_HAND, no model call
+        self.assertNotIn("HANDLED_BY_HAND", files["email_replier_log.md"])
+        self.assertIn("MONEY_DEAL_OTHER", files["for_imran.md"])
+        self.assertEqual(smtp, [])
+
+    def test_bounce_listed_for_imran_not_auto_ack(self):
+        raw = ("From: Mail Delivery System <MAILER-DAEMON@bounces.jellyfish.systems>\nTo: contact@inayaflow.ai\n"
+               "Subject: Undelivered Mail Returned to Sender\nDate: Sat, 12 Dec 2026 09:30:00 +0000\nMessage-ID: <b1@jellyfish.systems>\n"
+               "In-Reply-To: <p@inayaflow.ai>\nAuto-Submitted: auto-replied\nMIME-Version: 1.0\n"
+               'Content-Type: multipart/report; report-type=delivery-status; boundary="B"\n\n'
+               "--B\nContent-Type: text/plain\n\nI'm sorry to have to inform you that your message could not be delivered.\n\n"
+               "<editor@gone-site-example.org>: host mx.gone-site-example.org said: 550 5.1.1 User unknown\n\n"
+               "--B\nContent-Type: message/delivery-status\n\nReporting-MTA: dns; mta.jellyfish.systems\n\n"
+               "Final-Recipient: rfc822; editor@gone-site-example.org\nAction: failed\nStatus: 5.1.1\n"
+               "Diagnostic-Code: smtp; 550 5.1.1 User unknown\n\n--B--\n").encode()
+        rc, stores, calls, smtp, out, files = self._run(raw, {"<p@inayaflow.ai>": {"text": "pitch", "is_reply": False, "parents": set(), "ts": 1.0}})
+        self.assertEqual(rc, 0)
+        self.assertEqual((calls, smtp), ([], []))
+        self.assertIn("| 2026-12-12 09:30 | editor@gone-site-example.org | BOUNCE | not delivered: 550 5.1.1 User unknown |", files["for_imran.md"])
+        self.assertNotIn("AUTO_ACK", files["email_replier_log.md"])
+        self.assertTrue(any("IFBotHandled" in str(s) for s in stores))
+        self.assertFalse(any("Answered" in str(s) for s in stores))
+        self.assertIn("bounces=1", out)
+        self.assertNotIn("gone-site", out)                                # public CI log: counts only
 
 if __name__ == "__main__":
     unittest.main()
