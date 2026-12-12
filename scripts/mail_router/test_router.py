@@ -317,6 +317,28 @@ class HaikuRoom26Nov(unittest.TestCase):
         self.assertFalse(R.has_dir_domain("no_reply@email.apple.com", "https://appstoreconnect.apple.com/apps", dir_d))
         self.assertTrue(R.has_dir_domain("x@mail.example", "https://www.indiehunt.io/p/1", dir_d))
         self.assertTrue(R.has_dir_domain("hi@news.tinylaunch.com", "", dir_d))
+    def test_odd_bounce_mail_never_crashes(self):
+        import unittest.mock as mock
+        from bounce import dsn_text
+        class Bad:
+            def walk(self):
+                raise ValueError("broken MIME")
+        self.assertEqual(dsn_text(Bad()), "")
+        class Part:
+            def __init__(self, boom): self.boom = boom
+            def get_content_type(self):
+                if self.boom:
+                    raise LookupError("bad charset")
+                return "text/plain"
+            def is_attachment(self): return False
+            def get_content(self): return "<a@b.example>: 550 5.1.1 User unknown"
+        class Msg:
+            def walk(self): return [Part(True), Part(False)]
+        self.assertIn("User unknown", dsn_text(Msg()))
+        with mock.patch.object(R, "bounce_details", side_effect=ValueError("odd")):
+            self.assertEqual(R.bounce_fields(Msg(), "MAILER-DAEMON@x.example", "BOUNCE"),
+                             {"rcpt": "", "reason": "delivery failed (details unreadable)"})
+        self.assertEqual(R.bounce_fields(Msg(), "a@b", "OTHER_NEEDS_IMRAN"), {})
 
 if __name__ == "__main__":
     unittest.main()

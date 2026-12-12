@@ -73,9 +73,9 @@ def is_reply(msg):
 
 
 def matches_our_outreach(msg, sent_ids, quoted="", domains=()):
-    """A reply to our outreach. Our outreach is sent from Gmail as contact@ (not the Namecheap
-    Sent folder), so besides Sent-folder ids we accept a reply whose parent id is a Gmail-origin id
-    AND whose quoted text mentions InayaFlow."""
+    """A reply to our outreach: a parent id is one of our Namecheap Sent-folder mails (all contact@ mail goes out
+    through Namecheap since 19 Nov 2026). Older outreach went out from Gmail as contact@, so a reply whose parent id
+    is a Gmail-origin id AND whose quoted text mentions InayaFlow is also accepted (those old threads still get replies)."""
     if not is_reply(msg):
         return False
     parents = thread_parent_ids(msg)
@@ -204,6 +204,33 @@ def answered_by_hand(msg, sent, quoted=""):
     return False
 
 
+def earlier_reply_in_thread(msg, sent, quoted=""):
+    """True if the thread already holds a reply of OURS from before this message (our Sent-folder reply is one of its
+    parents; or, for old Gmail-sent threads, 3+ References and InayaFlow in the quote). 12 Dec 2026 (Fable QA): such a
+    LATER message is never auto-answered; the model still sorts it, and it goes to Imran."""
+    for pid in thread_parent_ids(msg):
+        s = sent.get(pid)
+        if s and s.get("is_reply"):
+            return True
+    return len(extract_ids(str(msg.get("References", "")))) >= 3 and "inayaflow" in (quoted or "").lower()
+
+
+def append_lines(path, header, lines):
+    """Append rows to an ops/ markdown table (header written once)."""
+    if not lines:
+        return
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    new = not os.path.exists(path)
+    with open(path, "a", encoding="utf-8") as f:
+        if new:
+            f.write(header)
+        f.write("\n".join(lines) + "\n")
+
+
+FOR_IMRAN_PATH = "ops/for_imran.md"
+FOR_IMRAN_HEADER = "# For Imran (replier did not answer)\n\n| date | from domain | category | summary |\n|---|---|---|---|\n"
+
+
 def bounce_row(msg):
     """ops/for_imran.md row for a delivery failure: | date (UTC) | failed recipient | BOUNCE | reason |."""
     try:
@@ -212,7 +239,10 @@ def bounce_row(msg):
         when = datetime.date.today().isoformat()
     if when.startswith("1970"):
         when = datetime.date.today().isoformat()
-    rcpt, reason = bounce_details(dsn_text(msg), OWN_DOMAIN, domain_of(str(msg.get("From", ""))))
+    try:                                   # an odd bounce never crashes the run: it is still listed, with less detail
+        rcpt, reason = bounce_details(dsn_text(msg), OWN_DOMAIN, domain_of(str(msg.get("From", ""))))
+    except Exception:
+        rcpt, reason = "", "delivery failed (details unreadable)"
     return "| %s | %s | BOUNCE | not delivered: %s |" % (when, rcpt or "unknown recipient", reason)
 
 
@@ -457,8 +487,8 @@ def main():
     typ, d = imap.uid("SEARCH", None, "SINCE", imap_date(today), "KEYWORD", KEYWORD, "ANSWERED")
     sent_today = len(d[0].split()) if d and d[0] else 0
     since_d = today - datetime.timedelta(days=CFG["days"])
-    # Hand-answered threads are not flagged Answered on this server (replies went out via Gmail):
-    # set GO_LIVE_SINCE=YYYY-MM-DD at go-live so older mail is never auto-answered twice.
+    # Mail received before go-live is never touched (until 19 Nov some replies went out via Gmail and are not on
+    # this server): GO_LIVE_SINCE keeps older mail from ever being auto-answered twice.
     gl = os.environ.get("GO_LIVE_SINCE", "").strip()
     if gl:
         # accept a plain date or a full timestamp (e.g. 2026-11-18T02:51:18Z); the exact
@@ -469,7 +499,7 @@ def main():
     uids = d[0].split() if d and d[0] else []
     print("candidates: %d, sends today so far: %d" % (len(uids), sent_today))
     log, drafts, imran = [], [], []
-    sends = bounces = 0
+    sends = bounces = imran_now = 0
     stamp = today.isoformat()
     checked = 0
     for uid in uids:
@@ -492,8 +522,9 @@ def main():
             if GO_LIVE_TS and received_ts(msg) < GO_LIVE_TS:
                 continue
             # 12 Dec 2026: a delivery failure is never an auto-ack: one line for Imran (recipient, date, reason), no reply
-            imran.append(bounce_row(msg))
+            append_lines(FOR_IMRAN_PATH, FOR_IMRAN_HEADER, [bounce_row(msg)])     # written BEFORE the mark: a crash cannot lose it
             bounces += 1
+            imran_now += 1
             mark(False)
             continue
         if OWN_DOMAIN in sender or not matches_our_outreach(msg, sent.keys(), quoted, DOMAINS):
@@ -517,6 +548,14 @@ def main():
             log.append("| %s | %s | ERROR | skipped (will retry) | LLM %s |" % (stamp, dom, type(e).__name__))
             continue
         action = "no reply"
+        if earlier_reply_in_thread(msg, sent, quoted):
+            # never an automatic send in a thread we already answered: Imran decides (CORE_RULES §3)
+            append_lines(FOR_IMRAN_PATH, FOR_IMRAN_HEADER,
+                         ["| %s | %s | %s | later message in a thread we already answered: %s |" % (stamp, dom, cat, summary)])
+            imran_now += 1
+            log.append("| %s | %s | %s | no reply (later message in a thread we already answered) | %s |" % (stamp, dom, cat, summary))
+            mark(False)
+            continue
         if cat in REPLY_CATS:
             bad = check_guardrails(draft)
             if cat == "NO_SWAP_OR_PAID" and earlier_swap_offer_in_thread(msg, sent, quoted):
@@ -553,20 +592,11 @@ def main():
     imap.logout()
     os.makedirs("ops", exist_ok=True)
 
-    def append(path, header, lines):
-        if not lines:
-            return
-        new = not os.path.exists(path)
-        with open(path, "a", encoding="utf-8") as f:
-            if new:
-                f.write(header)
-            f.write("\n".join(lines) + "\n")
-
-    append("ops/email_replier_log.md", "# Email replier log\n\n| date | from domain | category | action | summary |\n|---|---|---|---|---|\n", log)
-    append("ops/for_imran.md", "# For Imran (replier did not answer)\n\n| date | from domain | category | summary |\n|---|---|---|---|\n", imran)
-    append("ops/email_replier_drafts.md", "# Dry-run drafts (our text only)\n\n", drafts)
+    append_lines("ops/email_replier_log.md", "# Email replier log\n\n| date | from domain | category | action | summary |\n|---|---|---|---|---|\n", log)
+    append_lines(FOR_IMRAN_PATH, FOR_IMRAN_HEADER, imran)
+    append_lines("ops/email_replier_drafts.md", "# Dry-run drafts (our text only)\n\n", drafts)
     print("model_used haiku=%d deepseek=%d" % (MODEL_USED["haiku"], MODEL_USED["deepseek"]))
-    print("checked=%d handled=%d replied=%d for_imran=%d bounces=%d" % (checked, len(log), sends, len(imran), bounces))
+    print("checked=%d handled=%d replied=%d for_imran=%d bounces=%d" % (checked, len(log), sends, len(imran) + imran_now, bounces))
     return 0
 
 

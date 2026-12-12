@@ -400,6 +400,79 @@ class ThreadAndBounce12Dec(unittest.TestCase):
         self.assertIn("MONEY_DEAL_OTHER", files["for_imran.md"])
         self.assertEqual(smtp, [])
 
+    def test_later_message_in_answered_thread_is_never_auto_sent(self):
+        # Fable QA 12 Dec: even when the model says YES_SWAP with a clean draft, a later message in a thread we already
+        # answered goes to Imran, never out by the robot (CORE_RULES section 3)
+        m = mk(frm="Ann <ann@agency-example.org>", irt="<s1@inayaflow.ai>", refs="<p@inayaflow.ai> <r1@agency-example.org> <s1@inayaflow.ai>",
+               mid="<r2@agency-example.org>", Date="Sat, 12 Dec 2026 10:00:00 +0000")
+        sent = {"<p@inayaflow.ai>": {"text": "pitch", "is_reply": False, "parents": set(), "ts": 1.0},
+                "<s1@inayaflow.ai>": {"text": "our reply", "is_reply": True, "parents": {"<p@inayaflow.ai>", "<r1@agency-example.org>"}, "ts": 2.0}}
+        yes = '{"category":"YES_SWAP","summary":"agrees to a swap","draft":"Thanks, happy to swap. Which page? The InayaFlow team"}'
+        for cat_json in (yes, yes.replace("YES_SWAP", "NO_SWAP_OR_PAID"), yes.replace("YES_SWAP", "WRONG_ROUTE")):
+            rc, stores, calls, smtp, out, files = self._run(m.as_bytes(), sent, cat_json)
+            self.assertEqual(rc, 0)
+            self.assertEqual(len(calls), 1)                                # the model still sorts it
+            self.assertEqual(smtp, [])                                     # nothing sent
+            self.assertIn("later message in a thread we already answered: ", files["for_imran.md"])
+            self.assertIn("agency-example.org", files["for_imran.md"])
+            self.assertIn("no reply (later message in a thread we already answered)", files["email_replier_log.md"])
+            self.assertTrue(any("IFBotHandled" in str(x) for x in stores))
+            self.assertFalse(any("Answered" in str(x) for x in stores))
+            self.assertNotIn("agency-example", out)
+
+    def test_old_gmail_thread_with_our_quote_is_never_auto_sent(self):
+        m = mk(frm="Bo <bo@site-example.org>", irt="<c@mail.gmail.com>", refs="<a@mail.gmail.com> <b@site-example.org> <c@mail.gmail.com>",
+               mid="<r3@site-example.org>", Date="Sat, 12 Dec 2026 10:00:00 +0000")
+        m.set_content("Sure, let's do it.\n> InayaFlow team: happy to swap")
+        rc, stores, calls, smtp, out, files = self._run(m.as_bytes(), {}, '{"category":"YES_SWAP","summary":"ok","draft":"Great. The InayaFlow team"}')
+        self.assertEqual((rc, smtp), (0, []))
+        self.assertIn("later message in a thread we already answered", files["for_imran.md"])
+
+    def test_odd_bounce_never_crashes_the_run(self):
+        import unittest.mock as mock
+        raw = ("From: MAILER-DAEMON@bounces.jellyfish.systems\nSubject: Undelivered Mail Returned to Sender\n"
+               "Date: Sat, 12 Dec 2026 09:30:00 +0000\n\nbroken").encode()
+        with mock.patch.object(r, "bounce_details", side_effect=ValueError("odd")):
+            rc, stores, calls, smtp, out, files = self._run(raw, {})
+        self.assertEqual(rc, 0)
+        self.assertIn("| unknown recipient | BOUNCE | not delivered: delivery failed (details unreadable) |", files["for_imran.md"])
+
+    def test_bounce_line_is_written_before_the_mark(self):
+        import unittest.mock as mock
+        raw = ("From: MAILER-DAEMON@bounces.jellyfish.systems\nSubject: Undelivered Mail Returned to Sender\n"
+               "Date: Sat, 12 Dec 2026 09:30:00 +0000\n\n<x@gone-example.org>: host said: 550 5.1.1 User unknown\n").encode()
+        order = []
+        real = r.append_lines
+        def rec(path, header, lines):
+            if lines:
+                order.append(("write", path))
+            return real(path, header, lines)
+        class Crash(Exception):
+            pass
+        import io, tempfile, contextlib
+        class Rec(FakeImap):
+            def uid(self, cmd, *a):
+                if cmd == "STORE":
+                    order.append(("mark",))
+                    raise Crash()                                   # the run dies at the mark
+                return FakeImap.uid(self, cmd, *a)
+        old = os.getcwd()
+        with tempfile.TemporaryDirectory() as d:
+            os.chdir(d)
+            try:
+                with mock.patch.dict(os.environ, {"CONTACT_EMAIL_PASSWORD": "x"}), \
+                     mock.patch.object(r.imaplib, "IMAP4_SSL", lambda *a, **k: Rec(raw)), \
+                     mock.patch.object(r, "load_sent", lambda *a, **k: {}), \
+                     mock.patch.object(r, "append_lines", rec), \
+                     mock.patch.object(r, "GO_LIVE_TS", 1700000000.0), \
+                     mock.patch.dict(r.CFG, {"dry": False}), contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(r.safe_main(), 1)
+                saved = open(os.path.join("ops", "for_imran.md"), encoding="utf-8").read()
+            finally:
+                os.chdir(old)
+        self.assertEqual(order[:2], [("write", "ops/for_imran.md"), ("mark",)])
+        self.assertIn("x@gone-example.org", saved)
+
     def test_bounce_listed_for_imran_not_auto_ack(self):
         raw = ("From: Mail Delivery System <MAILER-DAEMON@bounces.jellyfish.systems>\nTo: contact@inayaflow.ai\n"
                "Subject: Undelivered Mail Returned to Sender\nDate: Sat, 12 Dec 2026 09:30:00 +0000\nMessage-ID: <b1@jellyfish.systems>\n"

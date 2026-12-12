@@ -32,19 +32,20 @@ def is_bounce(frm, subject=""):
 def dsn_text(msg):
     """Body text plus the machine-readable delivery-status part (Final-Recipient, Diagnostic-Code), when there is one."""
     out = []
-    for part in msg.walk():
-        ct = part.get_content_type()
-        if ct == "message/delivery-status":
-            try:
+    try:
+        parts = list(msg.walk())
+    except Exception:
+        return ""
+    for part in parts:
+        try:                                   # one odd part (bad charset, broken MIME) never stops the run
+            ct = part.get_content_type()
+            if ct == "message/delivery-status":
                 out.append(part.as_string())
-            except Exception:
-                pass
-        elif ct == "text/plain" and not part.is_attachment():
-            try:
+            elif ct == "text/plain" and not part.is_attachment():
                 out.append(part.get_content())
-            except Exception:
-                pass
-    return "\n".join(out)
+        except Exception:
+            continue
+    return "\n".join(str(x) for x in out)
 
 
 def _clean(s, n=100):

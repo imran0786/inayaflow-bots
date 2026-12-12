@@ -428,7 +428,10 @@ def bounce_fields(msg, frm, bucket):
     """{rcpt, reason} for a BOUNCE item (read from the bounce body + delivery-status part), else {}."""
     if bucket != "BOUNCE":
         return {}
-    rcpt, reason = bounce_details(dsn_text(msg), sender_domain=domain_of(frm))
+    try:                                       # an odd bounce never crashes the run: it is still listed, with less detail
+        rcpt, reason = bounce_details(dsn_text(msg), sender_domain=domain_of(frm))
+    except Exception:
+        rcpt, reason = "", "delivery failed (details unreadable)"
     return {"rcpt": rcpt, "reason": reason}
 
 
