@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Toolbox Marketing | https://www.toolbox-marketing.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-12 |
+| AIToolly | https://aitoolly.com/ | ai_saas_directories | deepseek | FOLLOWED | 2026-12-12 |
 | Build in Public Podcast | https://buildinpublic.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-12 |
 | Everyday AI | https://everyday-ai.org/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-12 |
 | Awesome Social Media (GitHub) | https://github.com/topics/social-media-tools | resource_pages | deepseek | FOLLOWED | 2026-12-12 |
