@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| UAE Startup Ecosystem | https://www.startup.ae/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-12 |
+| Creator Club Podcast | https://creatorclubpodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-12 |
+| The Feed | https://thefeed.com/ | podcasts_creators | deepseek | FOLLOWED | 2026-12-12 |
+| awesome-openai | https://github.com/taishi-i/awesome-ChatGPT-repositories | github_awesome_lists | deepseek | FOLLOWED | 2026-12-12 |
+| awesome-ai (topics) | https://github.com/topics/awesome-ai | github_awesome_lists | deepseek | FOLLOWED | 2026-12-12 |
+| awesome-ai-apps | https://github.com/Arindam200/awesome-ai-apps | github_awesome_lists | deepseek | FOLLOWED | 2026-12-12 |
 | The Creative Scoop | https://www.thecreativescoop.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-12 |
 | The Blogging Millionaire | https://brandonleake.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-12 |
 | SaaS Marketing Slack | https://www.saasmarketing.co/ | communities_profiles | deepseek | UNKNOWN | 2026-12-12 |
