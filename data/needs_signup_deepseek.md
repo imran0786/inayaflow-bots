@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| The Creative Scoop | https://www.thecreativescoop.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-12 |
+| The Blogging Millionaire | https://brandonleake.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-12 |
+| SaaS Marketing Slack | https://www.saasmarketing.co/ | communities_profiles | deepseek | UNKNOWN | 2026-12-12 |
+| FastAI Forum | https://forums.fast.ai/ | communities_profiles | deepseek | UNKNOWN | 2026-12-12 |
+| SaaS Invaders | https://saasinvaders.com/ | resource_pages | deepseek | UNKNOWN | 2026-12-12 |
+| GetApp Mexico | https://www.getapp.mx/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-12 |
 | Toolbox Marketing | https://www.toolbox-marketing.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-12 |
 | AIToolly | https://aitoolly.com/ | ai_saas_directories | deepseek | FOLLOWED | 2026-12-12 |
 | Build in Public Podcast | https://buildinpublic.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-12 |

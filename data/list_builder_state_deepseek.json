@@ -1,5 +1,5 @@
 {
- "cursor": 780,
+ "cursor": 792,
  "spent": {
   "2026-11-29": 0.0703,
   "2026-11-30": 0.0709,
@@ -14,7 +14,7 @@
   "2026-12-09": 0.0865,
   "2026-12-10": 0.0893,
   "2026-12-11": 0.0938,
-  "2026-12-12": 0.044
+  "2026-12-12": 0.0659
  },
  "days": {
   "2026-11-29": {
@@ -503,38 +503,38 @@
    "total": 4039
   },
   "2026-12-12": {
-   "added": 19,
+   "added": 33,
    "by_category": {
-    "tool_roundups": 2,
-    "resource_pages": 1,
-    "communities_profiles": 2,
-    "podcasts_creators": 4,
+    "tool_roundups": 6,
+    "resource_pages": 3,
+    "communities_profiles": 4,
+    "podcasts_creators": 8,
     "edu_library_guides": 5,
-    "ai_saas_directories": 2,
-    "saas_review_platforms": 1,
+    "ai_saas_directories": 3,
+    "saas_review_platforms": 2,
     "startup_directories_by_country": 2
    },
-   "runs": 2,
-   "calls": 24,
+   "runs": 3,
+   "calls": 36,
    "providers": {
     "deepseek": {
-     "calls": 24,
-     "cost": 0.044,
-     "proposed": 662,
+     "calls": 36,
+     "cost": 0.0659,
+     "proposed": 994,
      "spam": 2,
-     "dup": 608,
-     "dead": 33,
-     "added": 19,
-     "followed": 2,
-     "nofollow": 0,
+     "dup": 881,
+     "dead": 78,
+     "added": 33,
+     "followed": 4,
+     "nofollow": 1,
      "noindex": 0,
-     "unknown": 17,
-     "needs_signup": 6
+     "unknown": 28,
+     "needs_signup": 12
     }
    },
-   "category_summary": "list-builder: +19 new (total 4058; by category edu_library_guides 5, podcasts_creators 4, ai_saas_directories 2, communities_profiles 2, startup_directories_by_country 2, tool_roundups 2, resource_pages 1, saas_review_platforms 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +19 new (2 followed, $0.04)",
-   "total": 4058
+   "category_summary": "list-builder: +33 new (total 4072; by category podcasts_creators 8, tool_roundups 6, edu_library_guides 5, communities_profiles 4, ai_saas_directories 3, resource_pages 3, saas_review_platforms 2, startup_directories_by_country 2)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +33 new (4 followed, $0.07)",
+   "total": 4072
   }
  },
  "rejected": [
@@ -2287,7 +2287,52 @@
   "dutchbase.com",
   "nederlandict.nl",
   "dutchgamegarden.nl",
-  "duurzaambedrijfsleven.nl"
+  "duurzaambedrijfsleven.nl",
+  "aihubs.net",
+  "indieaitools.com",
+  "startupflix.com",
+  "github.com/scottdomes/awesome-growth",
+  "github.com/pycampers/awesome-digital-marketing",
+  "github.com/ianwowo/awesome-social-media-marketing",
+  "github.com/ivanko/awesome-startup-tools",
+  "github.com/nicolas-cusan/awesome-productivity",
+  "github.com/kubernetes/awesome",
+  "github.com/toolslist/awesome-marketing-tools",
+  "github.com/ai-collection/ai-marketing",
+  "github.com/peterramsay/awesome-video-marketing",
+  "github.com/lucascouto/awesome-community-building",
+  "github.com/marketplace/awesome-content-marketing",
+  "github.com/zenika-open-source/awesome-adtech",
+  "github.com/joemclo/awesome-open-source-marketing",
+  "github.com/kikobeats/awesome-creator-tools",
+  "github.com/hellokoding/awesome-influencer-marketing",
+  "capterra.in",
+  "capterra.es",
+  "capterra.com.br",
+  "capterra.it",
+  "capterra.com.au",
+  "getapp.de",
+  "getapp.es",
+  "getapp.com.br",
+  "softwareadvice.com.au",
+  "softwareadvice.de",
+  "softwareadvice.es",
+  "softwareadvice.it",
+  "softwareadvice.com.br",
+  "toolbox.digest",
+  "genius.com",
+  "indieworld.io",
+  "themarketingminute.com",
+  "ericafbrown.com",
+  "dorienmorin.com",
+  "riseofthemachinespodcast.com",
+  "triggerfish.com.au",
+  "simplifiedlocalmarketing.com",
+  "thesmallbusinessseoshow.com",
+  "theentrepreneurway.com",
+  "flyplugins.com",
+  "beyondthechaos.com",
+  "sgstartup.com"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +19 new (2 followed, $0.04)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +33 new (4 followed, $0.07)"
 }
