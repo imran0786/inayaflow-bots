@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Build in Public Podcast | https://buildinpublic.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-12 |
+| Everyday AI | https://everyday-ai.org/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-12 |
+| Awesome Social Media (GitHub) | https://github.com/topics/social-media-tools | resource_pages | deepseek | FOLLOWED | 2026-12-12 |
+| Insider | https://www.businessinsider.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-12 |
 | EuroQuity | https://www.euroquity.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-11 |
 | Firmenregister | https://www.firmenregister.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-11 |
 | Appgefahren | https://www.appgefahren.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-11 |

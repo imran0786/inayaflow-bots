@@ -1,7 +1,6 @@
 {
- "cursor": 756,
+ "cursor": 768,
  "spent": {
-  "2026-11-28": 0.0648,
   "2026-11-29": 0.0703,
   "2026-11-30": 0.0709,
   "2026-12-01": 0.0914,
@@ -14,46 +13,10 @@
   "2026-12-08": 0.0856,
   "2026-12-09": 0.0865,
   "2026-12-10": 0.0893,
-  "2026-12-11": 0.0938
+  "2026-12-11": 0.0938,
+  "2026-12-12": 0.0234
  },
  "days": {
-  "2026-11-28": {
-   "added": 75,
-   "by_category": {
-    "launch_sites": 2,
-    "github_awesome_lists": 1,
-    "resource_pages": 1,
-    "podcasts_creators": 5,
-    "journalist_platforms": 16,
-    "edu_library_guides": 8,
-    "startup_directories_by_country": 32,
-    "guest_post_pages": 3,
-    "communities_profiles": 2,
-    "tool_roundups": 2,
-    "saas_review_platforms": 3
-   },
-   "runs": 3,
-   "calls": 36,
-   "providers": {
-    "deepseek": {
-     "calls": 36,
-     "cost": 0.0648,
-     "proposed": 952,
-     "spam": 10,
-     "dup": 778,
-     "dead": 89,
-     "added": 75,
-     "followed": 7,
-     "nofollow": 0,
-     "noindex": 0,
-     "unknown": 68,
-     "needs_signup": 29
-    }
-   },
-   "category_summary": "list-builder: +75 new (total 3054; by category startup_directories_by_country 32, journalist_platforms 16, edu_library_guides 8, podcasts_creators 5, guest_post_pages 3, saas_review_platforms 3, communities_profiles 2, launch_sites 2, tool_roundups 2, github_awesome_lists 1, resource_pages 1)",
-   "summary": "list-builder: sonnet +82 new (14 followed, $2.82) | deepseek +75 new (7 followed, $0.06)",
-   "total": 3054
-  },
   "2026-11-29": {
    "added": 94,
    "by_category": {
@@ -538,6 +501,37 @@
    "category_summary": "list-builder: +53 new (total 4039; by category startup_directories_by_country 20, github_awesome_lists 8, podcasts_creators 6, communities_profiles 4, resource_pages 3, tool_roundups 3, guest_post_pages 2, journalist_platforms 2, launch_sites 2, ai_saas_directories 1, edu_library_guides 1, saas_review_platforms 1)",
    "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +53 new (17 followed, $0.09)",
    "total": 4039
+  },
+  "2026-12-12": {
+   "added": 11,
+   "by_category": {
+    "tool_roundups": 1,
+    "resource_pages": 1,
+    "communities_profiles": 1,
+    "podcasts_creators": 4,
+    "edu_library_guides": 4
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "deepseek": {
+     "calls": 12,
+     "cost": 0.0234,
+     "proposed": 350,
+     "spam": 1,
+     "dup": 322,
+     "dead": 16,
+     "added": 11,
+     "followed": 1,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 10,
+     "needs_signup": 4
+    }
+   },
+   "category_summary": "list-builder: +11 new (total 4050; by category edu_library_guides 4, podcasts_creators 4, communities_profiles 1, resource_pages 1, tool_roundups 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +11 new (1 followed, $0.02)",
+   "total": 4050
   }
  },
  "rejected": [
@@ -2255,7 +2249,24 @@
   "newsbreaker.com",
   "k-state.edu",
   "bpifrance.com",
-  "pagesjaunes.fr"
+  "pagesjaunes.fr",
+  "aitoolreport.directory",
+  "indievoice.com",
+  "reddit.com/r/tiktokgrowth",
+  "github.com/dennyzhang/awesome-startup-tools",
+  "github.com/marketergroup/awesome-content-marketing",
+  "github.com/growthmarketingio/awesome-growth-marketing",
+  "github.com/marketingtools/awesome-digital-marketing",
+  "github.com/creators-community/awesome-creator-tools",
+  "github.com/brandonsavage/awesome-growth-hacking",
+  "github.com/contentcreationtools/awesome-content-creation-tools",
+  "github.com/iampavangandhi/awesome-startup-resources",
+  "github.com/marketingtools/awesome-marketing-tools",
+  "github.com/aimarketingtools/awesome-ai-marketing",
+  "producthunt.com/resources",
+  "podguest.com",
+  "carleton.edu",
+  "middlebury.edu"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +53 new (17 followed, $0.09)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +11 new (1 followed, $0.02)"
 }
