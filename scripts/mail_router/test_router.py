@@ -205,5 +205,118 @@ class HaikuRoom26Nov(unittest.TestCase):
         self.assertEqual((t, len(sent)), ("", 1))
 
 
+    # ---- 12 Dec 2026: store notices, AI directory guard, platform action notices, bounces ----
+    def test_store_review_goes_to_imran_by_rule_before_ai(self):
+        # the 11 Dec Apple rejection was filed DIRECTORY_STATUS by the AI and counted done
+        for frm, s, body in [("App Store Connect <no_reply@email.apple.com>", "We noticed an issue with your submission.",
+                              "Your app submission has been rejected. Guideline 2.1. Resolution Center."),
+                             ("App Store Connect <no_reply@email.apple.com>", "The status of your iOS app, ViralRocket, is now Rejected", ""),
+                             ("Apple Developer <developer@insideapple.apple.com>", "Review of your app is complete", ""),
+                             ("Google Play Console <noreply-play-console@google.com>", "Action required: your app has been rejected",
+                              "Google Play Console policy review"),
+                             ("OpenAI <noreply@tm.openai.com>", "Your app submission was reviewed", "ChatGPT apps review")]:
+            self.assertEqual(run(frm, s, body), ("OTHER_NEEDS_IMRAN", "app store / platform review or account notice", "rule"), s)
+
+    def test_store_rule_beats_directory_rule(self):
+        dirs = DIRS | {"apple.com"}
+        d = R.classify_det("no_reply@email.apple.com", "Your submission has been received", "app review", "", "", dirs, OUTR, SENT)
+        self.assertEqual(d[0], "OTHER_NEEDS_IMRAN")
+
+    def test_google_without_play_stays_with_ai(self):
+        self.assertIsNone(R.classify_det("sc-noreply@google.com", "New reason preventing your pages from being indexed",
+                                         "Search Console account", "", "", DIRS, OUTR, SENT))
+
+    def test_ai_directory_answer_without_directory_domain_goes_to_imran(self):
+        for b in ("DIRECTORY_STATUS", "DIRECTORY_VERIFY"):
+            ai = lambda u, b=b: '{"bucket":"%s","reason":"listing","action":"none"}' % b
+            got = run("hello@unknown-site.example", "Your product is now live", "see https://unknown-site.example/p/1", ai=ai)
+            self.assertEqual(got[0], "OTHER_NEEDS_IMRAN", b)
+            self.assertEqual(got[2], "ai-guard")
+
+    def test_ai_directory_answer_with_directory_link_is_kept(self):
+        ai = lambda u: '{"bucket":"DIRECTORY_STATUS","reason":"listing","action":"none"}'
+        got = run("team@mailer.example", "Weekly update", "your page https://indiehunt.io/p/inayaflow", unsub=True, ai=ai)
+        self.assertEqual(got[0], "DIRECTORY_STATUS")
+
+    def test_ai_guard_off_when_directory_lists_did_not_load(self):
+        ai = lambda u: '{"bucket":"DIRECTORY_STATUS","reason":"listing","action":"none"}'
+        self.assertEqual(R.classify("a@new.example", "Approved", "", "", "", set(), OUTR, SENT, ai=ai)[0], "DIRECTORY_STATUS")
+
+    def test_prompt_says_store_reviews_are_never_directory(self):
+        self.assertIn("NEVER DIRECTORY_", R.SYSTEM)
+        self.assertIn("App Store", R.SYSTEM)
+
+    def test_platform_account_needing_action_reaches_for_imran(self):
+        now = datetime.datetime(2026, 12, 12, 12, tzinfo=datetime.timezone.utc)
+        h = lambda n: now - datetime.timedelta(hours=n)
+        mk_ = lambda subj, flags=(): {"date": h(2), "frm": "x <no-reply@platform.example>", "subj": subj, "bucket": "PLATFORM_ACCOUNT", "flags": list(flags)}
+        items = [mk_("Action required: verify your business"), mk_("Your account has been suspended"),
+                 mk_("Welcome to Platform!"), mk_("You shared some Google Account data with X"),
+                 mk_("Security alert: unusual sign-in", ["IFDirHandled"])]
+        out = R.build_audit(items, now)
+        imran = out.split("## FOR IMRAN")[1].split("\n## ")[0]
+        self.assertIn("Action required: verify your business", imran)
+        self.assertIn("Your account has been suspended", imran)
+        self.assertNotIn("Welcome to Platform", out)
+        self.assertNotIn("shared some Google", out)
+        self.assertNotIn("unusual sign-in", imran)             # handled by a robot: counted done
+        self.assertIn("PLATFORM_ACCOUNT", R.ACTION)
+
+    def test_directory_status_still_counts_done(self):
+        now = datetime.datetime(2026, 12, 12, 12, tzinfo=datetime.timezone.utc)
+        it = [{"date": now - datetime.timedelta(hours=1), "frm": "a@tinylaunch.com", "subj": "Launch Scheduled!", "bucket": "DIRECTORY_STATUS", "flags": []}]
+        self.assertIn("completed in 24 h: 1", R.build_audit(it, now))
+
+    def test_bounce_is_a_rule_bucket(self):
+        for frm, s in [("Mail Delivery System <MAILER-DAEMON@bounces.jellyfish.systems>", "Undelivered Mail Returned to Sender"),
+                       ("Mail Delivery Subsystem <mailer-daemon@googlemail.com>", "Delivery Status Notification (Failure)"),
+                       ("postmaster@outlook.com", "Undeliverable: Quick question about your guide")]:
+            self.assertEqual(run(frm, s)[0], "BOUNCE", s)
+        self.assertIsNone(R.classify_det("jo@site.com", "Re: delivery of the guide", "", "", "", DIRS, OUTR, SENT))   # a person, not a bounce
+
+    def test_bounce_details_from_postfix_and_dsn(self):
+        import email
+        from email.message import EmailMessage
+        from bounce import bounce_details, dsn_text
+        postfix = ("This is the mail system at host mta.jellyfish.systems.\n\nI'm sorry to have to inform you that your message could not\n"
+                   "be delivered to one or more recipients.\n\n<editor@gone-site.example>: host mx.gone-site.example[1.2.3.4] said: 550\n"
+                   "    5.1.1 <editor@gone-site.example>: Recipient address rejected: User unknown in virtual mailbox table\n")
+        rcpt, reason = bounce_details(postfix, sender_domain="bounces.jellyfish.systems")
+        self.assertEqual(rcpt, "editor@gone-site.example")
+        self.assertIn("5.1.1", reason)
+        raw = ("From: Mail Delivery System <MAILER-DAEMON@bounces.jellyfish.systems>\nTo: contact@inayaflow.ai\n"
+               "Subject: Undelivered Mail Returned to Sender\nMIME-Version: 1.0\n"
+               'Content-Type: multipart/report; report-type=delivery-status; boundary="B"\n\n'
+               "--B\nContent-Type: text/plain\n\nYour message could not be delivered.\n\n"
+               "--B\nContent-Type: message/delivery-status\n\nReporting-MTA: dns; mta.jellyfish.systems\n\n"
+               "Final-Recipient: rfc822; owner@dead-domain.example\nAction: failed\nStatus: 5.4.4\n"
+               "Diagnostic-Code: X-Postfix; Host or domain name not found\n\n--B--\n")
+        from email import policy
+        m = email.message_from_string(raw, policy=policy.default)
+        rcpt, reason = bounce_details(dsn_text(m), sender_domain="bounces.jellyfish.systems")
+        self.assertEqual(rcpt, "owner@dead-domain.example")
+        self.assertIn("Host or domain name not found", reason)
+        self.assertEqual(bounce_details("nothing useful here"), ("", "delivery failed"))
+        self.assertEqual(bounce_details("from contact@inayaflow.ai via mailer-daemon@x.example")[0], "")
+
+    def test_bounce_listed_for_imran_once_until_acknowledged(self):
+        now = datetime.datetime(2026, 12, 12, 12, tzinfo=datetime.timezone.utc)
+        b = {"date": now - datetime.timedelta(hours=1), "frm": "MAILER-DAEMON@bounces.jellyfish.systems", "subj": "Undelivered Mail",
+             "bucket": "BOUNCE", "flags": [], "rcpt": "editor@gone-site.example", "reason": "550 5.1.1 User unknown"}
+        imran = R.build_audit([b], now).split("## FOR IMRAN")[1].split("\n## ")[0]
+        self.assertIn("NOT DELIVERED to editor@gone-site.example: 550 5.1.1 User unknown", imran)
+        self.assertIn("| BOUNCE | Imran |", imran)
+        listed = dict(b, flags=["IFBotHandled"])                 # the replier already wrote it to ops/for_imran.md
+        self.assertNotIn("gone-site", R.build_audit([listed], now))
+        acks = [("MAILER-DAEMON :: Undelivered", "")]
+        self.assertNotIn("gone-site", R.build_audit([b], now, acks=acks).split("## FOR IMRAN")[1].split("\n## ")[0])
+
+    def test_prior_directory_mail_is_rechecked(self):
+        dir_d = DIRS
+        self.assertTrue(R.store_notice("no_reply@email.apple.com", "We noticed an issue with your submission.", ""))
+        self.assertFalse(R.has_dir_domain("no_reply@email.apple.com", "https://appstoreconnect.apple.com/apps", dir_d))
+        self.assertTrue(R.has_dir_domain("x@mail.example", "https://www.indiehunt.io/p/1", dir_d))
+        self.assertTrue(R.has_dir_domain("hi@news.tinylaunch.com", "", dir_d))
+
 if __name__ == "__main__":
     unittest.main()
