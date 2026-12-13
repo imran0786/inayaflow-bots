@@ -17,6 +17,9 @@ What it does each run (GitHub Actions only; LOGS_DIR = checkout of the PRIVATE r
      the site's own pages, writes a short fixed-template job file for the outbox robot (ops-outbox outbox/pending/):
      max 1 per site per 6 days, max 3 per site in total (then "needs Director"), max FOLLOWUP_MAX_PER_RUN per run.
      OFF unless WATCHDOG_FOLLOWUPS=1 and DRY_RUN=false. Dashboard-only sites go to a Chrome-job list for the Director.
+  5b. (13 Dec) Listing / badge mail asks: reads ops/backlink_actions.md (rows written by the email replier), checks those sites
+     FIRST, marks a row DONE with the rel proof once the listing is followed, puts every OPEN ask at the TOP of the Chrome jobs,
+     lists asks open > 3 days as "needs Director" in the short section, and never mails a follow-up to a site with an OPEN ask.
   6. Writes ops/backlink_watchdog.md (full report), ops/backlink_watchdog_section.md (short BACKLINKS section that the
      inbox + backlinks report embeds) and ops/backlink_watchdog_state.json (memory; not written on a dry run).
 Never: signs up, fills forms, solves CAPTCHAs, pays, sends mail itself. PUBLIC stdout = counts only.
@@ -31,6 +34,8 @@ WATCHLIST = os.path.join(OPS, "backlink_watchlist.json")
 STATE = os.path.join(OPS, "backlink_watchdog_state.json")
 REPORT = os.path.join(OPS, "backlink_watchdog.md")
 SECTION = os.path.join(OPS, "backlink_watchdog_section.md")
+ACTIONS = os.path.join(OPS, "backlink_actions.md")                # 13 Dec: listing / badge mail asks (written by the email replier)
+ACTION_UPDATES_OUT = os.environ.get("ACTION_UPDATES_OUT", "")     # copy of this run's OPEN -> DONE changes (the workflow re-applies it on a fresh checkout)
 DRY = os.environ.get("DRY_RUN", "true").strip().lower() != "false"
 FOLLOWUPS_ON = os.environ.get("WATCHDOG_FOLLOWUPS", "0").strip() == "1"     # kill switch: default OFF
 REVIEW_DAYS = int(os.environ.get("REVIEW_DAYS", "21"))
@@ -645,6 +650,10 @@ def main():
     watchlist = load_json(WATCHLIST, {"entries": []})
     live_rows = parse_live_links(read(os.path.join(OPS, "live_links.md")))
     entries = build_watch(watchlist, live_rows)
+    import actions as ba                                          # lazy: actions.py imports this module
+    act_rows = ba.parse_rows(read(ACTIONS))
+    act_sites = {r["site"] for r in ba.open_rows(act_rows)}
+    entries.sort(key=lambda e_: 0 if e_["domain"] in act_sites else 1)   # sites with an open mail ask are checked first (MAX_CHECKS)
     state = load_json(STATE, {})
     prev_obs = state.get("obs", {})
     site_mem = state.get("sites", {})
@@ -716,6 +725,9 @@ def main():
         if why:
             badge_flags.append({"domain": dom, "why": why, "date": sched})
 
+    # 5b: listing / badge mail asks (13 Dec)
+    rv = ba.review(act_rows, entries, obs, prev_obs, state.get("actions", {}), today, entry_key)
+
     # 5: follow-ups (watch-list sites only; never cold prospects)
     queued, would, held, chrome, director = [], [], [], [], []
     discovered = 0
@@ -745,6 +757,9 @@ def main():
         if e.get("own"):
             continue
         kind = followup_kind([a["code"] for a in group])
+        if site in rv["sites"]:
+            held.append([site, kind, "they wrote to us with an ask / status that is still OPEN (backlink actions): do that first, no chase mail"])
+            continue
         a = next(x for x in group if x["code"] == kind)
         if kind in ("REVIEW_OVERDUE", "SCHEDULED_PASSED") and e.get("expected_rel") in ("nofollow", "ugc", "sponsored") \
                 and not e.get("promise_note"):
@@ -796,6 +811,8 @@ def main():
         else:
             would.append(item)
 
+    chrome = rv["chrome"] + chrome                                   # 13 Dec: mail asks go to the TOP of the Chrome jobs
+
     # 6: report
     tot = totals(entries, obs)
     d1, d7 = delta(history, today, 1, tot["followed_sites"]), delta(history, today, 7, tot["followed_sites"])
@@ -811,7 +828,16 @@ def main():
                 "%s %d" % (k, n) for k, n in sorted(count_codes(alerts).items())) or "none"),
             "- Badges/swaps on our homepage: %d, flagged (no followed link back): %d." % (len(badge_rows), len(badge_flags)),
             "- Follow-ups: queued %d, would send (switch off or dry run) %d, waiting for the 6-day gap %d, needs Director %d, Chrome jobs %d." % (
-                len(queued), len(would), len(held), len(director), len(chrome)), "", "Next steps:"]
+                len(queued), len(would), len(held), len(director), len(chrome)),
+            "- Listing mail asks (ops/backlink_actions.md): open %d (to do %d, they say done %d), %s today %d, needs Director (open > %d days) %d." % (
+                rv["stats"]["open"], rv["stats"]["action"], rv["stats"]["said_done"], "closed" if not DRY else "would close",
+                rv["stats"]["done_now"], ba.DIRECTOR_DAYS, rv["stats"]["director"]), ""]
+    if rv["director"]:
+        head += ["NEEDS DIRECTOR (listing mail asks open > %d days):" % ba.DIRECTOR_DAYS, ""] + ["- " + x for x in rv["director"][:8]] + [""]
+    if rv["chrome"]:
+        head += ["Mail asks to do in Chrome (top of the Chrome jobs):", ""] + [
+            "- %s (%s): %s" % (c_[0], c_[1], cell(c_[2], 160)) for c_ in rv["chrome"][:5]] + [""]
+    head += ["Next steps:"]
     head += ["%d. %s" % (i + 1, s) for i, s in enumerate(sugg)] + [""]
     imp = [a for a in new_alerts if a["code"] in ("LOST", "TURNED_NOFOLLOW", "NEW_FOLLOWED", "SCHEDULED_PASSED", "NOFOLLOW_BUT_PROMISED")]
     if imp:
@@ -835,8 +861,10 @@ def main():
         L += ["Example (first one, exact text):", "", "```", "Subject: " + would[0]["subject"], "", would[0]["body"].rstrip(), "```", ""]
     L += ["## Waiting (6-day gap, guardrail, recent mail)", "", table(["site", "kind", "why"], held),
           "## Needs Director (3 follow-ups sent, still not fixed)", "", table(["site", "kind", "why"], director),
-          "## Chrome jobs for the Director (no support e-mail on their site, or dashboard only)", "",
+          "## Chrome jobs for the Director (mail asks first; then no support e-mail on their site, or dashboard only)", "",
           table(["site", "kind", "what is wrong", "where to look"], chrome),
+          "## Listing mail asks (ops/backlink_actions.md, from the email replier)", "",
+          table(["mail date (UTC)", "site", "kind", "what they ask / say", "status today"], rv["table"]),
           "## Followed sites now", "", ", ".join(tot["followed_list"]) or "none", "",
           "## Every watched listing", "",
           table(["site", "expected", "state", "rel", "our page", "noindex", "scheduled", "submitted", "listing", "source"],
@@ -856,11 +884,17 @@ def main():
         history = [h for h in history if h.get("date") != t_iso] + [{"date": t_iso, "followed_sites": tot["followed_sites"],
                                                                       "nofollow_sites": tot["nofollow_sites"]}]
         write(STATE, json.dumps({"obs": obs, "open": open_now, "sites": site_mem, "contacts": contacts, "history": history[-60:],
-                                 "last_run": t_iso}, indent=1, ensure_ascii=False, sort_keys=True))
+                                 "actions": rv["mem"], "last_run": t_iso}, indent=1, ensure_ascii=False, sort_keys=True))
+        if rv["updates"]:
+            write(ACTIONS, ba.merge(read(ACTIONS), (), rv["updates"]))
+        if ACTION_UPDATES_OUT:
+            write(ACTION_UPDATES_OUT, json.dumps(rv["updates"], indent=1, ensure_ascii=False))
     print("watchdog: watched=%d checked=%d followed_sites=%d nofollow_sites=%d new_alerts=%d open=%d badges=%d badge_flags=%d "
-          "queued=%d would=%d held=%d director=%d chrome=%d home_pages=%d dry=%s followups=%s" % (
+          "queued=%d would=%d held=%d director=%d chrome=%d home_pages=%d dry=%s followups=%s "
+          "actions_open=%d actions_done=%d actions_director=%d" % (
               len(entries), checked, tot["followed_sites"], tot["nofollow_sites"], len(new_alerts), len(alerts), len(badge_rows),
-              len(badge_flags), len(queued), len(would), len(held), len(director), len(chrome), home_ok, DRY, FOLLOWUPS_ON))
+              len(badge_flags), len(queued), len(would), len(held), len(director), len(chrome), home_ok, DRY, FOLLOWUPS_ON,
+              rv["stats"]["open"], rv["stats"]["done_now"], rv["stats"]["director"]))
     return 0
 
 
