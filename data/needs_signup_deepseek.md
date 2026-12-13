@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Porto Digital | https://portodigital.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-13 |
+| WAN-IFRA | https://wan-ifra.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-13 |
+| Online News Association | https://journalists.org/ | edu_library_guides | deepseek | FOLLOWED | 2026-12-13 |
+| Community of Online Research Assignments | https://www.projectcora.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-13 |
+| The Shorty Awards | https://shortyawards.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-13 |
+| UX Mastery Community | https://uxmastery.com/community | communities_profiles | deepseek | UNKNOWN | 2026-12-13 |
+| Grapevine | https://www.grapevine.fyi/ | communities_profiles | deepseek | UNKNOWN | 2026-12-13 |
+| Slice | https://www.slice.is/ | tool_roundups | deepseek | UNKNOWN | 2026-12-13 |
 | Awesome Marketing Analytics | https://github.com/topics/marketing-tools | resource_pages | deepseek | FOLLOWED | 2026-12-13 |
 | Agent.ai | https://agent.ai/ | ai_saas_directories | deepseek | UNKNOWN | 2026-12-13 |
 | UAE Startup Ecosystem | https://www.startup.ae/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-12 |
