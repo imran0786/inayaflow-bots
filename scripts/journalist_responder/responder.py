@@ -58,7 +58,49 @@ SENDERS = ("sourceofsources.com", "qwoted.com", "mentionmatch.com", "helpareport
            "sourcebottle.com")
 RELEVANT_RE = re.compile(r"tiktok|social media|social-media|creator|influencer|marketing|\bai\b|artificial intelligence|founder|"
                          r"start-?up|small business|entrepreneur|content|short-form|short form|viral|instagram|youtube|saas|app\b", re.I)
-REQUEST_MONEY_RE = re.compile(r"\$|£|€|\bpaid\b|\bpay to\b|\bfee\b|\bsponsored\b|\bpaid placement|\bcost to\b", re.I)
+# 13 Dec Fable QA: the same wide money list as founder.py, plus pay-to-play phrases
+REQUEST_MONEY_RE = re.compile(fd.MONEY_WORDS + r"|\bpay to\b|\bpaid placement|\bcost to\b|\bfeatured? fee", re.I)
+MONEY_WINDOW = 600            # characters around the quote (inside the request's own paragraph block) also checked for money
+
+
+def addr_in(addr, body):
+    """The address appears as a whole address (not inside a longer one). A sentence-ending period is fine."""
+    return bool(re.search(r"(?<![\w.+-])" + re.escape(addr) + r"(?![\w-]|\.[\w-])", body or "", re.I))
+
+
+def request_block(quote, body):
+    """Raw text of the request around the quote: its paragraph block (blank lines), at most MONEY_WINDOW characters each side."""
+    words = [re.escape(w) for w in (quote or "").split()]
+    if not words:
+        return ""
+    m = re.search(r"\s+".join(words), body or "", re.I)
+    if not m:
+        return ""
+    a, b = max(0, m.start() - MONEY_WINDOW), min(len(body), m.end() + MONEY_WINDOW)
+    before, after = body[a:m.start()], body[m.end():b]
+    cut = [x.end() for x in re.finditer(r"\n\s*\n", before)]
+    if cut:
+        before = before[cut[-1]:]
+    nxt = re.search(r"\n\s*\n", after)
+    if nxt:
+        after = after[:nxt.start()]
+    return before + m.group(0) + after
+
+
+def auth_ok(auth_headers, from_header):
+    """True when the TOPMOST Authentication-Results header (added by our own mail server) says dkim=pass or spf=pass for the
+    sender's own registered domain. 13 Dec Fable QA: a forged digest must never make the robot write to someone."""
+    dom = c.reg_domain(parseaddr(from_header or "")[1].lower().split("@")[-1])
+    if not dom or not auth_headers:
+        return False
+    h = str(auth_headers[0]).lower()
+    for m in re.finditer(r"\bdkim=pass\b[^;]*?header\.(?:d|i)=@?([a-z0-9.-]+)", h):
+        if c.reg_domain(m.group(1)) == dom:
+            return True
+    for m in re.finditer(r"\bspf=pass\b[^;]*?smtp\.mailfrom=(?:[^@;\s]*@)?([a-z0-9.-]+)", h):
+        if c.reg_domain(m.group(1)) == dom:
+            return True
+    return False
 SPEND = {"usd": 0.0}
 
 EXTRACT_SYSTEM = """You read ONE journalist-request digest email (Source of Sources, Qwoted, MentionMatch and similar). List every separate
@@ -110,7 +152,7 @@ def check_request(req, body, today):
     addr = str(req.get("reply_to", "")).strip()
     if not addr or not fd.EMAIL_RE.fullmatch(addr):
         return False, "no reply address"
-    if addr.lower() not in (body or "").lower():
+    if not addr_in(addr, body):
         return False, "reply address not in the digest"
     dom = addr.lower().split("@")[-1]
     if any(dom == s or dom.endswith("." + s) for s in SENDERS) or dom.endswith("inayaflow.ai") or dom.endswith("viralrocket.ai"):
@@ -125,7 +167,7 @@ def check_request(req, body, today):
     text = " ".join(str(req.get(k, "")) for k in ("title", "ask", "quote"))
     if not RELEVANT_RE.search(text):
         return False, "no relevant topic word"
-    if REQUEST_MONEY_RE.search(text):
+    if REQUEST_MONEY_RE.search(text) or REQUEST_MONEY_RE.search(request_block(str(req.get("quote", "")), body)):
         return False, "request mentions money"
     return True, "ok"
 
@@ -137,7 +179,15 @@ def is_late(req, today):
         return False
 
 
-def compose(req, answer, cfg, today):
+def safe_title(req, body):
+    """The subject comes from the digest's own words: no link, and the title must appear in the digest; else a neutral subject."""
+    t = re.sub(r"\s+", " ", str(req.get("title", "")).strip())[:150]
+    if not t or fd.URL_RE.search(t) or re.search(r"www\.|\.(?:com|net|org|io|ai)\b", t, re.I) or (body is not None and norm(t) not in norm(body)):
+        return "your media request"
+    return t
+
+
+def compose(req, answer, cfg, today, body=None):
     late = is_late(req, today)
     lines = []
     if late:
@@ -145,7 +195,7 @@ def compose(req, answer, cfg, today):
         lines.append("")
     lines.append(answer.strip())
     lines += ["", fd.signature(cfg)]
-    title = re.sub(r"\s+", " ", str(req.get("title", "")).strip())[:150] or "your request"
+    title = safe_title(req, body)
     return "Re: " + title, "\n".join(lines) + "\n", late
 
 
@@ -248,7 +298,9 @@ def fetch_digests(seen, days=2, limit=MAX_DIGESTS):
                 typ, d = imap.uid("FETCH", uid, "(BODY.PEEK[])")
                 msg = next((email.message_from_bytes(p[1], policy=policy.default) for p in d if isinstance(p, tuple)), None)
                 if msg is not None:
-                    out.append((k, str(msg.get("Subject", "")), body_text(msg)))
+                    meta = {"trusted": auth_ok(msg.get_all("Authentication-Results") or [], str(msg.get("From", ""))),
+                            "junk": folder != "INBOX"}
+                    out.append((k, str(msg.get("Subject", "")), body_text(msg), meta))
                 if len(out) >= limit:
                     return out
     finally:
@@ -261,73 +313,116 @@ def fetch_digests(seen, days=2, limit=MAX_DIGESTS):
 
 # ---------- one run ----------
 
-def process(digests, state, cfg, today, call=_call, queue=None, send=SEND):
-    """Pure-ish core: -> (log rows, drafts text list, stats). `queue(job)` hands a job to the outbox (returns True when queued)."""
+def process(digests, state, cfg, today, call=_call, queue=None, send=SEND, rows=None, drafts=None):
+    """Core: -> (log rows, drafts text list, stats). `queue(job)` hands a job to the outbox (returns True when queued).
+    `rows` / `drafts` may be passed in so a caller keeps what was done even when this raises (13 Dec Fable QA: crash-safe)."""
     tiso = today.isoformat()
     day = day_state(state, tiso)
     answered = state.setdefault("answered", {})
     seen = state.setdefault("digests", [])
-    rows, drafts = [], []
+    wl = state.setdefault("waiting_logged", {})
+    rows = rows if rows is not None else []
+    drafts = drafts if drafts is not None else []
     st = {"digests": 0, "requests": 0, "fit": 0, "queued": 0, "drafts": 0, "blocked": 0, "skipped": 0}
-    for dkey, subj, body in digests:
-        if day["usd"] + SPEND["usd"] >= DAY_USD_CAP:
-            break
-        st["digests"] += 1
-        try:
-            reqs = extract(body, cfg, today, call)
-        except Exception as e:
-            rows.append(log_row(tiso, {"title": c.cell(subj, 80)}, "ERROR", "digest not read (%s); tried again next run" % type(e).__name__))
-            continue
-        waiting = False
-        for req in reqs:
-            st["requests"] += 1
-            ok, why = check_request(req, body, today)
-            if not ok:
-                st["skipped"] += 1
-                if why not in ("not relevant", "no reply address", "founder does not fit"):
-                    rows.append(log_row(tiso, req if isinstance(req, dict) else {}, "SKIPPED", why))
+    try:
+        for item in digests:
+            dkey, subj, body = item[:3]
+            meta = item[3] if len(item) > 3 else {}
+            if day["usd"] + SPEND["usd"] >= DAY_USD_CAP:
+                break
+            st["digests"] += 1
+            if not meta.get("trusted"):
+                rows.append(log_row(tiso, {"title": c.cell(subj, 80)}, "SKIPPED", "digest not authenticated (no dkim/spf pass for its sender)"))
+                seen.append(dkey)
                 continue
-            rk = key(str(req["reply_to"]).lower(), norm(req.get("title")))
-            if rk in answered:
+            can_send = send and not meta.get("junk")          # a digest found in Junk / Spam: drafts only
+            try:
+                reqs = extract(body, cfg, today, call)
+            except Exception as e:
+                rows.append(log_row(tiso, {"title": c.cell(subj, 80)}, "ERROR", "digest not read (%s); tried again next run" % type(e).__name__))
                 continue
-            st["fit"] += 1
-            if day["sent"] >= MAX_PER_DAY or day["usd"] + SPEND["usd"] >= DAY_USD_CAP:
-                rows.append(log_row(tiso, req, "WAITING", "daily cap reached (%d answers / $%.2f)" % (MAX_PER_DAY, DAY_USD_CAP)))
-                waiting = True
+            waiting = False
+            for req in reqs:
+                st["requests"] += 1
+                ok, why = check_request(req, body, today)
+                if not ok:
+                    st["skipped"] += 1
+                    if why not in ("not relevant", "no reply address", "founder does not fit"):
+                        rows.append(log_row(tiso, req if isinstance(req, dict) else {}, "SKIPPED", why))
+                    continue
+                rk = key(str(req["reply_to"]).lower(), norm(req.get("title")))
+                if rk in answered:
+                    continue
+                st["fit"] += 1
+                if day["sent"] >= MAX_PER_DAY or day["usd"] + SPEND["usd"] >= DAY_USD_CAP:
+                    if wl.get(rk) != tiso:                         # one WAITING line a day per request
+                        rows.append(log_row(tiso, req, "WAITING", "daily cap reached (%d answers / $%.2f)" % (MAX_PER_DAY, DAY_USD_CAP)))
+                        wl[rk] = tiso
+                    waiting = True
+                    continue
+                try:
+                    ans = write_answer(req, cfg, call)
+                except Exception as e:
+                    rows.append(log_row(tiso, req, "ERROR", "answer not written (%s)" % type(e).__name__))
+                    continue
+                bad = check_answer(ans, cfg, req)
+                subject, mail_body, late = compose(req, ans, cfg, today, body)
+                if bad:
+                    st["blocked"] += 1
+                    drafts.append("### %s - %s (BLOCKED: %s)\n\nTo: %s\nSubject: %s\n\n%s\n" % (tiso, c.cell(req.get("outlet"), 40), bad, req["reply_to"], subject, mail_body))
+                    rows.append(log_row(tiso, req, "BLOCKED", "guardrail: " + bad))
+                    answered[rk] = tiso + " blocked"
+                    continue
+                job = outbox_job(req, subject, mail_body, cfg)
+                if can_send and queue is not None:
+                    try:
+                        done = queue(job)
+                    except Exception as e:
+                        # not marked answered: the next run tries again, and the outbox id guard stops a second copy
+                        rows.append(log_row(tiso, req, "ERROR", "hand-over to the outbox failed (%s)" % type(e).__name__))
+                        continue
+                    if done:
+                        st["queued"] += 1
+                        day["sent"] += 1
+                        answered[rk] = tiso
+                        rows.append(log_row(tiso, req, "SENT (queued)", "late, with apology" if late else "same day"))
+                    else:
+                        answered[rk] = tiso + " existed"
+                    continue
+                st["drafts"] += 1
+                answered[rk] = tiso + " draft"
+                why_draft = "found in Junk/Spam" if (send and meta.get("junk")) else "JOURNALIST_SEND is off"
+                drafts.append("### %s - %s (DRAFT: %s)\n\nTo: %s\nSubject: %s\n\n%s\n" % (tiso, c.cell(req.get("outlet"), 40), why_draft, req["reply_to"], subject, mail_body))
+                rows.append(log_row(tiso, req, "DRAFT", why_draft))
+            if not waiting:
+                seen.append(dkey)                                    # a digest with requests left over (daily cap) is read again tomorrow
+    finally:
+        day["usd"] = round(day["usd"] + SPEND["usd"], 4)
+        SPEND["usd"] = 0.0
+        state["digests"] = seen[-300:]
+        state["answered"] = dict(sorted(answered.items(), key=lambda kv: kv[1])[-2000:])
+        state["waiting_logged"] = {k: v for k, v in wl.items() if v == tiso}
+    return rows, drafts, st
+
+
+def outbox_sent_today(work, today):
+    """Journalist answers already handed to the outbox today (pending ones count as today's): the truth for the daily cap."""
+    n = 0
+    stamp = today.strftime("%Y%m%d")
+    for sub in ("pending", "sent"):
+        d = os.path.join(work, "outbox", sub)
+        for f in (os.listdir(d) if os.path.isdir(d) else []):
+            if not (f.startswith("journalist-") and f.endswith(".json")):
+                continue
+            if sub == "pending":
+                n += 1
                 continue
             try:
-                ans = write_answer(req, cfg, call)
-            except Exception as e:
-                rows.append(log_row(tiso, req, "ERROR", "answer not written (%s)" % type(e).__name__))
+                if str(json.load(open(os.path.join(d, f), encoding="utf-8")).get("sent_at", "")).startswith(stamp):
+                    n += 1
+            except Exception:
                 continue
-            bad = check_answer(ans, cfg, req)
-            subject, mail_body, late = compose(req, ans, cfg, today)
-            if bad:
-                st["blocked"] += 1
-                drafts.append("### %s - %s (BLOCKED: %s)\n\nTo: %s\nSubject: %s\n\n%s\n" % (tiso, c.cell(req.get("outlet"), 40), bad, req["reply_to"], subject, mail_body))
-                rows.append(log_row(tiso, req, "BLOCKED", "guardrail: " + bad))
-                answered[rk] = tiso + " blocked"
-                continue
-            job = outbox_job(req, subject, mail_body, cfg)
-            if send and queue is not None:
-                if queue(job):
-                    st["queued"] += 1
-                    day["sent"] += 1
-                    answered[rk] = tiso
-                    rows.append(log_row(tiso, req, "SENT (queued)", "late, with apology" if late else "same day"))
-                else:
-                    answered[rk] = tiso + " existed"
-                continue
-            st["drafts"] += 1
-            answered[rk] = tiso + " draft"
-            drafts.append("### %s - %s (DRAFT, sending is switched off)\n\nTo: %s\nSubject: %s\n\n%s\n" % (tiso, c.cell(req.get("outlet"), 40), req["reply_to"], subject, mail_body))
-            rows.append(log_row(tiso, req, "DRAFT", "JOURNALIST_SEND is off"))
-        if not waiting:
-            seen.append(dkey)                                    # a digest with requests left over (daily cap) is read again tomorrow
-    day["usd"] = round(day["usd"] + SPEND["usd"], 4)
-    state["digests"] = seen[-300:]
-    state["answered"] = dict(sorted(answered.items(), key=lambda kv: kv[1])[-2000:])
-    return rows, drafts, st
+    return n
 
 
 def queue_to_outbox(job):
@@ -362,16 +457,22 @@ def main(today=None):
     if day_state(state, today.isoformat())["usd"] >= DAY_USD_CAP:
         print("journalist: daily spend cap reached")
         return 0
+    if SEND and not DRY:
+        day = day_state(state, today.isoformat())
+        day["sent"] = max(day["sent"], outbox_sent_today(c.clone(OUTBOX_BRANCH, OUTBOX_WORK), today))
     digests = fetch_digests(set(state.get("digests", [])))
-    rows, drafts, st = process(digests, state, cfg, today, queue=None if DRY else queue_to_outbox, send=SEND and not DRY)
-    print("journalist: digests=%d requests=%d fit=%d queued=%d drafts=%d blocked=%d skipped=%d send_switch=%s spend=$%.3f" % (
-        st["digests"], st["requests"], st["fit"], st["queued"], st["drafts"], st["blocked"], st["skipped"], SEND, SPEND["usd"]))
-    if DRY:
-        return 0
-    append(os.path.join(work, LOG), LOG_HEADER, rows)
-    append(os.path.join(work, DRAFTS), "# Journalist answers: drafts and blocked ones (our text only)\n\n", drafts)
-    c.write_json(os.path.join(work, STATE), state)
-    c.commit_push("ops: journalist responder", LOG_BRANCH, work)
+    rows, drafts, st = [], [], {}
+    try:
+        _, _, st = process(digests, state, cfg, today, queue=None if DRY else queue_to_outbox, send=SEND and not DRY, rows=rows, drafts=drafts)
+    finally:
+        if not DRY:                                         # state, log and drafts are saved even when the run breaks half way
+            append(os.path.join(work, LOG), LOG_HEADER, rows)
+            append(os.path.join(work, DRAFTS), "# Journalist answers: drafts and blocked ones (our text only)\n\n", drafts)
+            c.write_json(os.path.join(work, STATE), state)
+            c.commit_push("ops: journalist responder", LOG_BRANCH, work)
+    print("journalist: digests=%d requests=%d fit=%d queued=%d drafts=%d blocked=%d skipped=%d send_switch=%s day_spend=$%.3f" % (
+        st["digests"], st["requests"], st["fit"], st["queued"], st["drafts"], st["blocked"], st["skipped"], SEND,
+        state.get("day", {}).get("usd", 0.0)))
     return 0
 
 

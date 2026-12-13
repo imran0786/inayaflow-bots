@@ -30,6 +30,7 @@ REQ2 = {"title": "Best winter boots for hiking", "outlet": "Trail Mag", "reply_t
         "quote": "We need product samples of boots.", "ask": "boot samples", "relevant": False, "founder_fits": False}
 REQ3 = {"title": "Paid feature for AI startups", "outlet": "Startup List Example", "reply_to": "sales@startuplist-example.com", "deadline": "",
         "quote": "Fee: $300 for a guaranteed feature of your AI startup.", "ask": "paid feature for AI startups", "relevant": True, "founder_fits": True}
+OK = {"trusted": True, "junk": False}
 ANSWER = ("Hi Dana, the biggest mistake we see is small businesses judging a TikTok video only by its view count. Views swing a lot from one "
           "post to the next, so one quiet video says very little. What helps more is reading the public numbers together: likes, comments, "
           "shares and saves per view, across a run of posts. Shares and saves usually tell you whether people found the video useful enough "
@@ -102,7 +103,7 @@ class Checks(unittest.TestCase):
 class Process(unittest.TestCase):
     def setUp(self):
         jr.SPEND["usd"] = 0.0
-        self.digests = [("d1", "[SOS] Saturday", DIGEST)]
+        self.digests = [("d1", "[SOS] Saturday", DIGEST, OK)]
 
     def test_send_switch_on_queues_one_answer_only_for_the_fit(self):
         queued, state = [], {}
@@ -125,7 +126,7 @@ class Process(unittest.TestCase):
         state, queued = {}, []
         q = lambda j: queued.append(j) or True
         jr.process(self.digests, state, CFG, T, call=fake_call([REQ1]), queue=q, send=True)
-        jr.process([("d2", "[SOS] again", DIGEST)], state, CFG, T, call=fake_call([REQ1]), queue=q, send=True)
+        jr.process([("d2", "[SOS] again", DIGEST, OK)], state, CFG, T, call=fake_call([REQ1]), queue=q, send=True)
         self.assertEqual(len(queued), 1)
 
     def test_blocked_answer_is_not_queued(self):
@@ -160,6 +161,99 @@ class Process(unittest.TestCase):
         calls = []
         jr.process(self.digests, {}, CFG, T, call=fake_call([REQ1], log=calls), queue=lambda j: True, send=True)
         self.assertEqual(calls, ["claude-haiku-5-5", "claude-sonnet-5-5"])
+
+
+class SafetyFixes13Dec(unittest.TestCase):
+    """Fable QA 13 Dec must-fixes 3-6 + optional items."""
+    def setUp(self):
+        jr.SPEND["usd"] = 0.0
+
+    def test_wide_money_words_in_requests(self):
+        for w in ("What are your rates?", "We charge brands", "How much do you make", "in USD", "500 dollars", "GBP 20", "ten euros",
+                  "a subscription", "buy a feature", "purchase options", "compensation offered", "money talk", "fees apply",
+                  "a sponsored slot", "paid feature", "get a quote for the work"):
+            self.assertTrue(jr.REQUEST_MONEY_RE.search(w), w)
+        self.assertFalse(jr.REQUEST_MONEY_RE.search("We want a quote from founders about TikTok"))
+
+    def test_money_in_the_requests_own_block_blocks_it(self):
+        body = DIGEST.replace("Email: dana.writer@dailybiz-example.com", "Contributors receive $50.\nEmail: dana.writer@dailybiz-example.com")
+        self.assertEqual(jr.check_request(REQ1, body, T)[1], "request mentions money")
+
+    def test_money_in_another_request_does_not_block(self):
+        self.assertEqual(jr.check_request(REQ1, DIGEST, T), (True, "ok"))           # request 3 ($300) is its own block
+
+    def test_address_needs_boundaries(self):
+        body = DIGEST.replace("dana.writer@dailybiz-example.com", "xdana.writer@dailybiz-example.com.evil")
+        self.assertEqual(jr.check_request(REQ1, body, T)[1], "reply address not in the digest")
+        self.assertTrue(jr.addr_in("a@b.com", "Email: a@b.com."))
+        self.assertFalse(jr.addr_in("a@b.com", "Email: a@b.com.au"))
+        self.assertFalse(jr.addr_in("a@b.com", "Email: ba@b.com"))
+
+    def test_authentication(self):
+        frm = "Peter <peter@sourceofsources.com>"
+        self.assertTrue(jr.auth_ok(["mx.example; dkim=pass header.d=sourceofsources.com; spf=fail"], frm))
+        self.assertTrue(jr.auth_ok(["mx.example; spf=pass smtp.mailfrom=bounce@mail.sourceofsources.com"], frm))
+        self.assertFalse(jr.auth_ok(["mx.example; dkim=pass header.d=evil-example.com; spf=pass smtp.mailfrom=x@evil-example.com"], frm))
+        self.assertFalse(jr.auth_ok(["mx.example; dkim=fail header.d=sourceofsources.com"], frm))
+        self.assertFalse(jr.auth_ok([], frm))
+        # only the TOPMOST header (our own server's) counts: a forged lower header does not help
+        self.assertFalse(jr.auth_ok(["mx.example; dkim=none", "forged; dkim=pass header.d=sourceofsources.com"], frm))
+
+    def test_unauthenticated_digest_is_never_used(self):
+        queued, calls = [], []
+        rows, _, st = jr.process([("d1", "[SOS]", DIGEST, {"trusted": False})], {}, CFG, T, call=fake_call([REQ1], log=calls),
+                                 queue=lambda j: queued.append(j) or True, send=True)
+        self.assertEqual((queued, calls), ([], []))
+        self.assertTrue(any("not authenticated" in r for r in rows))
+
+    def test_junk_folder_digest_is_draft_only(self):
+        queued = []
+        rows, drafts, st = jr.process([("d1", "[SOS]", DIGEST, {"trusted": True, "junk": True})], {}, CFG, T, call=fake_call([REQ1]),
+                                      queue=lambda j: queued.append(j) or True, send=True)
+        self.assertEqual(queued, [])
+        self.assertIn("Junk/Spam", drafts[0])
+
+    def test_queue_crash_is_logged_not_marked_and_state_kept(self):
+        def boom(j):
+            raise RuntimeError("push failed")
+        state = {}
+        rows, _, st = jr.process([("d1", "[SOS]", DIGEST, OK)], state, CFG, T, call=fake_call([REQ1]), queue=boom, send=True)
+        self.assertTrue(any("hand-over to the outbox failed" in r for r in rows))
+        self.assertEqual([k for k, v in state["answered"].items()], [])                  # tried again next run
+        self.assertGreaterEqual(state["day"]["usd"], 0.0)
+
+    def test_state_saved_even_when_processing_raises(self):
+        state, rows = {}, []
+        def bad_call(*a, **k):
+            raise KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            jr.process([("d1", "[SOS]", DIGEST, OK)], state, CFG, T, call=bad_call, queue=lambda j: True, send=True, rows=rows)
+        self.assertIn("answered", state)
+        self.assertIn("day", state)
+
+    def test_outbox_files_are_the_truth_for_the_daily_count(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "outbox", "pending"))
+        os.makedirs(os.path.join(d, "outbox", "sent"))
+        open(os.path.join(d, "outbox", "pending", "journalist-a.json"), "w").write("{}")
+        json.dump({"sent_at": "20261213T090000Z"}, open(os.path.join(d, "outbox", "sent", "journalist-b.json"), "w"))
+        json.dump({"sent_at": "20261212T090000Z"}, open(os.path.join(d, "outbox", "sent", "journalist-c.json"), "w"))
+        json.dump({"sent_at": "20261213T090000Z"}, open(os.path.join(d, "outbox", "sent", "outreach-x.json"), "w"))
+        self.assertEqual(jr.outbox_sent_today(d, T), 2)
+
+    def test_subject_only_from_digest_words_and_no_links(self):
+        self.assertEqual(jr.safe_title(REQ1, DIGEST), REQ1["title"])
+        self.assertEqual(jr.safe_title(dict(REQ1, title="Click https://evil.example now"), DIGEST + " Click https://evil.example now"), "your media request")
+        self.assertEqual(jr.safe_title(dict(REQ1, title="Invented title not in the mail"), DIGEST), "your media request")
+
+    def test_waiting_row_once_a_day(self):
+        many = [dict(REQ1, title="How small brands use TikTok %d" % i) for i in range(7)]
+        state = {"day": {"date": T.isoformat(), "sent": jr.MAX_PER_DAY, "usd": 0.0}}
+        r1, _, _ = jr.process([("d1", "[SOS]", DIGEST, OK)], state, CFG, T, call=fake_call(many), queue=lambda j: True, send=True)
+        r2, _, _ = jr.process([("d1", "[SOS]", DIGEST, OK)], state, CFG, T, call=fake_call(many), queue=lambda j: True, send=True)
+        self.assertEqual(sum("WAITING" in r for r in r1), 7)
+        self.assertEqual(sum("WAITING" in r for r in r2), 0)
 
 
 class Public(unittest.TestCase):
