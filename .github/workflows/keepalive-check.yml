@@ -31,6 +31,9 @@ on:
       - "Backlink watchdog (are our backlinks still live and followed; polite follow-ups)"
       - "Platform poster (one article a day each on WordPress.com, Blogger, Notion)"
       - "DEV poster (one article a day on dev.to)"
+      - "Journalist responder (answers relevant SOS / Qwoted requests as the founder)"
+      - "Badge watchdog (homepage badges, followed or not; report only)"
+      - "Daily robots report (one email a day, red/green per robot)"
   schedule:
     - cron: "*/20 * * * *"
   workflow_dispatch:

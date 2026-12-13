@@ -53,6 +53,10 @@ ROBOTS = [
     ("backlink-watchdog.yml", 1440, {"dry_run": "false"}),   # its manual default is dry_run=true; follow-up mail stays gated by the repo variable WATCHDOG_FOLLOWUPS
     ("platform-poster.yml", 1440, {"dry_run": "false"}),   # publishes only when the repo variable PLATFORM_POSTER_LIVE is "true", so dry_run=false is safe
     ("dev-poster.yml", 1440, {"dry_run": "false"}),       # same: its workflow turns dry_run=false into a dry run unless the repo variable DEV_POSTER_LIVE is "true"
+    # 13 Dec 2026 (board rows 605-607; Imran: "i want all watch dogs to be running on auto modes, no broken no sleeping modes"):
+    ("journalist-responder.yml", 60, {}),                 # queues answers only when the repo variable JOURNALIST_SEND is "true"
+    ("badge-watchdog.yml", 1440, {}),                     # report only, never removes a badge
+    ("robots-report.yml", 1440, {}),                      # one email a day (state + outbox id guard: a second run the same day queues nothing)
 ]
 
 
@@ -74,6 +78,8 @@ SLOTS = {
     "backlink-watchdog.yml": ["08:41"],
     "platform-poster.yml": ["09:41"],
     "dev-poster.yml": ["13:23"],
+    "badge-watchdog.yml": ["06:31"],
+    "robots-report.yml": ["07:30"],
 }
 
 
