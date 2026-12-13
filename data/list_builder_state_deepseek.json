@@ -1,5 +1,5 @@
 {
- "cursor": 828,
+ "cursor": 840,
  "spent": {
   "2026-11-30": 0.0709,
   "2026-12-01": 0.0914,
@@ -14,7 +14,7 @@
   "2026-12-10": 0.0893,
   "2026-12-11": 0.0938,
   "2026-12-12": 0.0876,
-  "2026-12-13": 0.0425
+  "2026-12-13": 0.0654
  },
  "days": {
   "2026-11-30": {
@@ -500,39 +500,40 @@
    "total": 4082
   },
   "2026-12-13": {
-   "added": 29,
+   "added": 48,
    "by_category": {
     "ai_saas_directories": 1,
     "tool_roundups": 4,
-    "guest_post_pages": 1,
-    "resource_pages": 1,
-    "startup_directories_by_country": 12,
+    "guest_post_pages": 2,
+    "resource_pages": 2,
+    "startup_directories_by_country": 20,
     "launch_sites": 1,
     "communities_profiles": 2,
-    "podcasts_creators": 2,
-    "edu_library_guides": 5
+    "podcasts_creators": 6,
+    "edu_library_guides": 9,
+    "saas_review_platforms": 1
    },
-   "runs": 2,
-   "calls": 24,
+   "runs": 3,
+   "calls": 36,
    "providers": {
     "deepseek": {
-     "calls": 24,
-     "cost": 0.0425,
-     "proposed": 640,
+     "calls": 36,
+     "cost": 0.0654,
+     "proposed": 985,
      "spam": 2,
-     "dup": 584,
-     "dead": 25,
-     "added": 29,
-     "followed": 3,
+     "dup": 887,
+     "dead": 48,
+     "added": 48,
+     "followed": 6,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 26,
-     "needs_signup": 10
+     "unknown": 42,
+     "needs_signup": 14
     }
    },
-   "category_summary": "list-builder: +29 new (total 4111; by category startup_directories_by_country 12, edu_library_guides 5, tool_roundups 4, communities_profiles 2, podcasts_creators 2, ai_saas_directories 1, guest_post_pages 1, launch_sites 1, resource_pages 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +29 new (3 followed, $0.04)",
-   "total": 4111
+   "category_summary": "list-builder: +48 new (total 4130; by category startup_directories_by_country 20, edu_library_guides 9, podcasts_creators 6, tool_roundups 4, communities_profiles 2, guest_post_pages 2, resource_pages 2, ai_saas_directories 1, launch_sites 1, saas_review_platforms 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +48 new (6 followed, $0.07)",
+   "total": 4130
   }
  },
  "rejected": [
@@ -2375,7 +2376,30 @@
   "coveragevault.com",
   "ferramentasdigitais.com.br",
   "bossanovatech.com.br",
-  "jusbrasil.com.br"
+  "jusbrasil.com.br",
+  "indiegogo.com",
+  "github.com/nikitavoloboev/awesome-growth-hacking",
+  "github.com/ilia-kurganskiy/awesome-marketing-tools",
+  "github.com/mrsaeeddev/awesome-social-media",
+  "github.com/robjhyndman/awesome-digital-marketing",
+  "github.com/numetriclabz/awesome-startups",
+  "github.com/michaelenger/awesome-content-marketing",
+  "github.com/wwywww/awesome-saas",
+  "github.com/kaustubhgupta/awesome-founder-tools",
+  "saaspearls.com",
+  "github.com/alirezadir1/awesome-social-media",
+  "github.com/crabl/awesome-saas",
+  "saasmarketingresources.com",
+  "reddit.com/r/creatorsadvice",
+  "quora.com/topic/tiktok",
+  "podcasthawks.com",
+  "podcasterswanted.com",
+  "berkmancenter.org",
+  "facinghistory.org",
+  "digitalcitizenshipinstitute.com",
+  "startupnigeria.com.ng",
+  "nigeriatechdirectory.com",
+  "yellowpages.com.ng"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +29 new (3 followed, $0.04)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +48 new (6 followed, $0.07)"
 }

@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Nairaland | https://www.nairaland.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-13 |
+| BusinessList Nigeria | https://www.businesslist.com.ng/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-13 |
+| ReadWriteThink | https://www.readwritethink.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-13 |
+| NewseumED | https://newseumed.org/ | edu_library_guides | deepseek | FOLLOWED | 2026-12-13 |
 | Porto Digital | https://portodigital.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-13 |
 | WAN-IFRA | https://wan-ifra.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-13 |
 | Online News Association | https://journalists.org/ | edu_library_guides | deepseek | FOLLOWED | 2026-12-13 |
