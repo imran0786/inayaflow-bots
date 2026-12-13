@@ -167,6 +167,11 @@ class Missing(unittest.TestCase):
         self.assertIn("evidence files not readable", body)
         self.assertEqual(counts["GREEN"], 0)
 
+    def test_missing_workflow_is_red(self):
+        lines = rr.robot_lines({"runs": {"x.yml": rr.MISSING}}, NOW, [("x.yml", 60, {})], set())
+        self.assertEqual(lines[0]["status"], "RED")
+        self.assertIn("not found", lines[0]["text"])
+
     def test_old_badge_report_red(self):
         inp = dict(INPUTS, badge_json=json.dumps({"date": "2026-12-10", "counts": {"sites": 1}}))
         self.assertEqual(rr.badge_lines(inp, DAY)[0]["status"], "RED")

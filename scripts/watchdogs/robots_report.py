@@ -80,6 +80,7 @@ LABELS = {
     "journalist-responder.yml": "Journalist responder (SOS answers)",
     "robots-report.yml": "This daily report",
 }
+MISSING = "MISSING"      # the workflow file is not on main (404): RED
 PAUSED_WHY = "paused on purpose 30 Nov (API credit), switched back on only with Imran's yes"
 
 
@@ -294,6 +295,9 @@ def robot_lines(inp, now, robots, paused):
         if runs is None and wf not in paused:
             out.append(mark(AMBER, "%s: run list not readable this time" % label))
             continue
+        if runs == MISSING and wf not in paused:
+            out.append(mark(RED, "%s: workflow not found on the main branch" % label))
+            continue
         st, why, _n = run_verdict(wf, runs or [], now, paused)
         if st != OFF and wf in outs:
             ost, otext = outs[wf]
@@ -465,6 +469,8 @@ def fetch_runs(robots, token, now):
     for wf, _i, _x in robots:
         try:
             out[wf] = _gh_get("/repos/%s/actions/workflows/%s/runs?per_page=100&created=%%3E%%3D%s" % (REPO, wf, since), token).get("workflow_runs", [])
+        except urllib.error.HTTPError as e:
+            out[wf] = MISSING if e.code == 404 else None
         except Exception:
             out[wf] = None
     return out
