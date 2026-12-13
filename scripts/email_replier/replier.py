@@ -14,6 +14,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from bounce import is_bounce, bounce_details, dsn_text      # 12 Dec 2026: shared with the mail router
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import founder as fd                                         # 13 Dec 2026: founder-signed answers (board row 605)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "backlink_watchdog"))
+import actions as ba                                         # 13 Dec 2026: listing / badge mail asks -> backlink watchdog
 
 KEYWORD = "IFBotHandled"
 FOUNDER_KW = "IFFounderSeen"     # 13 Dec: the founder path read this mail (draft / ignore). NOT a "handled" flag: the mail router still lists it for Imran
@@ -409,6 +411,125 @@ FOUNDER_COUNT_PATH = os.environ.get("FOUNDER_COUNT_PATH", "ops/ai_calls_founder.
 FOUNDER_TEXT_CUT = 2500                                                     # strip_quotes() limit: a longer mail is never auto-answered     # repo variable: "true" = founder answers are SENT
 
 
+# ---------- 13 Dec 2026: listing / badge mails -> ops/backlink_actions.md (worked by the backlink watchdog) ----------
+# Imran 13 Dec ~17:05 UK: "the email replier needs to either get connected with the backlink helper or ... the backlinks watchdog".
+# A mail from a site on the backlink watch list (or tagged a listing mail by the mail router) is sorted by plain rules into
+# ACTION_NEEDED / STATUS_DONE / INFO. The first two get a row in the PRIVATE ops-directory-logs ops/backlink_actions.md (the
+# workflow merges ops/backlink_actions_new.json into a fresh copy of that branch) and are NEVER answered with a model-written text:
+# STATUS_DONE -> no reply (a question in it -> Imran); ACTION_NEEDED -> only the fixed acknowledgement below, and only when the
+# founder rules would have auto-sent a DIRECTORY_ADMIN answer anyway. INFO = as before. Runs even for noreply senders (no reply then).
+ACTIONS_ON = os.environ.get("BACKLINK_ACTIONS", "1").strip() != "0"
+ACTIONS_LOOKBACK_DAYS = int(os.environ.get("ACTIONS_LOOKBACK_DAYS", "3"))
+ACTIONS_MAX_FETCH = int(os.environ.get("ACTIONS_MAX_FETCH", "60"))     # full mails read per run (newest first); header scan is cheap
+ACTIONS_NEW_PATH = os.environ.get("BACKLINK_ACTIONS_NEW", "ops/backlink_actions_new.json")
+ACTIONS_FILE = os.environ.get("BACKLINK_ACTIONS_FILE", "ops/backlink_actions.md")
+WATCHLIST_PATH = os.environ.get("BACKLINK_WATCHLIST", "ops/backlink_watchlist.json")
+LIVE_LINKS_PATH = os.environ.get("LIVE_LINKS", "ops/live_links.md")
+LISTING_TAGS = ("IFRoute_DIRECTORY_STATUS", "IFRoute_DIRECTORY_VERIFY")   # the mail router's listing buckets
+ACK_TEXT = "Thank you for letting us know. We're on it."                  # the ONLY text an ACTION_NEEDED mail can get automatically
+
+
+def load_watch():
+    try:
+        wl = json.load(open(WATCHLIST_PATH, encoding="utf-8"))
+    except Exception:
+        wl = {}
+    try:
+        live = open(LIVE_LINKS_PATH, encoding="utf-8").read()
+    except OSError:
+        live = ""
+    return ba.watch_domains(wl, live)
+
+
+def search_uids(imap, *crit):
+    typ, d = imap.uid("SEARCH", None, *crit)
+    return [u for u in (d[0].split() if d and d[0] else []) if u]
+
+
+def from_headers(imap, uids, chunk=200):
+    """{uid: From header} with ONE fetch per 200 mails (headers only, BODY.PEEK: nothing is marked read)."""
+    out = {}
+    for i in range(0, len(uids), chunk):
+        typ, data = imap.uid("FETCH", b",".join(uids[i:i + chunk]), "(BODY.PEEK[HEADER.FIELDS (FROM)])")
+        for part in data or []:
+            if isinstance(part, tuple):
+                m = re.search(rb"UID (\d+)", part[0] or b"")
+                if m:
+                    try:
+                        out[m.group(1)] = str(email.message_from_bytes(part[1], policy=policy.default).get("From", ""))
+                    except Exception:
+                        pass
+    return out
+
+
+def listing_scan(imap, since, watch, known):
+    """-> (new rows, {uid: kind}, counts). Reads INBOX mail since `since` from watched sites or with a router listing tag.
+    Pure on its inputs except IMAP reads (never stores a flag). Known message-ids are not added again."""
+    uids = search_uids(imap, "SINCE", since)
+    tagged = set()
+    for tag in LISTING_TAGS:
+        tagged |= set(search_uids(imap, "SINCE", since, "KEYWORD", tag))
+    froms = from_headers(imap, uids) if (uids and watch) else {}
+    cand = [u for u in uids if u in tagged or ba.reg_domain(domain_of(froms.get(u, ""))) in watch][-ACTIONS_MAX_FETCH:]
+    rows, kinds, n = [], {}, {"mails": 0, ACTION_KIND: 0, DONE_KIND: 0, "info": 0}
+    for uid in cand:
+        msg = fetch_msg(imap, uid)
+        if msg is None:
+            continue
+        frm = str(msg.get("From", ""))
+        sender = parseaddr(frm)[1].lower()
+        if not sender or OWN_DOMAIN in sender or is_journalist(sender) or is_bounce(frm, str(msg.get("Subject", ""))):
+            continue
+        if fd.domain_blocked(domain_of(frm)) or is_bulk(msg):
+            continue                    # QA 13 Dec: platforms / suppliers, and newsletters ("X is now live") never open a row
+        n["mails"] += 1
+        full = html.unescape(body_text(msg))
+        subj = html.unescape(str(msg.get("Subject", "")))
+        text = strip_quotes(full, limit=20000)
+        kind, ask = ba.classify(subj, text)
+        if kind not in ba.KINDS:
+            n["info"] += 1
+            continue
+        n[kind] += 1
+        kinds[uid] = kind
+        site = ba.pick_site(domain_of(frm), text, watch)
+        ts = received_ts(msg)
+        when = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M") if ts else datetime.date.today().isoformat()
+        link = ba.site_link(text, site)
+        row = {"date": when, "site": site, "kind": kind, "ask": ask, "mid": str(msg.get("Message-ID", "") or "").strip(),
+               "status": ba.OPEN, "note": ("link: " + link) if link else ""}
+        if ba.row_key(row) not in known:
+            known.add(ba.row_key(row))
+            rows.append(row)
+    return rows, kinds, n
+
+
+ACTION_KIND, DONE_KIND = ba.ACTION, ba.DONE_KIND
+
+
+def is_bulk(msg):
+    """Newsletters / mailing lists: List-Unsubscribe or Precedence bulk / list / junk."""
+    return bool(msg.get("List-Unsubscribe")) or str(msg.get("Precedence", "")).strip().lower() in ("bulk", "list", "junk")
+
+
+def listing_override(akind, act, why, fcat, draft, text, cfg):
+    """Founder path, after fd.decide(): what a listing ask / status mail may get. -> (act, why, draft).
+    Never a model-written text: STATUS_DONE -> no reply (or Imran when they also ask a question); ACTION_NEEDED -> the fixed
+    acknowledgement only when the founder rules would have sent a DIRECTORY_ADMIN answer anyway, else Imran."""
+    if akind not in ba.KINDS or act != "send":
+        return act, why, draft
+    if akind == DONE_KIND:
+        if "?" in ba.URL_RE.sub("", text or ""):
+            return "imran", "listing site says it is done and asks something: Imran decides (the watchdog checks the link)", draft
+        return "ignore", "listing site says it is done: no reply, the backlink watchdog checks the link", ""
+    if fcat != "DIRECTORY_ADMIN":
+        return "imran", "listing site asks us to do something (%s): tracked in backlink actions, Imran decides the answer" % fcat, draft
+    bad = fd.check_text(ACK_TEXT, cfg, "")
+    if bad:
+        return "imran", "guardrail on the fixed acknowledgement: " + bad, draft
+    return "send", "listing ask tracked in backlink actions; fixed acknowledgement only", ACK_TEXT
+
+
 def is_journalist(addr):
     d = domain_of(addr)
     return any(d == x or d.endswith("." + x) for x in JOURNALIST_SENDERS)
@@ -544,6 +665,29 @@ def main():
         typ, d = imap.uid("SEARCH", None, "SINCE", since, "KEYWORD", FOUNDER_KW)
         founder_seen = set(d[0].split() if d and d[0] else [])
     fstats = {"sent": 0, "imran": 0, "drafts": 0, "ignored": 0}
+    # 13 Dec 2026: listing / badge mails -> backlink actions (rows only; nothing marked, nothing sent here)
+    listing_kinds, lstats, new_rows = {}, {"mails": 0, ACTION_KIND: 0, DONE_KIND: 0, "info": 0}, []
+    if ACTIONS_ON:
+        try:
+            known = {ba.row_key(x) for x in ba.parse_rows(open(ACTIONS_FILE, encoding="utf-8").read())} if os.path.exists(ACTIONS_FILE) else set()
+            new_rows, listing_kinds, lstats = listing_scan(imap, imap_date(today - datetime.timedelta(days=ACTIONS_LOOKBACK_DAYS)), load_watch(), known)
+            if new_rows:
+                try:
+                    with open(ACTIONS_NEW_PATH, encoding="utf-8") as f_:
+                        prev = json.load(f_)
+                except Exception:
+                    prev = []
+                os.makedirs(os.path.dirname(ACTIONS_NEW_PATH) or ".", exist_ok=True)
+                with open(ACTIONS_NEW_PATH, "w", encoding="utf-8") as f_:
+                    json.dump(prev + new_rows, f_, indent=1, ensure_ascii=False)
+                old_text = ""
+                if os.path.exists(ACTIONS_FILE):
+                    with open(ACTIONS_FILE, encoding="utf-8") as f_:
+                        old_text = f_.read()
+                with open(ACTIONS_FILE, "w", encoding="utf-8") as f_:
+                    f_.write(ba.merge(old_text, new_rows))
+        except Exception as e:
+            print("listing scan failed: %s" % type(e).__name__)          # QA 13 Dec: scan AND its file writes; never stops the replier
     print("candidates: %d, sends today so far: %d" % (len(uids), sent_today))
     log, drafts, imran = [], [], []
     sends = bounces = imran_now = 0
@@ -592,6 +736,7 @@ def main():
                 log.append("| %s | %s | FOUNDER | skipped (will retry) | LLM %s |" % (stamp, dom, type(e).__name__))
                 continue
             act, why = fd.decide(fcat, dom, html.unescape(str(msg.get("Subject", ""))) + "\n" + whole + "\n" + html.unescape(full), fdraft, fcfg)
+            act, why, fdraft = listing_override(listing_kinds.get(uid), act, why, fcat, fdraft, whole, fcfg)
             if act == "send" and len(whole) > FOUNDER_TEXT_CUT:
                 act, why = "imran", "mail longer than the %d-character cut" % FOUNDER_TEXT_CUT
             if act == "send" and (is_reply(msg) or thread_parent_ids(msg)):
@@ -666,7 +811,11 @@ def main():
             log.append("| %s | %s | %s | no reply (later message in a thread we already answered) | %s |" % (stamp, dom, cat, summary))
             mark(False)
             continue
-        if cat in REPLY_CATS:
+        if cat in REPLY_CATS and listing_kinds.get(uid) in ba.KINDS:
+            # 13 Dec 2026: a listing ask / status in an outreach thread is never answered by the model: tracked + Imran's list
+            action = "no reply (listing %s tracked in backlink actions)" % listing_kinds[uid]
+            imran.append("| %s | %s | %s | listing %s in an outreach thread (tracked in backlink actions): %s |" % (stamp, dom, cat, listing_kinds[uid], summary))
+        elif cat in REPLY_CATS:
             bad = check_guardrails(draft)
             if cat == "NO_SWAP_OR_PAID" and earlier_swap_offer_in_thread(msg, sent, quoted):
                 action = "no reply (we already offered a swap; no free links)"
@@ -709,6 +858,8 @@ def main():
     print("checked=%d handled=%d replied=%d for_imran=%d bounces=%d" % (checked, len(log), sends, len(imran) + imran_now, bounces))
     print("founder: on=%s live=%s sent=%d for_imran=%d drafts=%d ignored=%d" % (bool(fcfg), FOUNDER_LIVE, fstats["sent"], fstats["imran"],
                                                                                  fstats["drafts"], fstats["ignored"]))
+    print("listing mails: on=%s read=%d action=%d said_done=%d info=%d new_rows=%d" % (ACTIONS_ON, lstats["mails"], lstats[ACTION_KIND],
+                                                                                    lstats[DONE_KIND], lstats["info"], len(new_rows)))
     return 0
 
 

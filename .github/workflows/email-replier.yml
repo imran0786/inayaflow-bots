@@ -37,6 +37,7 @@ jobs:
         run: |
           python3 scripts/email_replier/test_replier.py
           python3 scripts/email_replier/test_founder.py
+          python3 scripts/email_replier/test_backlink_actions.py
 
       - name: Restore logs and target list from the private repo
         env:
@@ -60,6 +61,13 @@ jobs:
           # 13 Dec 2026: founder signature + facts (private config, never in this repo). Missing = founder path OFF.
           if git clone -q --branch ops-reports --depth 1 "https://x-access-token:${GENIE_LOGS_TOKEN}@github.com/imran0786/genie.git" /tmp/reports 2>/dev/null; then
             cp /tmp/reports/ops/founder_config.json ops/founder_config.json 2>/dev/null && echo "founder config restored" || echo "no founder config"
+          fi
+          # 13 Dec 2026: backlink watch list + link checker list + the backlink actions file (listing / badge mail asks)
+          if git clone -q --branch ops-directory-logs --depth 1 "https://x-access-token:${GENIE_LOGS_TOKEN}@github.com/imran0786/genie.git" /tmp/dirlogs 2>/dev/null; then
+            for f in backlink_watchlist.json live_links.md backlink_actions.md; do
+              cp "/tmp/dirlogs/ops/$f" "ops/$f" 2>/dev/null || true
+            done
+            echo "backlink watch list restored"
           fi
 
       - name: Claude key self-test (manual runs only; prints status only)
@@ -126,3 +134,31 @@ jobs:
           done
           [ "$ok" = "1" ] || { echo "push failed after 4 tries: the saved daily model-call count may be stale"; exit 1; }
           echo "logs saved"
+
+      # 13 Dec 2026: new listing / badge mail asks go to the PRIVATE ops-directory-logs ops/backlink_actions.md (the backlink
+      # watchdog works them). Merged into a FRESH copy each try (append only, dedup by message-id): never a git conflict with the watchdog.
+      - name: Save backlink actions to the private repo (ops-directory-logs, never here)
+        if: always()
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          [ -s ops/backlink_actions_new.json ] || { echo "no new backlink actions"; exit 0; }
+          ok=0
+          for i in 1 2 3 4; do
+            rm -rf /tmp/actpush
+            if git clone -q --branch ops-directory-logs --depth 1 "https://x-access-token:${GENIE_LOGS_TOKEN}@github.com/imran0786/genie.git" /tmp/actpush 2>/dev/null; then
+              python3 scripts/backlink_watchdog/actions.py merge /tmp/actpush/ops/backlink_actions.md --new ops/backlink_actions_new.json
+              cd /tmp/actpush
+              git config user.name "inayaflow-bot"
+              git config user.email "contact@inayaflow.ai"
+              git add ops/backlink_actions.md
+              if git diff --cached --quiet; then echo "backlink actions already saved"; ok=1; cd - >/dev/null; break; fi
+              git commit -q -m "ops: backlink actions (email replier)"
+              if git push -q origin ops-directory-logs; then ok=1; cd - >/dev/null; break; fi
+              cd - >/dev/null
+            fi
+            sleep 3
+          done
+          [ "$ok" = "1" ] || { echo "backlink actions push FAILED (rows are found again on the next run)"; exit 1; }
+          echo "backlink actions saved"

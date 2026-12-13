@@ -2,9 +2,10 @@ name: Backlink watchdog (are our backlinks still live and followed; polite follo
 
 # Daily, after the link checker (07:53). GET requests only: no sign-ups, no forms, no CAPTCHAs, no payments, no AI.
 # Watch list + results live in the PRIVATE repo (imran0786/genie, branch ops-directory-logs):
-#   reads  ops/backlink_watchlist.json (curated facts), ops/live_links.md (link checker), ops/backlink_watchdog_state.json
+#   reads  ops/backlink_watchlist.json (curated facts), ops/live_links.md (link checker), ops/backlink_watchdog_state.json,
+#          ops/backlink_actions.md (13 Dec: listing / badge mail asks written by the email replier)
 #   writes ops/backlink_watchdog.md, ops/backlink_watchdog_section.md (embedded in the inbox + backlinks report),
-#          ops/backlink_watchdog_state.json (not on a dry run)
+#          ops/backlink_watchdog_state.json and OPEN -> DONE in ops/backlink_actions.md (both not on a dry run)
 # Follow-up mails: only when the repo VARIABLE WATCHDOG_FOLLOWUPS is "1" AND the run is not a dry run. They are job files in
 # ops-outbox outbox/pending/ (the outbox robot sends them from contact@ via Namecheap). Default: OFF.
 # Public log = counts only.
@@ -41,7 +42,9 @@ jobs:
           python-version: "3.12"
 
       - name: Unit tests (a failure stops the run)
-        run: python3 -W ignore scripts/backlink_watchdog/test_watchdog.py
+        run: |
+          python3 -W ignore scripts/backlink_watchdog/test_watchdog.py
+          python3 -W ignore scripts/backlink_watchdog/test_actions.py
 
       - name: Restore watch list and memory from the private repo
         env:
@@ -58,10 +61,13 @@ jobs:
       - name: Check backlinks
         env:
           LOGS_DIR: /tmp/logs
+          ACTION_UPDATES_OUT: /tmp/watchdog_out/action_updates.json
         run: |
           if [ -d /tmp/outbox/.git ]; then export OUTBOX_DIR=/tmp/outbox; fi
+          mkdir -p /tmp/watchdog_out
           python3 scripts/backlink_watchdog/watchdog.py 2>/dev/null
           mkdir -p /tmp/watchdog_report && cp /tmp/logs/ops/backlink_watchdog.md /tmp/logs/ops/backlink_watchdog_section.md /tmp/watchdog_report/ 2>/dev/null || true
+          cp /tmp/logs/ops/backlink_watchdog.md /tmp/logs/ops/backlink_watchdog_section.md /tmp/logs/ops/backlink_watchdog_state.json /tmp/watchdog_out/ 2>/dev/null || true
 
       - name: Hand follow-ups to the outbox (only when switched on and not a dry run)
         # before the memory is saved: if this push fails the job fails, and the next run sees no job file (no double mail)
@@ -92,11 +98,25 @@ jobs:
           cd /tmp/logs
           git config user.name "inayaflow-bot"
           git config user.email "contact@inayaflow.ai"
-          git add ops/backlink_watchdog* 2>/dev/null || true
-          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -q -m "ops: backlink watchdog"
+          # 13 Dec: on a failed push, start again from the branch as it is NOW (the email replier may have added action rows),
+          # copy this run's own files back and re-apply only this run's OPEN -> DONE changes: no rebase, no conflict.
           ok=0
-          for i in 1 2 3; do git pull -q --rebase origin ops-directory-logs 2>/dev/null; if git push -q origin ops-directory-logs; then ok=1; break; fi; done
+          for i in 1 2 3 4; do
+            if [ "$i" != "1" ]; then
+              sleep 3
+              git fetch -q origin ops-directory-logs && git reset -q --hard FETCH_HEAD || continue
+              cp /tmp/watchdog_out/backlink_watchdog.md /tmp/watchdog_out/backlink_watchdog_section.md /tmp/watchdog_out/backlink_watchdog_state.json ops/ 2>/dev/null || true
+              if [ -s /tmp/watchdog_out/action_updates.json ]; then
+                python3 "$GITHUB_WORKSPACE/scripts/backlink_watchdog/actions.py" merge ops/backlink_actions.md --updates /tmp/watchdog_out/action_updates.json
+              fi
+            fi
+            for f in backlink_watchdog.md backlink_watchdog_section.md backlink_watchdog_state.json backlink_actions.md; do
+              [ -f "ops/$f" ] && git add "ops/$f" || true
+            done
+            if git diff --cached --quiet; then echo "no changes"; ok=1; break; fi
+            git commit -q -m "ops: backlink watchdog"
+            if git push -q origin ops-directory-logs; then ok=1; break; fi
+          done
           if [ "$ok" != "1" ]; then echo "state push FAILED"; exit 1; fi
           echo "results saved"
 
