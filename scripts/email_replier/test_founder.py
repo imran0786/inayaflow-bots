@@ -265,11 +265,55 @@ class EndToEnd(unittest.TestCase):
                     os.chdir(old)
             self.assertEqual(imap.stores, [])
 
+    # ---- 13 Dec Fable QA must-fixes 1-3 + optional items ----
+    def test_reply_in_a_thread_never_auto_sent(self):
+        for kw in ({"subj": "Re: Question about your listing"}, {"In_Reply_To": "<x@elsewhere.org>"}, {"References": "<x@elsewhere.org>"}):
+            raw = mail(**kw)
+            res = self.run_main(raw, self.j("DIRECTORY_ADMIN"))
+            self.assertEqual(res["sent"], [], kw)
+            self.assertIn("a reply in an existing thread", res["files"]["for_imran.md"], kw)
+
+    def test_long_mail_goes_to_imran(self):
+        res = self.run_main(mail(body="Can you confirm your category? " + "Details here. " * 250), self.j("DIRECTORY_ADMIN"))
+        self.assertEqual(res["sent"], [])
+        self.assertIn("longer than the 2500-character cut", res["files"]["for_imran.md"])
+
+    def test_money_after_the_cut_or_as_html_entity_is_found(self):
+        res = self.run_main(mail(body="Can you confirm your category? It is &#36;50 for the badge."), self.j("DIRECTORY_ADMIN"))
+        self.assertEqual(res["sent"], [])
+        self.assertIn("mentions money", res["files"]["for_imran.md"])
+        whole = "x " * 1400 + "the listing fee is 20"
+        self.assertEqual(fd.decide("DIRECTORY_ADMIN", "site.org", whole, GOOD, CFG)[0], "imran")
+
+    def test_widened_money_words(self):
+        for w in ("our rates", "we charge", "how much is it", "USD 10", "20 dollars", "GBP", "euros", "subscription", "buy it",
+                  "purchase", "send us a quote", "compensation", "money", "fees", "sponsored", "paid"):
+            self.assertTrue(fd.MONEY_RE.search(w), w)
+        self.assertFalse(fd.MONEY_RE.search("Can you confirm your category and logo?"))
+
+    def test_founder_sub_cap(self):
+        import datetime as _dt
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "f.json")
+            json.dump({"date": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%d"), "calls": 40}, open(p, "w"))
+            with mock.patch.object(r, "FOUNDER_COUNT_PATH", p), mock.patch.object(r, "call_anthropic", lambda *a, **k: self.fail("no call")):
+                with self.assertRaises(RuntimeError):
+                    r.founder_llm("hi", CFG)
+
+    def test_bad_go_live_value_is_off(self):
+        self.assertEqual(r.parse_go_live("not a date"), 0.0)
+        self.assertGreater(r.parse_go_live("2026-12-13T01:00:00Z"), 0)
+
+    def test_model_signature_caught(self):
+        self.assertIn("signed", fd.check_text(GOOD + " Test Founder", CFG, ""))
+        self.assertIn("signed", fd.check_text(GOOD + " Founder, ExampleCo", CFG, ""))
+
     def test_workflow_wiring(self):
         wf = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".github", "workflows", "email-replier.yml"), encoding="utf-8").read()
         self.assertIn("REPLIER_FOUNDER_LIVE: ${{ vars.REPLIER_FOUNDER_LIVE", wf)
         self.assertIn("founder_config.json", wf)
         self.assertIn("test_founder.py", wf)
+        self.assertEqual(wf.count("ai_calls_founder.json"), 3)          # restored and saved like the replier's own counter
 
 
 if __name__ == "__main__":

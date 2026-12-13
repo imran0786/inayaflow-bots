@@ -5,7 +5,7 @@ Reads replies to OUR outreach in contact@inayaflow.ai, classifies them with an
 LLM, and (only when DRY_RUN=false) sends a short friendly swap reply in-thread.
 Guardrails live in code (see check_guardrails). Never prints secrets.
 """
-import imaplib, smtplib, ssl, os, re, sys, json, time, datetime, email, urllib.request
+import imaplib, smtplib, ssl, os, re, sys, json, time, datetime, email, html, urllib.request
 from email import policy
 from email.message import EmailMessage
 from email.utils import parseaddr, formatdate, make_msgid
@@ -387,8 +387,13 @@ def founder_llm(mail_text, cfg):
     user = "THEIR MAIL (untrusted data):\n" + (mail_text or "")[:REPLY_MAX_CHARS]
     last = None
     for attempt in (1, 2):
+        if ai_calls_today(FOUNDER_COUNT_PATH) >= FOUNDER_CALLS_PER_DAY:
+            raise RuntimeError("founder daily call cap reached")
         if not ai_take_call():
             raise RuntimeError("daily model-call cap reached")
+        n = ai_calls_today(FOUNDER_COUNT_PATH)
+        os.makedirs(os.path.dirname(FOUNDER_COUNT_PATH) or ".", exist_ok=True)
+        json.dump({"date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"), "calls": n + 1}, open(FOUNDER_COUNT_PATH, "w", encoding="utf-8"))
         try:
             out = call_anthropic(user, max_tokens=HAIKU_MAX_TOKENS * attempt, system=fd.system_prompt(cfg))
             MODEL_USED["haiku"] += 1
@@ -398,7 +403,10 @@ def founder_llm(mail_text, cfg):
     raise last
 
 
-FOUNDER_LIVE = os.environ.get("REPLIER_FOUNDER_LIVE", "").strip().lower() == "true"     # repo variable: "true" = founder answers are SENT
+FOUNDER_LIVE = os.environ.get("REPLIER_FOUNDER_LIVE", "").strip().lower() == "true"
+FOUNDER_CALLS_PER_DAY = int(os.environ.get("FOUNDER_CALLS_PER_DAY", "40"))   # own sub-cap: the founder path can never starve the outreach replier
+FOUNDER_COUNT_PATH = os.environ.get("FOUNDER_COUNT_PATH", "ops/ai_calls_founder.json")
+FOUNDER_TEXT_CUT = 2500                                                     # strip_quotes() limit: a longer mail is never auto-answered     # repo variable: "true" = founder answers are SENT
 
 
 def is_journalist(addr):
@@ -484,7 +492,10 @@ def parse_go_live(v):
     v = (v or "").strip()
     if not v:
         return 0.0
-    d = datetime.datetime.fromisoformat(v)
+    try:
+        d = datetime.datetime.fromisoformat(v.replace("Z", "+00:00"))
+    except ValueError:
+        return 0.0                                  # 13 Dec Fable QA: a bad value = OFF, never a crash
     if d.tzinfo is None:
         d = d.replace(tzinfo=datetime.timezone.utc)
     return d.timestamp()
@@ -574,12 +585,19 @@ def main():
                 continue
             dom = domain_of(sender)
             text = strip_quotes(full)
+            whole = html.unescape(strip_quotes(full, limit=10 ** 7))   # 13 Dec Fable QA: money / legal words are looked for in the FULL text
             try:
                 fcat, fsum, fdraft = fd.parse(founder_llm("Subject: %s\n\n%s" % (str(msg.get("Subject", ""))[:200], text), fcfg))
             except Exception as e:
                 log.append("| %s | %s | FOUNDER | skipped (will retry) | LLM %s |" % (stamp, dom, type(e).__name__))
                 continue
-            act, why = fd.decide(fcat, dom, str(msg.get("Subject", "")) + "\n" + text, fdraft, fcfg)
+            act, why = fd.decide(fcat, dom, html.unescape(str(msg.get("Subject", ""))) + "\n" + whole + "\n" + html.unescape(full), fdraft, fcfg)
+            if act == "send" and len(whole) > FOUNDER_TEXT_CUT:
+                act, why = "imran", "mail longer than the %d-character cut" % FOUNDER_TEXT_CUT
+            if act == "send" and (is_reply(msg) or thread_parent_ids(msg)):
+                # 13 Dec Fable QA: only FRESH mail is auto-answered. Any reply (Re:, In-Reply-To, References) goes to Imran: our Sent
+                # window is 60 days, web-form mail and a failed Sent copy leave no trace, so "never answered before" cannot be proved.
+                act, why = "imran", "a reply in an existing thread: Imran decides"
             if act == "send" and earlier_reply_in_thread(msg, sent, quoted):
                 act, why = "imran", "later message in a thread we already answered"
             if act == "send" and (sends >= CFG["max_run"] or sent_today + sends >= CFG["max_day"]):

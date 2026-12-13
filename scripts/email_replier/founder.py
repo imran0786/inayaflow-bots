@@ -24,8 +24,13 @@ BLOCK_DOMAINS = ("apple.com", "openai.com", "stripe.com", "paypal.com", "wise.co
                  "tiktok.com", "bytedance.com", "google.com", "vercel.com", "supabase.com", "supabase.io", "github.com", "namecheap.com",
                  "privateemail.com", "dnb.com", "upwork.com", "fiverr.com", "meta.com", "facebook.com", "facebookmail.com", "runpod.io",
                  "elevenlabs.io", "resend.com", "yesterlit.com")
-MONEY_RE = re.compile(r"\$|£|€|\bpay\b|\bpaid\b|\bpaying\b|\bpayment|\bprice|\bpricing|\binvoice|\bdiscount|\bfee\b|\bfees\b|\bcost|"
-                      r"\brefund|\bretainer|\bcontract\b|\bsponsor|\bbudget\b|\brate card|\bcommission|\baffiliate|\bpackage\b|\bbilling", re.I)
+# 13 Dec Fable QA: widened (rates, charge, how much, currencies, subscription, buy/purchase, price quotes, compensation, money)
+MONEY_WORDS = (r"\$|£|€|\bpay\b|\bpaid\b|\bpaying\b|\bpayment|\bprice|\bpricing|\binvoice|\bdiscount|\bfees?\b|\bcost|"
+               r"\brefund|\bretainer|\bcontract\b|\bsponsor(?:ed|ship)?\b|\bbudget\b|\brates?\b|\brate card|\bcommission|\baffiliate|"
+               r"\bpackage\b|\bbilling|\bcharge[sd]?\b|\bcharging\b|\bhow much\b|\busd\b|\bdollars?\b|\bgbp\b|\beuros?\b|\bpounds sterling|"
+               r"\bsubscriptions?\b|\bbuy(?:ing)?\b|\bpurchas|\bcompensat|\bmoney\b|"
+               r"\b(?:price|pricing|cost) quote|\bquote (?:for|on) (?:the |a |your )?(?:price|cost|service|package|work|job)|\b(?:get|request|send) (?:me |us )?a quote")
+MONEY_RE = re.compile(MONEY_WORDS, re.I)
 LEGAL_RE = re.compile(r"\blawyer|\blegal\b|\bsolicitor|\bcourt\b|\bgdpr\b|\bcopyright|\bdmca\b|\btrademark|\blawsuit|\bsubpoena|\bpolice\b", re.I)
 FIRST_PERSON_RE = re.compile(r"\bI\b|\bI'm\b|\bI've\b|\bI'll\b|\bI'd\b|\bme\b|\bmy\b|\bmine\b|\bmyself\b")
 PROMISE_RE = re.compile(r"\bguarantee|\bgo viral\b.*\bpromise|\bpromise\b.*\bviews|\bwill go viral", re.I)
@@ -116,7 +121,10 @@ def check_text(body, cfg, allowed_text, min_words=1, max_words=MAX_REPLY_WORDS, 
     bad = numbers_ok(body, (cfg.get("profile") or "") + " " + (allowed_text or ""))
     if bad:
         return "number not in the facts: %s" % bad
-    if (cfg["signature"]["name"].split()[0].lower() in body.lower()) and "regards" in body.lower():
+    sig = cfg["signature"]
+    tail = body.lower()[-200:]
+    if ((sig["name"].split()[0].lower() in body.lower() and "regards" in body.lower())
+            or sig["name"].lower() in tail or sig["title"].lower() in tail):
         return "the model signed it (code adds the signature)"
     return None
 
