@@ -125,6 +125,9 @@ def classify(subject, text):
 def site_link(text, site):
     """First link in the mail that points at the site itself (its dashboard / listing): shown to the Director."""
     for u in URL_RE.findall(text or ""):
+        auth = re.sub(r"^https?://", "", u).split("/", 1)[0]
+        if "\\" in u or "@" in auth:
+            continue                                   # QA 13 Dec: no backslash tricks, no user@host links
         if reg_domain(u) == site:
             u = u.rstrip(".,;:")
             return u if len(u) <= 150 else u[:150]
@@ -138,10 +141,12 @@ def cell(s, n=200):
 
 
 def row_key(r):
-    mid = (r.get("mid") or "").strip()
+    """Built from the SAME normalised values the file stores (cell()), so a key survives the write -> read round trip
+    (QA 13 Dec: a long or |-containing Message-ID was added again every run)."""
+    mid = cell(r.get("mid"))
     if mid:
         return mid.lower()
-    return "noid:%s:%s:%s" % (r.get("date", "")[:10], r.get("site", ""), hashlib.sha1((r.get("ask") or "").encode()).hexdigest()[:10])
+    return "noid:%s:%s:%s" % (cell(r.get("date"))[:10], cell(r.get("site")), hashlib.sha1(cell(r.get("ask")).encode()).hexdigest()[:10])
 
 
 def parse_rows(text):
@@ -184,18 +189,21 @@ def open_rows(rows):
 
 
 # ---------- the watchdog's side (pure) ----------
+NOT_FOLLOWED_KNOWN = ("NOFOLLOW", "UNSURE", "NOT_FOUND")    # an ACTION row auto-closes only from one of these baselines
 RANK = {"FOLLOWED": 0, "NOFOLLOW": 1, "UNSURE": 2, "NOT_FOUND": 3, "NO_URL": 4}
 HUMAN = {"FOLLOWED": "followed link", "NOFOLLOW": "link is not followed", "UNSURE": "page loads but no direct link (browser check)",
          "NOT_FOUND": "listing page not found", "NO_URL": "no listing page known yet", "NONE": "site not on the watch list"}
 
 
-def best(entries, obs, key_fn):
-    """Best observation over a site's listings -> (state, obs, entry). Bot walls / no answer keep the last state but never prove a fix."""
+def best(entries, obs, key_fn, last_known=False):
+    """Best observation over a site's listings -> (state, obs, entry). Today (last_known=False): a bot wall / no answer is
+    NOT_CHECKED and never proves a fix. Baseline (last_known=True): a carried observation counts with its LAST KNOWN state
+    (QA 13 Dec: a saved FOLLOWED + could_not_check must stay FOLLOWED, or the next followed day would close the row)."""
     top = ("NONE", {}, {})
     for e in entries:
         o = obs.get(key_fn(e)) or {}
         st = o.get("state", "NO_URL")
-        if o.get("could_not_check"):
+        if o.get("could_not_check") and not last_known:
             st = "NOT_CHECKED"
         if top[0] == "NONE" or RANK.get(st, 9) < RANK.get(top[0], 9):
             top = (st, o, e)
@@ -225,10 +233,10 @@ def review(rows, entries, obs, prev_obs, mem, today, key_fn):
         k, site = row_key(r), r.get("site", "")
         es = by_dom.get(site, [])
         st, o, e = best(es, obs, key_fn)
-        pst = best(es, prev_obs, key_fn)[0] if es else "NONE"
+        pst = best(es, prev_obs, key_fn, last_known=True)[0] if es else "NONE"
         m = dict(mem.get(k) or {"first_seen": t_iso, "baseline": pst})
         newmem[k] = m
-        if st == "FOLLOWED" and (r["kind"] == DONE_KIND or m.get("baseline") != "FOLLOWED"):
+        if st == "FOLLOWED" and (r["kind"] == DONE_KIND or m.get("baseline") in NOT_FOLLOWED_KNOWN):
             proof = "DONE %s: followed link on %s (to %s), checked by the watchdog" % (t_iso, e.get("listing_url") or site, o.get("target") or "/")
             updates[k] = {"status": DONE, "note": proof}
             stats["done_now"] += 1
@@ -237,7 +245,8 @@ def review(rows, entries, obs, prev_obs, mem, today, key_fn):
         stats["open"] += 1
         stats["action" if r["kind"] == ACTION else "said_done"] += 1
         if st == "FOLLOWED":
-            check = "listing was already followed before the ask: do it, then set the row DONE by hand"
+            check = ("listing was already followed before the ask" if m.get("baseline") == "FOLLOWED" else
+                     "listing state before the ask is unknown (%s)" % m.get("baseline")) + ": do it, then set the row DONE by hand"
         elif st == "NOT_CHECKED":
             check = "bot wall / no answer today, last state: %s" % HUMAN.get(o.get("state"), o.get("state", "?"))
         else:

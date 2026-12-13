@@ -88,6 +88,24 @@ class FileMerge(unittest.TestCase):
         self.assertEqual(rows[0]["note"], ROW["note"])
         self.assertTrue(t2.startswith("# Backlink actions"))
 
+    def test_long_message_id_survives_the_round_trip(self):
+        """QA 13 Dec must-fix 2: a 250-char Message-ID is cut in the file; the key must still match on the next run."""
+        long_row = dict(ROW, mid="<" + "a" * 240 + "@badges-example.com>")
+        t = ba.merge("", [long_row])
+        self.assertEqual(ba.merge(t, [long_row]), t)
+        self.assertEqual(len(ba.parse_rows(t)), 1)
+        self.assertEqual(ba.row_key(ba.parse_rows(t)[0]), ba.row_key(long_row))
+
+    def test_pipe_in_message_id_or_ask_survives_the_round_trip(self):
+        for row in (dict(ROW, mid="<a|b  c@badges-example.com>"), dict(ROW, mid="", ask="add the badge | then   press check")):
+            t = ba.merge("", [row])
+            self.assertEqual(ba.merge(t, [row]), t, row["mid"])
+            self.assertEqual(ba.row_key(ba.parse_rows(t)[0]), ba.row_key(row))
+
+    def test_site_link_rejects_backslash_and_user_at_host(self):
+        self.assertEqual(ba.site_link("https://badges-example.com@evil.example/x https://badges-example.com\\@evil.example/", "badges-example.com"), "")
+        self.assertEqual(ba.site_link("go https://badges-example.com/dash/1.", "badges-example.com"), "https://badges-example.com/dash/1")
+
     def test_info_rows_never_written(self):
         self.assertEqual(ba.parse_rows(ba.merge("", [dict(ROW, kind=ba.INFO)])), [])
 
@@ -149,6 +167,25 @@ class Review(unittest.TestCase):
         r = rv([ROW], o("FOLLOWED"), o("FOLLOWED"))
         self.assertEqual(r["updates"], {})
         self.assertIn("already followed before the ask", r["chrome"][0][2])
+
+    def test_followed_before_a_bot_wall_is_still_the_baseline(self):
+        """QA 13 Dec must-fix 1: yesterday's saved observation = FOLLOWED + could_not_check (bot wall): baseline stays FOLLOWED."""
+        r = rv([ROW], o("FOLLOWED"), o("FOLLOWED", cnc=True))
+        self.assertEqual(r["updates"], {})
+        self.assertEqual(r["mem"]["<a1@badges-example.com>"]["baseline"], "FOLLOWED")
+        self.assertIn("already followed before the ask", r["chrome"][0][2])
+
+    def test_unknown_baseline_never_auto_closes_an_action(self):
+        """Baseline NONE (site was not watched) or NO_URL (no listing page known): the robot cannot prove a change."""
+        r = rv([ROW], o("FOLLOWED"), None, {"<a1@badges-example.com>": {"first_seen": "2026-12-12", "baseline": "NONE"}})
+        self.assertEqual(r["updates"], {})
+        self.assertIn("unknown (NONE)", r["chrome"][0][2])
+        r = rv([ROW], o("FOLLOWED"), None)                       # no previous observation at all -> NO_URL
+        self.assertEqual(r["mem"]["<a1@badges-example.com>"]["baseline"], "NO_URL")
+        self.assertEqual(r["updates"], {})
+        for base in ("NOFOLLOW", "UNSURE", "NOT_FOUND"):         # known not-followed baselines do close
+            r = rv([ROW], o("FOLLOWED"), None, {"<a1@badges-example.com>": {"first_seen": "2026-12-12", "baseline": base}})
+            self.assertEqual(r["updates"]["<a1@badges-example.com>"]["status"], "DONE", base)
 
     def test_bot_wall_never_proves_a_fix(self):
         r = rv([dict(ROW, kind=ba.DONE_KIND)], o("FOLLOWED", cnc=True), o("NOFOLLOW"))

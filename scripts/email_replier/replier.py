@@ -480,6 +480,8 @@ def listing_scan(imap, since, watch, known):
         sender = parseaddr(frm)[1].lower()
         if not sender or OWN_DOMAIN in sender or is_journalist(sender) or is_bounce(frm, str(msg.get("Subject", ""))):
             continue
+        if fd.domain_blocked(domain_of(frm)) or is_bulk(msg):
+            continue                    # QA 13 Dec: platforms / suppliers, and newsletters ("X is now live") never open a row
         n["mails"] += 1
         full = html.unescape(body_text(msg))
         subj = html.unescape(str(msg.get("Subject", "")))
@@ -503,6 +505,11 @@ def listing_scan(imap, since, watch, known):
 
 
 ACTION_KIND, DONE_KIND = ba.ACTION, ba.DONE_KIND
+
+
+def is_bulk(msg):
+    """Newsletters / mailing lists: List-Unsubscribe or Precedence bulk / list / junk."""
+    return bool(msg.get("List-Unsubscribe")) or str(msg.get("Precedence", "")).strip().lower() in ("bulk", "list", "junk")
 
 
 def listing_override(akind, act, why, fcat, draft, text, cfg):
@@ -664,18 +671,23 @@ def main():
         try:
             known = {ba.row_key(x) for x in ba.parse_rows(open(ACTIONS_FILE, encoding="utf-8").read())} if os.path.exists(ACTIONS_FILE) else set()
             new_rows, listing_kinds, lstats = listing_scan(imap, imap_date(today - datetime.timedelta(days=ACTIONS_LOOKBACK_DAYS)), load_watch(), known)
+            if new_rows:
+                try:
+                    with open(ACTIONS_NEW_PATH, encoding="utf-8") as f_:
+                        prev = json.load(f_)
+                except Exception:
+                    prev = []
+                os.makedirs(os.path.dirname(ACTIONS_NEW_PATH) or ".", exist_ok=True)
+                with open(ACTIONS_NEW_PATH, "w", encoding="utf-8") as f_:
+                    json.dump(prev + new_rows, f_, indent=1, ensure_ascii=False)
+                old_text = ""
+                if os.path.exists(ACTIONS_FILE):
+                    with open(ACTIONS_FILE, encoding="utf-8") as f_:
+                        old_text = f_.read()
+                with open(ACTIONS_FILE, "w", encoding="utf-8") as f_:
+                    f_.write(ba.merge(old_text, new_rows))
         except Exception as e:
-            print("listing scan failed: %s" % type(e).__name__)          # never stops the replier
-        if new_rows:
-            prev = []
-            try:
-                prev = json.load(open(ACTIONS_NEW_PATH, encoding="utf-8"))
-            except Exception:
-                prev = []
-            os.makedirs(os.path.dirname(ACTIONS_NEW_PATH) or ".", exist_ok=True)
-            json.dump(prev + new_rows, open(ACTIONS_NEW_PATH, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-            with open(ACTIONS_FILE, "w", encoding="utf-8") as f_:
-                f_.write(ba.merge(open(ACTIONS_FILE, encoding="utf-8").read() if os.path.exists(ACTIONS_FILE) else "", new_rows))
+            print("listing scan failed: %s" % type(e).__name__)          # QA 13 Dec: scan AND its file writes; never stops the replier
     print("candidates: %d, sends today so far: %d" % (len(uids), sent_today))
     log, drafts, imran = [], [], []
     sends = bounces = imran_now = 0

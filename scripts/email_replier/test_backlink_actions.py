@@ -173,6 +173,22 @@ class Routing(unittest.TestCase):
         self.assertEqual(res["files"]["backlink_actions.md"], "")
         self.assertIn("founder draft waiting", res["files"]["for_imran.md"])
 
+    def test_newsletters_and_blocked_senders_never_open_a_row(self):
+        """QA 13 Dec: List-Unsubscribe / Precedence bulk|list mails ("X is now live") and platform senders make no row."""
+        for raw, tags in ((mail(body=DONE_TXT, List_Unsubscribe="<https://badges-example.com/u>"), ()),
+                          (mail(body=DONE_TXT, Precedence="bulk"), ()), (mail(body=BADGE, Precedence="list"), ()),
+                          (mail(frm="Gh <notify@github.com>", body=DONE_TXT), ("IFRoute_DIRECTORY_STATUS",))):
+            res = run(raw, tags=tags)
+            self.assertEqual(res["files"]["backlink_actions.md"], "", raw[:80])
+
+    def test_file_error_only_skips_the_listing_part(self):
+        with mock.patch.object(r.ba, "merge", side_effect=OSError("disk full")):    # the write of ops/backlink_actions.md fails
+            res = run(mail())
+        self.assertEqual(res["rc"], 0)
+        self.assertIn("listing scan failed: OSError", res["out"])
+        self.assertEqual(len(res["sent"]), 1)                    # the rest of the replier still ran (fixed ack, kind was known)
+        self.assertTrue(res["sent"][0].get_content().startswith(r.ACK_TEXT))
+
     def test_noreply_sender_is_tracked_but_never_answered(self):
         res = run(mail(frm="Badges <noreply@badges-example.com>"))
         self.assertEqual(res["sent"], [])
