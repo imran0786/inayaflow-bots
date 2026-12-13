@@ -396,8 +396,11 @@ def offline_lines(inp, now):
         L.append(mark(RED, "Chrome task (this PC, 08:00 + 20:00 UK): no 'Scheduled run' section found%s" % note))
     else:
         last = max(dates)
-        ld = dt.date.fromisoformat(last)
-        L.append(mark(GREEN if ld >= day else RED, "Chrome task (this PC, needs the PC on): last run written %s%s" % (last, note)))
+        try:
+            ld = dt.date.fromisoformat(last)
+        except ValueError:
+            ld = None
+        L.append(mark(GREEN if ld and ld >= day else RED, "Chrome task (this PC, needs the PC on): last run written %s%s" % (last, note)))
     return L
 
 

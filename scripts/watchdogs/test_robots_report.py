@@ -181,6 +181,10 @@ class Missing(unittest.TestCase):
         lines = rr.offline_lines(inp, NOW)
         self.assertEqual([x["status"] for x in lines], ["RED", "RED", "RED"])
 
+    def test_bad_chrome_date_is_red_not_a_crash(self):
+        inp = {"social": dict(INPUTS["social"], accounts="## Scheduled run 2026-13-45 20:00 UK")}
+        self.assertEqual(rr.offline_lines(inp, NOW)[2]["status"], "RED")
+
     def test_snapshot_source_is_named(self):
         inp = {"social": dict(INPUTS["social"], source="docs copy up to 2026-12-12")}
         self.assertIn("job runner's copy", rr.offline_lines(inp, NOW)[0]["text"])
