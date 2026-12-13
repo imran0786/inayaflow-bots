@@ -34,7 +34,9 @@ jobs:
           python-version: "3.12"
 
       - name: Unit tests
-        run: python3 scripts/email_replier/test_replier.py
+        run: |
+          python3 scripts/email_replier/test_replier.py
+          python3 scripts/email_replier/test_founder.py
 
       - name: Restore logs and target list from the private repo
         env:
@@ -54,6 +56,10 @@ jobs:
           # the outreach domain list stays private: read it from the private repo's main branch
           if git clone -q --depth 1 "https://x-access-token:${GENIE_LOGS_TOKEN}@github.com/imran0786/genie.git" /tmp/main 2>/dev/null; then
             cp /tmp/main/ops/outreach_domains.txt ops/outreach_domains.txt 2>/dev/null || true
+          fi
+          # 13 Dec 2026: founder signature + facts (private config, never in this repo). Missing = founder path OFF.
+          if git clone -q --branch ops-reports --depth 1 "https://x-access-token:${GENIE_LOGS_TOKEN}@github.com/imran0786/genie.git" /tmp/reports 2>/dev/null; then
+            cp /tmp/reports/ops/founder_config.json ops/founder_config.json 2>/dev/null && echo "founder config restored" || echo "no founder config"
           fi
 
       - name: Claude key self-test (manual runs only; prints status only)
@@ -81,6 +87,10 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DRY_RUN: "false"
           GO_LIVE_SINCE: "2026-11-18T02:51:18Z"
+          # 13 Dec 2026 (board row 605): founder-signed answers for mails that are NOT replies to our outreach.
+          # FOUNDER_SINCE empty = founder path OFF (no model call, nothing marked). Set = drafts only, until REPLIER_FOUNDER_LIVE is "true".
+          FOUNDER_SINCE: ${{ vars.REPLIER_FOUNDER_SINCE || '' }}
+          REPLIER_FOUNDER_LIVE: ${{ vars.REPLIER_FOUNDER_LIVE || 'false' }}
         run: python3 scripts/email_replier/replier.py
 
       - name: Save logs to the private repo (ops-email-logs, never here)

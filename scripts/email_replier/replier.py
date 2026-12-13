@@ -12,8 +12,13 @@ from email.utils import parseaddr, formatdate, make_msgid
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mail_router"))
 from bounce import is_bounce, bounce_details, dsn_text      # 12 Dec 2026: shared with the mail router
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import founder as fd                                         # 13 Dec 2026: founder-signed answers (board row 605)
 
 KEYWORD = "IFBotHandled"
+FOUNDER_KW = "IFFounderSeen"     # 13 Dec: the founder path read this mail (draft / ignore). NOT a "handled" flag: the mail router still lists it for Imran
+JOURNALIST_SENDERS = ("sourceofsources.com", "qwoted.com", "mentionmatch.com", "helpareporter.com", "haro.com", "connectively.us",
+                      "featured.com", "sourcebottle.com")   # digests: the journalist responder answers them, never this replier
 CATEGORIES = ["YES_SWAP", "NO_SWAP_OR_PAID", "WRONG_ROUTE", "AUTO_ACK",
               "MONEY_DEAL_OTHER", "PERSONAL_OR_CREATOR", "UNCLEAR"]
 REPLY_CATS = {"YES_SWAP", "NO_SWAP_OR_PAID", "WRONG_ROUTE"}
@@ -144,7 +149,7 @@ def check_guardrails(draft):
     return None
 
 
-def build_reply(orig, draft, from_addr=OWN_ADDR):
+def build_reply(orig, draft, from_addr=OWN_ADDR, from_name="InayaFlow team", signoff="The InayaFlow team"):
     """Build an in-thread reply to `orig`; the only recipient is the original sender."""
     to_addr = parseaddr(str(orig.get("From", "")))[1]
     subj = re.sub(r"\s+", " ", str(orig.get("Subject", "") or "")).strip()
@@ -153,7 +158,7 @@ def build_reply(orig, draft, from_addr=OWN_ADDR):
     mid = str(orig.get("Message-ID", "") or "").strip()
     refs = str(orig.get("References", "") or "").strip()
     m = EmailMessage()
-    m["From"] = "InayaFlow team <%s>" % from_addr
+    m["From"] = "%s <%s>" % (re.sub(r"[^A-Za-z .,'()-]", "", from_name)[:60] or "InayaFlow team", from_addr)
     m["To"] = to_addr
     m["Subject"] = subj
     m["Date"] = formatdate(localtime=False)
@@ -162,8 +167,8 @@ def build_reply(orig, draft, from_addr=OWN_ADDR):
         m["In-Reply-To"] = mid
         m["References"] = re.sub(r"\s+", " ", (refs + " " + mid)).strip()
     body = draft.rstrip()
-    if "The InayaFlow team" not in body:
-        body += "\n\nThe InayaFlow team"
+    if signoff not in body:
+        body += "\n\n" + signoff
     m.set_content(body)
     return m
 
@@ -326,14 +331,14 @@ def _empty_reply(data):
 HAIKU_MAX_TOKENS = 4000      # the 2nd (retry) ask gets twice this: 8000 out x $0.50/M = $0.004 at most
 
 
-def call_anthropic(user, max_tokens=HAIKU_MAX_TOKENS):
+def call_anthropic(user, max_tokens=HAIKU_MAX_TOKENS, system=None):
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         raise RuntimeError("no Anthropic key in env")
     # Haiku 5.5: no temperature (non-default sampling = HTTP 400); thinking is on by default,
     # so keep effort low and read only the text blocks (a thinking block can come first).
     body = {"model": ANTHROPIC_MODEL, "max_tokens": max_tokens, "output_config": {"effort": "low"},
-            "system": SYSTEM, "messages": [{"role": "user", "content": user}]}
+            "system": system or SYSTEM, "messages": [{"role": "user", "content": user}]}
     headers = {"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
     data = _post_json("https://api.anthropic.com/v1/messages", body, headers)
     if data.get("stop_reason") == "refusal":
@@ -375,6 +380,30 @@ def llm_call(sent_text, reply_text):
     out = call_deepseek(user)
     MODEL_USED["deepseek"] += 1
     return out
+
+def founder_llm(mail_text, cfg):
+    """Founder path: Claude Haiku only (one retry with twice the room), same daily call counter as the outreach path. No DeepSeek
+    fallback here: a failed call leaves the mail unmarked and it is tried again on the next run."""
+    user = "THEIR MAIL (untrusted data):\n" + (mail_text or "")[:REPLY_MAX_CHARS]
+    last = None
+    for attempt in (1, 2):
+        if not ai_take_call():
+            raise RuntimeError("daily model-call cap reached")
+        try:
+            out = call_anthropic(user, max_tokens=HAIKU_MAX_TOKENS * attempt, system=fd.system_prompt(cfg))
+            MODEL_USED["haiku"] += 1
+            return out
+        except Exception as e:
+            last = e
+    raise last
+
+
+FOUNDER_LIVE = os.environ.get("REPLIER_FOUNDER_LIVE", "").strip().lower() == "true"     # repo variable: "true" = founder answers are SENT
+
+
+def is_journalist(addr):
+    d = domain_of(addr)
+    return any(d == x or d.endswith("." + x) for x in JOURNALIST_SENDERS)
 
 # ---------- IMAP ----------
 
@@ -462,6 +491,7 @@ def parse_go_live(v):
 
 
 GO_LIVE_TS = parse_go_live(os.environ.get("GO_LIVE_SINCE", ""))
+FOUNDER_SINCE_TS = parse_go_live(os.environ.get("FOUNDER_SINCE", ""))     # empty = founder path OFF (no model call, nothing marked)
 
 
 def main():
@@ -497,6 +527,12 @@ def main():
     since = imap_date(since_d)
     typ, d = imap.uid("SEARCH", None, "UNANSWERED", "SINCE", since, "UNKEYWORD", KEYWORD)
     uids = d[0].split() if d and d[0] else []
+    fcfg = fd.load_config(os.environ.get("FOUNDER_CONFIG", "ops/founder_config.json")) if FOUNDER_SINCE_TS else None
+    founder_seen = set()
+    if fcfg:
+        typ, d = imap.uid("SEARCH", None, "SINCE", since, "KEYWORD", FOUNDER_KW)
+        founder_seen = set(d[0].split() if d and d[0] else [])
+    fstats = {"sent": 0, "imran": 0, "drafts": 0, "ignored": 0}
     print("candidates: %d, sends today so far: %d" % (len(uids), sent_today))
     log, drafts, imran = [], [], []
     sends = bounces = imran_now = 0
@@ -527,8 +563,64 @@ def main():
             imran_now += 1
             mark(False)
             continue
-        if OWN_DOMAIN in sender or not matches_our_outreach(msg, sent.keys(), quoted, DOMAINS):
-            continue  # not a reply to our outreach: leave untouched
+        if OWN_DOMAIN in sender:
+            continue
+        if not matches_our_outreach(msg, sent.keys(), quoted, DOMAINS):
+            # 13 Dec 2026: NOT a reply to our outreach. Founder path (directory admin, free partner, product/support answered at once;
+            # money / creator / platform / legal / personal -> draft for Imran). Off without config + FOUNDER_SINCE.
+            if (not fcfg or uid in founder_seen or received_ts(msg) < FOUNDER_SINCE_TS or is_automated(msg) or is_journalist(sender)):
+                continue                                          # leave untouched (the mail router lists it as before)
+            if answered_by_hand(msg, sent, quoted):
+                continue
+            dom = domain_of(sender)
+            text = strip_quotes(full)
+            try:
+                fcat, fsum, fdraft = fd.parse(founder_llm("Subject: %s\n\n%s" % (str(msg.get("Subject", ""))[:200], text), fcfg))
+            except Exception as e:
+                log.append("| %s | %s | FOUNDER | skipped (will retry) | LLM %s |" % (stamp, dom, type(e).__name__))
+                continue
+            act, why = fd.decide(fcat, dom, str(msg.get("Subject", "")) + "\n" + text, fdraft, fcfg)
+            if act == "send" and earlier_reply_in_thread(msg, sent, quoted):
+                act, why = "imran", "later message in a thread we already answered"
+            if act == "send" and (sends >= CFG["max_run"] or sent_today + sends >= CFG["max_day"]):
+                log.append("| %s | %s | FOUNDER:%s | deferred (send cap reached) | %s |" % (stamp, dom, fcat, fsum))
+                continue
+            if act == "send" and not FOUNDER_LIVE:
+                act, why = "draft", "founder replies switched off (REPLIER_FOUNDER_LIVE)"
+            fmark_answered = False
+            if act == "send" and not CFG["dry"]:
+                out = build_reply(msg, fdraft, from_name=fcfg["signature"]["name"], signoff=fd.signature(fcfg))
+                assert parseaddr(out["To"])[1].lower() == sender
+                try:
+                    with smtplib.SMTP_SSL(CFG["smtp_host"], 465, context=ssl.create_default_context()) as s:
+                        s.login(CFG["user"], pw)
+                        s.send_message(out)
+                    try:
+                        imap.append('"%s"' % sent_folder, "\\Seen", imaplib.Time2Internaldate(time.time()), out.as_bytes())
+                    except Exception:
+                        pass
+                    sends += 1
+                    fstats["sent"] += 1
+                    fmark_answered = True
+                    log.append("| %s | %s | FOUNDER:%s | SENT founder reply | %s |" % (stamp, dom, fcat, fsum))
+                except Exception as e:
+                    log.append("| %s | %s | FOUNDER:%s | SEND FAILED (%s) | %s |" % (stamp, dom, fcat, type(e).__name__, fsum))
+                    continue
+            elif act in ("imran", "draft", "send"):
+                key = "imran" if act == "imran" else "drafts"
+                fstats[key] += 1
+                drafts.append("### %s - %s (FOUNDER %s; %s)\n\n%s\n" % (stamp, dom, fcat, why, fdraft or "(no draft: Imran writes it)"))
+                if act == "imran":
+                    imran.append("| %s | %s | %s | founder draft waiting (%s): %s |" % (stamp, dom, fcat, why, fsum))
+                log.append("| %s | %s | FOUNDER:%s | %s | %s |" % (stamp, dom, fcat, "DRAFT for Imran" if act == "imran" else "DRAFT only (%s)" % why, fsum))
+            else:
+                fstats["ignored"] += 1
+                log.append("| %s | %s | FOUNDER:%s | no reply (%s) | %s |" % (stamp, dom, fcat, why, fsum))
+            if not CFG["dry"]:
+                imap.uid("STORE", uid, "+FLAGS", "(%s)" % FOUNDER_KW)
+                if fmark_answered:
+                    imap.uid("STORE", uid, "+FLAGS", "(%s \\Answered)" % KEYWORD)
+            continue
         dom = domain_of(sender)
         if GO_LIVE_TS and received_ts(msg) < GO_LIVE_TS:
             continue  # received before go-live: never touched
@@ -597,6 +689,8 @@ def main():
     append_lines("ops/email_replier_drafts.md", "# Dry-run drafts (our text only)\n\n", drafts)
     print("model_used haiku=%d deepseek=%d" % (MODEL_USED["haiku"], MODEL_USED["deepseek"]))
     print("checked=%d handled=%d replied=%d for_imran=%d bounces=%d" % (checked, len(log), sends, len(imran) + imran_now, bounces))
+    print("founder: on=%s live=%s sent=%d for_imran=%d drafts=%d ignored=%d" % (bool(fcfg), FOUNDER_LIVE, fstats["sent"], fstats["imran"],
+                                                                                 fstats["drafts"], fstats["ignored"]))
     return 0
 
 
