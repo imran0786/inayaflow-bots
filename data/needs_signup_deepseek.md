@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Awesome Marketing Analytics | https://github.com/topics/marketing-tools | resource_pages | deepseek | FOLLOWED | 2026-12-13 |
+| Agent.ai | https://agent.ai/ | ai_saas_directories | deepseek | UNKNOWN | 2026-12-13 |
 | UAE Startup Ecosystem | https://www.startup.ae/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-12 |
 | Creator Club Podcast | https://creatorclubpodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-12 |
 | The Feed | https://thefeed.com/ | podcasts_creators | deepseek | FOLLOWED | 2026-12-12 |
