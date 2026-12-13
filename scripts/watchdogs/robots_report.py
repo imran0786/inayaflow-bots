@@ -232,56 +232,86 @@ def outbox_files_on(files, day, field):
     return out
 
 
-def freshness(file_date, day, label):
-    """A daily file must be dated `day` or later. -> (status, text)."""
+def unread(name):
+    """13 Dec (first real run): a file the robot could not read is AMBER "could not read", never RED."""
+    return AMBER, "could not read %s" % name
+
+
+def freshness(text, pattern, day, label, name):
+    """A daily file must be dated `day` or later. -> (status, text). Unreadable / no date = AMBER; an OLD date = RED."""
+    if text is None:
+        return unread(name)
+    file_date = first_date(text, pattern)
     if file_date is None:
-        return RED, "%s: no date found in its output file" % label
+        return AMBER, "%s: no date found in %s (format changed?)" % (label, name)
     if file_date >= day:
         return GREEN, "%s dated %s" % (label, file_date.isoformat())
     return RED, "%s is old (last %s)" % (label, file_date.isoformat())
 
 
 def robot_outputs(inp, day, now):
-    """{workflow: (status or None, text)}: the robot's real output. status None = information only (0 can be normal)."""
+    """{workflow: (status or None, text)}: the robot's real output. status None = information only (0 can be normal).
+    An input that is None could not be read: AMBER "could not read", never RED and never a silent 0."""
     o = {}
-    log = inp.get("replier_log", "")
-    rows = md_dated_rows(log, day)
-    sent = [r for r in rows if len(r) > 3 and r[3].upper().startswith("SENT")]
-    o["email-replier.yml"] = (None, "%d mails handled, %d replies sent" % (len(rows), len(sent)))
-    mr = md_dated_rows(inp.get("router_log", ""), day, fmt="%m-%d")
-    o["mail-router.yml"] = (None, "%d mails sorted" % len(mr))
-    s = outbox_files_on(inp.get("outbox_sent"), day, "sent_at")
-    f = outbox_files_on(inp.get("outbox_failed"), day, "failed_at")
-    pend = inp.get("outbox_pending_n", 0)
-    st = RED if f else None
-    o["outbox.yml"] = (st, "%d mails sent, %d failed, %d waiting now" % (len(s), len(f), pend))
-    d = first_date(inp.get("inbox_digest", ""), r"Updated (\d{4}-\d\d-\d\d)")
-    o["inbox-digest.yml"] = freshness(d, day, "digest")
-    d = first_date(inp.get("live_links", ""), r"last run (\d{4}-\d\d-\d\d)")
-    o["link-checker.yml"] = freshness(d, day, "live links check")
-    d = first_date(inp.get("watchdog_section", ""), r"watchdog (\d{4}-\d\d-\d\d)")
-    o["backlink-watchdog.yml"] = freshness(d, day, "backlink report")
-    try:
-        bw = json.loads(inp.get("badge_json") or "{}")
-    except Exception:
-        bw = {}
-    d = first_date(str(bw.get("date", "")), r"(\d{4}-\d\d-\d\d)")
-    o["badge-watchdog.yml"] = freshness(d, day, "badge report")
-    jr = md_dated_rows(inp.get("journalist_log", ""), day)
-    jsent = [r for r in jr if len(r) > 2 and r[2].upper().startswith("SENT")]
-    o["journalist-responder.yml"] = (None, "%d requests read, %d answers sent" % (len(jr), len(jsent)))
-    jobs = [r for r in md_dated_rows(inp.get("jobs_status", ""), day)]
-    jdone = [r for r in jobs if len(r) > 2 and r[2].upper() == "DONE"]
-    o["job-runner.yml"] = (None, "%d jobs finished, %d done" % (len(jobs), len(jdone)))
-    d = first_date(inp.get("funnel", ""), r"Made (\d{4}-\d\d-\d\d)")
-    o["funnel-daily.yml"] = freshness(d, day, "funnel numbers")
-    ev = oa.outreach_events(inp.get("batch_log", ""), inp.get("outbox_sent") or {})
-    o["backlink-batch.yml"] = (None, "%d outreach mails queued or sent in 24 h" % oa.within(ev, now, 24))
-    if inp.get("platform_log"):
+    log = inp.get("replier_log")
+    if log is None:
+        o["email-replier.yml"] = unread("ops-email-logs ops/email_replier_log.md")
+    else:
+        rows = md_dated_rows(log, day)
+        sent = [r for r in rows if len(r) > 3 and r[3].upper().startswith("SENT")]
+        o["email-replier.yml"] = (None, "%d mails handled, %d replies sent" % (len(rows), len(sent)))
+    if inp.get("router_log") is None:
+        o["mail-router.yml"] = unread("ops-mail-router ops/mail_router_log.md")
+    else:
+        o["mail-router.yml"] = (None, "%d mails sorted" % len(md_dated_rows(inp["router_log"], day, fmt="%m-%d")))
+    if inp.get("outbox_sent") is None:
+        o["outbox.yml"] = unread("ops-outbox outbox/")
+    else:
+        s_ = outbox_files_on(inp.get("outbox_sent"), day, "sent_at")
+        f = outbox_files_on(inp.get("outbox_failed"), day, "failed_at")
+        o["outbox.yml"] = (RED if f else None, "%d mails sent, %d failed, %d waiting now" % (len(s_), len(f), inp.get("outbox_pending_n", 0)))
+    o["inbox-digest.yml"] = freshness(inp.get("inbox_digest"), r"Updated (\d{4}-\d\d-\d\d)", day, "digest", "ops-inbox-digest ops/inbox_digest.md")
+    o["link-checker.yml"] = freshness(inp.get("live_links"), r"last run (\d{4}-\d\d-\d\d)", day, "live links check", "ops-directory-logs ops/live_links.md")
+    o["backlink-watchdog.yml"] = freshness(inp.get("watchdog_section"), r"watchdog (\d{4}-\d\d-\d\d)", day, "backlink report",
+                                           "ops-directory-logs ops/backlink_watchdog_section.md")
+    bj = inp.get("badge_json")
+    o["badge-watchdog.yml"] = freshness(None if bj is None else _badge_date(bj), r"(\d{4}-\d\d-\d\d)", day, "badge report",
+                                        "ops-directory-logs ops/badge_watchdog.json")
+    if inp.get("journalist_log") is None:
+        o["journalist-responder.yml"] = (AMBER, "no journalist log yet (ops-email-logs ops/journalist_log.md)")
+    else:
+        jr = md_dated_rows(inp["journalist_log"], day)
+        jsent = [r for r in jr if len(r) > 2 and r[2].upper().startswith("SENT")]
+        o["journalist-responder.yml"] = (None, "%d requests read, %d answers sent" % (len(jr), len(jsent)))
+    if inp.get("jobs_status") is None:
+        o["job-runner.yml"] = unread("ops-jobs jobs/status.md")
+    else:
+        jobs = md_dated_rows(inp["jobs_status"], day)
+        jdone = [r for r in jobs if len(r) > 2 and r[2].upper() == "DONE"]
+        o["job-runner.yml"] = (None, "%d jobs finished, %d done" % (len(jobs), len(jdone)))
+    o["funnel-daily.yml"] = freshness(inp.get("funnel"), r"Made (\d{4}-\d\d-\d\d)", day, "funnel numbers", "ops-reports ops/funnel_daily.md")
+    if inp.get("batch_log") is None:
+        o["backlink-batch.yml"] = unread("ops-reports ops/backlink_batch_log.md")
+    else:
+        ev = oa.outreach_events(inp["batch_log"], inp.get("outbox_sent") or {})
+        o["backlink-batch.yml"] = (None, "%d outreach mails queued or sent in 24 h" % oa.within(ev, now, 24))
+    if inp.get("platform_log") is None:
+        o["platform-poster.yml"] = unread("ops-platform-poster ops/platform_poster_log.md")
+    else:
         n = oa.within(oa.published_events(inp["platform_log"]), now, 24)
         o["platform-poster.yml"] = (None if inp.get("platform_off") else (GREEN if n else RED),
                                     "%d articles published in 24 h%s" % (n, " (switch PLATFORM_POSTER_LIVE is off)" if inp.get("platform_off") else ""))
     return o
+
+
+def _badge_date(text):
+    try:
+        return str(json.loads(text).get("date", ""))
+    except Exception:
+        return ""
+
+
+RANK = {GREEN: 0, OFF: 0, AMBER: 1, RED: 2}
 
 
 def robot_lines(inp, now, robots, paused):
@@ -302,8 +332,8 @@ def robot_lines(inp, now, robots, paused):
         if st != OFF and wf in outs:
             ost, otext = outs[wf]
             why = "%s; output: %s" % (why, otext)
-            if ost == RED and st != RED:
-                st = RED
+            if ost in (RED, AMBER) and RANK[ost] > RANK[st]:
+                st = ost                                      # ran without failure but output RED / unreadable (AMBER)
         out.append(mark(st, "%s: %s" % (label, why)))
     return out
 
@@ -312,23 +342,28 @@ def robot_lines(inp, now, robots, paused):
 
 def email_lines(inp, day):
     L = []
-    rows = md_dated_rows(inp.get("replier_log", ""), day)
+    if inp.get("replier_log") is None:
+        L.append(mark(AMBER, "Replies sent by the robots yesterday: could not read ops-email-logs ops/email_replier_log.md"))
+    rows = md_dated_rows(inp.get("replier_log") or "", day)
     sent = [r for r in rows if len(r) > 3 and r[3].upper().startswith("SENT")]
-    jr = md_dated_rows(inp.get("journalist_log", ""), day)
+    jr = md_dated_rows(inp.get("journalist_log") or "", day)
     jsent = [r for r in jr if len(r) > 2 and r[2].upper().startswith("SENT")]
-    L.append(mark(GREEN if (sent or jsent) else AMBER,
+    if inp.get("replier_log") is not None:
+        L.append(mark(GREEN if (sent or jsent) else AMBER,
                   "Replies sent by the robots yesterday: %d (mail replies %d, journalist answers %d)" % (len(sent) + len(jsent), len(sent), len(jsent))))
-    new_imran = md_dated_rows(inp.get("for_imran", ""), day)
+    new_imran = md_dated_rows(inp.get("for_imran") or "", day)
     m = re.search(r"Counts: FOR IMRAN (\d+), OPEN (\d+)", inp.get("actions_open", "") or "")
     if m:
         fi, op = int(m.group(1)), int(m.group(2))
         L.append(mark(AMBER if fi else GREEN, "Waiting for Imran: %d mails (new yesterday: %d). Open mails nobody acted on: %d" % (fi, len(new_imran), op)))
     else:
-        L.append(mark(AMBER, "Waiting for Imran: action list not readable (new rows yesterday in for_imran: %d)" % len(new_imran)))
+        L.append(mark(AMBER, "Waiting for Imran: could not read ops-reports ops/actions_open.md (new rows yesterday in for_imran: %d)" % len(new_imran)))
     return L
 
 
 def backlink_lines(inp, day):
+    if inp.get("live_links_new") is None:
+        return [mark(AMBER, "New outside FOLLOWED links: could not read ops-directory-logs ops/live_links_new.md")]
     rows = md_dated_rows(inp.get("live_links_new", ""), day)
     fol = [r for r in rows if len(r) > 2 and r[2].lower() == "followed"]
     lo, hi = TARGET_BACKLINKS
@@ -348,8 +383,10 @@ def badge_lines(inp, day):
         bw = json.loads(inp.get("badge_json") or "{}")
     except Exception:
         bw = {}
+    if inp.get("badge_json") is None:
+        return [mark(AMBER, "Badges: could not read ops-directory-logs ops/badge_watchdog.json (no badge watchdog report yet?)")]
     if not bw.get("counts"):
-        return [mark(RED, "Badges: no badge watchdog report yet")]
+        return [mark(AMBER, "Badges: badge watchdog report has no counts")]
     k = bw["counts"]
     d = first_date(str(bw.get("date", "")), r"(\d{4}-\d\d-\d\d)")
     bad = k.get("nofollow", 0) + k.get("not_listed", 0)
@@ -371,7 +408,7 @@ def offline_lines(inp, now):
     src = soc.get("source")
     if not src:
         return [mark(AMBER, "SEO routine, pipeline routine, Chrome task: evidence files not readable this run (no access to the social repo)")]
-    note = "" if src == "repo" else " (from the job runner's copy of the docs, %s)" % src
+    note = " (source: inayaflow-social repo)" if src == "repo" else " (source: the job runner's %s)" % src
     L = []
     rep = soc.get("seo_report", "")
     runs = re.findall(r"^## (\d\d:\d\d) run", rep, re.M)
@@ -401,6 +438,9 @@ def offline_lines(inp, now):
         except ValueError:
             ld = None
         L.append(mark(GREEN if ld and ld >= day else RED, "Chrome task (this PC, needs the PC on): last run written %s%s" % (last, note)))
+    if src != "repo":
+        # the docs copy can be days old: never call a job broken from it, only "look at it"
+        L = [mark(AMBER, x["text"] + " (copy may be old: not proof of a miss)") if x["status"] == RED else x for x in L]
     return L
 
 
@@ -500,28 +540,99 @@ def genie_commits(now):
 SOCIAL_FILES = {"today_md": "docs/board/TODAY.md", "accounts": "docs/seo/ACCOUNTS_AND_LISTINGS.md"}
 
 
-def social_inputs(now):
-    """Evidence files of the jobs GitHub cannot see. 1st choice: the social repo itself (SOCIAL_READ_TOKEN, else GENIE_LOGS_TOKEN);
-    2nd: the docs copy the job runner keeps on genie ops-jobs (context/), with its date. {} when neither can be read."""
+class PrivateReader:
+    """Reads files of the PRIVATE genie ops-* branches the same way ops-report.yml does (one clone, then a shallow fetch per branch),
+    but tells "could not read" (None) apart from an empty file. 13 Dec: the first real run read nothing (no clone before the fetches)
+    and called 6 healthy robots RED. Remote: REPORT_REMOTE (tests: a local file:// repo) else the GENIE_LOGS_TOKEN URL."""
+
+    def __init__(self, work=None):
+        self.work = work or c.WORK
+        self.sha = {}
+        url = os.environ.get("REPORT_REMOTE") or c._url()
+        import shutil
+        shutil.rmtree(self.work, ignore_errors=True)
+        r = subprocess.run(["git", "clone", "-q", "--depth", "1", "--no-checkout", "--branch", c.REPORT_BRANCH, url, self.work], capture_output=True, text=True)
+        self.ok = r.returncode == 0
+
+    def _branch(self, branch):
+        if branch not in self.sha:
+            sha = None
+            if self.ok and subprocess.run(["git", "-C", self.work, "fetch", "-q", "--depth", "1", "origin", branch], capture_output=True).returncode == 0:
+                sha = subprocess.run(["git", "-C", self.work, "rev-parse", "FETCH_HEAD"], capture_output=True, text=True).stdout.strip() or None
+            self.sha[branch] = sha
+        return self.sha[branch]
+
+    def file(self, branch, path):
+        sha = self._branch(branch)
+        if not sha:
+            return None
+        r = subprocess.run(["git", "-C", self.work, "show", "%s:%s" % (sha, path)], capture_output=True)
+        return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
+
+    def tree(self, branch, prefixes):
+        """{path: text} under the folders, or None when the branch could not be read."""
+        sha = self._branch(branch)
+        if not sha:
+            return None
+        out = {}
+        for pre in prefixes:
+            r = subprocess.run(["git", "-C", self.work, "ls-tree", "--name-only", sha, pre.rstrip("/") + "/"], capture_output=True, text=True)
+            for path in r.stdout.split():
+                x = subprocess.run(["git", "-C", self.work, "show", "%s:%s" % (sha, path)], capture_output=True)
+                if x.returncode == 0:
+                    out[path] = x.stdout.decode("utf-8", "replace")
+        return out
+
+
+class FixtureReader:
+    """Local preview only (FIXTURE_DIR): <FIXTURE_DIR>/<branch>/<path>; a missing file = None (could not read)."""
+
+    def __init__(self, base):
+        self.base = base
+
+    def file(self, branch, path):
+        try:
+            return open(os.path.join(self.base, branch, path), encoding="utf-8").read()
+        except OSError:
+            return None
+
+    def tree(self, branch, prefixes):
+        if not os.path.isdir(os.path.join(self.base, branch)):
+            return None
+        out = {}
+        for pre in prefixes:
+            d = os.path.join(self.base, branch, pre)
+            for n in (sorted(os.listdir(d)) if os.path.isdir(d) else []):
+                out[pre.rstrip("/") + "/" + n] = open(os.path.join(d, n), encoding="utf-8").read()
+        return out
+
+
+SOCIAL_FILES = {"today_md": "docs/board/TODAY.md", "accounts": "docs/seo/ACCOUNTS_AND_LISTINGS.md"}
+
+
+def social_inputs(now, reader):
+    """Evidence files of the jobs GitHub cannot see. inayaflow-social is PRIVATE (API 404 without a token), so:
+    1st choice: the social repo itself with the secret SOCIAL_READ_TOKEN (read-only); 2nd: the docs copy the job runner keeps on genie
+    ops-jobs (context/), with its date, read with the token the workflow already has. {} when neither can be read. "source" says which."""
     day = day_of(now)
     rep = "docs/seo/reports/%s.md" % day.isoformat()
-    tok = os.environ.get("SOCIAL_READ_TOKEN") or os.environ.get("GENIE_LOGS_TOKEN")
     if os.environ.get("SOCIAL_LOCAL_DIR"):
         base = os.environ["SOCIAL_LOCAL_DIR"]
         rd = lambda p: _read(os.path.join(base, p))
         return {"source": "repo", "seo_report": rd(rep), **{k: rd(v) for k, v in SOCIAL_FILES.items()}}
-    if tok and not c.FIXTURE_DIR:
+    tok = os.environ.get("SOCIAL_READ_TOKEN")
+    if tok:
         r = subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout",
                             "https://x-access-token:%s@github.com/%s.git" % (tok, SOCIAL_REPO), SOCIAL_DIR], capture_output=True, text=True)
         if r.returncode == 0:
             show = lambda p: subprocess.run(["git", "-C", SOCIAL_DIR, "show", "HEAD:" + p], capture_output=True).stdout.decode("utf-8", "replace")
             return {"source": "repo", "seo_report": show(rep), **{k: show(v) for k, v in SOCIAL_FILES.items()}}
-    ctx = c.read_tree("ops-jobs", ["context/docs/board", "context/docs/seo", "context/docs/seo/reports"])
+    ctx = reader.tree("ops-jobs", ["context/docs/board", "context/docs/seo", "context/docs/seo/reports"])
     if not ctx:
         return {}
     pick = lambda p: ctx.get("context/" + p, "")
     snap = first_date(pick("docs/board/TODAY.md"), r"PIPELINE: DO FIRST \((\d{4}-\d\d-\d\d)")
-    return {"source": "docs copy" + (" up to %s" % snap.isoformat() if snap else ""), "seo_report": pick(rep),
+    return {"source": "docs copy on genie ops-jobs" + (" up to %s" % snap.isoformat() if snap else ""), "seo_report": pick(rep),
             **{k: pick(v) for k, v in SOCIAL_FILES.items()}}
 
 
@@ -532,31 +643,47 @@ def _read(p):
         return ""
 
 
+FILES = {   # input key: (private branch, path). The badge line reads the badge watchdog's real output path.
+    "replier_log": ("ops-email-logs", "ops/email_replier_log.md"),
+    "for_imran": ("ops-email-logs", "ops/for_imran.md"),
+    "journalist_log": ("ops-email-logs", "ops/journalist_log.md"),
+    "router_log": ("ops-mail-router", "ops/mail_router_log.md"),
+    "actions_open": ("ops-reports", "ops/actions_open.md"),
+    "batch_log": ("ops-reports", "ops/backlink_batch_log.md"),
+    "funnel": ("ops-reports", "ops/funnel_daily.md"),
+    "inbox_digest": ("ops-inbox-digest", "ops/inbox_digest.md"),
+    "live_links": ("ops-directory-logs", "ops/live_links.md"),
+    "live_links_new": ("ops-directory-logs", "ops/live_links_new.md"),
+    "watchdog_section": ("ops-directory-logs", "ops/backlink_watchdog_section.md"),
+    "badge_json": ("ops-directory-logs", "ops/badge_watchdog.json"),
+    "jobs_status": ("ops-jobs", "jobs/status.md"),
+    "platform_log": ("ops-platform-poster", "ops/platform_poster_log.md"),
+}
+
+
+def make_reader():
+    return FixtureReader(c.FIXTURE_DIR) if c.FIXTURE_DIR else PrivateReader()
+
+
+def read_private(reader):
+    inp = {k: reader.file(b, p) for k, (b, p) in FILES.items()}
+    ob = reader.tree("ops-outbox", ["outbox/sent", "outbox/failed", "outbox/pending"])
+    if ob is None:
+        inp["outbox_sent"] = inp["outbox_failed"] = None
+        inp["outbox_pending_n"] = 0
+    else:
+        inp["outbox_sent"] = {k: v for k, v in ob.items() if k.startswith("outbox/sent/")}
+        inp["outbox_failed"] = {k: v for k, v in ob.items() if k.startswith("outbox/failed/")}
+        inp["outbox_pending_n"] = len([k for k in ob if k.startswith("outbox/pending/")])
+    return inp
+
+
 def gather(now, robots):
     token = os.environ.get("GITHUB_TOKEN", "")
-    inp = {
-        "commits": genie_commits(now),
-        "runs": fetch_runs(robots, token, now),
-        "replier_log": c.fetch_file("ops-email-logs", "ops/email_replier_log.md"),
-        "for_imran": c.fetch_file("ops-email-logs", "ops/for_imran.md"),
-        "router_log": c.fetch_file("ops-mail-router", "ops/mail_router_log.md"),
-        "actions_open": c.fetch_file("ops-reports", "ops/actions_open.md"),
-        "batch_log": c.fetch_file("ops-reports", "ops/backlink_batch_log.md"),
-        "funnel": c.fetch_file("ops-reports", "ops/funnel_daily.md"),
-        "inbox_digest": c.fetch_file("ops-inbox-digest", "ops/inbox_digest.md"),
-        "live_links": c.fetch_file("ops-directory-logs", "ops/live_links.md"),
-        "live_links_new": c.fetch_file("ops-directory-logs", "ops/live_links_new.md"),
-        "watchdog_section": c.fetch_file("ops-directory-logs", "ops/backlink_watchdog_section.md"),
-        "badge_json": c.fetch_file("ops-directory-logs", "ops/badge_watchdog.json"),
-        "journalist_log": c.fetch_file("ops-email-logs", "ops/journalist_log.md"),
-        "jobs_status": c.fetch_file("ops-jobs", "jobs/status.md"),
-        "platform_log": c.fetch_file("ops-platform-poster", "ops/platform_poster_log.md"),
-        "social": social_inputs(now),
-    }
-    ob = c.read_tree("ops-outbox", ["outbox/sent", "outbox/failed", "outbox/pending"])
-    inp["outbox_sent"] = {k: v for k, v in ob.items() if k.startswith("outbox/sent/")}
-    inp["outbox_failed"] = {k: v for k, v in ob.items() if k.startswith("outbox/failed/")}
-    inp["outbox_pending_n"] = len([k for k in ob if k.startswith("outbox/pending/")])
+    reader = make_reader()
+    inp = {"commits": genie_commits(now), "runs": fetch_runs(robots, token, now)}
+    inp.update(read_private(reader))
+    inp["social"] = social_inputs(now, reader)
     try:
         v = _gh_get("/repos/%s/actions/variables/PLATFORM_POSTER_LIVE" % REPO, token).get("value", "")
         inp["platform_off"] = str(v).strip().lower() != "true"

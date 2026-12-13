@@ -187,13 +187,124 @@ class Missing(unittest.TestCase):
 
     def test_snapshot_source_is_named(self):
         inp = {"social": dict(INPUTS["social"], source="docs copy up to 2026-12-12")}
-        self.assertIn("job runner's copy", rr.offline_lines(inp, NOW)[0]["text"])
+        self.assertIn("source: the job runner", rr.offline_lines(inp, NOW)[0]["text"])
 
     def test_outbox_failure_is_red(self):
         inp = dict(INPUTS, outbox_failed={"outbox/failed/x.json": json.dumps({"failed_at": "20261212T090000Z"})})
         lines = rr.robot_lines(inp, NOW, [("outbox.yml", 10, {})], set())
         self.assertEqual(lines[0]["status"], "RED")
         self.assertIn("1 failed", lines[0]["text"])
+
+
+def _git(*a, cwd=None):
+    import subprocess
+    r = subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    return r
+
+
+class CiReaders(unittest.TestCase):
+    """CI-like (13 Dec, first real run read nothing): a real git remote with the private branches, NO FIXTURE_DIR, no local files.
+    Every reader must get its file; a missing branch or file must come back as None (= AMBER "could not read"), never as ""."""
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        cls.tmp = tempfile.mkdtemp()
+        src = os.path.join(cls.tmp, "src")
+        os.makedirs(src)
+        _git("init", "-q", "-b", "ops-reports", cwd=src)
+        _git("config", "user.email", "t@example.com", cwd=src)
+        _git("config", "user.name", "t", cwd=src)
+        branches = {
+            "ops-reports": {"ops/actions_open.md": "Counts: FOR IMRAN 2, OPEN 4.", "ops/funnel_daily.md": "Made 2026-12-12 23:17 UTC",
+                            "ops/backlink_batch_log.md": "# log"},
+            "ops-email-logs": {"ops/email_replier_log.md": INPUTS["replier_log"], "ops/for_imran.md": INPUTS["for_imran"]},
+            "ops-mail-router": {"ops/mail_router_log.md": INPUTS["router_log"]},
+            "ops-inbox-digest": {"ops/inbox_digest.md": "Updated 2026-12-13 06:43 UTC."},
+            "ops-directory-logs": {"ops/live_links.md": "# Live links check (last run 2026-12-12)", "ops/live_links_new.md": INPUTS["live_links_new"],
+                                   "ops/backlink_watchdog_section.md": INPUTS["watchdog_section"], "ops/badge_watchdog.json": INPUTS["badge_json"]},
+            "ops-jobs": {"jobs/status.md": "| 2026-12-12 20:13 | j1 | DONE | x |", "context/docs/board/TODAY.md": "## PIPELINE: DO FIRST (2026-12-12 19:15 UTC)",
+                         "context/docs/seo/ACCOUNTS_AND_LISTINGS.md": "## Scheduled run 2026-12-12 20:00 UK",
+                         "context/docs/seo/reports/2026-12-12.md": "## 06:07 run\n## 12:07 run\n## 18:07 run\n"},
+            "ops-outbox": {"outbox/sent/a.json": json.dumps({"sent_at": "20261212T101010Z"}), "outbox/pending/b.json": "{}"},
+        }
+        first = True
+        for br, files in branches.items():
+            if not first:
+                _git("checkout", "-q", "--orphan", br, cwd=src)
+                _git("rm", "-rqf", ".", cwd=src)
+            first = False
+            for path, text in files.items():
+                full = os.path.join(src, path)
+                os.makedirs(os.path.dirname(full), exist_ok=True)
+                open(full, "w", encoding="utf-8").write(text)
+            _git("add", "-A", cwd=src)
+            _git("commit", "-q", "-m", br, cwd=src)
+        cls.remote = "file://" + src.replace("\\", "/")
+        cls.saved = (os.environ.get("REPORT_REMOTE"), rr.c.FIXTURE_DIR)
+        os.environ["REPORT_REMOTE"] = cls.remote
+        rr.c.FIXTURE_DIR = ""
+        cls.reader = rr.PrivateReader(os.path.join(cls.tmp, "work"))
+
+    @classmethod
+    def tearDownClass(cls):
+        import shutil
+        if cls.saved[0] is None:
+            os.environ.pop("REPORT_REMOTE", None)
+        else:
+            os.environ["REPORT_REMOTE"] = cls.saved[0]
+        rr.c.FIXTURE_DIR = cls.saved[1]
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_every_private_reader_reads_its_file(self):
+        inp = rr.read_private(self.reader)
+        for k in ("replier_log", "for_imran", "router_log", "actions_open", "batch_log", "funnel", "inbox_digest", "live_links",
+                  "live_links_new", "watchdog_section", "badge_json", "jobs_status"):
+            self.assertTrue(inp[k], k)
+        self.assertEqual(len(inp["outbox_sent"]), 1)
+        self.assertEqual(inp["outbox_pending_n"], 1)
+
+    def test_missing_branch_or_file_is_none_not_empty(self):
+        inp = rr.read_private(self.reader)
+        self.assertIsNone(inp["platform_log"])                    # branch ops-platform-poster does not exist here
+        self.assertIsNone(inp["journalist_log"])                  # branch exists, file does not
+        self.assertIsNone(self.reader.tree("ops-nothing", ["x"]))
+
+    def test_social_falls_back_to_the_job_runner_copy_and_names_it(self):
+        os.environ.pop("SOCIAL_READ_TOKEN", None)
+        os.environ.pop("SOCIAL_LOCAL_DIR", None)
+        soc = rr.social_inputs(NOW, self.reader)
+        self.assertTrue(soc["source"].startswith("docs copy on genie ops-jobs"))
+        self.assertIn("06:07 run", soc["seo_report"])
+
+    def test_report_from_ci_reads_has_no_false_red(self):
+        inp = rr.read_private(self.reader)
+        inp.update({"commits": rr.parse_git_log(GITLOG), "social": rr.social_inputs(NOW, self.reader),
+                    "runs": {w: [run(30)] for w in ("inbox-digest.yml", "funnel-daily.yml", "link-checker.yml", "backlink-watchdog.yml",
+                                                     "badge-watchdog.yml", "email-replier.yml")}})
+        robots = [(w, 1440, {}) for w in inp["runs"]]
+        subj, body, counts = rr.build(inp, NOW, robots, set())
+        for w in ("Inbox digest", "Daily funnel", "Link checker", "Backlink watchdog", "Badge watchdog"):
+            line = next(l for l in body.splitlines() if w in l and "ran " in l)
+            self.assertTrue(line.startswith("GREEN"), line)
+        self.assertIn("Waiting for Imran: 2 mails", body)
+        self.assertNotIn("could not read", body)
+        self.assertNotIn("evidence files not readable", body)
+
+    def test_unreadable_output_is_amber_never_red(self):
+        inp = {"runs": {"inbox-digest.yml": [run(30)], "email-replier.yml": [run(30)], "badge-watchdog.yml": [run(30)]}}
+        lines = rr.robot_lines(inp, NOW, [(w, 60, {}) for w in inp["runs"]], set())
+        self.assertEqual([x["status"] for x in lines], ["AMBER"] * 3)
+        self.assertTrue(all("could not read" in x["text"] for x in lines))
+        self.assertEqual(rr.badge_lines({}, DAY)[0]["status"], "AMBER")
+        self.assertEqual(rr.email_lines({}, DAY)[0]["status"], "AMBER")
+        self.assertEqual(rr.backlink_lines({}, DAY)[0]["status"], "AMBER")
+
+    def test_old_copy_never_red(self):
+        inp = {"social": {"source": "docs copy on genie ops-jobs up to 2026-12-01", "today_md": "## PIPELINE: DO FIRST (2026-12-01 19:15 UTC)",
+                          "seo_report": "", "accounts": ""}}
+        self.assertEqual({x["status"] for x in rr.offline_lines(inp, NOW)}, {"AMBER"})
 
 
 class Delivery(unittest.TestCase):
