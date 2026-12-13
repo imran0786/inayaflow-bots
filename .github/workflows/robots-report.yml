@@ -1,0 +1,47 @@
+name: Daily robots report (one email a day, red/green per robot)
+
+# 13 Dec 2026, board row 607. Reads every robot's run list (GitHub API, read-only), the robots' PRIVATE log files, genie main's commit
+# history (guides + tool pages) and the evidence files of the claude.ai routines + PC Chrome task, then writes ONE plain-English report:
+#   private repo imran0786/genie, branch ops-reports: ops/robots_report_latest.md + ops/history/robots_report_<date>.md
+#   private repo imran0786/genie, branch ops-outbox: outbox/pending/robots-report-<date>.json (the outbox robot sends it from contact@)
+# The recipient list is read ONLY from the private config ops-reports ops/report_recipients.json. No address in this repo or its logs.
+# No AI, $0. Public log = counts only. One email per UTC day (state file + outbox id guard).
+on:
+  schedule:
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = build the report, save nothing, queue no email"
+        default: "false"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: robots-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (a failure stops the run)
+        run: python3 -W ignore -m unittest discover -s scripts/watchdogs -p "test_robots_report.py"
+      - name: Build, save and queue the daily report (private repo, never here)
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+          SOCIAL_READ_TOKEN: ${{ secrets.SOCIAL_READ_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          if [ -n "$SOCIAL_READ_TOKEN" ]; then echo "::add-mask::$SOCIAL_READ_TOKEN"; fi
+          python3 scripts/watchdogs/robots_report.py 2>/dev/null

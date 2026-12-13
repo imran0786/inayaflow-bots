@@ -1,0 +1,611 @@
+#!/usr/bin/env python3
+"""DAILY ROBOTS REPORT EMAIL (13 Dec 2026, board row 607).
+
+Imran 13 Dec ~00:05-00:10 UTC: "which other helpers have we set on auto so i can have its watchdog report on my email so i know it is
+working / yes the guides watchdog who writes guides and upgrades on guides and tools too / it should come to my personal email".
+
+ONE plain-English email a day (~07:30 UTC), one RED / AMBER / GREEN line per item:
+  (a) guides yesterday (UTC day) from genie main commits: new guides (target 5), guide upgrades (6), buyer/tool page upgrades (2)
+  (b) every robot workflow of this repo: did it run in the last 24 h, did it fail, and its OUTPUT where one can be counted
+  (c) emails: replies the robots sent yesterday, items waiting for Imran
+  (d) backlinks: new outside FOLLOWED links found yesterday (target 5-10)
+  (e) badges: followed / not followed / not listed (badge watchdog)
+  (f) the jobs GitHub cannot see (claude.ai SEO routine, pipeline routine, the PC Chrome task): their evidence files
+A robot that did not run, failed, or produced 0 where it must produce something = RED with the reason.
+
+Delivery: a job file in the PRIVATE repo (imran0786/genie, branch ops-outbox, outbox/pending/robots-report-<date>.json); the outbox robot
+sends it from contact@ via Namecheap. The recipient list lives ONLY in the private config file ops-reports ops/report_recipients.json
+(key "daily_robots_report"). No address is written in this public repo, its tests or its logs. A copy of the report is saved on
+ops-reports (ops/robots_report_latest.md + ops/history/robots_report_<date>.md). One email per UTC day (state + outbox id guard).
+
+Public stdout: counts only. Local preview (never in CI): PRINT_REPORT=1 prints the rendered email (no address in it).
+"""
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "reports"))
+sys.path.insert(0, os.path.join(HERE, "..", "keepalive"))
+import common as c          # noqa: E402
+import keepalive as ka      # noqa: E402
+import output_alarms as oa  # noqa: E402
+
+UTC = dt.timezone.utc
+REPO = os.environ.get("GITHUB_REPOSITORY", "imran0786/inayaflow-bots")
+SOCIAL_REPO = "imran0786/inayaflow-social"
+GENIE_MAIN_DIR = os.environ.get("GENIE_MAIN_DIR", "/tmp/genie_main_report")
+GENIE_MAIN_REF = os.environ.get("GENIE_MAIN_REF", "HEAD")
+SOCIAL_DIR = os.environ.get("SOCIAL_DIR", "/tmp/social_report")
+RECIPIENTS_FILE = "ops/report_recipients.json"
+RECIPIENTS_KEY = "daily_robots_report"
+STATE_FILE = "ops/robots_report_state.json"
+LATEST_FILE = "ops/robots_report_latest.md"
+OUTBOX_BRANCH = "ops-outbox"
+OUTBOX_WORK = os.environ.get("ROBOTS_REPORT_OUTBOX_WORK", "/tmp/robots_report_outbox")
+DRY = os.environ.get("DRY_RUN", "false").strip().lower() == "true"
+
+TARGET_NEW, TARGET_UPG, TARGET_BUYER = 5, 6, 2
+TARGET_BACKLINKS = (5, 10)
+
+RED, AMBER, GREEN, OFF = "RED", "AMBER", "GREEN", "OFF"
+
+# plain names for the robot files (anything missing here is shown by its file name)
+LABELS = {
+    "email-replier.yml": "Email replier (answers mail)",
+    "mail-router.yml": "Mail router (sorts every mail)",
+    "outbox.yml": "Outbox (sends our mail from contact@)",
+    "reader.yml": "Reader (reads a mail on request)",
+    "job-runner.yml": "Job runner (cloud helper jobs)",
+    "directory-verify.yml": "Directory verify (confirm links, codes)",
+    "inbox-digest.yml": "Inbox digest (list of new mail)",
+    "backlink-batch.yml": "Backlink batch (outreach mails)",
+    "hunter.yml": "Prospect hunter",
+    "list-builder.yml": "List builder (Sonnet)",
+    "list-builder-deepseek.yml": "List builder (DeepSeek)",
+    "directory-agent.yml": "Directory agent (submissions)",
+    "ops-report.yml": "Inbox + backlinks report (3-hourly)",
+    "heartbeat.yml": "Heartbeat (restarts robots)",
+    "funnel-daily.yml": "Daily funnel numbers",
+    "link-checker.yml": "Link checker (are listings live)",
+    "backlink-watchdog.yml": "Backlink watchdog",
+    "platform-poster.yml": "Platform poster (WordPress, Blogger, Notion)",
+    "dev-poster.yml": "DEV poster",
+    "badge-watchdog.yml": "Badge watchdog (homepage badges)",
+    "journalist-responder.yml": "Journalist responder (SOS answers)",
+    "robots-report.yml": "This daily report",
+}
+PAUSED_WHY = "paused on purpose 30 Nov (API credit), switched back on only with Imran's yes"
+
+
+# ---------- small helpers ----------
+
+def day_of(now):
+    """The UTC day this report is about: yesterday."""
+    return (now - dt.timedelta(days=1)).date()
+
+
+def mark(status, text):
+    return {"status": status, "text": text}
+
+
+def parse_iso(s):
+    try:
+        return dt.datetime.strptime(str(s)[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=UTC)
+    except Exception:
+        return None
+
+
+def first_date(text, pattern):
+    m = re.search(pattern, text or "")
+    if not m:
+        return None
+    try:
+        return dt.date.fromisoformat(m.group(1))
+    except Exception:
+        return None
+
+
+# ---------- (a) guides from genie main commits ----------
+
+def parse_git_log(text):
+    """`git log --no-merges --name-status --format=@@%ct|%s` -> [{"t": UTC datetime, "subject": str, "files": [(status, path)]}]."""
+    out, cur = [], None
+    for line in (text or "").splitlines():
+        if line.startswith("@@"):
+            t, _, subj = line[2:].partition("|")
+            try:
+                when = dt.datetime.fromtimestamp(int(t), UTC)
+            except Exception:
+                when = None
+            cur = {"t": when, "subject": subj.strip(), "files": []}
+            out.append(cur)
+        elif cur is not None and line.strip():
+            parts = line.split("\t")
+            if len(parts) >= 2:
+                cur["files"].append((parts[0][:1], parts[-1]))
+    return out
+
+
+GUIDE_RE = re.compile(r"^content/blog/[^/]+\.mdx$")
+UPGRADE_SUBJ = re.compile(r"^SEO upgrades?\b", re.I)
+NOT_TOOL_COPY = {"funnelBar", "guideBar", "nav", "footer"}     # copy files that are not a tool / buyer page
+TOOL_SUBJ = re.compile(r"tool|buyer|alternative|analyze|pillar", re.I)
+
+
+def tool_item(path):
+    """Which buyer/tool page a file belongs to, or None. A tool page = app/tools/<slug>/, a lib/<name>Copy.ts copy file,
+    lib/analyzePillar.ts, or an alternatives page (content/alternatives/<x>.json, app/alternatives/...)."""
+    m = re.match(r"^app/tools/([^/]+)/", path)
+    if m:
+        return "tool:" + m.group(1)
+    m = re.match(r"^lib/([A-Za-z0-9]+)Copy\.ts$", path)
+    if m and m.group(1) not in NOT_TOOL_COPY:
+        return "copy:" + m.group(1)
+    if path == "lib/analyzePillar.ts":
+        return "page:analyze"
+    m = re.match(r"^content/alternatives/([^/]+)\.json$", path) or re.match(r"^app/alternatives/([^/]+)/", path)
+    if m:
+        return "alt:" + m.group(1)
+    return None
+
+
+def guide_counts(commits, day):
+    """{"new": [...guide slugs], "upgrades": [...], "buyer": [...]} for commits on `day` (UTC). New guide = a content/blog/*.mdx ADDED.
+    Upgrade = a content/blog/*.mdx changed in a commit whose subject starts "SEO upgrade(s)" (not one added the same day).
+    Buyer/tool upgrade = a tool / copy / alternatives page changed in a commit whose subject talks about tools, buyer pages, alternatives
+    or /analyze (robot code jobs "tool-pages-up", "buyer-pages", "Tool copy ...")."""
+    new, upg, buyer = [], [], []
+    for cm in commits:
+        if cm["t"] is None or cm["t"].date() != day:
+            continue
+        for st, path in cm["files"]:
+            if GUIDE_RE.match(path):
+                slug = path.rsplit("/", 1)[-1][:-4]
+                if st == "A" and slug not in new:
+                    new.append(slug)
+                elif st == "M" and UPGRADE_SUBJ.search(cm["subject"]) and slug not in upg:
+                    upg.append(slug)
+            item = tool_item(path)
+            if item and st in ("A", "M") and TOOL_SUBJ.search(cm["subject"]) and item not in buyer:
+                buyer.append(item)
+    upg = [s for s in upg if s not in new]
+    return {"new": new, "upgrades": upg, "buyer": buyer}
+
+
+def target_line(label, got, target, what):
+    st = GREEN if got >= target else RED
+    return mark(st, "%s: %d of %d %s" % (label, got, target, what))
+
+
+# ---------- (b) robots: runs in the last 24 h + output ----------
+
+def runs_last_24h(runs, now):
+    lim = now - dt.timedelta(hours=24)
+    out = []
+    for r in runs or []:
+        t = parse_iso(str(r.get("created_at", "")).replace("Z", ""))
+        if t and t >= lim and r.get("conclusion") not in ("skipped", "cancelled"):
+            out.append(r)
+    return out
+
+
+def run_verdict(wf, runs, now, paused=()):
+    """-> (status, reason, n_runs). PAUSED = OFF. 0 runs in 24 h = RED. Newest finished run failed = RED. Some failures = AMBER."""
+    if wf in paused:
+        return OFF, PAUSED_WHY, 0
+    r24 = runs_last_24h(runs, now)
+    if not r24:
+        return RED, "did not run in the last 24 h", 0
+    done = sorted([r for r in r24 if r.get("status") == "completed"], key=lambda r: r.get("created_at", ""))
+    fails = [r for r in done if r.get("conclusion") not in ("success", None)]
+    if done and done[-1].get("conclusion") not in ("success",):
+        return RED, "newest run FAILED (%d of %d runs failed in 24 h)" % (len(fails), len(done)), len(r24)
+    if fails:
+        return AMBER, "%d of %d runs failed in 24 h, newest run ok" % (len(fails), len(done)), len(r24)
+    n = "%d%s" % (len(r24), "+" if len(r24) >= 100 else "")
+    return GREEN, "ran %s time%s, no failure" % (n, "" if len(r24) == 1 else "s"), len(r24)
+
+
+def md_dated_rows(text, day, col=0, fmt="%Y-%m-%d"):
+    key = day.strftime(fmt)
+    return [r for r in c.md_rows(text) if len(r) > col and r[col].startswith(key)]
+
+
+def outbox_files_on(files, day, field):
+    """Outbox JSON files whose `field` (sent_at / failed_at, form 20261212T101010Z) is on `day` -> list of base names."""
+    key = day.strftime("%Y%m%d")
+    out = []
+    for name, text in (files or {}).items():
+        try:
+            v = str(json.loads(text).get(field, ""))
+        except Exception:
+            continue
+        if v.startswith(key):
+            out.append(name.rsplit("/", 1)[-1])
+    return out
+
+
+def freshness(file_date, day, label):
+    """A daily file must be dated `day` or later. -> (status, text)."""
+    if file_date is None:
+        return RED, "%s: no date found in its output file" % label
+    if file_date >= day:
+        return GREEN, "%s dated %s" % (label, file_date.isoformat())
+    return RED, "%s is old (last %s)" % (label, file_date.isoformat())
+
+
+def robot_outputs(inp, day, now):
+    """{workflow: (status or None, text)}: the robot's real output. status None = information only (0 can be normal)."""
+    o = {}
+    log = inp.get("replier_log", "")
+    rows = md_dated_rows(log, day)
+    sent = [r for r in rows if len(r) > 3 and r[3].upper().startswith("SENT")]
+    o["email-replier.yml"] = (None, "%d mails handled, %d replies sent" % (len(rows), len(sent)))
+    mr = md_dated_rows(inp.get("router_log", ""), day, fmt="%m-%d")
+    o["mail-router.yml"] = (None, "%d mails sorted" % len(mr))
+    s = outbox_files_on(inp.get("outbox_sent"), day, "sent_at")
+    f = outbox_files_on(inp.get("outbox_failed"), day, "failed_at")
+    pend = inp.get("outbox_pending_n", 0)
+    st = RED if f else None
+    o["outbox.yml"] = (st, "%d mails sent, %d failed, %d waiting now" % (len(s), len(f), pend))
+    d = first_date(inp.get("inbox_digest", ""), r"Updated (\d{4}-\d\d-\d\d)")
+    o["inbox-digest.yml"] = freshness(d, day, "digest")
+    d = first_date(inp.get("live_links", ""), r"last run (\d{4}-\d\d-\d\d)")
+    o["link-checker.yml"] = freshness(d, day, "live links check")
+    d = first_date(inp.get("watchdog_section", ""), r"watchdog (\d{4}-\d\d-\d\d)")
+    o["backlink-watchdog.yml"] = freshness(d, day, "backlink report")
+    try:
+        bw = json.loads(inp.get("badge_json") or "{}")
+    except Exception:
+        bw = {}
+    d = first_date(str(bw.get("date", "")), r"(\d{4}-\d\d-\d\d)")
+    o["badge-watchdog.yml"] = freshness(d, day, "badge report")
+    jr = md_dated_rows(inp.get("journalist_log", ""), day)
+    jsent = [r for r in jr if len(r) > 2 and r[2].upper().startswith("SENT")]
+    o["journalist-responder.yml"] = (None, "%d requests read, %d answers sent" % (len(jr), len(jsent)))
+    jobs = [r for r in md_dated_rows(inp.get("jobs_status", ""), day)]
+    jdone = [r for r in jobs if len(r) > 2 and r[2].upper() == "DONE"]
+    o["job-runner.yml"] = (None, "%d jobs finished, %d done" % (len(jobs), len(jdone)))
+    d = first_date(inp.get("funnel", ""), r"Made (\d{4}-\d\d-\d\d)")
+    o["funnel-daily.yml"] = freshness(d, day, "funnel numbers")
+    ev = oa.outreach_events(inp.get("batch_log", ""), inp.get("outbox_sent") or {})
+    o["backlink-batch.yml"] = (None, "%d outreach mails queued or sent in 24 h" % oa.within(ev, now, 24))
+    if inp.get("platform_log"):
+        n = oa.within(oa.published_events(inp["platform_log"]), now, 24)
+        o["platform-poster.yml"] = (None if inp.get("platform_off") else (GREEN if n else RED),
+                                    "%d articles published in 24 h%s" % (n, " (switch PLATFORM_POSTER_LIVE is off)" if inp.get("platform_off") else ""))
+    return o
+
+
+def robot_lines(inp, now, robots, paused):
+    out = []
+    outs = robot_outputs(inp, day_of(now), now)
+    for wf, _interval, _inputs in robots:
+        if wf == "robots-report.yml":
+            continue                                          # this run is the proof that it runs
+        runs = (inp.get("runs") or {}).get(wf)
+        label = LABELS.get(wf, wf)
+        if runs is None and wf not in paused:
+            out.append(mark(AMBER, "%s: run list not readable this time" % label))
+            continue
+        st, why, _n = run_verdict(wf, runs or [], now, paused)
+        if st != OFF and wf in outs:
+            ost, otext = outs[wf]
+            why = "%s; output: %s" % (why, otext)
+            if ost == RED and st != RED:
+                st = RED
+        out.append(mark(st, "%s: %s" % (label, why)))
+    return out
+
+
+# ---------- (c) emails, (d) backlinks, (e) badges ----------
+
+def email_lines(inp, day):
+    L = []
+    rows = md_dated_rows(inp.get("replier_log", ""), day)
+    sent = [r for r in rows if len(r) > 3 and r[3].upper().startswith("SENT")]
+    jr = md_dated_rows(inp.get("journalist_log", ""), day)
+    jsent = [r for r in jr if len(r) > 2 and r[2].upper().startswith("SENT")]
+    L.append(mark(GREEN if (sent or jsent) else AMBER,
+                  "Replies sent by the robots yesterday: %d (mail replies %d, journalist answers %d)" % (len(sent) + len(jsent), len(sent), len(jsent))))
+    new_imran = md_dated_rows(inp.get("for_imran", ""), day)
+    m = re.search(r"Counts: FOR IMRAN (\d+), OPEN (\d+)", inp.get("actions_open", "") or "")
+    if m:
+        fi, op = int(m.group(1)), int(m.group(2))
+        L.append(mark(AMBER if fi else GREEN, "Waiting for Imran: %d mails (new yesterday: %d). Open mails nobody acted on: %d" % (fi, len(new_imran), op)))
+    else:
+        L.append(mark(AMBER, "Waiting for Imran: action list not readable (new rows yesterday in for_imran: %d)" % len(new_imran)))
+    return L
+
+
+def backlink_lines(inp, day):
+    rows = md_dated_rows(inp.get("live_links_new", ""), day)
+    fol = [r for r in rows if len(r) > 2 and r[2].lower() == "followed"]
+    lo, hi = TARGET_BACKLINKS
+    L = [mark(GREEN if len(fol) >= lo else RED, "New outside FOLLOWED links found yesterday: %d (target %d-%d); other new live links: %d" % (
+        len(fol), lo, hi, len(rows) - len(fol)))]
+    m = re.search(r"FOLLOWED link now: \*\*(\d+)\*\* \(vs yesterday ([+-]?\d+|n/a)", inp.get("watchdog_section", "") or "")
+    if m:
+        delta = m.group(2)
+        st = AMBER if delta == "n/a" else (GREEN if int(delta) >= 0 else RED)
+        L.append(mark(st, "Outside sites with a live FOLLOWED link now: %s (vs the day before: %s%s)" % (
+            m.group(1), delta, "; a followed link was LOST" if st == RED else "")))
+    return L
+
+
+def badge_lines(inp, day):
+    try:
+        bw = json.loads(inp.get("badge_json") or "{}")
+    except Exception:
+        bw = {}
+    if not bw.get("counts"):
+        return [mark(RED, "Badges: no badge watchdog report yet")]
+    k = bw["counts"]
+    d = first_date(str(bw.get("date", "")), r"(\d{4}-\d\d-\d\d)")
+    bad = k.get("nofollow", 0) + k.get("not_listed", 0)
+    st = RED if (d is None or d < day) else (AMBER if bad or k.get("unknown_url", 0) else GREEN)
+    L = [mark(st, "Badges on the homepage (%s): %d sites; FOLLOWED %d, NOT followed %d, NOT listed %d, waiting for launch %d, could not check %d, listing URL unknown %d" % (
+        bw.get("date", "?"), k.get("sites", 0), k.get("followed", 0), k.get("nofollow", 0), k.get("not_listed", 0), k.get("pending", 0),
+        k.get("blocked", 0), k.get("unknown_url", 0)))]
+    names = bw.get("not_followed_names") or []
+    if names:
+        L.append(mark(AMBER, "Not followed / not listed: %s (nothing is removed by the robot)" % ", ".join(names[:12])))
+    return L
+
+
+# ---------- (f) jobs GitHub cannot see ----------
+
+def offline_lines(inp, now):
+    day = day_of(now)
+    soc = inp.get("social") or {}
+    src = soc.get("source")
+    if not src:
+        return [mark(AMBER, "SEO routine, pipeline routine, Chrome task: evidence files not readable this run (no access to the social repo)")]
+    note = "" if src == "repo" else " (from the job runner's copy of the docs, %s)" % src
+    L = []
+    rep = soc.get("seo_report", "")
+    runs = re.findall(r"^## (\d\d:\d\d) run", rep, re.M)
+    if not rep:
+        L.append(mark(RED, "SEO routine (claude.ai, 06:07/12:07/18:07 UTC): no report file for %s%s" % (day.isoformat(), note)))
+    else:
+        L.append(mark(GREEN if len(runs) >= 3 else (AMBER if runs else RED),
+                      "SEO routine (claude.ai): report for %s has %d runs logged%s%s" % (
+                          day.isoformat(), len(runs), (", last at %s UTC" % runs[-1]) if runs else "", note)))
+    m = None
+    for m in re.finditer(r"PIPELINE: DO FIRST \((\d{4}-\d\d-\d\d) (\d\d:\d\d) UTC\)", soc.get("today_md", "")):
+        break
+    if not m:
+        L.append(mark(RED, "Pipeline routine (claude.ai, 07:15/19:15 UTC): no PIPELINE block found in TODAY.md%s" % note))
+    else:
+        t = dt.datetime.strptime(m.group(1) + " " + m.group(2), "%Y-%m-%d %H:%M").replace(tzinfo=UTC)
+        h = (now - t).total_seconds() / 3600
+        L.append(mark(GREEN if h <= 13 else (AMBER if h <= 26 else RED),
+                      "Pipeline routine (claude.ai): last DO FIRST block %s %s UTC (%.0f h ago)%s" % (m.group(1), m.group(2), h, note)))
+    dates = re.findall(r"^## Scheduled run (\d{4}-\d\d-\d\d)", soc.get("accounts", ""), re.M)
+    if not dates:
+        L.append(mark(RED, "Chrome task (this PC, 08:00 + 20:00 UK): no 'Scheduled run' section found%s" % note))
+    else:
+        last = max(dates)
+        ld = dt.date.fromisoformat(last)
+        L.append(mark(GREEN if ld >= day else RED, "Chrome task (this PC, needs the PC on): last run written %s%s" % (last, note)))
+    return L
+
+
+# ---------- the email ----------
+
+def build(inp, now, robots=None, paused=None):
+    """-> (subject, body text, counts dict)."""
+    robots = robots if robots is not None else ka.ROBOTS
+    paused = paused if paused is not None else ka.PAUSED
+    day = day_of(now)
+    g = guide_counts(inp.get("commits") or [], day)
+    sections = []
+    if inp.get("commits") is None:
+        sec_a = [mark(RED, "Guides: genie main history not readable this run")]
+    else:
+        sec_a = [target_line("New guides", len(g["new"]), TARGET_NEW, "(" + (", ".join(g["new"]) or "none") + ")"),
+                 target_line("Guide upgrades", len(g["upgrades"]), TARGET_UPG, "(" + (", ".join(g["upgrades"]) or "none") + ")"),
+                 target_line("Buyer / tool page upgrades", len(g["buyer"]), TARGET_BUYER,
+                             "(" + (", ".join(x.split(":", 1)[1] for x in g["buyer"]) or "none") + ")")]
+    sections.append(("GUIDES AND TOOL PAGES (%s, counted from the live site's code history)" % day.isoformat(), sec_a))
+    sections.append(("ROBOTS (last 24 h: did each one run, and what did it make)", robot_lines(inp, now, robots, paused)))
+    sections.append(("EMAILS", email_lines(inp, day)))
+    sections.append(("BACKLINKS", backlink_lines(inp, day)))
+    sections.append(("BADGES", badge_lines(inp, day)))
+    sections.append(("JOBS OUTSIDE GITHUB (evidence files)", offline_lines(inp, now)))
+    counts = {RED: 0, AMBER: 0, GREEN: 0, OFF: 0}
+    for _t, lines in sections:
+        for x in lines:
+            counts[x["status"]] += 1
+    reds = [x["text"] for _t, lines in sections for x in lines if x["status"] == RED]
+    L = ["ViralRocket robots report for %s (made %s UTC)" % (day.isoformat(), now.strftime("%Y-%m-%d %H:%M")), "",
+         "Summary: %d RED, %d AMBER, %d GREEN, %d OFF on purpose." % (counts[RED], counts[AMBER], counts[GREEN], counts[OFF])]
+    if reds:
+        L += ["", "RED first:"] + ["- " + r for r in reds]
+    for title, lines in sections:
+        L += ["", title]
+        L += ["%s  %s" % (x["status"].ljust(5), x["text"]) for x in lines]
+    L += ["", "RED = needs fixing; AMBER = look at it; GREEN = fine; OFF = switched off on purpose.",
+          "Made by the robots-report robot (inayaflow-bots, robots-report.yml). Full copies: genie ops-reports ops/robots_report_latest.md.",
+          "The robot only reads and reports; it changes nothing on the site."]
+    subj = "ViralRocket robots report %s: %d RED, %d AMBER, %d GREEN" % (day.isoformat(), counts[RED], counts[AMBER], counts[GREEN])
+    return subj, "\n".join(L) + "\n", counts
+
+
+def outbox_job(day, subject, body, recipients):
+    return {"id": "robots-report-%s" % day.strftime("%Y%m%d"), "to": list(recipients), "subject": subject, "body": body,
+            "kind": "robots_report"}
+
+
+def valid_recipients(cfg):
+    lst = (cfg or {}).get(RECIPIENTS_KEY) or []
+    ok = [a for a in lst if isinstance(a, str) and re.fullmatch(r"[^@\s<>,;]+@[^@\s<>,;]+\.[^@\s<>,;]+", a.strip())]
+    return [a.strip() for a in ok][:3]
+
+
+# ---------- reading the real sources ----------
+
+def _gh_get(path, token):
+    headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "inayaflow-robots-report"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    with urllib.request.urlopen(urllib.request.Request("https://api.github.com" + path, headers=headers), timeout=30) as r:
+        return json.loads(r.read() or b"{}")
+
+
+def fetch_runs(robots, token, now):
+    since = (now - dt.timedelta(hours=26)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out = {}
+    for wf, _i, _x in robots:
+        try:
+            out[wf] = _gh_get("/repos/%s/actions/workflows/%s/runs?per_page=100&created=%%3E%%3D%s" % (REPO, wf, since), token).get("workflow_runs", [])
+        except Exception:
+            out[wf] = None
+    return out
+
+
+def genie_commits(now):
+    """Commits of genie main in the last 3 days (partial clone, no file content). None when unreadable."""
+    d = GENIE_MAIN_DIR
+    if not os.path.isdir(os.path.join(d, ".git")) and not os.path.isfile(os.path.join(d, "HEAD")):
+        tok = os.environ.get("GENIE_LOGS_TOKEN")
+        if not tok:
+            return None
+        since = (now - dt.timedelta(days=3)).strftime("%Y-%m-%d")
+        r = subprocess.run(["git", "clone", "-q", "--filter=blob:none", "--no-checkout", "--shallow-since=" + since, "--branch", "main",
+                            "https://x-access-token:%s@github.com/imran0786/genie.git" % tok, d], capture_output=True, text=True)
+        if r.returncode != 0:
+            return None
+    since = (now - dt.timedelta(days=3)).strftime("%Y-%m-%dT00:00:00Z")
+    r = subprocess.run(["git", "-C", d, "log", GENIE_MAIN_REF, "--no-merges", "--since=" + since, "--name-status", "--format=@@%ct|%s"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return parse_git_log(r.stdout) if r.returncode == 0 else None
+
+
+SOCIAL_FILES = {"today_md": "docs/board/TODAY.md", "accounts": "docs/seo/ACCOUNTS_AND_LISTINGS.md"}
+
+
+def social_inputs(now):
+    """Evidence files of the jobs GitHub cannot see. 1st choice: the social repo itself (SOCIAL_READ_TOKEN, else GENIE_LOGS_TOKEN);
+    2nd: the docs copy the job runner keeps on genie ops-jobs (context/), with its date. {} when neither can be read."""
+    day = day_of(now)
+    rep = "docs/seo/reports/%s.md" % day.isoformat()
+    tok = os.environ.get("SOCIAL_READ_TOKEN") or os.environ.get("GENIE_LOGS_TOKEN")
+    if os.environ.get("SOCIAL_LOCAL_DIR"):
+        base = os.environ["SOCIAL_LOCAL_DIR"]
+        rd = lambda p: _read(os.path.join(base, p))
+        return {"source": "repo", "seo_report": rd(rep), **{k: rd(v) for k, v in SOCIAL_FILES.items()}}
+    if tok and not c.FIXTURE_DIR:
+        r = subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout",
+                            "https://x-access-token:%s@github.com/%s.git" % (tok, SOCIAL_REPO), SOCIAL_DIR], capture_output=True, text=True)
+        if r.returncode == 0:
+            show = lambda p: subprocess.run(["git", "-C", SOCIAL_DIR, "show", "HEAD:" + p], capture_output=True).stdout.decode("utf-8", "replace")
+            return {"source": "repo", "seo_report": show(rep), **{k: show(v) for k, v in SOCIAL_FILES.items()}}
+    ctx = c.read_tree("ops-jobs", ["context/docs/board", "context/docs/seo", "context/docs/seo/reports"])
+    if not ctx:
+        return {}
+    pick = lambda p: ctx.get("context/" + p, "")
+    snap = first_date(pick("docs/board/TODAY.md"), r"PIPELINE: DO FIRST \((\d{4}-\d\d-\d\d)")
+    return {"source": "docs copy" + (" up to %s" % snap.isoformat() if snap else ""), "seo_report": pick(rep),
+            **{k: pick(v) for k, v in SOCIAL_FILES.items()}}
+
+
+def _read(p):
+    try:
+        return open(p, encoding="utf-8").read()
+    except OSError:
+        return ""
+
+
+def gather(now, robots):
+    token = os.environ.get("GITHUB_TOKEN", "")
+    inp = {
+        "commits": genie_commits(now),
+        "runs": fetch_runs(robots, token, now),
+        "replier_log": c.fetch_file("ops-email-logs", "ops/email_replier_log.md"),
+        "for_imran": c.fetch_file("ops-email-logs", "ops/for_imran.md"),
+        "router_log": c.fetch_file("ops-mail-router", "ops/mail_router_log.md"),
+        "actions_open": c.fetch_file("ops-reports", "ops/actions_open.md"),
+        "batch_log": c.fetch_file("ops-reports", "ops/backlink_batch_log.md"),
+        "funnel": c.fetch_file("ops-reports", "ops/funnel_daily.md"),
+        "inbox_digest": c.fetch_file("ops-inbox-digest", "ops/inbox_digest.md"),
+        "live_links": c.fetch_file("ops-directory-logs", "ops/live_links.md"),
+        "live_links_new": c.fetch_file("ops-directory-logs", "ops/live_links_new.md"),
+        "watchdog_section": c.fetch_file("ops-directory-logs", "ops/backlink_watchdog_section.md"),
+        "badge_json": c.fetch_file("ops-directory-logs", "ops/badge_watchdog.json"),
+        "journalist_log": c.fetch_file("ops-email-logs", "ops/journalist_log.md"),
+        "jobs_status": c.fetch_file("ops-jobs", "jobs/status.md"),
+        "platform_log": c.fetch_file("ops-platform-poster", "ops/platform_poster_log.md"),
+        "social": social_inputs(now),
+    }
+    ob = c.read_tree("ops-outbox", ["outbox/sent", "outbox/failed", "outbox/pending"])
+    inp["outbox_sent"] = {k: v for k, v in ob.items() if k.startswith("outbox/sent/")}
+    inp["outbox_failed"] = {k: v for k, v in ob.items() if k.startswith("outbox/failed/")}
+    inp["outbox_pending_n"] = len([k for k in ob if k.startswith("outbox/pending/")])
+    try:
+        v = _gh_get("/repos/%s/actions/variables/PLATFORM_POSTER_LIVE" % REPO, token).get("value", "")
+        inp["platform_off"] = str(v).strip().lower() != "true"
+    except Exception:
+        inp["platform_off"] = False
+    return inp
+
+
+# ---------- main ----------
+
+def queue_email(job):
+    """Write the job file to ops-outbox outbox/pending/ (the outbox robot sends it). False when this day's mail exists already."""
+    work = c.clone(OUTBOX_BRANCH, OUTBOX_WORK)
+    for sub in ("pending", "sent", "failed"):
+        if os.path.exists(os.path.join(work, "outbox", sub, job["id"] + ".json")):
+            return False
+    c.write_json(os.path.join(work, "outbox", "pending", job["id"] + ".json"), job)
+    c.commit_push("outbox: daily robots report", OUTBOX_BRANCH, work)
+    return True
+
+
+def main(now=None):
+    now = now or c.now()
+    robots = ka.ROBOTS
+    inp = gather(now, robots)
+    subj, body, counts = build(inp, now, robots, ka.PAUSED)
+    if os.environ.get("PRINT_REPORT") == "1":
+        print("SUBJECT: " + subj)
+        print(body)
+    print("robots-report: red=%d amber=%d green=%d off=%d" % (counts[RED], counts[AMBER], counts[GREEN], counts[OFF]))
+    if DRY:
+        print("robots-report: dry run, nothing queued or saved")
+        return 0
+    day = day_of(now)
+    work = c.clone(c.REPORT_BRANCH)
+    state = c.read_json(os.path.join(work, STATE_FILE), {})
+    c.write_text(os.path.join(work, LATEST_FILE), "# " + subj + "\n\n" + body)
+    c.write_text(os.path.join(work, "ops", "history", "robots_report_%s.md" % day.isoformat()), "# " + subj + "\n\n" + body)
+    rcpt = valid_recipients(c.read_json(os.path.join(work, RECIPIENTS_FILE), {}))
+    queued = False
+    if not rcpt:
+        print("robots-report: no recipient in the private config, email NOT queued")
+    elif state.get("last_sent") == day.isoformat():
+        print("robots-report: today's email was already queued")
+    else:
+        queued = queue_email(outbox_job(day, subj, body, rcpt))
+        if queued:
+            state["last_sent"] = day.isoformat()
+    state["last_run"] = now.strftime("%Y-%m-%d %H:%M")
+    c.write_json(os.path.join(work, STATE_FILE), state)
+    c.commit_push("ops: daily robots report %s" % day.isoformat())
+    print("robots-report: recipients=%d queued=%s" % (len(rcpt), queued))
+    return 0 if rcpt else 3
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as e:
+        print("robots-report: ERROR %s" % type(e).__name__)
+        sys.exit(1)
