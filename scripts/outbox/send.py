@@ -7,6 +7,7 @@ import common as c
 
 MAX_SENDS = 20
 ADDR = re.compile(r"^[^@\s<>,;]+@[^@\s<>,;]+\.[^@\s<>,;]+$")
+FROM_NAME = re.compile(r"^[A-Za-z][A-Za-z .,'()-]{0,59}$")     # 13 Dec 2026: optional sender name (founder-signed answers); default "InayaFlow"
 
 
 def validate(job, root):
@@ -34,6 +35,8 @@ def validate(job, root):
         v = job.get(k)
         if v is not None and (not isinstance(v, str) or "\n" in v):
             return "bad " + k
+    if job.get("from_name") is not None and not (isinstance(job["from_name"], str) and FROM_NAME.match(job["from_name"])):
+        return "bad from_name"
     if os.path.exists(os.path.join(root, "outbox", "sent", job["id"] + ".json")):
         return "duplicate id (already sent)"
     return None
@@ -41,7 +44,7 @@ def validate(job, root):
 
 def build(job):
     m = EmailMessage()
-    m["From"] = "InayaFlow <%s>" % c.USER
+    m["From"] = "%s <%s>" % (job.get("from_name") or "InayaFlow", c.USER)
     m["To"] = ", ".join(job["to"])
     if job.get("cc"):
         m["Cc"] = ", ".join(job["cc"])

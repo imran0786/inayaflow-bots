@@ -1,0 +1,56 @@
+name: Journalist responder (answers relevant SOS / Qwoted requests as the founder)
+
+# 13 Dec 2026, board row 605 (CORE_RULES §3 exception of 12 Dec). Hourly: reads NEW journalist-request digests in contact@ (read-only,
+# nothing marked), keeps the relevant requests the founder honestly fits, writes an answer (Claude Sonnet) from the founder facts ONLY,
+# checks it in code and hands it to the outbox robot (sent from contact@ via Namecheap). Max 5 answers and $0.50 a UTC day.
+# Answers are only QUEUED when the repo variable JOURNALIST_SEND is "true"; otherwise they are drafts in the private log.
+# Private files: genie ops-email-logs ops/journalist_*.{json,md}; config: genie ops-reports ops/founder_config.json. Public log = counts only.
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = read and write answers, save nothing, queue nothing"
+        default: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: journalist-responder
+  cancel-in-progress: false
+
+jobs:
+  respond:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (a failure stops the run)
+        run: |
+          python3 -W ignore scripts/journalist_responder/test_responder.py
+          python3 -W ignore scripts/email_replier/test_founder.py
+      - name: Restore the founder config (private repo, never here)
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          rm -rf /tmp/reports_cfg
+          if git clone -q --branch ops-reports --depth 1 "https://x-access-token:${GENIE_LOGS_TOKEN}@github.com/imran0786/genie.git" /tmp/reports_cfg 2>/dev/null; then
+            cp /tmp/reports_cfg/ops/founder_config.json /tmp/founder_config.json 2>/dev/null && echo "founder config restored" || echo "no founder config"
+          fi
+      - name: Answer journalist requests
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CONTACT_EMAIL_PASSWORD: ${{ secrets.CONTACT_EMAIL_PASSWORD }}
+          FOUNDER_CONFIG: /tmp/founder_config.json
+          JOURNALIST_SEND: ${{ vars.JOURNALIST_SEND || 'false' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          python3 scripts/journalist_responder/responder.py 2>/dev/null
