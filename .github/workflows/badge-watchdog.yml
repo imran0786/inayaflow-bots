@@ -1,0 +1,72 @@
+name: Badge watchdog (homepage badges, followed or not; report only)
+
+# 13 Dec 2026, board row 606. REPORT ONLY: never removes a badge (Imran 13 Dec: "do not remove them").
+# Reads the homepage badge list from genie main (lib/featuredOn.ts + app/components/FeaturedOnRow.tsx, read-only) and our listing
+# URL on each badge site from the PRIVATE map genie ops-directory-logs ops/badge_listings.json, fetches each listing page (GET only),
+# reads the rel of the link to us + robots meta, and writes ops/badge_watchdog.md, ops/badge_watchdog.json and
+# ops/badge_watchdog_state.json on ops-directory-logs. The daily robots report email reads the json. No AI, no mail, $0.
+# Public log = counts only.
+on:
+  schedule:
+    - cron: "31 6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = check and print counts, save nothing"
+        default: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: badge-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (a failure stops the run)
+        run: python3 -W ignore -m unittest discover -s scripts/watchdogs -p "test_badge_watchdog.py"
+      - name: Restore the map and memory from the private repo
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          rm -rf /tmp/badge_logs
+          git clone -q --branch ops-directory-logs --depth 1 "https://x-access-token:${GENIE_LOGS_TOKEN}@github.com/imran0786/genie.git" /tmp/badge_logs 2>/dev/null
+          echo "logs restored"
+      - name: Check the badges
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+          LOGS_DIR: /tmp/badge_logs
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          python3 scripts/watchdogs/badge_watchdog.py 2>/dev/null
+      - name: Save the report (ops-directory-logs, never here)
+        if: env.DRY_RUN != 'true'
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          cd /tmp/badge_logs
+          git config user.name "inayaflow-bot"
+          git config user.email "contact@inayaflow.ai"
+          git add ops/badge_watchdog.md ops/badge_watchdog.json ops/badge_watchdog_state.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "ops: badge watchdog"
+          ok=0
+          for i in 1 2 3 4; do
+            if git push -q origin ops-directory-logs; then ok=1; break; fi
+            git pull -q --rebase origin ops-directory-logs || git rebase --abort || true
+            sleep 3
+          done
+          [ "$ok" = "1" ] || { echo "push failed after 4 tries"; exit 1; }
+          echo "report saved"
