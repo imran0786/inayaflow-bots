@@ -1,0 +1,38 @@
+name: Daily user journey report (read-only, anonymous)
+
+# Once a day, 06:30 UK (06:30 UTC in winter; the heartbeat also starts it after 06:30 UK time).
+# Asks inayaflow.ai for the ready-made journey report (GET /api/ops/journey-report, its own read-only token)
+# and saves it ONLY in the PRIVATE repo imran0786/genie, branch ops-reports: ops/journey_daily.md
+# (+ ops/history/journey_<date>.md). No database key here, no AI call. Public output: counts only.
+# Refuses to save anything that looks like personal data. Until JOURNEY_REPORT_TOKEN exists: "NOT SET UP".
+on:
+  schedule:
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: journey-daily
+  cancel-in-progress: false
+
+jobs:
+  journey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (a failure stops the run)
+        run: python3 -W ignore scripts/reports/test_journey_daily.py
+      - name: Fetch the report and save it (private repo, never here)
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+          JOURNEY_REPORT_TOKEN: ${{ secrets.JOURNEY_REPORT_TOKEN }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          echo "::add-mask::$JOURNEY_REPORT_TOKEN"
+          python3 scripts/reports/journey_daily.py 2>/dev/null

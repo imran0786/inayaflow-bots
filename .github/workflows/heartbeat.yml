@@ -62,6 +62,8 @@ jobs:
             # report robots (19 Nov): inbox + backlinks report every 3 h; funnel numbers 07:30 UK; backlink batch 13:07 and 18:07 UK
             uk=$(TZ=Europe/London date +%H%M)
             if [ "$(age_min ops-report.yml)" -ge 175 ]; then nudge ops-report.yml; fi
+            # user journey report (14 Dec 2026, genie feat/user-journey-1214): 06:30 UK
+            if [ "$uk" -ge 0630 ] && [ "$(ran_since_uk journey-daily.yml 00:00)" = "0" ]; then nudge journey-daily.yml; fi
             if [ "$uk" -ge 0730 ] && [ "$(ran_since_uk funnel-daily.yml 00:00)" = "0" ]; then nudge funnel-daily.yml; fi
             if [ "$uk" -ge 1307 ] && [ "$uk" -lt 1800 ] && [ "$(ran_since_uk backlink-batch.yml 13:00)" = "0" ]; then nudge backlink-batch.yml -f dry_run=false; fi
             if [ "$uk" -ge 1807 ] && [ "$(ran_since_uk backlink-batch.yml 18:00)" = "0" ]; then nudge backlink-batch.yml -f dry_run=false; fi
