@@ -4,6 +4,11 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Republic of Work | https://republicofwork.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-14 |
+| Radio Television Digital News Association | https://www.rtdna.org/ | journalist_platforms | deepseek | FOLLOWED | 2026-12-14 |
+| Editor & Publisher | https://www.editorandpublisher.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-14 |
+| AuthorityPilot | https://www.authoritypilot.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-14 |
+| Women in Tech SEO | https://www.womenintechseo.com/ | resource_pages | deepseek | UNKNOWN | 2026-12-14 |
 | Awesome Startup Directories | https://github.com/mmccaff/PlacesToPostYourStartup | journalist_platforms | deepseek | FOLLOWED | 2026-12-13 |
 | Free Tools List | https://freetoolslist.com/ | resource_pages | deepseek | UNKNOWN | 2026-12-13 |
 | Nairaland | https://www.nairaland.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-13 |
