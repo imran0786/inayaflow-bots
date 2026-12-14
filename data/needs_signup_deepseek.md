@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| awesome-creator-tools (indie) | https://github.com/yangshun/tech-interview-handbook | github_awesome_lists | deepseek | FOLLOWED | 2026-12-14 |
+| awesome-ai-resources | https://github.com/dair-ai/ml-visuals | github_awesome_lists | deepseek | FOLLOWED | 2026-12-14 |
 | Arbetsformedlingen | https://arbetsformedlingen.se/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-14 |
 | Awesome Tools | https://github.com/topics/awesome-lists | saas_review_platforms | deepseek | FOLLOWED | 2026-12-14 |
 | Republic of Work | https://republicofwork.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-14 |
