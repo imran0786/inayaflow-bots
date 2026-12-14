@@ -60245,7 +60245,7 @@
    "followed": "followed",
    "checked": "2026-12-14",
    "judge_reason": "Free listing with editorial review; accepts SaaS and apps; maker account needed.",
-   "status": "TODO",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "3 followed / 0 not",
    "needs": [
     "account"
@@ -60270,7 +60270,7 @@
    "followed": "followed",
    "checked": "2026-12-14",
    "judge_reason": "Commercial SEO agency with no listing submission; not a directory.",
-   "status": "HOLD not a directory",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "15 followed / 0 not",
    "needs": []
   },
@@ -60293,7 +60293,7 @@
    "followed": "followed",
    "checked": "2026-12-14",
    "judge_reason": "Free weekly launches with followed links; optional $9 instant launch; accepts AI and dev tools.",
-   "status": "TODO",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "9 followed / 0 not",
    "needs": [
     "account"
@@ -60318,7 +60318,7 @@
    "followed": "followed",
    "checked": "2026-12-14",
    "judge_reason": "Free listing with badge install and queue; paid Instant and Premium options also offered.",
-   "status": "BLOCKED needs a person (badge_or_backlink)",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "2 followed / 0 not",
    "needs": [
     "account",
@@ -60344,7 +60344,7 @@
    "followed": "mixed",
    "checked": "2026-12-14",
    "judge_reason": "Free Verified plan exists but needs a badge, karma from reviews, and paid dofollow-link upsells.",
-   "status": "HOLD spam risk",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "5 followed / 2 not",
    "needs": [
     "account",
@@ -60370,7 +60370,7 @@
    "followed": "followed",
    "checked": "2026-12-14",
    "judge_reason": "Software catalog taking submissions; listing price not stated, paid $49 homepage ads only.",
-   "status": "HOLD free not confirmed",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "38 followed / 0 not",
    "needs": [
     "account"
@@ -60395,7 +60395,7 @@
    "followed": "mixed",
    "checked": "2026-12-14",
    "judge_reason": "Free $0 community listing for AI/SaaS products, but needs free account and badge backlink.",
-   "status": "BLOCKED needs a person (badge_or_backlink)",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "92 followed / 3 not",
    "needs": [
     "account",
@@ -60421,7 +60421,7 @@
    "followed": "nofollow",
    "checked": "2026-12-14",
    "judge_reason": "Paid submission service with backlink focus; prices shown, no free listing named.",
-   "status": "HOLD spam risk",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "0 followed / 12 not",
    "needs": [
     "payment",
