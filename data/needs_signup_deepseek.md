@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Arbetsformedlingen | https://arbetsformedlingen.se/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-14 |
+| Awesome Tools | https://github.com/topics/awesome-lists | saas_review_platforms | deepseek | FOLLOWED | 2026-12-14 |
 | Republic of Work | https://republicofwork.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-14 |
 | Radio Television Digital News Association | https://www.rtdna.org/ | journalist_platforms | deepseek | FOLLOWED | 2026-12-14 |
 | Editor & Publisher | https://www.editorandpublisher.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-14 |
