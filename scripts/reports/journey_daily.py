@@ -7,7 +7,7 @@ from its own database with anonymous ids). Saves it on the PRIVATE branch ops-re
   ops/journey_daily.md               (the latest; the Director reads it each morning)
   ops/history/journey_<date>.md      (one per day)
 Safety: refuses to save an answer that looks like it holds personal data (an e-mail address, a user id
-(UUID), a funnel session id, a Stripe customer id) and writes "BLOCKED" instead. Public log: counts only.
+(UUID), a funnel session id, a Stripe id, a TikTok @handle, an IP address) and writes "BLOCKED" instead. Public log: counts only.
 Needs (GitHub Actions secrets): JOURNEY_REPORT_TOKEN, GENIE_LOGS_TOKEN. Missing token = "NOT SET UP".
 """
 import os, re, sys, urllib.request
@@ -24,6 +24,8 @@ PERSONAL = [
     re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.I),  # user id
     re.compile(r"\bfs_[A-Za-z0-9_-]{22}\b"),                                                # funnel session id
     re.compile(r"\b(cus|cs_live|cs_test|pi|ch|sub)_[A-Za-z0-9]{8,}\b"),                     # Stripe ids
+    re.compile(r"(?<![A-Za-z0-9_.])@[A-Za-z0-9_.]{2,30}"),                                  # @handle
+    re.compile(r"(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)"),                              # IPv4 address
 ]
 
 

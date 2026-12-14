@@ -21,8 +21,12 @@ class JourneyDaily(unittest.TestCase):
 
     def test_personal_data_is_refused(self):
         for bad in ["someone@example.com", "00000000-0000-4000-8000-000000000001", "fs_" + "A" * 22,
-                    "cus_ABCDEFGH123", "pi_3AbCdEfGh12345", "cs_live_a1b2c3d4e5"]:
+                    "cus_ABCDEFGH123", "pi_3AbCdEfGh12345", "cs_live_a1b2c3d4e5",
+                    "@somehandle", "seen @some.handle today", "203.0.113.7", "ip 10.0.0.1."]:
             self.assertIsNotNone(jd.check(GOOD + bad), bad)
+
+    def test_normal_report_numbers_pass(self):
+        self.assertIsNone(jd.check(GOOD + "| 11.3 | 2.5 | 63% | +1d02h | 12-14 23h | pro_monthly | U-7f3a |\n"))
 
     def test_not_a_report_is_refused(self):
         self.assertEqual(jd.check("<html>login</html>"), "not_a_report")
