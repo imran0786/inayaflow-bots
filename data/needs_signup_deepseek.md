@@ -4,6 +4,9 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Toolbox | https://www.thetoolbox.io/ | communities_profiles | deepseek | UNKNOWN | 2026-12-14 |
+| SaaSGrid | https://www.saasgrid.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-14 |
+| HuffPost | https://www.huffpost.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-14 |
 | awesome-creator-tools (indie) | https://github.com/yangshun/tech-interview-handbook | github_awesome_lists | deepseek | FOLLOWED | 2026-12-14 |
 | awesome-ai-resources | https://github.com/dair-ai/ml-visuals | github_awesome_lists | deepseek | FOLLOWED | 2026-12-14 |
 | Arbetsformedlingen | https://arbetsformedlingen.se/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-14 |
