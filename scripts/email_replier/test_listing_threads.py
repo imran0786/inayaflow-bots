@@ -111,6 +111,12 @@ class Pass(unittest.TestCase):
         again = r.listing_threads_pass(res["imap"], {}, WATCH, datetime.date.today(), lambda m: self.fail("second send"), 10, CFG, "live")
         self.assertEqual(again[2], 0)                                        # answered = never picked up again
 
+    def test_a_fresh_notice_is_not_answered(self):
+        res = run_pass({7: mail(subj="Your website is live on Example Tools!", body=DONE)})
+        self.assertEqual((res["n"], res["out"]), (0, []))
+        self.assertIn("a fresh notice, not a reply to a mail of ours", res["log"][0])
+        self.assertEqual(res["imap"].flags[b"7"], {r.LISTING_KW})
+
     def test_upsell_line_no_longer_blocks(self):
         res = run_pass({7: mail(body=UPSELL)})
         self.assertIn(r.FREE_LINE, res["out"][0].get_content())
@@ -190,7 +196,7 @@ class Workflow(unittest.TestCase):
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".github", "workflows", "email-replier.yml"), encoding="utf-8") as f:
             y = f.read()
         self.assertIn("test_listing_threads.py", y)
-        self.assertRegex(y, r'LISTING_THREADS: "(dry|live)"')
+        self.assertRegex(y, r'LISTING_THREADS: "live"')
         self.assertIn("badge_listings.json", y)
         self.assertIn("listing_threads_dryrun.md", y)
 

@@ -411,6 +411,8 @@ class BadgeList(unittest.TestCase):
         self.assertEqual(st(nf, {}, T, 0, True), "NEEDS_US")                                   # they wrote to us with an ask
         self.assertEqual(st(nf, {"chrome_check": True}, T, 0, False), "UNCHECKED")
         self.assertEqual(st(None, {}, T, 0, False), "UNCHECKED")
+        self.assertEqual(st(nf, {"chrome_check": True, "chrome_followed": "2026-12-05"}, T, 0, False), "FOLLOWED")    # Chrome read 4 days ago
+        self.assertEqual(st(nf, {"chrome_check": True, "chrome_followed": "2026-11-20"}, T, 0, False), "UNCHECKED")   # too old: read again
         self.assertEqual(st({"state": "BLOCKED"}, {}, T, 0, False), "UNCHECKED")
         self.assertEqual(st({"state": "UNSURE", "why": "page names InayaFlow but has no direct link (maybe added by JavaScript)"}, {}, T, 0, False), "UNCHECKED")
         self.assertEqual(st({"state": "UNSURE", "why": "no link to us in the page code"}, {}, T, 1, False), "CHASE")
