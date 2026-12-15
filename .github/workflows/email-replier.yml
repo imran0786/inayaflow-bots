@@ -38,6 +38,7 @@ jobs:
           python3 scripts/email_replier/test_replier.py
           python3 scripts/email_replier/test_founder.py
           python3 scripts/email_replier/test_backlink_actions.py
+          python3 scripts/email_replier/test_listing_threads.py
 
       - name: Restore logs and target list from the private repo
         env:
@@ -64,7 +65,7 @@ jobs:
           fi
           # 13 Dec 2026: backlink watch list + link checker list + the backlink actions file (listing / badge mail asks)
           if git clone -q --branch ops-directory-logs --depth 1 "https://x-access-token:${GENIE_LOGS_TOKEN}@github.com/imran0786/genie.git" /tmp/dirlogs 2>/dev/null; then
-            for f in backlink_watchlist.json live_links.md backlink_actions.md; do
+            for f in backlink_watchlist.json live_links.md backlink_actions.md badge_listings.json; do
               cp "/tmp/dirlogs/ops/$f" "ops/$f" 2>/dev/null || true
             done
             echo "backlink watch list restored"
@@ -99,6 +100,10 @@ jobs:
           # FOUNDER_SINCE empty = founder path OFF (no model call, nothing marked). Set = drafts only, until REPLIER_FOUNDER_LIVE is "true".
           FOUNDER_SINCE: ${{ vars.REPLIER_FOUNDER_SINCE || '' }}
           REPLIER_FOUNDER_LIVE: ${{ vars.REPLIER_FOUNDER_LIVE || 'false' }}
+          # 15 Dec 2026 (Imran: "email them, chase them properly"): mails from listing / badge sites get a short FIXED answer at once,
+          # also inside a thread and with an upsell line in it (the paid offer is ignored). "dry" = only the private list
+          # ops/listing_threads_dryrun.md of who would get what; "live" = send; "off" = as before.
+          LISTING_THREADS: "dry"
         run: python3 scripts/email_replier/replier.py
 
       - name: Save logs to the private repo (ops-email-logs, never here)
@@ -117,13 +122,14 @@ jobs:
             find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} + ; cd - >/dev/null
           fi
           mkdir -p /tmp/push/ops
-          for f in email_replier_log.md for_imran.md email_replier_drafts.md ai_calls_replier.json ai_calls_founder.json; do
+          for f in email_replier_log.md for_imran.md email_replier_drafts.md ai_calls_replier.json ai_calls_founder.json listing_threads_dryrun.md; do
             [ -f "ops/$f" ] && cp "ops/$f" "/tmp/push/ops/$f" || true
           done
           cd /tmp/push
           git config user.name "inayaflow-bot"
           git config user.email "contact@inayaflow.ai"
           git add ops/email_replier_log.md ops/for_imran.md ops/email_replier_drafts.md ops/ai_calls_replier.json ops/ai_calls_founder.json 2>/dev/null || true
+          git add ops/listing_threads_dryrun.md 2>/dev/null || true
           if git diff --cached --quiet; then echo "no log changes"; exit 0; fi
           git commit -q -m "ops: email replier log"
           ok=0

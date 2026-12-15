@@ -7,6 +7,7 @@ where is the backlinks watchdog, they need to be connected with one another".
 The file ops/backlink_actions.md lives ONLY in the PRIVATE repo (imran0786/genie, branch ops-directory-logs). One row per mail:
   | date (UTC) | site | kind | what they ask / say | message-id | status | proof / note |
   kind   ACTION_NEEDED (they ask us to do something: resubmit, add a badge or link, press "check now", finish the profile...)
+         BOUNCE        (15 Dec: our chase mail to this site was not delivered; OPEN = the watchdog never mails it again, Chrome job instead)
          STATUS_DONE   (they say it is live / fixed / dofollow now)
   status OPEN (robots work it) | DONE (the watchdog saw the followed link) | anything else typed by hand (e.g. CLOSED): left alone.
 Writers: the email replier APPENDS rows (never edits); the watchdog only changes OPEN rows. Both write through merge() on a FRESH
@@ -25,6 +26,8 @@ from watchdog import reg_domain, is_own, parse_live_links, MONEY_RE  # noqa: E40
 
 ACTION, DONE_KIND, INFO = "ACTION_NEEDED", "STATUS_DONE", "INFO"
 KINDS = (ACTION, DONE_KIND)
+BOUNCE = "BOUNCE"                 # 15 Dec: a chase mail to this site came back; the watchdog stops mailing it (Chrome job: contact form)
+ROW_KINDS = KINDS + (BOUNCE,)
 OPEN, DONE = "OPEN", "DONE"
 DIRECTOR_DAYS = 3                 # an OPEN row older than this goes to "needs Director" in the daily section
 ASK_WORDS = 20
@@ -174,7 +177,7 @@ def merge(text, new_rows=(), updates=None):
     have = {row_key(r) for r in rows}
     for r in new_rows or ():
         k = row_key(r)
-        if k not in have and r.get("kind") in KINDS:
+        if k not in have and r.get("kind") in ROW_KINDS:
             have.add(k)
             rows.append(dict(r, status=r.get("status") or OPEN))
     for r in rows:

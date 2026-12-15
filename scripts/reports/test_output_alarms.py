@@ -227,8 +227,10 @@ class PlannedOff(unittest.TestCase):
 
     def test_paused_and_outreach_switch_are_off(self):
         off = oa.planned_off()
-        for label in ("DEV poster", "List builder (Sonnet)", "Prospect hunter", "Directory agent"):
+        for label in ("DEV poster", "Prospect hunter"):
             self.assertIn("paused on purpose", off[label])
+        for label in ("List builder (Sonnet)", "Directory agent"):          # 15 Dec: switched back on (Imran), so a silent one is BROKEN again
+            self.assertNotIn(label, off)
         self.assertIn("OFF on purpose", off["Outreach mails (backlink batch + outbox)"])
         self.assertNotIn("Platform poster", off)
         text, s, _ = oa.build({"batch_log": "x", "agent_summary": "", "platform_log": "", "dev_log": "", "cand_sonnet": "", "cand_deepseek": ""},

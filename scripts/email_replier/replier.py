@@ -253,6 +253,40 @@ def bounce_row(msg):
     return "| %s | %s | BOUNCE | not delivered: %s |" % (when, rcpt or "unknown recipient", reason)
 
 
+def bounce_action_row(msg, watch):
+    """Backlink-actions row (kind BOUNCE) when the failed recipient sits on a watched listing / badge site's own domain, else None.
+    The row holds the site only, never the address."""
+    try:
+        rcpt, _reason = bounce_details(dsn_text(msg), OWN_DOMAIN, domain_of(str(msg.get("From", ""))))
+    except Exception:
+        return None
+    site = ba.reg_domain((rcpt or "").split("@")[-1])
+    if not site or site not in (watch or ()) or site in ba.FREE_MAIL:
+        return None
+    ts = received_ts(msg)
+    when = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M") if ts else datetime.date.today().isoformat()
+    return {"date": when, "site": site, "kind": ba.BOUNCE, "ask": "our mail to this site was not delivered",
+            "mid": str(msg.get("Message-ID", "") or "").strip(), "status": ba.OPEN, "note": "use their contact form"}
+
+
+def save_action_rows(rows):
+    """Adds rows to ops/backlink_actions_new.json (the workflow merges it into the private file) and to the local copy."""
+    try:
+        with open(ACTIONS_NEW_PATH, encoding="utf-8") as f_:
+            prev = json.load(f_)
+    except Exception:
+        prev = []
+    os.makedirs(os.path.dirname(ACTIONS_NEW_PATH) or ".", exist_ok=True)
+    with open(ACTIONS_NEW_PATH, "w", encoding="utf-8") as f_:
+        json.dump(prev + list(rows), f_, indent=1, ensure_ascii=False)
+    old_text = ""
+    if os.path.exists(ACTIONS_FILE):
+        with open(ACTIONS_FILE, encoding="utf-8") as f_:
+            old_text = f_.read()
+    with open(ACTIONS_FILE, "w", encoding="utf-8") as f_:
+        f_.write(ba.merge(old_text, rows))
+
+
 def sent_context(msg, sent, quoted=""):
     for pid in thread_parent_ids(msg):
         if pid in sent:
@@ -438,7 +472,153 @@ def load_watch():
         live = open(LIVE_LINKS_PATH, encoding="utf-8").read()
     except OSError:
         live = ""
-    return ba.watch_domains(wl, live)
+    out = ba.watch_domains(wl, live)
+    try:                                                   # 15 Dec: ONE badge list (ops/badge_listings.json) counts too
+        bm = json.load(open(BADGE_MAP_PATH, encoding="utf-8"))
+        out |= {ba.reg_domain(k) for k in bm if not str(k).startswith("_") and ba.reg_domain(k)}
+    except Exception:
+        pass
+    return out
+
+
+# ---------- 15 Dec 2026: mails from listing / badge sites get a short FIXED answer at once, also inside a thread ----------
+# Imran 15 Dec ~23:00 UK: "Make sure that we email them, chase them properly ... the other helper that is handling the emails and the SEO
+# backlink email. They need to work together as a team". CORE_RULES §3 (12 Dec): directory / listing admin mails and backlink mails with
+# no payment are answered without waiting. Before this, a reply in an existing thread and a mail with ONE upsell line were never answered.
+# Rules, no model call, $0: the mail is sorted sentence by sentence (ba.classify: sentences with money words are left out, so a paid
+# offer is ignored and the free part is answered). STATUS_DONE -> THANKS_TEXT; ACTION_NEEDED -> ACK_TEXT (the ask is already a tracked
+# action for the watchdog + the Chrome task); a paid offer in the same mail adds FREE_LINE. Never agrees to pay, never a link, never a
+# promise. A question a fixed text cannot answer, legal words, a 3rd mail in one thread -> Imran (the old paths, unchanged).
+BADGE_MAP_PATH = os.environ.get("BADGE_MAP", "ops/badge_listings.json")
+LISTING_THREADS = os.environ.get("LISTING_THREADS", "off").strip().lower()   # live = send | dry = private list of who would get what | else OFF
+LISTING_KW = "IFListingSeen"                                                 # the listing pass read this mail (sent, or left to the old paths)
+LISTING_FLOOR = os.environ.get("LISTING_FLOOR", "2026-12-01")                # one look back at open listing mails since 1 Dec, never older
+LISTING_LOOKBACK_DAYS = int(os.environ.get("LISTING_LOOKBACK_DAYS", "16"))
+LISTING_MAX_FETCH = int(os.environ.get("LISTING_MAX_FETCH", "40"))
+LISTING_MAX_SENDS = int(os.environ.get("LISTING_MAX_SENDS", "5"))            # per run
+LISTING_DRY_PATH = os.environ.get("LISTING_DRY_PATH", "ops/listing_threads_dryrun.md")
+THANKS_TEXT = "Thank you, that is good news. We will check the listing on our side."
+FREE_LINE = "We will stay with the free listing."
+LATE_LINE = "Sorry for the late reply."
+FIXED_TEXTS = (THANKS_TEXT, ACK_TEXT)
+
+
+def listing_fixed_reply(kind, subject, text, age_days=0):
+    """-> (which, body) or (None, why). Pure. which = THANKS | ON IT. Never a model-written text."""
+    if kind not in ba.KINDS:
+        return None, "no free ask and no status in it"
+    if fd.LEGAL_RE.search((subject or "") + "\n" + (text or "")):
+        return None, "legal words: Imran decides"
+    sents = ba.sentences(subject, text)
+    free = [s_ for s_ in sents if not ba.MONEY_RE.search(s_)]
+    if any("?" in ba.URL_RE.sub("", s_) and not any(p.search(s_) for p in ba.ACTION_RES) for s_ in free):
+        return None, "they ask a question a fixed text cannot answer: Imran decides"
+    body = THANKS_TEXT if kind == DONE_KIND else ACK_TEXT
+    if len(free) < len(sents):
+        body += " " + FREE_LINE                           # a paid offer sits in the same mail: ignored, the free part is answered
+    if age_days > 3:
+        body = LATE_LINE + " " + body
+    return ("THANKS" if kind == DONE_KIND else "ON IT"), "Hello,\n\n" + body
+
+
+def fixed_replies_before(msg, sent, sender_dom, now_ts):
+    """-> (our fixed answers already in this thread, our fixed answers to this sender's domain in the last 20 hours). Stops mail loops."""
+    mid = str(msg.get("Message-ID", "") or "").strip()
+    thread = thread_parent_ids(msg) | ({mid} if mid else set())
+    in_thread = recent = 0
+    for sid, s_ in (sent or {}).items():
+        if not any(t in (s_.get("text") or "") for t in FIXED_TEXTS):
+            continue
+        if sid in thread or (s_.get("parents") or set()) & thread:
+            in_thread += 1
+        if s_.get("to_dom") == sender_dom and now_ts - s_.get("ts", 0.0) < 20 * 3600:
+            recent += 1
+    return in_thread, recent
+
+
+def listing_threads_pass(imap, sent, watch, today, deliver, sends_left, fcfg, mode):
+    """Reads unanswered INBOX mail from watched listing / badge sites (also replies in a thread WE started, from a free-mail address)
+    and answers with a fixed text. -> (log rows, dry rows, sends). mode "dry": nothing is sent or marked."""
+    log, dry, sends = [], [], 0
+    floor = datetime.date.fromisoformat(LISTING_FLOOR)
+    since = imap_date(max(floor, today - datetime.timedelta(days=LISTING_LOOKBACK_DAYS)))
+    uids = search_uids(imap, "UNANSWERED", "SINCE", since, "UNKEYWORD", LISTING_KW)
+    heads = header_fields(imap, uids, "FROM IN-REPLY-TO REFERENCES") if (uids and watch) else {}
+    cand = []
+    for u in uids:
+        h = heads.get(u)
+        if h is None:
+            continue
+        dom = ba.reg_domain(domain_of(str(h.get("From", ""))))
+        if dom in watch or (dom in ba.FREE_MAIL and thread_parent_ids(h) & set(sent)):
+            cand.append(u)
+    now_ts = time.time()
+    stamp = today.isoformat()
+    for uid in cand[-LISTING_MAX_FETCH:]:
+        msg = fetch_msg(imap, uid)
+        if msg is None:
+            continue
+        frm = str(msg.get("From", ""))
+        sender = parseaddr(frm)[1].lower()
+        dom = domain_of(frm)
+
+        def seen(uid=uid):
+            if mode == "live":
+                imap.uid("STORE", uid, "+FLAGS", "(%s)" % LISTING_KW)
+
+        if not sender or OWN_DOMAIN in sender:
+            continue
+        full = html.unescape(body_text(msg))
+        subj = html.unescape(str(msg.get("Subject", "")))
+        text = strip_quotes(full, limit=20000)
+        site = ba.pick_site(dom, full, watch)
+        ts = received_ts(msg)
+        when = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%d") if ts else stamp
+        if (site not in watch or is_bounce(frm, subj) or is_journalist(sender) or fd.domain_blocked(dom) or is_bulk(msg) or is_automated(msg)
+                or ts < datetime.datetime(floor.year, floor.month, floor.day, tzinfo=datetime.timezone.utc).timestamp()):
+            seen()                                                    # newsletters, no-reply notices, platforms: never answered here
+            continue
+        kind, ask = ba.classify(subj, text)
+        age = int((now_ts - ts) // 86400) if ts else 0
+        which, body = listing_fixed_reply(kind, subj, text, age)
+        if which and answered_by_hand(msg, sent, quoted_text(full)):
+            which, body = None, "we already answered this mail by hand"
+        if which:
+            n_thread, n_recent = fixed_replies_before(msg, sent, ba.reg_domain(dom), now_ts)
+            if n_thread >= 2:
+                which, body = None, "2 fixed answers already in this thread: Imran decides"
+            elif n_recent:
+                which, body = None, "this site already got a fixed answer in the last 20 hours"
+        if which and fcfg:
+            bad = fd.check_text(body, fcfg, "")
+            if bad:
+                which, body = None, "guardrail on the fixed text: " + bad
+        if not which:
+            row = "| %s | %s | LISTING:%s | no fixed reply (%s) | %s |" % (when, site, kind, body, ask)
+            if mode == "dry":
+                dry.append(row)
+            elif kind in ba.KINDS:
+                log.append(row)                                       # plain notices (no ask, no status) leave no log row
+            seen()
+            continue
+        if mode == "dry":
+            dry.append("| %s | %s | LISTING:%s | WOULD SEND fixed reply %s%s%s | %s |" % (
+                when, site, kind, which, " + free-listing line" if FREE_LINE in body else "", " + late line" if LATE_LINE in body else "", ask))
+            continue
+        if sends >= min(sends_left, LISTING_MAX_SENDS):
+            log.append("| %s | %s | LISTING:%s | deferred (send cap reached) | %s |" % (stamp, site, kind, ask))
+            continue
+        out = build_reply(msg, body, from_name=fcfg["signature"]["name"], signoff=fd.signature(fcfg)) if fcfg else build_reply(msg, body)
+        assert parseaddr(out["To"])[1].lower() == sender
+        if not deliver(out):
+            log.append("| %s | %s | LISTING:%s | SEND FAILED | %s |" % (stamp, site, kind, ask))
+            continue
+        sends += 1
+        sent[str(out["Message-ID"])] = {"text": body, "is_reply": True, "parents": thread_parent_ids(out), "ts": now_ts,
+                                        "to_dom": ba.reg_domain(dom)}       # counts at once for the next mail of this run
+        imap.uid("STORE", uid, "+FLAGS", "(%s %s \\Answered)" % (KEYWORD, LISTING_KW))
+        log.append("| %s | %s | LISTING:%s | SENT fixed reply %s | %s |" % (stamp, site, kind, which, ask))
+    return log, dry, sends
 
 
 def search_uids(imap, *crit):
@@ -446,20 +626,25 @@ def search_uids(imap, *crit):
     return [u for u in (d[0].split() if d and d[0] else []) if u]
 
 
-def from_headers(imap, uids, chunk=200):
-    """{uid: From header} with ONE fetch per 200 mails (headers only, BODY.PEEK: nothing is marked read)."""
+def header_fields(imap, uids, fields="FROM", chunk=200):
+    """{uid: header-only message} with ONE fetch per 200 mails (BODY.PEEK: nothing is marked read)."""
     out = {}
     for i in range(0, len(uids), chunk):
-        typ, data = imap.uid("FETCH", b",".join(uids[i:i + chunk]), "(BODY.PEEK[HEADER.FIELDS (FROM)])")
+        typ, data = imap.uid("FETCH", b",".join(uids[i:i + chunk]), "(BODY.PEEK[HEADER.FIELDS (%s)])" % fields)
         for part in data or []:
             if isinstance(part, tuple):
                 m = re.search(rb"UID (\d+)", part[0] or b"")
                 if m:
                     try:
-                        out[m.group(1)] = str(email.message_from_bytes(part[1], policy=policy.default).get("From", ""))
+                        out[m.group(1)] = email.message_from_bytes(part[1], policy=policy.default)
                     except Exception:
                         pass
     return out
+
+
+def from_headers(imap, uids, chunk=200):
+    """{uid: From header} (headers only)."""
+    return {u: str(m.get("From", "")) for u, m in header_fields(imap, uids, "FROM", chunk).items()}
 
 
 def listing_scan(imap, since, watch, known):
@@ -591,7 +776,8 @@ def load_sent(imap, sent_folder, days=60):
         mid = str(m.get("Message-ID", "") or "").strip()
         if mid:
             out[mid] = {"text": body_text(m), "is_reply": bool(m.get("In-Reply-To")),
-                        "parents": thread_parent_ids(m), "ts": received_ts(m)}
+                        "parents": thread_parent_ids(m), "ts": received_ts(m),
+                        "to_dom": ba.reg_domain(domain_of(str(m.get("To", ""))))}
     return out
 
 # ---------- main ----------
@@ -648,6 +834,33 @@ def main():
     imap.select("INBOX")
     typ, d = imap.uid("SEARCH", None, "SINCE", imap_date(today), "KEYWORD", KEYWORD, "ANSWERED")
     sent_today = len(d[0].split()) if d and d[0] else 0
+    # 15 Dec 2026: listing / badge site mails first (fixed texts, no model). What it answers is \\Answered and never reaches the old paths.
+    listing_log, listing_dry, listing_sends = [], [], 0
+    if LISTING_THREADS in ("live", "dry") and not (CFG["dry"] and LISTING_THREADS == "live"):
+        def deliver(out):
+            try:
+                with smtplib.SMTP_SSL(CFG["smtp_host"], 465, context=ssl.create_default_context()) as s:
+                    s.login(CFG["user"], pw)
+                    s.send_message(out)
+            except Exception:
+                return False
+            try:
+                imap.append('"%s"' % sent_folder, "\\Seen", imaplib.Time2Internaldate(time.time()), out.as_bytes())
+            except Exception:
+                pass
+            return True
+        try:
+            lcfg = fd.load_config(os.environ.get("FOUNDER_CONFIG", "ops/founder_config.json"))
+            listing_log, listing_dry, listing_sends = listing_threads_pass(
+                imap, sent, load_watch(), today, deliver, max(0, min(CFG["max_run"], CFG["max_day"] - sent_today)), lcfg, LISTING_THREADS)
+        except Exception as e:
+            print("listing threads pass failed: %s" % type(e).__name__)      # never stops the replier
+        if LISTING_THREADS == "dry":
+            os.makedirs(os.path.dirname(LISTING_DRY_PATH) or ".", exist_ok=True)
+            with open(LISTING_DRY_PATH, "w", encoding="utf-8") as f_:
+                f_.write("# Listing threads, DRY RUN (nothing sent, nothing marked). Made %s UTC\n\n| mail date | site | kind | what would happen | their ask / status |\n|---|---|---|---|---|\n%s\n" % (
+                    datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"), "\n".join(listing_dry)))
+        sent_today += listing_sends
     since_d = today - datetime.timedelta(days=CFG["days"])
     # Mail received before go-live is never touched (until 19 Nov some replies went out via Gmail and are not on
     # this server): GO_LIVE_SINCE keeps older mail from ever being auto-answered twice.
@@ -689,8 +902,9 @@ def main():
         except Exception as e:
             print("listing scan failed: %s" % type(e).__name__)          # QA 13 Dec: scan AND its file writes; never stops the replier
     print("candidates: %d, sends today so far: %d" % (len(uids), sent_today))
-    log, drafts, imran = [], [], []
+    log, drafts, imran = list(listing_log), [], []
     sends = bounces = imran_now = 0
+    bounce_rows, watch_b = [], (load_watch() if ACTIONS_ON else set())
     stamp = today.isoformat()
     checked = 0
     for uid in uids:
@@ -714,6 +928,9 @@ def main():
                 continue
             # 12 Dec 2026: a delivery failure is never an auto-ack: one line for Imran (recipient, date, reason), no reply
             append_lines(FOR_IMRAN_PATH, FOR_IMRAN_HEADER, [bounce_row(msg)])     # written BEFORE the mark: a crash cannot lose it
+            br = bounce_action_row(msg, watch_b)                                  # 15 Dec: a bounced chase mail stops the watchdog mailing that site
+            if br:
+                bounce_rows.append(br)
             bounces += 1
             imran_now += 1
             mark(False)
@@ -850,6 +1067,11 @@ def main():
         mark(action.startswith("SENT"))
     imap.logout()
     os.makedirs("ops", exist_ok=True)
+    if bounce_rows:
+        try:
+            save_action_rows(bounce_rows)
+        except Exception as e:
+            print("bounce rows not saved: %s" % type(e).__name__)
 
     append_lines("ops/email_replier_log.md", "# Email replier log\n\n| date | from domain | category | action | summary |\n|---|---|---|---|---|\n", log)
     append_lines(FOR_IMRAN_PATH, FOR_IMRAN_HEADER, imran)
@@ -858,6 +1080,7 @@ def main():
     print("checked=%d handled=%d replied=%d for_imran=%d bounces=%d" % (checked, len(log), sends, len(imran) + imran_now, bounces))
     print("founder: on=%s live=%s sent=%d for_imran=%d drafts=%d ignored=%d" % (bool(fcfg), FOUNDER_LIVE, fstats["sent"], fstats["imran"],
                                                                                  fstats["drafts"], fstats["ignored"]))
+    print("listing threads: mode=%s sent=%d logged=%d dry_rows=%d bounce_rows=%d" % (LISTING_THREADS, listing_sends, len(listing_log), len(listing_dry), len(bounce_rows)))
     print("listing mails: on=%s read=%d action=%d said_done=%d info=%d new_rows=%d" % (ACTIONS_ON, lstats["mails"], lstats[ACTION_KIND],
                                                                                     lstats[DONE_KIND], lstats["info"], len(new_rows)))
     return 0

@@ -417,7 +417,20 @@ def backlink_lines(inp, day):
     return L
 
 
+def badge_one_line(inp):
+    """15 Dec 2026: the ONE badge line of the backlink watchdog (shown / followed / waiting launch / needs us / no answer + what changed)."""
+    m = re.search(r"^- BADGES: (.+)$", inp.get("watchdog_section") or "", re.M)
+    if not m:
+        return []
+    waiting = re.search(r"/ [1-9]\d* need us|/ [1-9]\d* no answer", m.group(1))
+    return [mark(AMBER if waiting else GREEN, "Badge sites (one list, backlink watchdog): " + m.group(1))]
+
+
 def badge_lines(inp, day):
+    return badge_one_line(inp) + badge_watchdog_lines(inp, day)
+
+
+def badge_watchdog_lines(inp, day):
     try:
         bw = json.loads(inp.get("badge_json") or "{}")
     except Exception:

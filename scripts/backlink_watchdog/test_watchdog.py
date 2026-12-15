@@ -177,8 +177,8 @@ class Rules(unittest.TestCase):
 class Limits(unittest.TestCase):
     def test_gap_and_max(self):
         self.assertTrue(w.may_follow_up({}, T)[0])
-        self.assertFalse(w.may_follow_up({"followups": ["2026-12-04"]}, T)[0])       # 5 days ago
-        self.assertTrue(w.may_follow_up({"followups": ["2026-12-03"]}, T)[0])        # 6 days ago
+        self.assertFalse(w.may_follow_up({"followups": ["2026-12-07"]}, T)[0])       # 2 days ago
+        self.assertTrue(w.may_follow_up({"followups": ["2026-12-06"]}, T)[0])        # 3 days ago (15 Dec: gap 6 -> 3 days)
         ok, why = w.may_follow_up({"followups": ["2026-11-01", "2026-11-10", "2026-11-20"]}, T)
         self.assertFalse(ok)
         self.assertIn("needs Director", why)
@@ -188,7 +188,7 @@ class Limits(unittest.TestCase):
         try:
             os.makedirs(os.path.join(tmp, "outbox", "sent"))
             os.makedirs(os.path.join(tmp, "outbox", "failed"))
-            dump({"to": ["Hello@Site.com"], "sent_at": "20261205T101010Z"}, os.path.join(tmp, "outbox", "sent", "a.json"))
+            dump({"to": ["Hello@Site.com"], "sent_at": "20261207T101010Z"}, os.path.join(tmp, "outbox", "sent", "a.json"))
             dump({"error": "x", "failed_at": "20261101T000000Z", "job": {"to": ["x@old.com"]}},
                  os.path.join(tmp, "outbox", "failed", "b.json"))
             self.assertTrue(w.recent_outbox_mail(tmp, "site.com", T))
@@ -277,7 +277,7 @@ class EndToEnd(unittest.TestCase):
     }
     GONE = {"domain": "gone.com", "listing_url": "https://gone.com/p", "expected": "LIVE", "expected_rel": "followed"}
 
-    def run_main(self, env, prev_state=None, outbox=True, extra=(), outbox_files=None):
+    def run_main(self, env, prev_state=None, outbox=True, extra=(), outbox_files=None, badge_map=None, actions_text=""):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)
         ops = os.path.join(tmp, "logs", "ops")
@@ -288,6 +288,11 @@ class EndToEnd(unittest.TestCase):
              "live_date": "2026-11-20"},
             {"domain": "nomail.com", "listing_url": "https://nomail.com/p", "expected": "LIVE", "expected_rel": "followed"}] + list(extra)}
         dump(wl, os.path.join(ops, "backlink_watchlist.json"))
+        if badge_map is not None:
+            dump(badge_map, os.path.join(ops, "badge_listings.json"))
+        if actions_text:
+            with open(os.path.join(ops, "backlink_actions.md"), "w", encoding="utf-8") as f:
+                f.write(actions_text)
         if prev_state:
             dump(prev_state, os.path.join(ops, "backlink_watchdog_state.json"))
         ob = os.path.join(tmp, "outbox")
@@ -381,6 +386,119 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(os.listdir(os.path.join(ob, "outbox", "pending")), [])
 
 
+class BadgeList(unittest.TestCase):
+    """15 Dec 2026: ONE list of badge sites; a status per site; chase by mail every 3 days, max 3; the robot never removes a badge."""
+
+    def test_map_urls_are_watched_and_fix_a_wrong_address(self):
+        entries = [{"domain": "soar.com", "listing_url": "https://soar.com/product/x", "source": "watchlist"}]
+        bs = w.badge_sites({"_about": "x", "www.soar.com": {"listings": ["https://soar.com/item/x", "https://soar.com/product/x/"]},
+                            "nolist.com": {"listings": [], "support": "hello@nolist.com"}, "bad": "not a dict"})
+        self.assertEqual(sorted(bs), ["nolist.com", "soar.com"])
+        w.add_badge_entries(entries, bs)
+        self.assertEqual(sorted(e["listing_url"] for e in entries), ["", "https://soar.com/item/x", "https://soar.com/product/x"])
+        nol = [e for e in entries if e["domain"] == "nolist.com"][0]
+        self.assertEqual((nol["support"], nol["badge"], nol["expected_rel"]), ("hello@nolist.com", True, "followed"))
+        self.assertTrue(all(e["badge"] for e in entries))
+
+    def test_status(self):
+        st = w.badge_status
+        nf = {"state": "NOT_FOUND", "entry": {}}
+        self.assertEqual(st({"state": "FOLLOWED"}, {"needs_us": "x"}, T, 0, True), "FOLLOWED")
+        self.assertEqual(st(nf, {"check_after": "2026-12-27"}, T, 0, False), "WAIT_LAUNCH")
+        self.assertEqual(st({"state": "NOFOLLOW", "entry": {"live_date": "2026-12-20"}}, {}, T, 0, False), "WAIT_LAUNCH")
+        self.assertEqual(st(nf, {"check_after": "2026-12-09"}, T, 0, False), "CHASE")          # the date is here: chase starts by itself
+        self.assertEqual(st(nf, {"needs_us": "press Verify"}, T, 0, False), "NEEDS_US")
+        self.assertEqual(st(nf, {}, T, 0, True), "NEEDS_US")                                   # they wrote to us with an ask
+        self.assertEqual(st(nf, {"chrome_check": True}, T, 0, False), "UNCHECKED")
+        self.assertEqual(st(None, {}, T, 0, False), "UNCHECKED")
+        self.assertEqual(st({"state": "BLOCKED"}, {}, T, 0, False), "UNCHECKED")
+        self.assertEqual(st({"state": "UNSURE", "why": "page names InayaFlow but has no direct link (maybe added by JavaScript)"}, {}, T, 0, False), "UNCHECKED")
+        self.assertEqual(st({"state": "UNSURE", "why": "no link to us in the page code"}, {}, T, 1, False), "CHASE")
+        self.assertEqual(st({"state": "NOFOLLOW"}, {}, T, 2, False), "CHASE")
+        self.assertEqual(st({"state": "NOFOLLOW"}, {}, T, 3, False), "NO_ANSWER")
+        self.assertEqual(st(nf, {"hold": "settled by hand"}, T, 0, False), "UNCHECKED")
+        named = {"state": "UNSURE", "why": "page names InayaFlow but has no direct link (maybe added by JavaScript)"}
+        self.assertEqual(st(named, {"chase": True}, T, 2, False), "CHASE")                      # curated: "not found" page that names us
+        self.assertEqual(st({"state": "FOLLOWED"}, {"chase": True}, T, 2, False), "FOLLOWED")
+
+    def test_line_and_template(self):
+        stat = {"a.com": "FOLLOWED", "b.com": "WAIT_LAUNCH", "c.com": "NEEDS_US", "d.com": "CHASE", "e.com": "NO_ANSWER", "f.com": "UNCHECKED"}
+        line = w.badge_line(stat, {"b.com": {"check_after": "2026-12-27"}}, {"a.com": "CHASE", "d.com": "CHASE"}, ["d.com"])
+        self.assertTrue(line.startswith("- BADGES: 6 shown / 1 followed / 1 wait for launch (next: b.com re-read 2026-12-27) / 1 need us / "
+                                        "2 no answer (chasing 1, 3 mails sent 1) / 1 unchecked."))
+        self.assertIn("a.com chase -> followed", line)
+        self.assertIn("chase mail queued today: d.com", line)
+        for f in ({"listing_url": "https://s.com/p/inayaflow", "rel": "nofollow", "badge": True}, {"listing_url": "https://s.com/p/inayaflow", "badge": True},
+                  {"listing_url": "", "badge": True}):
+            subj, body, bad = w.safe_mail("s.com", w.BADGE_KIND, f)
+            self.assertEqual(bad, [], body)
+            self.assertIn("Your badge is live on our homepage: https://inayaflow.ai/", body)
+            self.assertIn("The InayaFlow team", body)
+            self.assertNotRegex(body, r"\bI\b|\bmy\b|remove")
+
+    PAGES = dict(EndToEnd.PAGES, **{
+        "https://inayaflow.ai/": (200, "".join('<a href="https://%s"><img></a>' % x for x in
+                                                 ("soar.com", "dead.com", "ours.com", "soon.com", "js.com", "three.com", "bounce.com", "swap.com"))),
+        "https://soar.com/product/x": (404, ""),
+        "https://soar.com/item/x": (200, '<a href="https://inayaflow.ai/">InayaFlow</a>'),
+        "https://dead.com/startups/inayaflow": (200, "<p>Startups</p>"),
+        "https://three.com/p": (200, '<a rel="nofollow" href="https://inayaflow.ai/">x</a>'),
+        "https://bounce.com/p": (200, '<a rel="nofollow" href="https://inayaflow.ai/">x</a>'),
+    })
+    MAP = {"soar.com": {"listings": ["https://soar.com/item/x"]},
+           "dead.com": {"listings": ["https://dead.com/startups/inayaflow"], "support": "owner@gmail.com", "chased": ["2026-12-08", "2026-12-10"]},
+           "ours.com": {"listings": [], "needs_us": "press Verify in their dashboard", "support": "hi@ours.com"},
+           "soon.com": {"listings": [], "check_after": "2099-01-01", "support": "hi@soon.com"},
+           "js.com": {"listings": ["https://js.com/?p=1"], "chrome_check": True, "support": "hi@js.com"},
+           "three.com": {"listings": ["https://three.com/p"], "support": "hi@three.com", "chased": ["2026-11-01", "2026-11-05", "2026-11-09"]},
+           "bounce.com": {"listings": ["https://bounce.com/p"], "support": "hi@bounce.com"}}
+    ACT = ba_header = ("| date (UTC) | site | kind | what they ask / say | message-id | status | proof / note |\n|---|---|---|---|---|---|---|\n"
+                       "| 2026-12-14 10:00 | bounce.com | BOUNCE | chase mail not delivered | <b1@x> | OPEN | |\n")
+
+    def run_main(self, env):
+        helper = EndToEnd("test_default_is_off_and_dry")
+        helper.PAGES = self.PAGES
+        self.addCleanup(helper.doCleanups)
+        self.addCleanup(EndToEnd.tearDown, helper)
+        extra = [{"domain": "soar.com", "listing_url": "https://soar.com/product/x", "expected": "LIVE", "expected_rel": "unknown"}]
+        return helper.run_main(env, extra=extra, badge_map=self.MAP, actions_text=self.ACT)
+
+    def test_end_to_end(self):
+        mod, ops, ob = self.run_main({"DRY_RUN": "false", "WATCHDOG_FOLLOWUPS": "1"})
+        with open(os.path.join(ops, "backlink_watchdog.md"), encoding="utf-8") as f:
+            rep = f.read()
+        jobs = sorted(os.listdir(os.path.join(ob, "outbox", "pending")))
+        dead = [j for j in jobs if "dead-com" in j]
+        self.assertEqual(len(dead), 1, jobs)                                         # the ONLY badge chase: 3rd and last mail to dead.com
+        job = load(os.path.join(ob, "outbox", "pending", dead[0]))
+        self.assertEqual((job["to"], job["kind"], job["source"]), (["owner@gmail.com"], "BADGE_NOT_FOLLOWED", "backlink-watchdog"))
+        self.assertIn("We cannot find a followed link to inayaflow.ai on our listing yet (we checked https://dead.com/startups/inayaflow).", job["body"])
+        for site in ("ours-com", "soon-com", "js-com", "three-com", "bounce-com", "soar-com", "swap-com"):
+            self.assertFalse([j for j in jobs if site in j], site)
+        self.assertIn("| soar.com | FOLLOWED |", rep)                                # false alarm gone: the map has the right address
+        self.assertIn("| ours.com | BADGE: OUR STEP | press Verify in their dashboard |", rep)
+        self.assertIn("| js.com | BADGE: READ IN CHROME |", rep)
+        self.assertIn("| swap.com | UNCHECKED |", rep)                               # on our homepage, not on the curated list: never mailed
+        self.assertIn("| soon.com | WAIT_LAUNCH |", rep)
+        self.assertRegex(rep, r"\| three\.com \| \w+ \| needs Director \(3 follow-ups sent, no fix\); BADGE REMOVAL CANDIDATE: Imran decides")
+        self.assertIn("our chase mail BOUNCED: use the contact form on https://bounce.com", rep)
+        with open(os.path.join(ops, "backlink_watchdog_section.md"), encoding="utf-8") as f:
+            sec = f.read()
+        self.assertIn("- BADGES: 8 shown / 1 followed / 1 wait for launch (next: soon.com re-read 2099-01-01) / 1 need us / 3 no answer (chasing 1, 3 mails sent 2) / 2 unchecked.", sec)
+        st = load(os.path.join(ops, "backlink_watchdog_state.json"))
+        self.assertEqual(len(st["sites"]["dead.com"]["followups"]), 3)
+        self.assertEqual(st["badge_status"]["dead.com"], "NO_ANSWER")
+        # the next day: nothing more goes to dead.com (max 3), and the line says what changed
+        mod2, ops2, ob2 = self.run_main({"DRY_RUN": "false", "WATCHDOG_FOLLOWUPS": "1"})
+        self.assertEqual(len([j for j in os.listdir(os.path.join(ob2, "outbox", "pending")) if "dead-com" in j]), 1)
+
+    def test_dry_run_sends_nothing(self):
+        mod, ops, ob = self.run_main({"DRY_RUN": "true", "WATCHDOG_FOLLOWUPS": "1"})
+        self.assertEqual(os.listdir(os.path.join(ob, "outbox", "pending")), [])
+        with open(os.path.join(ops, "backlink_watchdog.md"), encoding="utf-8") as f:
+            self.assertIn("| dead.com | BADGE_NOT_FOLLOWED | owner@gmail.com |", f.read())
+
+
 class Workflow(unittest.TestCase):
     """QA 8 Dec item 4: memory is saved only after the outbox push, and a failed state push fails the job."""
 
@@ -393,6 +511,7 @@ class Workflow(unittest.TestCase):
         self.assertNotIn("always()", save)
         self.assertIn('echo "state push FAILED"; exit 1', save)
         self.assertIn('echo "outbox push FAILED"; exit 1', y[out_i:save_i])
+        self.assertLess(y.index("[ -d outbox/pending ] ||"), y.index("git add outbox/pending"))   # 15 Dec: no chase mail today = no crash
         fail = y[y.index("- name: On failure"):]
         self.assertIn("if: failure()", fail)
         self.assertNotIn("backlink_watchdog_state", fail)
