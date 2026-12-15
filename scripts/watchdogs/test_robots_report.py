@@ -172,6 +172,18 @@ class Missing(unittest.TestCase):
         self.assertEqual(lines[0]["status"], "RED")
         self.assertIn("not found", lines[0]["text"])
 
+    def test_one_badge_line_from_the_backlink_watchdog(self):
+        sec = ("## BACKLINKS (watchdog 2026-12-15, follow-ups ON)\n\n- BADGES: 41 shown / 26 followed / 6 wait for launch (next: nicklaunches.com re-read 2026-12-21) / "
+               "3 need us / 2 no answer (chasing 2, 3 mails sent 0) / 4 unchecked. Changed since the last run: aixlist.com chase -> followed.\n")
+        L = rr.badge_one_line({"watchdog_section": sec})
+        self.assertEqual(L[0]["status"], rr.AMBER)
+        self.assertIn("41 shown / 26 followed / 6 wait for launch", L[0]["text"])
+        self.assertIn("aixlist.com chase -> followed", L[0]["text"])
+        ok = rr.badge_one_line({"watchdog_section": sec.replace("3 need us", "0 need us").replace("2 no answer", "0 no answer")})
+        self.assertEqual(ok[0]["status"], rr.GREEN)
+        self.assertEqual(rr.badge_one_line({"watchdog_section": None}), [])
+        self.assertEqual(rr.badge_lines({"watchdog_section": sec, "badge_json": None}, None)[0]["text"][:11], "Badge sites")
+
     def test_old_badge_report_red(self):
         inp = dict(INPUTS, badge_json=json.dumps({"date": "2026-12-10", "counts": {"sites": 1}}))
         self.assertEqual(rr.badge_lines(inp, DAY)[0]["status"], "RED")

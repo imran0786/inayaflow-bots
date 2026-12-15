@@ -15,7 +15,7 @@ What it does each run (GitHub Actions only; LOGS_DIR = checkout of the PRIVATE r
      give us a live followed link (SWAP RULE).
   5. Follow-ups: for sites with an account/listing (watch list only, never cold prospects) and a support e-mail printed on
      the site's own pages, writes a short fixed-template job file for the outbox robot (ops-outbox outbox/pending/):
-     max 1 per site per 6 days, max 3 per site in total (then "needs Director"), max FOLLOWUP_MAX_PER_RUN per run.
+     max 1 per site per 3 days (15 Dec; was 6), max 3 per site in total (then "needs Director"), max FOLLOWUP_MAX_PER_RUN per run.
      OFF unless WATCHDOG_FOLLOWUPS=1 and DRY_RUN=false. Dashboard-only sites go to a Chrome-job list for the Director.
   5b. (13 Dec) Listing / badge mail asks: reads ops/backlink_actions.md (rows written by the email replier), checks those sites
      FIRST, marks a row DONE with the rel proof once the listing is followed, puts every OPEN ask at the TOP of the Chrome jobs,
@@ -34,13 +34,14 @@ WATCHLIST = os.path.join(OPS, "backlink_watchlist.json")
 STATE = os.path.join(OPS, "backlink_watchdog_state.json")
 REPORT = os.path.join(OPS, "backlink_watchdog.md")
 SECTION = os.path.join(OPS, "backlink_watchdog_section.md")
+BADGE_MAP = os.path.join(OPS, "badge_listings.json")              # 15 Dec: ONE list of badge sites (shared with the badge watchdog)
 ACTIONS = os.path.join(OPS, "backlink_actions.md")                # 13 Dec: listing / badge mail asks (written by the email replier)
 ACTION_UPDATES_OUT = os.environ.get("ACTION_UPDATES_OUT", "")     # copy of this run's OPEN -> DONE changes (the workflow re-applies it on a fresh checkout)
 DRY = os.environ.get("DRY_RUN", "true").strip().lower() != "false"
 FOLLOWUPS_ON = os.environ.get("WATCHDOG_FOLLOWUPS", "0").strip() == "1"     # kill switch: default OFF
 REVIEW_DAYS = int(os.environ.get("REVIEW_DAYS", "21"))
 SCHEDULE_GRACE_DAYS = int(os.environ.get("SCHEDULE_GRACE_DAYS", "2"))
-FOLLOWUP_GAP_DAYS = 6
+FOLLOWUP_GAP_DAYS = 3            # 15 Dec (Imran: "chase them properly"): every 3 days, still max 3 per site
 FOLLOWUP_MAX_PER_SITE = 3
 FOLLOWUP_MAX_PER_RUN = int(os.environ.get("FOLLOWUP_MAX_PER_RUN", "5"))
 CONTACT_REFRESH_DAYS = 30
@@ -63,7 +64,8 @@ NOT_BADGE = {"chatgpt.com", "openai.com", "x.com", "twitter.com", "tiktok.com", 
              "linkedin.com", "apple.com", "google.com", "stripe.com", "github.com", "vercel.com", "supabase.co", "viralrocket.ai",
              "inayaflow.ai", "apps.apple.com", "play.google.com"}
 SLD = {"co.uk", "org.uk", "com.au", "co.in", "com.br", "co.nz", "co.za"}
-FOLLOW_KINDS = ("LOST", "TURNED_NOFOLLOW", "NOFOLLOW_BUT_PROMISED", "SCHEDULED_PASSED", "REVIEW_OVERDUE")
+BADGE_KIND = "BADGE_NOT_FOLLOWED"   # 15 Dec: their badge is on our homepage, no followed link back, no launch date ahead
+FOLLOW_KINDS = ("LOST", "TURNED_NOFOLLOW", "NOFOLLOW_BUT_PROMISED", BADGE_KIND, "SCHEDULED_PASSED", "REVIEW_OVERDUE")
 NEW_ONLY = ("TURNED_NOFOLLOW", "NEW_FOLLOWED", "TARGET_CHANGED")   # change alerts: shown on the day they happen
 MONEY_RE = re.compile(r"\$|£|€|\bpay|\bpaid\b|\bprice|\bpricing|\bsponsor|\bfee\b|\bfees\b|\bcost|\bpremium|\bupgrade|\bbuy\b|"
                       r"\bpurchase|\binvoice|\bdiscount|\bcoupon|\bplan\b|\bplans\b|\bfast.?track", re.I)
@@ -348,6 +350,81 @@ def norm_url(u):
     return re.sub(r"^https?://(www\.)?", "", (u or "").strip().lower()).rstrip("/")
 
 
+# ---------- badge sites: ONE list (15 Dec 2026) ----------
+def badge_sites(bmap):
+    """ops/badge_listings.json -> {registered domain: facts}. Facts: listings [urls], check_after (day after the launch date),
+    needs_us (the next step is OURS: text of the Chrome job), chrome_check (robot cannot read the page), support (e-mail),
+    chased [dates of chase mails sent by hand], chase (true = we are NOT listed, whatever the page code looks like: chase by mail),
+    hold (text: never chase, e.g. settled by hand)."""
+    out = {}
+    for k, v in (bmap or {}).items() if isinstance(bmap, dict) else []:
+        dom = reg_domain(k)
+        if dom and not str(k).startswith("_") and isinstance(v, dict):
+            out[dom] = v
+    return out
+
+
+def add_badge_entries(entries, bsites):
+    """Every listing page of the badge list is watched (no second list, no false alarm from a missing / wrong address).
+    A badge site with no listing page at all still gets one row, so it can be chased."""
+    by_dom = {}
+    for e in entries:
+        by_dom.setdefault(e["domain"], []).append(e)
+    for dom in sorted(bsites):
+        b, mine = bsites[dom], by_dom.setdefault(dom, [])
+        have = {norm_url(x.get("listing_url")) for x in mine if x.get("listing_url")}
+        urls = [u for u in (b.get("listings") or []) if isinstance(u, str) and u.startswith("http") and norm_url(u) not in have]
+        for u in urls or ([""] if not mine else []):
+            e = {"domain": dom, "listing_url": u, "target": "/", "expected": "PENDING", "expected_rel": "followed", "submitted": "",
+                 "live_date": str(b.get("check_after") or ""), "support": "", "source": "badge list", "own": False}
+            entries.append(e)
+            mine.append(e)
+        for e in mine:
+            e["badge"] = True
+            if EMAIL_RE.fullmatch(str(b.get("support") or "")) and not e.get("support"):
+                e["support"] = b["support"]
+    return entries
+
+
+def badge_status(best, b, today, n_chased, open_ask):
+    """One badge site -> FOLLOWED | WAIT_LAUNCH | NEEDS_US | UNCHECKED | CHASE | NO_ANSWER (pure).
+    best = best observation over the site's listings (with "entry"), or None when no listing is watched."""
+    b = b or {}
+    st = (best or {}).get("state")
+    if st == "FOLLOWED":
+        return "FOLLOWED"
+    for when in (d(b.get("check_after")), d(((best or {}).get("entry") or {}).get("live_date"))):
+        if when and today < when:
+            return "WAIT_LAUNCH"
+    if b.get("needs_us") or open_ask:
+        return "NEEDS_US"
+    if b.get("hold"):
+        return "UNCHECKED"
+    if b.get("chase"):
+        return "NO_ANSWER" if n_chased >= FOLLOWUP_MAX_PER_SITE else "CHASE"
+    named = st == "UNSURE" and "no link to us in the page code" not in str((best or {}).get("why", ""))
+    if best is None or b.get("chrome_check") or named or st in (None, "BLOCKED", "UNREACHABLE", "NOT_CHECKED") or (best or {}).get("could_not_check"):
+        return "UNCHECKED"
+    return "NO_ANSWER" if n_chased >= FOLLOWUP_MAX_PER_SITE else "CHASE"
+
+
+def badge_line(stat, bsites, prev, queued_sites=()):
+    """The ONE line for the daily report: shown / followed / waiting launch / needs us / no answer / unchecked + what changed."""
+    n = {}
+    for s_ in stat.values():
+        n[s_] = n.get(s_, 0) + 1
+    nxt = sorted((str(bsites.get(dm, {}).get("check_after") or ""), dm) for dm, s_ in stat.items() if s_ == "WAIT_LAUNCH" and bsites.get(dm, {}).get("check_after"))
+    changed = ["%s %s -> %s" % (dm, prev[dm].lower().replace("_", " "), s_.lower().replace("_", " "))
+               for dm, s_ in sorted(stat.items()) if prev.get(dm) and prev[dm] != s_]
+    new = [dm for dm in sorted(stat) if prev and dm not in prev]
+    bits = changed[:6] + (["new on the list: " + ", ".join(new[:6])] if new else []) + (
+        ["chase mail queued today: " + ", ".join(sorted(queued_sites)[:8])] if queued_sites else [])
+    return "- BADGES: %d shown / %d followed / %d wait for launch%s / %d need us / %d no answer (chasing %d, 3 mails sent %d) / %d unchecked. Changed since the last run: %s." % (
+        len(stat), n.get("FOLLOWED", 0), n.get("WAIT_LAUNCH", 0), " (next: %s re-read %s)" % (nxt[0][1], nxt[0][0]) if nxt else "",
+        n.get("NEEDS_US", 0), n.get("CHASE", 0) + n.get("NO_ANSWER", 0), n.get("CHASE", 0), n.get("NO_ANSWER", 0), n.get("UNCHECKED", 0),
+        "; ".join(bits) or "nothing")
+
+
 # ---------- rules ----------
 def issues_for(entry, prev, obs, today):
     """-> list of (code, detail). prev = last observation dict or None. Pure."""
@@ -487,12 +564,17 @@ def render_followup(site, kind, f):
             url, f.get("rel") or "nofollow"),
         "TURNED_NOFOLLOW": "Thank you for listing InayaFlow at %s. The link to inayaflow.ai on that page changed to %s recently." % (url, f.get("rel") or "nofollow"),
         "LOST": "Our listing at %s no longer shows a link to inayaflow.ai." % url,
+        BADGE_KIND: ("Thank you for listing InayaFlow at %s. The link to inayaflow.ai on that page is marked %s, and we expected a followed link." % (url, f.get("rel"))
+                     if url and f.get("rel") in ("nofollow", "ugc", "sponsored") else
+                     "We cannot find a followed link to inayaflow.ai on our listing yet (we checked %s)." % url if url else
+                     "We cannot find our InayaFlow listing on %s yet." % name),
     }
     ask = {"SCHEDULED_PASSED": "Could you let us know if anything is still needed from our side for the listing to go live?",
            "REVIEW_OVERDUE": "Could you let us know if anything is still needed from our side for the review?",
            "NOFOLLOW_BUT_PROMISED": "Could you let us know if anything is still needed from our side for the link to be followed?",
            "TURNED_NOFOLLOW": "Could you let us know if anything is needed from our side for the link to be followed again?",
-           "LOST": "Could you let us know if the listing was changed on purpose, or if anything is needed from our side?"}
+           "LOST": "Could you let us know if the listing was changed on purpose, or if anything is needed from our side?",
+           BADGE_KIND: "Could you let us know if anything is still needed from our side for the listing to be live with a followed link?"}
     body = ["Hello %s team," % name, "", lines[kind]]
     if f.get("badge"):
         body.append("Your badge is live on our homepage: https://inayaflow.ai/")
@@ -650,9 +732,12 @@ def main():
     watchlist = load_json(WATCHLIST, {"entries": []})
     live_rows = parse_live_links(read(os.path.join(OPS, "live_links.md")))
     entries = build_watch(watchlist, live_rows)
+    bsites = badge_sites(load_json(BADGE_MAP, {}))
+    add_badge_entries(entries, bsites)
     import actions as ba                                          # lazy: actions.py imports this module
     act_rows = ba.parse_rows(read(ACTIONS))
     act_sites = {r["site"] for r in ba.open_rows(act_rows)}
+    bounced = {r["site"] for r in act_rows if r.get("kind") == "BOUNCE" and r.get("status", "").upper() == "OPEN"}   # 15 Dec: a chase mail came back
     entries.sort(key=lambda e_: 0 if e_["domain"] in act_sites else 1)   # sites with an open mail ask are checked first (MAX_CHECKS)
     state = load_json(STATE, {})
     prev_obs = state.get("obs", {})
@@ -685,18 +770,6 @@ def main():
         for code, detail in found:
             alerts.append({"code": code, "domain": e["domain"], "url": url, "detail": detail, "key": k})
 
-    # open issues: remember the first day each was seen; change alerts are "new" only today
-    open_prev = state.get("open", {})
-    open_now, new_alerts = {}, []
-    for a in alerts:
-        ik = a["code"] + "|" + a["key"]
-        first = open_prev.get(ik, t_iso) if a["code"] not in NEW_ONLY else t_iso
-        a["first"] = first
-        if a["code"] not in NEW_ONLY:
-            open_now[ik] = first
-        if first == t_iso:
-            new_alerts.append(a)
-
     # 4: badges / swaps on our homepage
     badges, home_ok = {}, 0
     for u in HOME_PAGES:
@@ -725,22 +798,57 @@ def main():
         if why:
             badge_flags.append({"domain": dom, "why": why, "date": sched})
 
+    # 4b (15 Dec): one status per badge site; a site that should be followed by now and is not gets a chase (BADGE_NOT_FOLLOWED)
+    for dm, b_ in bsites.items():
+        got = sorted(set(site_mem.get(dm, {}).get("followups", [])) | {x for x in (b_.get("chased") or []) if d(x)})
+        if got:
+            site_mem.setdefault(dm, {})["followups"] = got      # chase mails sent by hand count toward the max of 3
+    if OUTBOX:      # QA 8 Dec: follow-ups already in the outbox always count toward the gap and the max of 3
+        for site_ in {a["domain"] for a in alerts} | set(badges):
+            got = sorted(set(site_mem.get(site_, {}).get("followups", [])) | set(outbox_followup_dates(OUTBOX, site_)))
+            if got:
+                site_mem.setdefault(site_, {})["followups"] = got
+    bstat, badge_chrome = {}, []
+    for dom in sorted(badges):
+        best, b_ = dom_best.get(dom), bsites.get(dom, {})
+        s_ = badge_status(best, b_, today, len(site_mem.get(dom, {}).get("followups", [])), dom in act_sites)
+        if s_ in ("CHASE", "NO_ANSWER") and dom not in bsites:
+            s_ = "UNCHECKED"                                     # only sites on the curated badge list are chased by mail
+        bstat[dom] = s_
+        e_ = (best or {}).get("entry") or {}
+        where = e_.get("dashboard") or e_.get("listing_url") or "https://" + dom
+        if s_ == "NEEDS_US" and b_.get("needs_us"):
+            badge_chrome.append([dom, "BADGE: OUR STEP", b_["needs_us"], b_.get("dashboard") or where])
+        elif s_ == "UNCHECKED":
+            badge_chrome.append([dom, "BADGE: READ IN CHROME", b_.get("hold") or "the robot cannot read this listing (bot wall, built by script, or no listing page known): "
+                                 "open it, read the rel of the link to inayaflow.ai, record the listing URL", where])
+        elif s_ in ("CHASE", "NO_ANSWER") and best is not None:
+            alerts.append({"code": BADGE_KIND, "domain": dom, "url": e_.get("listing_url", ""), "key": entry_key(e_),
+                           "detail": "their badge is on our homepage, %s" % human_state(best)})
+
+    # open issues: remember the first day each was seen; change alerts are "new" only today
+    open_prev = state.get("open", {})
+    open_now, new_alerts = {}, []
+    for a in alerts:
+        ik = a["code"] + "|" + a["key"]
+        first = open_prev.get(ik, t_iso) if a["code"] not in NEW_ONLY else t_iso
+        a["first"] = first
+        if a["code"] not in NEW_ONLY:
+            open_now[ik] = first
+        if first == t_iso:
+            new_alerts.append(a)
+
     # 5b: listing / badge mail asks (13 Dec)
     rv = ba.review(act_rows, entries, obs, prev_obs, state.get("actions", {}), today, entry_key)
 
     # 5: follow-ups (watch-list sites only; never cold prospects)
     queued, would, held, chrome, director = [], [], [], [], []
     discovered = 0
-    if OUTBOX:      # QA 8 Dec: follow-ups already in the outbox always count toward the 6-day gap and the max of 3
-        for site_ in {a["domain"] for a in alerts}:
-            got = sorted(set(site_mem.get(site_, {}).get("followups", [])) | set(outbox_followup_dates(OUTBOX, site_)))
-            if got:
-                site_mem.setdefault(site_, {})["followups"] = got
     by_site = {}
     chrome_seen = set()
     for a in alerts:
         st_ = obs.get(a["key"], {}).get("state")
-        if a["code"] in ("MISSING", "UNSURE") or (a["code"] in FOLLOW_KINDS and st_ == "UNSURE"):
+        if a["code"] in ("MISSING", "UNSURE") or (a["code"] in FOLLOW_KINDS and a["code"] != BADGE_KIND and st_ == "UNSURE"):
             if a["domain"] not in chrome_seen:          # QA 8 Dec: never mail on UNSURE or a first miss
                 chrome_seen.add(a["domain"])
                 e_ = next((x for x in entries if entry_key(x) == a["key"]), {})
@@ -767,11 +875,15 @@ def main():
         ok, why = may_follow_up(site_mem.get(site), today)
         if not ok:
             if "needs Director" in why:
-                director.append([site, kind, why])
+                director.append([site, kind, why + ("; BADGE REMOVAL CANDIDATE: Imran decides, the robot never removes a badge" if site in badges else "")])
             else:
                 held.append([site, kind, why])
             continue
         c = contacts.get(site)
+        if site in bounced:                                           # 15 Dec: never mail a dead address twice
+            chrome.append([site, kind, a["detail"] + "; our chase mail BOUNCED: use the contact form on https://%s" % site,
+                           e.get("dashboard") or "https://" + site])
+            continue
         if (e.get("support") or "").lower().startswith("dashboard"):
             chrome.append([site, kind, a["detail"], e.get("dashboard") or e.get("listing_url") or "https://" + site])
             continue
@@ -786,7 +898,8 @@ def main():
                 contacts[site] = c
             email = c.get("email", "")
         if not email:
-            chrome.append([site, kind, a["detail"], e.get("dashboard") or e.get("listing_url") or "https://" + site])
+            chrome.append([site, kind, a["detail"] + "; no support e-mail on their site: use the contact form on https://%s" % site,
+                           e.get("dashboard") or e.get("listing_url") or "https://" + site])
             continue
         o = obs.get(a["key"], {})
         facts = {"listing_url": a["url"], "submitted": e.get("submitted", ""), "live_date": e.get("live_date", ""),
@@ -811,7 +924,11 @@ def main():
         else:
             would.append(item)
 
-    chrome = rv["chrome"] + chrome                                   # 13 Dec: mail asks go to the TOP of the Chrome jobs
+    chrome = rv["chrome"] + badge_chrome + chrome                    # 13 Dec: mail asks at the TOP; 15 Dec: then badge sites, then the rest
+    for q_ in queued + would:
+        if bstat.get(q_["site"]) == "CHASE" and len(site_mem.get(q_["site"], {}).get("followups", [])) >= FOLLOWUP_MAX_PER_SITE:
+            bstat[q_["site"]] = "NO_ANSWER"                          # the 3rd and last chase went out today
+    bline = badge_line(bstat, bsites, state.get("badge_status", {}), [q_["site"] for q_ in queued if q_["site"] in bstat])
 
     # 6: report
     tot = totals(entries, obs)
@@ -827,7 +944,8 @@ def main():
             "- New alerts today: %d. Open issues: %d (%s)." % (len(new_alerts), len(alerts), ", ".join(
                 "%s %d" % (k, n) for k, n in sorted(count_codes(alerts).items())) or "none"),
             "- Badges/swaps on our homepage: %d, flagged (no followed link back): %d." % (len(badge_rows), len(badge_flags)),
-            "- Follow-ups: queued %d, would send (switch off or dry run) %d, waiting for the 6-day gap %d, needs Director %d, Chrome jobs %d." % (
+            bline,
+            "- Follow-ups: queued %d, would send (switch off or dry run) %d, waiting for the 3-day gap %d, needs Director %d, Chrome jobs %d." % (
                 len(queued), len(would), len(held), len(director), len(chrome)),
             "- Listing mail asks (ops/backlink_actions.md): open %d (to do %d, they say done %d), %s today %d, needs Director (open > %d days) %d." % (
                 rv["stats"]["open"], rv["stats"]["action"], rv["stats"]["said_done"], "closed" if not DRY else "would close",
@@ -852,6 +970,10 @@ def main():
                                        [[a["code"], a["domain"], a["first"], a["detail"], a["url"]] for a in sorted(alerts, key=lambda x: (FOLLOW_ORDER(x["code"]), x["domain"]))]),
         "## Badges / swaps on our homepage (SWAP RULE: a badge stays only while they give a followed link or the launch is pending)", "",
         table(["partner", "our page", "our link rel", "their link to us", "their scheduled date", "check"], badge_rows),
+        "## Badge sites: one status each (15 Dec; the robot never removes a badge)", "",
+        table(["site", "status", "chase mails sent", "their link to us", "note"],
+              [[dm, bstat[dm], str(len(site_mem.get(dm, {}).get("followups", []))), human_state(dom_best[dm]) if dom_best.get(dm) and dom_best[dm].get("state") else "no listing watched",
+                bsites.get(dm, {}).get("needs_us") or bsites.get(dm, {}).get("note") or ""] for dm in sorted(bstat, key=lambda x: (bstat[x], x))]),
         "## Follow-ups queued for the outbox (sent from contact@ by the outbox robot)", "",
         table(["site", "kind", "to", "subject"], [[q["site"], q["kind"], q["to"], q["subject"]] for q in queued]),
         "## Follow-ups it WOULD send (switch off or dry run)", "",
@@ -859,7 +981,7 @@ def main():
     ]
     if would:
         L += ["Example (first one, exact text):", "", "```", "Subject: " + would[0]["subject"], "", would[0]["body"].rstrip(), "```", ""]
-    L += ["## Waiting (6-day gap, guardrail, recent mail)", "", table(["site", "kind", "why"], held),
+    L += ["## Waiting (3-day gap, guardrail, recent mail)", "", table(["site", "kind", "why"], held),
           "## Needs Director (3 follow-ups sent, still not fixed)", "", table(["site", "kind", "why"], director),
           "## Chrome jobs for the Director (mail asks first; then no support e-mail on their site, or dashboard only)", "",
           table(["site", "kind", "what is wrong", "where to look"], chrome),
@@ -884,7 +1006,7 @@ def main():
         history = [h for h in history if h.get("date") != t_iso] + [{"date": t_iso, "followed_sites": tot["followed_sites"],
                                                                       "nofollow_sites": tot["nofollow_sites"]}]
         write(STATE, json.dumps({"obs": obs, "open": open_now, "sites": site_mem, "contacts": contacts, "history": history[-60:],
-                                 "actions": rv["mem"], "last_run": t_iso}, indent=1, ensure_ascii=False, sort_keys=True))
+                                 "actions": rv["mem"], "badge_status": bstat, "last_run": t_iso}, indent=1, ensure_ascii=False, sort_keys=True))
         if rv["updates"]:
             write(ACTIONS, ba.merge(read(ACTIONS), (), rv["updates"]))
         if ACTION_UPDATES_OUT:
