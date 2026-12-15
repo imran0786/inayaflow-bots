@@ -103,7 +103,7 @@ jobs:
           # 15 Dec 2026 (Imran: "email them, chase them properly"): mails from listing / badge sites get a short FIXED answer at once,
           # also inside a thread and with an upsell line in it (the paid offer is ignored). "dry" = only the private list
           # ops/listing_threads_dryrun.md of who would get what; "live" = send; "off" = as before.
-          LISTING_THREADS: "dry"
+          LISTING_THREADS: "live"       # dry run read 15 Dec 22:21 UTC (ops-email-logs ops/listing_threads_dryrun.md), then switched to live
         run: python3 scripts/email_replier/replier.py
 
       - name: Save logs to the private repo (ops-email-logs, never here)

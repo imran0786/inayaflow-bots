@@ -489,6 +489,7 @@ def load_watch():
 # offer is ignored and the free part is answered). STATUS_DONE -> THANKS_TEXT; ACTION_NEEDED -> ACK_TEXT (the ask is already a tracked
 # action for the watchdog + the Chrome task); a paid offer in the same mail adds FREE_LINE. Never agrees to pay, never a link, never a
 # promise. A question a fixed text cannot answer, legal words, a 3rd mail in one thread -> Imran (the old paths, unchanged).
+# Only REPLIES are answered (Re: / In-Reply-To / References): a fresh mail from these sites is a machine notice.
 BADGE_MAP_PATH = os.environ.get("BADGE_MAP", "ops/badge_listings.json")
 LISTING_THREADS = os.environ.get("LISTING_THREADS", "off").strip().lower()   # live = send | dry = private list of who would get what | else OFF
 LISTING_KW = "IFListingSeen"                                                 # the listing pass read this mail (sent, or left to the old paths)
@@ -581,6 +582,10 @@ def listing_threads_pass(imap, sent, watch, today, deliver, sends_left, fcfg, mo
         kind, ask = ba.classify(subj, text)
         age = int((now_ts - ts) // 86400) if ts else 0
         which, body = listing_fixed_reply(kind, subj, text, age)
+        if which and not (is_reply(msg) or thread_parent_ids(msg)):
+            # dry run 15 Dec: fresh mails from these sites are machine notices ("your listing is live", "verify your account").
+            # Only a REPLY (a person answering a mail of ours) gets a fixed answer; the notice is still a tracked action.
+            which, body = None, "a fresh notice, not a reply to a mail of ours: tracked as an action, no answer needed"
         if which and answered_by_hand(msg, sent, quoted_text(full)):
             which, body = None, "we already answered this mail by hand"
         if which:

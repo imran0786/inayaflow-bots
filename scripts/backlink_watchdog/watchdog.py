@@ -354,7 +354,7 @@ def norm_url(u):
 def badge_sites(bmap):
     """ops/badge_listings.json -> {registered domain: facts}. Facts: listings [urls], check_after (day after the launch date),
     needs_us (the next step is OURS: text of the Chrome job), chrome_check (robot cannot read the page), support (e-mail),
-    chased [dates of chase mails sent by hand], chase (true = we are NOT listed, whatever the page code looks like: chase by mail),
+    chrome_followed (date of the last Chrome read that showed a followed link), chased [dates of chase mails sent by hand], chase (true = we are NOT listed, whatever the page code looks like: chase by mail),
     hold (text: never chase, e.g. settled by hand)."""
     out = {}
     for k, v in (bmap or {}).items() if isinstance(bmap, dict) else []:
@@ -392,6 +392,9 @@ def badge_status(best, b, today, n_chased, open_ask):
     b = b or {}
     st = (best or {}).get("state")
     if st == "FOLLOWED":
+        return "FOLLOWED"
+    seen = d(b.get("chrome_followed"))                     # a Chrome read (page built by script): good for 10 days, then re-read
+    if seen and 0 <= (today - seen).days <= 10:
         return "FOLLOWED"
     for when in (d(b.get("check_after")), d(((best or {}).get("entry") or {}).get("live_date"))):
         if when and today < when:
