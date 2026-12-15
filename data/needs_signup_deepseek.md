@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| AmCham Indonesia | https://www.amcham.or.id/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-15 |
+| Jakarta Globe | https://jakartaglobe.id/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-15 |
+| The Jakarta Post | https://www.thejakartapost.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-15 |
+| Kumparan | https://kumparan.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-15 |
+| Startup Indonesia | https://startupindonesia.id/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-15 |
+| Twilio SendGrid Blog | https://sendgrid.com/en-us/blog | tool_roundups | deepseek | FOLLOWED | 2026-12-15 |
 | Tulsa City-County Library | https://www.tulsalibrary.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-15 |
 | Build to Belong | https://www.buildtobelong.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-15 |
 | SoloLearn | https://www.sololearn.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-15 |
