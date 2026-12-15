@@ -30,7 +30,8 @@ CHUNK = 1000
 MIN_VOLUME = int(os.environ.get("MIN_VOLUME", "30"))
 STEP = os.environ.get("STEP", "dry").strip().lower()
 INPUT = os.environ.get("KEYWORDS_FILE", "data/dfs-input-2026-11-28.txt")
-TAG = "2026-11-28"
+TAG = os.environ.get("DFS_TAG", "2026-11-28").strip() or "2026-11-28"   # 15 Dec: one run per tag (new keyword list = new tag)
+TASKS_NAME = "volume-tasks.json" if TAG == "2026-11-28" else "volume-tasks-%s.json" % TAG
 
 
 def _auth():
@@ -94,7 +95,7 @@ def guard(state, planned, bal):
 
 def do_volume(work, state, kws, dry):
     groups = chunks(kws)
-    planned = 0.0 if os.path.exists(os.path.join(work, "volume-tasks.json")) else PRICE_VOLUME_TASK * len(groups)
+    planned = 0.0 if os.path.exists(os.path.join(work, TASKS_NAME)) else PRICE_VOLUME_TASK * len(groups)
     bal = balance()
     print("volume: %d keywords -> %d tasks" % (len(kws), len(groups)))
     guard(state, planned, bal)
@@ -102,7 +103,7 @@ def do_volume(work, state, kws, dry):
         return
     if os.path.exists(os.path.join(work, "keyword-volumes-%s.csv" % TAG)):
         raise RuntimeError("volume CSV already exists: refusing to pay twice")
-    tasks_file = os.path.join(work, "volume-tasks.json")
+    tasks_file = os.path.join(work, TASKS_NAME)
     if os.path.exists(tasks_file):   # tasks already paid for: only fetch them again (GET is free), never post twice
         ids = c.read_json(tasks_file, {}).get("ids", [])
         print("re-using %d posted tasks (no new spend)" % len(ids))
@@ -135,7 +136,7 @@ def do_volume(work, state, kws, dry):
                 pending.remove(tid)
         print("ready %d / %d" % (len(ids) - len(pending), len(ids)))
     if pending:
-        raise RuntimeError("tasks not ready in time; ids saved in volume-tasks.json (GET again later, free)")
+        raise RuntimeError("tasks not ready in time; ids saved in %s (GET again later, free)" % TASKS_NAME)
     write_csv(os.path.join(work, "keyword-volumes-%s.csv" % TAG), rows)
     print("volumes saved: %d rows, %d with volume >= %d" % (len(rows), sum(1 for r in rows if (r["search_volume"] or 0) >= MIN_VOLUME), MIN_VOLUME))
 

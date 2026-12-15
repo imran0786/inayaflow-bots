@@ -12,6 +12,12 @@ on:
       step:
         description: "dry | volume | difficulty"
         default: "dry"
+      tag:
+        description: "run tag (new keyword list = new tag), e.g. 2026-12-15-competitors"
+        default: "2026-11-28"
+      keywords_file:
+        description: "keyword list file in data/"
+        default: "data/dfs-input-2026-11-28.txt"
 
 permissions:
   contents: read
@@ -35,6 +41,8 @@ jobs:
           DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
           DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
           STEP: ${{ github.event.inputs.step }}
+          DFS_TAG: ${{ github.event.inputs.tag }}
+          KEYWORDS_FILE: ${{ github.event.inputs.keywords_file }}
           DRY_RUN: "false"
         run: |
           echo "::add-mask::$GENIE_LOGS_TOKEN"
