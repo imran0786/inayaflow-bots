@@ -4,8 +4,8 @@ name: Repair robot (re-runs failed robots, re-enables, alarms; every hour)
 # the other robots working". Design by Fable, approved by Imran. No AI, $0. scripts/repair/repair.py says exactly what it may do:
 # re-run a robot's failed newest run (max 2 a day each), switch on a robot GitHub switched off for inactivity (never one on the paused
 # list scripts/keepalive/paused.json, never one switched off by hand), cancel runs stuck for 6 h+, start once more a robot whose real
-# output is RED (max 1 a day each), and for anything still RED: a private open-items file, a GitHub issue (when issues are on) and ONE
-# alert mail to Imran's existing report address (private config). NEVER switches, caps, budgets, secrets, prompts, models, merges,
+# output is RED (max 1 a day each), and for anything still RED: a private open-items file and ONE alert mail to Imran's existing
+# report address (private config). No GitHub issues (public repo). NEVER switches, caps, budgets, secrets, prompts, models, merges,
 # genie main, other recipients or money. Public log = robot file names, actions and counts only.
 on:
   schedule:
@@ -18,7 +18,6 @@ on:
 
 permissions:
   actions: write
-  issues: write
   contents: read
 
 concurrency:
@@ -46,6 +45,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
           REPAIR_DRY: ${{ github.event.inputs.dry_run || 'false' }}
+          PLATFORM_POSTER_LIVE: ${{ vars.PLATFORM_POSTER_LIVE }}
         run: |
           echo "::add-mask::$GENIE_LOGS_TOKEN"
           python3 scripts/repair/repair.py 2>/dev/null

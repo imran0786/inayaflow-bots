@@ -12,10 +12,11 @@ UTC = datetime.timezone.utc
 NOW = datetime.datetime(2026, 12, 15, 10, 29, tzinfo=UTC)
 
 
-def run(rid, concl="success", hours_ago=1.0, status="completed", attempt=1, event="schedule"):
+def run(rid, concl="success", hours_ago=1.0, status="completed", attempt=1, event="schedule", started_ago=None):
     t = NOW - datetime.timedelta(hours=hours_ago)
+    st = NOW - datetime.timedelta(hours=hours_ago if started_ago is None else started_ago)
     return {"id": rid, "status": status, "conclusion": concl if status == "completed" else None, "run_attempt": attempt,
-            "created_at": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "event": event}
+            "created_at": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "run_started_at": st.strftime("%Y-%m-%dT%H:%M:%SZ"), "event": event}
 
 
 def state(**kw):
@@ -74,6 +75,31 @@ class Plan(unittest.TestCase):
         acts, red, _ = rp.plan(NOW, {}, {"outbox.yml": [run(9, status="queued", hours_ago=9)]}, state(cancel_tried={"9": "force"}))
         self.assertEqual(acts, [])
         self.assertIn("could not be cancelled", red[0]["why"])
+
+    def test_rerun_attempt_is_judged_by_its_own_start(self):
+        # Fable 15 Dec: created_at does not reset on a re-run. Heartbeat attempt 2: created 8 h ago, started 1 h ago -> NOT stuck.
+        acts, red, _ = rp.plan(NOW, {}, {"heartbeat.yml": [run(5, status="in_progress", hours_ago=8, attempt=2, started_ago=1)]}, state())
+        self.assertEqual((acts, red), ([], []))
+        # a hand re-run of an old failed run, now in progress
+        acts, red, _ = rp.plan(NOW, {}, {"outbox.yml": [run(6, status="in_progress", hours_ago=20, attempt=2, started_ago=0.3)]}, state())
+        self.assertEqual((acts, red), ([], []))
+        # the same run really stuck for 7 h since its start -> cancelled
+        acts, _, _ = rp.plan(NOW, {}, {"outbox.yml": [run(6, status="in_progress", hours_ago=20, attempt=2, started_ago=7)]}, state())
+        self.assertEqual(kinds(acts), [("cancel", "outbox.yml")])
+
+    def test_rerun_cap_also_from_githubs_run_list(self):
+        # state lost (failed push): counters 0, but GitHub shows 2 re-run attempts today -> no third re-run
+        runs = {"outbox.yml": [run(1, "failure", 3, attempt=2, started_ago=2), run(2, "failure", 1, attempt=2, started_ago=0.5)]}
+        acts, red, _ = rp.plan(NOW, {}, runs, state())
+        self.assertEqual(acts, [])
+        self.assertIn("still failing after 2 re-runs", red[0]["why"])
+
+    def test_dispatch_cap_also_from_githubs_run_list(self):
+        out = {"badge-watchdog.yml": "badge report is old"}
+        runs = {"badge-watchdog.yml": [run(1, "success", 10, event="workflow_dispatch"), run(2, "success", 4, event="workflow_dispatch")]}
+        acts, red, _ = rp.plan(NOW, {}, runs, state(), out)
+        self.assertEqual(acts, [])
+        self.assertIn("already started by hand 2 times", red[0]["why"])
 
     def test_heartbeat_long_run_is_not_stuck(self):
         acts, _, _ = rp.plan(NOW, {}, {"heartbeat.yml": [run(5, status="in_progress", hours_ago=6.5)]}, state())
@@ -149,38 +175,12 @@ class Execute(unittest.TestCase):
         src = open(os.path.join(HERE, "repair.py"), encoding="utf-8").read()
         for bad in ("/variables", "/secrets", "/merges", "/pulls", "/disable", "/git/refs", "/contents/", "/dispatches\""):
             self.assertNotIn(bad, src, bad)
-        for word in ("JOURNALIST_SEND", "REPLIER_FOUNDER_LIVE", "PLATFORM_POSTER_LIVE", "DEV_POSTER_LIVE"):
-            self.assertNotIn(word, src.split('"""', 2)[2], word)       # named in the docstring only, never used
+        for word in ("JOURNALIST_SEND", "REPLIER_FOUNDER_LIVE", "DEV_POSTER_LIVE", "/issues"):
+            self.assertNotIn(word, src.split('"""', 2)[2], word)       # named in the docstring only, never used; no GitHub issues
+        self.assertNotIn("issues: write", open(os.path.join(ROOT, ".github", "workflows", "repair-robot.yml"), encoding="utf-8").read())
 
 
-class Issues(unittest.TestCase):
-    def test_no_duplicate_issue_comment_on_the_open_one(self):
-        calls = []
-
-        def api(m, path, tok, body=None):
-            calls.append((m, path))
-            if m == "GET":
-                return [{"title": "other", "number": 1}, {"title": rp.issue_title("outbox.yml"), "number": 42}]
-            return {"number": 43}
-        with mock.patch.object(rp, "api", api):
-            self.assertEqual(rp.touch_issue("t", {"wf": "outbox.yml", "why": "x", "run": "5"}, "tail", NOW), 42)
-            self.assertTrue(calls[-1][1].endswith("/issues/42/comments"))
-            self.assertEqual(rp.touch_issue("t", {"wf": "reader.yml", "why": "x", "run": "5"}, "", NOW), 43)
-            self.assertTrue(calls[-1][1].endswith("/issues"))
-
-    def test_issues_switched_off_is_not_an_error(self):
-        def api(m, path, tok, body=None):
-            raise urllib.error.HTTPError(path, 410, "Gone", {}, None)
-        with mock.patch.object(rp, "api", api):
-            self.assertIsNone(rp.touch_issue("t", {"wf": "outbox.yml", "why": "x"}, "", NOW))
-
-    def test_redact_hides_addresses_and_tokens(self):
-        t = rp.redact("to someone@example.com via https://x-access-token:abc123@github.com ghp_" + "A" * 36 + " sk-ant-api03-" + "b" * 30)
-        self.assertNotIn("someone@", t)
-        self.assertNotIn("abc123", t)
-        self.assertNotIn("A" * 36, t)
-        self.assertNotIn("b" * 30, t)
-
+class Alerts(unittest.TestCase):
     def test_alert_mail_one_per_hour_id_and_plain(self):
         job = rp.alert_job("2026-12-15", 10, [{"wf": "outbox.yml", "why": "still failing", "run": "5"}], ["r@example.org"])
         self.assertEqual(job["id"], "repair-alert-20261215-10")
@@ -211,6 +211,40 @@ class Main(unittest.TestCase):
             self.assertEqual(rp.main(NOW), 0)
         self.assertEqual([m for m in calls if m != "GET"], [])           # no PUT / POST without the private state
 
+    def test_dry_run_with_the_private_token_changes_nothing(self):
+        calls, pushed = [], []
+        d = tempfile.mkdtemp()
+
+        def api(m, path, tok, body=None):
+            calls.append(m)
+            if "/actions/workflows?" in path:
+                return {"workflows": [{"path": ".github/workflows/outbox.yml", "state": "disabled_inactivity"}]}
+            return {}
+        with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "t", "GENIE_LOGS_TOKEN": "p"}), mock.patch.object(rp, "DRY", True), \
+                mock.patch.object(rp, "api", api), mock.patch.object(rp.ka, "dispatch", lambda *a: calls.append("DISPATCH")), \
+                mock.patch.object(rp, "output_red", lambda now: {"badge-watchdog.yml": "old"}), \
+                mock.patch.object(rp.c, "clone", lambda *a, **k: d), \
+                mock.patch.object(rp.c, "commit_push", lambda *a, **k: pushed.append(a)), \
+                mock.patch.object(rp.ka, "fetch_runs", lambda tok, wf, repo=None: [run(1, "failure", 1)]):
+            self.assertEqual(rp.main(NOW), 0)
+        self.assertEqual([m for m in calls if m != "GET"], [])           # no PUT / POST / dispatch
+        self.assertEqual(pushed, [])                                     # nothing saved
+        self.assertEqual(os.listdir(d), [])                              # nothing written
+
+    def test_platform_poster_red_only_when_its_switch_is_on(self):
+        with mock.patch.dict(os.environ, {"PLATFORM_POSTER_LIVE": ""}):
+            self.assertFalse(rp.platform_live())
+        with mock.patch.dict(os.environ, {"PLATFORM_POSTER_LIVE": "true"}):
+            self.assertTrue(rp.platform_live())
+        import robots_report as rr
+        inp = {"platform_log": "| date | platform | url |\n|---|---|---|\n", "platform_off": not rp.platform_live()}
+        with mock.patch.dict(os.environ, {"PLATFORM_POSTER_LIVE": "false"}):
+            inp["platform_off"] = not rp.platform_live()
+            st, _ = rr.robot_outputs(inp, NOW.date(), NOW)["platform-poster.yml"]
+        self.assertIsNone(st)                                            # OFF on purpose: not RED, not re-started
+        inp["platform_off"] = False
+        self.assertEqual(rr.robot_outputs(inp, NOW.date(), NOW)["platform-poster.yml"][0], "RED")
+
     def test_scheduled_list(self):
         s = rp.scheduled_workflows()
         self.assertIn("outbox.yml", s)
@@ -221,7 +255,8 @@ class Main(unittest.TestCase):
     def test_workflow_permissions_minimal(self):
         t = open(os.path.join(ROOT, ".github", "workflows", "repair-robot.yml"), encoding="utf-8").read()
         block = t.split("permissions:", 1)[1].split("concurrency:", 1)[0]
-        self.assertEqual(sorted(x.strip() for x in block.strip().splitlines()), ["actions: write", "contents: read", "issues: write"])
+        self.assertEqual(sorted(x.strip() for x in block.strip().splitlines()), ["actions: write", "contents: read"])
+        self.assertIn("PLATFORM_POSTER_LIVE: ${{ vars.PLATFORM_POSTER_LIVE }}", t)
         self.assertIn('cron: "29 * * * *"', t)
         self.assertIn("group: repair-robot", t)
         self.assertIn("python3 -W ignore scripts/repair/test_repair.py", t)

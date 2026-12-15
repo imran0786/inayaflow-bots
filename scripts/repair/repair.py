@@ -11,15 +11,19 @@ SAFE REPAIRS (nothing else):
      queued / in progress for hours: it holds the robot's concurrency group and blocks every later run. Such a run (older than STUCK_MIN,
      the heartbeat's own long limit respected) is cancelled; still stuck at the next try = force-cancelled once.
   4. A robot whose REAL output (the daily robots report's own counters, scripts/watchdogs/robots_report.py robot_outputs) is RED while its
-     runs did not fail -> started once more (workflow_dispatch, the keep-alive check's inputs) at most once per robot per UTC day.
-  5. Still RED after those tries -> one record per robot in the PRIVATE file ops-reports ops/repair_open_items.md, a GitHub issue in this
-     repo when issues are switched on (one per robot, updated, never a duplicate), and ONE short alert mail per run to Imran's existing
-     report address (the private config ops-reports ops/report_recipients.json, key "daily_robots_report"), at most one per robot per day.
+     runs did not fail -> started once more (workflow_dispatch, the keep-alive check's inputs) at most once per robot per UTC day (a
+     dispatch time in the state file) and never when GitHub already shows 2+ hand-started runs of it in 24 h. The platform poster is judged
+     only when its switch PLATFORM_POSTER_LIVE is "true" (passed in by the workflow).
+  5. Still RED after those tries -> one record per robot in the PRIVATE file ops-reports ops/repair_open_items.md and ONE short alert mail
+     per run to Imran's existing report address (the private config ops-reports ops/report_recipients.json, key "daily_robots_report"), at
+     most one per robot per day. NO GitHub issues: this repo is public (Fable 15 Dec).
+  Caps are kept twice: the private state file AND GitHub's own run list (re-run attempts / hand-started runs in the last 24 h), so a failed
+  state save can never reset them.
 Every repair is written to ops-reports ops/repair_log.md; ops/repair_state.json holds the day's counters and the still-RED list. The daily
 07:30 robots report shows both in its REPAIRS section.
 
 NEVER: send switches (JOURNALIST_SEND, REPLIER_FOUNDER_LIVE, ...), caps, budgets, secrets, prompts, models, merges, genie main, mail to
-anyone but the report address, money, the paused robots. Token: the workflow's own GITHUB_TOKEN (actions + issues write) and the existing
+anyone but the report address, money, the paused robots. Token: the workflow's own GITHUB_TOKEN (actions write) and the existing
 GENIE_LOGS_TOKEN for the private state/log/outbox files. REPAIR_DRY=true: prints the plan, changes and writes nothing.
 Public stdout: robot file names, actions and counts only.
 """
@@ -28,8 +32,6 @@ import json
 import os
 import re
 import sys
-import urllib.error
-import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
@@ -45,7 +47,7 @@ WF_DIR = os.path.join(ROOT, ".github", "workflows")
 SELF = "repair-robot.yml"
 DRY = os.environ.get("REPAIR_DRY", "false").strip().lower() == "true"
 MAX_RERUNS_DAY = 2
-MAX_DISPATCH_DAY = 1
+MAX_DISPATCH_RUNS_24H = 2             # GitHub-side guard: hand-started (workflow_dispatch) runs in 24 h, ours + one keep-alive catch-up
 STUCK_MIN = 360                       # 6 h
 FAILED = ("failure", "timed_out", "startup_failure")
 STATE_FILE = "ops/repair_state.json"
@@ -82,8 +84,8 @@ def new_state(state, now):
     st = dict(state or {})
     day = now.strftime("%Y-%m-%d")
     if st.get("day") != day:
-        st.update({"day": day, "reruns": {}, "dispatches": {}, "alerted": {}, "issue_touched": {}})
-    for k in ("reruns", "dispatches", "alerted", "issue_touched", "cancel_tried"):
+        st.update({"day": day, "reruns": {}, "dispatches": {}, "alerted": {}})
+    for k in ("reruns", "dispatches", "alerted", "cancel_tried"):
         st.setdefault(k, {})
     st.setdefault("still_red", [])
     return st
@@ -91,6 +93,26 @@ def new_state(state, now):
 
 def busy(runs):
     return [r for r in runs if r.get("status") in ka.BUSY]
+
+
+def started(r):
+    """When this ATTEMPT started: run_started_at resets on a re-run, created_at does not (a re-run of an old run is not stuck)."""
+    return parse_time(r.get("run_started_at")) or parse_time(r.get("created_at"))
+
+
+def reruns_24h(runs, now):
+    """GitHub-side count of re-run attempts started in the last 24 h (run_attempt - 1 of each run whose latest attempt started then)."""
+    n = 0
+    for r in runs:
+        t = started(r)
+        if t and (now - t).total_seconds() <= 24 * 3600:
+            n += max(0, int(r.get("run_attempt") or 1) - 1)
+    return n
+
+
+def dispatch_runs_24h(runs, now):
+    return sum(1 for r in runs if r.get("event") == "workflow_dispatch" and parse_time(r.get("created_at"))
+               and (now - parse_time(r.get("created_at"))).total_seconds() <= 24 * 3600)
 
 
 def stuck_limit(wf):
@@ -115,7 +137,7 @@ def plan(now, wf_states, runs_by_wf, state, output_red=None):
         # 3) stuck runs (the "lock")
         stuck = False
         for r in busy(runs):
-            t = parse_time(r.get("created_at"))
+            t = started(r)
             if t and (now - t).total_seconds() > stuck_limit(wf) * 60:
                 stuck = True
                 rid = str(r.get("id"))
@@ -132,10 +154,10 @@ def plan(now, wf_states, runs_by_wf, state, output_red=None):
         if not done:
             continue
         newest = done[-1]
-        t = parse_time(newest.get("created_at"))
+        t = started(newest)
         # 1) newest finished run failed
         if newest.get("conclusion") in FAILED and t and (now - t).total_seconds() <= 24 * 3600:
-            n = state["reruns"].get(wf, 0)
+            n = max(state["reruns"].get(wf, 0), reruns_24h(runs, now))
             if n < MAX_RERUNS_DAY and int(newest.get("run_attempt") or 1) <= MAX_RERUNS_DAY:
                 acts.append({"kind": "rerun_all" if newest.get("conclusion") == "startup_failure" else "rerun", "wf": wf,
                              "run": str(newest.get("id")), "why": "newest run %s (try %d of %d today)" % (newest.get("conclusion"), n + 1, MAX_RERUNS_DAY)})
@@ -147,7 +169,11 @@ def plan(now, wf_states, runs_by_wf, state, output_red=None):
         if wf in output_red and wf not in OUTPUT_NOT_RESTARTED and newest.get("conclusion") == "success":
             sent = state["dispatches"].get(wf)
             if not sent:
-                acts.append({"kind": "dispatch", "wf": wf, "why": "runs pass but output is RED: %s" % output_red[wf]})
+                if dispatch_runs_24h(runs, now) >= MAX_DISPATCH_RUNS_24H:
+                    red.append({"wf": wf, "why": "output RED and already started by hand %d times in 24 h: %s" % (
+                        dispatch_runs_24h(runs, now), output_red[wf]), "run": str(newest.get("id"))})
+                else:
+                    acts.append({"kind": "dispatch", "wf": wf, "why": "runs pass but output is RED: %s" % output_red[wf]})
             else:
                 ds = parse_time(sent)
                 after = [r for r in done if ds and (parse_time(r.get("created_at")) or ds) > ds]
@@ -199,72 +225,7 @@ def execute(a, token, state, now):
     return "unknown action"
 
 
-# ---------- still RED: issue + alert mail ----------
-
-REDACT = [(re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+"), "[address]"), (re.compile(r"x-access-token:[^@\s]+"), "x-access-token:[hidden]"),
-          (re.compile(r"\b(gh[pousr]_|github_pat_|sk-ant-|sk-)[A-Za-z0-9_\-]{8,}"), "[hidden]"), (re.compile(r"\b[A-Za-z0-9+/_\-]{40,}\b"), "[hidden]")]
-
-
-def redact(text):
-    for rx, sub in REDACT:
-        text = rx.sub(sub, text)
-    return text
-
-
-def log_tail(token, rid, lines=30):
-    """Last lines of the failed job's log (public repo: the log is public already; addresses and token-like strings are hidden anyway)."""
-    try:
-        jobs = api("GET", "/repos/%s/actions/runs/%s/jobs?filter=latest" % (REPO, rid), token).get("jobs", [])
-        job = next((j for j in jobs if j.get("conclusion") in FAILED), jobs[0] if jobs else None)
-        if not job:
-            return ""
-
-        class NoRedirect(urllib.request.HTTPRedirectHandler):
-            def redirect_request(self, *a, **k):
-                return None
-        req = urllib.request.Request(ka.API + "/repos/%s/actions/jobs/%s/logs" % (REPO, job["id"]), headers={
-            "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "User-Agent": "inayaflow-repair"})
-        try:
-            urllib.request.build_opener(NoRedirect).open(req, timeout=30)
-            return ""
-        except urllib.error.HTTPError as e:
-            loc = e.headers.get("Location") if e.code in (301, 302, 307) else None
-        if not loc:
-            return ""
-        with urllib.request.urlopen(urllib.request.Request(loc, headers={"User-Agent": "inayaflow-repair"}), timeout=30) as r:
-            text = r.read(2000000).decode("utf-8", "replace")
-        tail = [re.sub(r"^\S+Z ", "", x) for x in text.splitlines() if x.strip()][-lines:]
-        return redact("\n".join(tail))
-    except Exception as e:
-        return "(log not readable: %s)" % type(e).__name__
-
-
-def issue_title(wf):
-    return "Repair robot: %s is still RED" % wf
-
-
-def find_issue(token, wf):
-    for i in api("GET", "/repos/%s/issues?state=open&per_page=100" % REPO, token) or []:
-        if i.get("title") == issue_title(wf):
-            return i.get("number")
-    return None
-
-
-def touch_issue(token, item, tail, now):
-    """Open (or comment on the one open) issue for this robot. -> issue number, or None when issues are switched off on the repo."""
-    body = "%s UTC: %s\n\nRun: %s\n\nLast log lines:\n```\n%s\n```\nThe repair robot changes nothing else; a person must look." % (
-        now.strftime("%Y-%m-%d %H:%M"), item["why"], run_url(item.get("run", "")), tail or "(none)")
-    try:
-        num = find_issue(token, item["wf"])
-        if num:
-            api("POST", "/repos/%s/issues/%s/comments" % (REPO, num), token, {"body": body})
-            return num
-        return api("POST", "/repos/%s/issues" % REPO, token, {"title": issue_title(item["wf"]), "body": body}).get("number")
-    except urllib.error.HTTPError as e:
-        if e.code in (404, 410):          # issues switched off on this repo: the private open-items file is the record
-            return None
-        raise
-
+# ---------- still RED: alert mail (no GitHub issues: public repo) ----------
 
 def alert_job(day, hour, items, recipients):
     lines = ["Robots that are still RED after the repair robot's tries (%s %02d:00 UTC):" % (day, hour), ""]
@@ -290,11 +251,18 @@ def log_rows(done, now):
     return "".join("| %s | %s | %s | %s | %s |\n" % (t, a["wf"], a["kind"], res, a["why"].replace("|", "/")) for a, res in done)
 
 
+def platform_live():
+    """True only when the repo variable PLATFORM_POSTER_LIVE is "true". The workflow passes it in as an env value (vars context: no extra
+    permission). Missing / anything else = OFF on purpose (or unknown): the poster's 0 articles is then never RED and never re-started."""
+    return os.environ.get("PLATFORM_POSTER_LIVE", "").strip().lower() == "true"
+
+
 def output_red(now):
     """{workflow: text} for robots whose REAL output is RED, with the daily robots report's own reader and counters."""
     import robots_report as rr
     inp = rr.read_private(rr.PrivateReader(READ_WORK))
     inp["outreach_off"] = ka.outreach_off()
+    inp["platform_off"] = not platform_live()      # OFF or not readable = never called RED, never re-started
     out = {}
     for wf, (st, text) in rr.robot_outputs(inp, rr.day_of(now), now).items():
         if st == rr.RED:
@@ -355,14 +323,6 @@ def main(now=None):
     fresh = []
     for x in red:
         key = x["wf"]
-        if state["issue_touched"].get(key) != state["day"]:
-            tail = log_tail(token, x["run"]) if x.get("run") else ""
-            try:
-                num = touch_issue(token, x, tail, now)
-                x["issue"] = num
-            except Exception as e:
-                print("repair: issue for %s not written (%s)" % (key, type(e).__name__))
-            state["issue_touched"][key] = state["day"]
         if state["alerted"].get(key) != state["day"] and len(state["alerted"]) < MAX_ALERT_ITEMS_DAY:
             fresh.append(x)
     p = os.path.join(work, LOG_FILE)
