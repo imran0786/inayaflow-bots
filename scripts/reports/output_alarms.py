@@ -288,6 +288,20 @@ def _newest_log_text(wf, token):
         return r.read(400000).decode("utf-8", "replace")
 
 
+def planned_off():
+    """{label: reason} for robots that are OFF on purpose by the ONE paused list (scripts/keepalive/paused.json) or by the outreach switch in
+    backlink-batch.yml. 15 Dec 2026: the paused hunter / list builder / DEV poster showed BROKEN in this table; they are OFF, not broken."""
+    ka = _ka()
+    out = {}
+    for label, _unit, wfs in ROBOTS:
+        if any(w in ka.PAUSED for w in wfs):
+            out[label] = ka.PAUSED_WHY.get(wfs[0], "paused on purpose")
+    why = ka.outreach_off()
+    if why:
+        out["Outreach mails (backlink batch + outbox)"] = why
+    return out
+
+
 def switch_states(token, api_get=None, log_text=None):
     """{label: reason text} for robots that are OFF on purpose. Variable value != 'true' (or not set = 404) = off. When the token cannot read
     variables (403) the state is unknown and the robot is NOT called off. `log_text(workflow)` returns the newest run's log text ('' unknown)."""

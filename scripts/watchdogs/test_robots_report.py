@@ -339,5 +339,32 @@ class Delivery(unittest.TestCase):
         self.assertNotIn("contents: write", wf)
 
 
+
+class Repairs(unittest.TestCase):
+    """15 Dec 2026 (board row 660): the REPAIRS section."""
+
+    def test_repairs_section(self):
+        log = ("| time UTC | robot | action | result | why |\n|---|---|---|---|---|\n"
+               "| 2026-12-13 05:29 | outbox.yml | rerun | re-run started | newest run failure (try 1 of 2 today) |\n"
+               "| 2026-12-11 05:29 | reader.yml | rerun | re-run started | old |\n")
+        st = json.dumps({"last_run": "2026-12-13 07:29", "still_red": [{"wf": "outbox.yml", "why": "still failing after 2 re-runs today", "since": "2026-12-13 06:29"}],
+                         "left_alone": ["reader.yml"]})
+        L = rr.repair_lines({"repair_log": log, "repair_state": st}, NOW)
+        text = "\n".join("%s %s" % (x["status"], x["text"]) for x in L)
+        self.assertIn("AMBER Repairs in the last 24 h: 1 (rerun 1)", text)
+        self.assertIn("RED STILL RED after the repair robot's tries: Outbox (sends our mail from contact@): still failing", text)
+        self.assertIn("NOT on the paused list: Reader", text)
+        self.assertNotIn("old)", text)
+
+    def test_repair_robot_not_running_is_red(self):
+        L = rr.repair_lines({"repair_log": "", "repair_state": json.dumps({"last_run": "2026-12-12 20:00"})}, NOW)
+        self.assertEqual(L[0]["status"], "RED")
+        self.assertEqual(rr.repair_lines({}, NOW)[0]["status"], "AMBER")
+
+    def test_outreach_off_is_said_on_the_batch_line(self):
+        o = rr.robot_outputs({"batch_log": "", "outbox_sent": {}, "outreach_off": "outreach mails switched OFF on purpose"}, DAY, NOW)
+        self.assertIn("switched OFF on purpose", o["backlink-batch.yml"][1])
+        self.assertIsNone(o["backlink-batch.yml"][0])
+
 if __name__ == "__main__":
     unittest.main()

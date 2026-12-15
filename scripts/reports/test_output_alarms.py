@@ -221,5 +221,20 @@ class InReport(unittest.TestCase):
         self.assertLess(out.index("## ROBOT OUTPUT"), out.index("## MAIL HEALTH"))
 
 
+
+class PlannedOff(unittest.TestCase):
+    """15 Dec 2026: paused robots and the outreach switch show OFF, never BROKEN."""
+
+    def test_paused_and_outreach_switch_are_off(self):
+        off = oa.planned_off()
+        for label in ("DEV poster", "List builder (Sonnet)", "Prospect hunter", "Directory agent"):
+            self.assertIn("paused on purpose", off[label])
+        self.assertIn("OFF on purpose", off["Outreach mails (backlink batch + outbox)"])
+        self.assertNotIn("Platform poster", off)
+        text, s, _ = oa.build({"batch_log": "x", "agent_summary": "", "platform_log": "", "dev_log": "", "cand_sonnet": "", "cand_deepseek": ""},
+                              NOW, {}, [], off)
+        self.assertNotIn("Outreach mails", "; ".join(s["broken24"]))
+        self.assertIn("OFF (outreach mails switched OFF on purpose", text)
+
 if __name__ == "__main__":
     unittest.main()

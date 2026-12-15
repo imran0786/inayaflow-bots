@@ -1,0 +1,16 @@
+{
+ "_about": "ONE list of robots switched OFF on purpose (workflow disabled by hand in GitHub). Read by the keep-alive check, the 3-hourly ops report, the daily robots report and the repair robot. A robot here is never started, re-run, re-enabled or called broken: it shows PAUSED / OFF. Remove a name only when Imran says yes to switching it back on (board row 122).",
+ "paused": {
+  "list-builder.yml": "paused on purpose 30 Nov (API credit), switched back on only with Imran's yes",
+  "hunter.yml": "paused on purpose 30 Nov (API credit), switched back on only with Imran's yes",
+  "directory-agent.yml": "paused on purpose 30 Nov (API credit), switched back on only with Imran's yes",
+  "dev-poster.yml": "paused on purpose 30 Nov (API credit), switched back on only with Imran's yes"
+ },
+ "never_touch": {
+  "repair-robot.yml": "the repair robot itself (its next hourly run is the retry)",
+  "keepalive.yml": "monthly date commit; a re-run adds nothing",
+  "outbox-gmail.yml": "OFF on purpose until Imran adds the Gmail secrets (CORE_RULES: contact@ mail goes through Namecheap only)",
+  "auto-deploy.yml": "deploys: never re-run by a robot",
+  "auto-deploy-branch-test.yml": "deploys: never re-run by a robot"
+ }
+}

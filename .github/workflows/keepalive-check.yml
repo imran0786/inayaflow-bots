@@ -34,6 +34,8 @@ on:
       - "Journalist responder (answers relevant SOS / Qwoted requests as the founder)"
       - "Badge watchdog (homepage badges, followed or not; report only)"
       - "Daily robots report (one email a day, red/green per robot)"
+      - "Daily user journey report (read-only, anonymous)"
+      - "Repair robot (re-runs failed robots, re-enables, alarms; every hour)"
   schedule:
     - cron: "*/20 * * * *"
   workflow_dispatch:
