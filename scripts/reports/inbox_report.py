@@ -386,6 +386,10 @@ def main():
                 offs = oa.switch_states(tok)
             except Exception:
                 offs = {}
+            try:
+                offs = {**oa.planned_off(), **offs}      # paused robots + outreach switch: OFF, never BROKEN (15 Dec 2026)
+            except Exception:
+                pass
             block, osum, new_snaps = oa.build(oa.read_inputs(), tnow, oa.run_ages(tok, tnow), snaps, offs)
             report = at_put_on_top(report, block)
             n["robots_red"] = n.get("robots_red", 0) + len(osum["broken48"])

@@ -17,6 +17,7 @@ Public output: robot file names, ages in minutes, counts only.
 import datetime
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -57,12 +58,35 @@ ROBOTS = [
     ("journalist-responder.yml", 60, {}),                 # queues answers only when the repo variable JOURNALIST_SEND is "true"
     ("badge-watchdog.yml", 1440, {}),                     # report only, never removes a badge
     ("robots-report.yml", 1440, {}),                      # one email a day (state + outbox id guard: a second run the same day queues nothing)
+    # 15 Dec 2026 (board row 660; Imran: "ok build the repair robot"): hourly, fixes what it safely can, reports the rest.
+    # 15 Dec 2026: the journey report robot (added 14 Dec 19:37) was missing here, so this check's own unit test failed on EVERY run from
+    # then on: no robot that missed its cron was restarted overnight (backlink batch, ops report). Listed now.
+    ("journey-daily.yml", 1440, {}),
+    ("repair-robot.yml", 60, {"dry_run": "false"}),     # its manual default is dry_run=true: a bare dispatch would change nothing
 ]
 
 
 # PAUSED on purpose (workflow disabled in GitHub): never dispatched, never judged. 30 Nov 2026: Anthropic API credit down to $26,
-# Imran: "Yes, pause them" (list builders Sonnet, prospect hunter, directory agent, DEV poster). Remove a name here when it is switched back on.
-PAUSED = {"list-builder.yml", "hunter.yml", "directory-agent.yml", "dev-poster.yml"}
+# Imran: "Yes, pause them" (list builders Sonnet, prospect hunter, directory agent, DEV poster). ONE list for every robot (15 Dec 2026):
+# scripts/keepalive/paused.json. Remove a name there when Imran says yes to switching it back on.
+PAUSED_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "paused.json")
+_CFG = json.load(open(PAUSED_FILE, encoding="utf-8"))
+PAUSED_WHY = dict(_CFG["paused"])
+PAUSED = set(PAUSED_WHY)
+NEVER_TOUCH = dict(_CFG.get("never_touch", {}))
+
+
+def outreach_off(wf_dir=None):
+    """Reason text when the backlink batch's outreach MAIL part is switched off in its workflow (MAX_SENDS_PER_RUN "0", Imran 8 Dec 2026:
+    "we need to stop the outreach emails as they keep asking for $"), else None. A switch, not a fault: reports show OFF, the repair robot
+    never re-starts the batch for it."""
+    wf_dir = wf_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".github", "workflows")
+    try:
+        t = open(os.path.join(wf_dir, "backlink-batch.yml"), encoding="utf-8").read()
+    except OSError:
+        return None
+    m = re.search(r'MAX_SENDS_PER_RUN:\s*"?(\d+)"?', t)
+    return "outreach mails switched OFF on purpose (MAX_SENDS_PER_RUN 0 since 8 Dec, Imran)" if m and int(m.group(1)) == 0 else None
 
 
 # Real SLOTS (UTC "HH:MM", copied from each workflow's cron; a test checks they match). Robots listed here are judged by slots.
@@ -80,6 +104,7 @@ SLOTS = {
     "dev-poster.yml": ["13:23"],
     "badge-watchdog.yml": ["06:31"],
     "robots-report.yml": ["07:30"],
+    "journey-daily.yml": ["06:30"],
 }
 
 
@@ -203,6 +228,9 @@ def age_section(token, now=None, fetch=None, robots=ROBOTS):
     L = ["", "## Robot last-run age (RED = older than 2 x its interval)", "", "| Robot | Every | Last run | Last success | State |", "|---|---|---|---|---|"]
     reds = 0
     for wf, interval, _ in robots:
+        if wf in PAUSED:
+            L.append("| %s | %d min | - | - | PAUSED (on purpose, not broken) |" % (wf[:-4], interval))
+            continue
         try:
             runs = fetch(wf)
         except Exception as e:

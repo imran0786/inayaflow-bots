@@ -1,0 +1,51 @@
+name: Repair robot (re-runs failed robots, re-enables, alarms; every hour)
+
+# 15 Dec 2026, board row 660. Imran: "ok build the repair robot" / "it will run on the cloud ... if the pc is off then it will still keep
+# the other robots working". Design by Fable, approved by Imran. No AI, $0. scripts/repair/repair.py says exactly what it may do:
+# re-run a robot's failed newest run (max 2 a day each), switch on a robot GitHub switched off for inactivity (never one on the paused
+# list scripts/keepalive/paused.json, never one switched off by hand), cancel runs stuck for 6 h+, start once more a robot whose real
+# output is RED (max 1 a day each), and for anything still RED: a private open-items file, a GitHub issue (when issues are on) and ONE
+# alert mail to Imran's existing report address (private config). NEVER switches, caps, budgets, secrets, prompts, models, merges,
+# genie main, other recipients or money. Public log = robot file names, actions and counts only.
+on:
+  schedule:
+    - cron: "29 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = print the plan, change nothing, write nothing"
+        default: "true"
+
+permissions:
+  actions: write
+  issues: write
+  contents: read
+
+concurrency:
+  group: repair-robot
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (a failure stops the run)
+        # only its OWN tests: 14-15 Dec a config test of another robot (keepalive list) failed and stopped keepalive-check, ops-report and
+        # platform-poster; the repair robot must keep running when another robot's test is red, so it can re-run them and raise the alarm.
+        run: python3 -W ignore scripts/repair/test_repair.py
+      - name: Repair what is safe, report the rest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+          REPAIR_DRY: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          python3 scripts/repair/repair.py 2>/dev/null

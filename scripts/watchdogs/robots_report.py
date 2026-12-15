@@ -79,6 +79,8 @@ LABELS = {
     "badge-watchdog.yml": "Badge watchdog (homepage badges)",
     "journalist-responder.yml": "Journalist responder (SOS answers)",
     "robots-report.yml": "This daily report",
+    "journey-daily.yml": "Daily user journey report",
+    "repair-robot.yml": "Repair robot (re-runs, re-starts, alarms)",
 }
 MISSING = "MISSING"      # the workflow file is not on main (404): RED
 PAUSED_WHY = "paused on purpose 30 Nov (API credit), switched back on only with Imran's yes"
@@ -294,7 +296,8 @@ def robot_outputs(inp, day, now):
         o["backlink-batch.yml"] = unread("ops-reports ops/backlink_batch_log.md")
     else:
         ev = oa.outreach_events(inp["batch_log"], inp.get("outbox_sent") or {})
-        o["backlink-batch.yml"] = (None, "%d outreach mails queued or sent in 24 h" % oa.within(ev, now, 24))
+        off = inp.get("outreach_off")
+        o["backlink-batch.yml"] = (None, "%d outreach mails queued or sent in 24 h%s" % (oa.within(ev, now, 24), " (%s)" % off if off else ""))
     if inp.get("platform_log") is None:
         o["platform-poster.yml"] = unread("ops-platform-poster ops/platform_poster_log.md")
     else:
@@ -336,6 +339,42 @@ def robot_lines(inp, now, robots, paused):
                 st = ost                                      # ran without failure but output RED / unreadable (AMBER)
         out.append(mark(st, "%s: %s" % (label, why)))
     return out
+
+
+# ---------- (g) repairs (15 Dec 2026, board row 660): what the repair robot fixed, and what is still RED after its tries ----------
+
+def repair_lines(inp, now):
+    """From ops-reports ops/repair_log.md (| time UTC | robot | action | result | why |, newest first) and ops/repair_state.json."""
+    log, raw = inp.get("repair_log"), inp.get("repair_state")
+    if raw is None:
+        return [mark(AMBER, "Repair robot: no state file yet (ops-reports ops/repair_state.json); it may not have run")]
+    try:
+        st = json.loads(raw)
+    except Exception:
+        return [mark(AMBER, "Repair robot: state file not readable")]
+    L = []
+    last = parse_iso(str(st.get("last_run", "")).replace(" ", "T"))
+    if last is None or (now - last).total_seconds() > 3 * 3600:
+        L.append(mark(RED, "Repair robot: last run %s (it runs every hour)" % (st.get("last_run") or "never")))
+    lim = now - dt.timedelta(hours=24)
+    rows = []
+    for r in c.md_rows(log or ""):
+        t = parse_iso(r[0].replace(" ", "T") + ":00") if r else None
+        if t and t >= lim and len(r) >= 5:
+            rows.append(r)
+    kinds = {}
+    for r in rows:
+        kinds[r[2]] = kinds.get(r[2], 0) + 1
+    L.append(mark(GREEN if not rows else AMBER, "Repairs in the last 24 h: %d%s" % (
+        len(rows), (" (" + ", ".join("%s %d" % kv for kv in sorted(kinds.items())) + ")") if kinds else "")))
+    for r in rows[:15]:
+        L.append(mark(AMBER, "%s UTC %s: %s -> %s (%s)" % (r[0], LABELS.get(r[1], r[1]), r[2], r[3], r[4])))
+    for x in st.get("still_red") or []:
+        L.append(mark(RED, "STILL RED after the repair robot's tries: %s: %s (since %s; who fixes: the Director, a person must look)" % (
+            LABELS.get(x.get("wf"), x.get("wf")), x.get("why", "?"), x.get("since", "?"))))
+    for x in st.get("left_alone") or []:
+        L.append(mark(AMBER, "Switched off by hand but NOT on the paused list: %s (left alone; the Director checks why)" % LABELS.get(x, x)))
+    return L
 
 
 # ---------- (c) emails, (d) backlinks, (e) badges ----------
@@ -466,6 +505,7 @@ def build(inp, now, robots=None, paused=None):
     sections.append(("BACKLINKS", backlink_lines(inp, day)))
     sections.append(("BADGES", badge_lines(inp, day)))
     sections.append(("JOBS OUTSIDE GITHUB (evidence files)", offline_lines(inp, now)))
+    sections.append(("REPAIRS (the repair robot, every hour: re-runs, re-starts, re-enables; RED = still broken after its tries)", repair_lines(inp, now)))
     counts = {RED: 0, AMBER: 0, GREEN: 0, OFF: 0}
     for _t, lines in sections:
         for x in lines:
@@ -658,6 +698,8 @@ FILES = {   # input key: (private branch, path). The badge line reads the badge 
     "badge_json": ("ops-directory-logs", "ops/badge_watchdog.json"),
     "jobs_status": ("ops-jobs", "jobs/status.md"),
     "platform_log": ("ops-platform-poster", "ops/platform_poster_log.md"),
+    "repair_log": ("ops-reports", "ops/repair_log.md"),
+    "repair_state": ("ops-reports", "ops/repair_state.json"),
 }
 
 
@@ -684,6 +726,7 @@ def gather(now, robots):
     inp = {"commits": genie_commits(now), "runs": fetch_runs(robots, token, now)}
     inp.update(read_private(reader))
     inp["social"] = social_inputs(now, reader)
+    inp["outreach_off"] = ka.outreach_off()
     try:
         v = _gh_get("/repos/%s/actions/variables/PLATFORM_POSTER_LIVE" % REPO, token).get("value", "")
         inp["platform_off"] = str(v).strip().lower() != "true"
