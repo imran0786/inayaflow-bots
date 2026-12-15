@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Kalibrr | https://www.kalibrr.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-15 |
+| Library Guides (University of Nottingham) | https://www.nottingham.ac.uk/library/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-15 |
+| Research Guides (University of Glasgow Library) | https://www.gla.ac.uk/myglasgow/library/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-15 |
+| Agency Access | https://www.agencyaccess.io/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-15 |
+| DEV Community Showcases | https://dev.to/showcase | communities_profiles | deepseek | UNKNOWN | 2026-12-15 |
+| NoDesk | https://nodesk.co/ | resource_pages | deepseek | UNKNOWN | 2026-12-15 |
 | AmCham Indonesia | https://www.amcham.or.id/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-15 |
 | Jakarta Globe | https://jakartaglobe.id/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-15 |
 | The Jakarta Post | https://www.thejakartapost.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-15 |

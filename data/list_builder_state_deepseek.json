@@ -1,5 +1,5 @@
 {
- "cursor": 924,
+ "cursor": 936,
  "spent": {
   "2026-12-02": 0.0695,
   "2026-12-03": 0.0868,
@@ -14,7 +14,7 @@
   "2026-12-12": 0.0876,
   "2026-12-13": 0.0877,
   "2026-12-14": 0.091,
-  "2026-12-15": 0.0501
+  "2026-12-15": 0.0726
  },
  "days": {
   "2026-12-02": {
@@ -500,40 +500,42 @@
    "total": 4196
   },
   "2026-12-15": {
-   "added": 34,
+   "added": 48,
    "by_category": {
     "ai_saas_directories": 2,
     "github_awesome_lists": 1,
     "saas_review_platforms": 3,
     "guest_post_pages": 1,
-    "communities_profiles": 5,
-    "podcasts_creators": 5,
-    "edu_library_guides": 3,
-    "startup_directories_by_country": 11,
+    "communities_profiles": 6,
+    "podcasts_creators": 6,
+    "edu_library_guides": 9,
+    "startup_directories_by_country": 13,
     "launch_sites": 2,
-    "tool_roundups": 1
+    "tool_roundups": 2,
+    "resource_pages": 2,
+    "journalist_platforms": 1
    },
-   "runs": 2,
-   "calls": 24,
+   "runs": 3,
+   "calls": 36,
    "providers": {
     "deepseek": {
-     "calls": 24,
-     "cost": 0.0501,
-     "proposed": 731,
-     "spam": 4,
-     "dup": 613,
-     "dead": 80,
-     "added": 34,
+     "calls": 36,
+     "cost": 0.0726,
+     "proposed": 1062,
+     "spam": 12,
+     "dup": 872,
+     "dead": 130,
+     "added": 48,
      "followed": 3,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 31,
-     "needs_signup": 13
+     "unknown": 45,
+     "needs_signup": 19
     }
    },
-   "category_summary": "list-builder: +34 new (total 4230; by category startup_directories_by_country 11, communities_profiles 5, podcasts_creators 5, edu_library_guides 3, saas_review_platforms 3, ai_saas_directories 2, launch_sites 2, github_awesome_lists 1, guest_post_pages 1, tool_roundups 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +34 new (3 followed, $0.05)",
-   "total": 4230
+   "category_summary": "list-builder: +48 new (total 4244; by category startup_directories_by_country 13, edu_library_guides 9, communities_profiles 6, podcasts_creators 6, saas_review_platforms 3, ai_saas_directories 2, launch_sites 2, resource_pages 2, tool_roundups 2, github_awesome_lists 1, guest_post_pages 1, journalist_platforms 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +48 new (3 followed, $0.07)",
+   "total": 4244
   }
  },
  "rejected": [
@@ -2589,7 +2591,65 @@
   "selular.id",
   "mystartup.id",
   "indonesiastartuphub.com",
-  "hipmi.org"
+  "hipmi.org",
+  "mindstream.co",
+  "aitoolsbox.com",
+  "github.com/awesome-social-media",
+  "github.com/temporalio/awesome-social-media",
+  "github.com/btomashvili/awesome-growth-hacking",
+  "github.com/kolomied/awesome-nocode-lowcode",
+  "github.com/nicolasgere/awesome-creator-tools",
+  "github.com/nicolasgere/awesome-social-media-tools",
+  "github.com/nicolasgere/awesome-video-tools",
+  "github.com/nicolasgere/awesome-marketing-tools",
+  "github.com/nicolasgere/awesome-startup-tools",
+  "github.com/nicolasgere/awesome-saas-tools",
+  "github.com/nicolasgere/awesome-indie-hackers",
+  "github.com/nicolasgere/awesome-bootstrapped",
+  "github.com/nicolasgere/awesome-maker-tools",
+  "github.com/nicolasgere/awesome-influencer-marketing",
+  "github.com/nicolasgere/awesome-social-media-analytics",
+  "github.com/nicolasgere/awesome-content-creation",
+  "github.com/nicolasgere/awesome-ai-marketing",
+  "github.com/nicolasgere/awesome-startup-resources",
+  "github.com/nicolasgere/awesome-growth-tools",
+  "github.com/nicolasgere/awesome-social-media-growth",
+  "github.com/nicolasgere/awesome-video-marketing",
+  "github.com/nicolasgere/awesome-digital-marketing",
+  "github.com/nicolasgere/awesome-creator-economy",
+  "github.com/nicolasgere/awesome-social-media-management",
+  "github.com/nicolasgere/awesome-marketing-automation",
+  "github.com/nicolasgere/awesome-startup-growth",
+  "productlens.io",
+  "saasier.com",
+  "toolsforbusiness.info",
+  "github.com/awesome-lists/awesome-marketing",
+  "thebestbusinesstools.com",
+  "designmodo.com",
+  "marketingshop.net",
+  "kidserra.com",
+  "femalefusion.co.uk",
+  "andreajones.co",
+  "thecontentshow.co",
+  "wearepodcast.com",
+  "businesssmalltalk.co.uk",
+  "indiepodcast.co",
+  "smallbizmarketingpodcast.com",
+  "marketingsociety.com",
+  "ning.com",
+  "newsworthy.ai",
+  "publicitywarehouse.com",
+  "uwaterloo.ca",
+  "tacomacc.edu",
+  "sheffield.ac.uk",
+  "birmingham.ac.uk",
+  "soton.ac.uk",
+  "exeter.ac.uk",
+  "startupphilippines.com",
+  "capterra.ph",
+  "getapp.ph",
+  "pinoystartup.com",
+  "sparkup.ph"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +34 new (3 followed, $0.05)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +48 new (3 followed, $0.07)"
 }
