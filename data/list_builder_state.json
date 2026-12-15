@@ -1,5 +1,5 @@
 {
- "cursor": 156,
+ "cursor": 168,
  "spent": {
   "2026-11-24": 2.9261,
   "2026-11-25": 2.9326,
@@ -7,7 +7,8 @@
   "2026-11-27": 2.8843,
   "2026-11-28": 2.8237,
   "2026-11-29": 2.8877,
-  "2026-11-30": 2.8438
+  "2026-11-30": 2.8438,
+  "2026-12-15": 1.3852
  },
  "days": {
   "2026-11-24": {
@@ -258,6 +259,44 @@
    "category_summary": "list-builder: +104 new (total 3363; by category startup_directories_by_country 19, communities_profiles 15, tool_roundups 15, github_awesome_lists 14, ai_saas_directories 13, podcasts_creators 7, resource_pages 7, guest_post_pages 4, journalist_platforms 4, launch_sites 3, saas_review_platforms 2, edu_library_guides 1)",
    "summary": "list-builder: sonnet +104 new (30 followed, $2.84) | deepseek +16 new (3 followed, $0.02)",
    "total": 3363
+  },
+  "2026-12-15": {
+   "added": 48,
+   "by_category": {
+    "ai_saas_directories": 3,
+    "launch_sites": 4,
+    "tool_roundups": 5,
+    "github_awesome_lists": 10,
+    "saas_review_platforms": 5,
+    "guest_post_pages": 4,
+    "resource_pages": 2,
+    "communities_profiles": 4,
+    "podcasts_creators": 1,
+    "journalist_platforms": 2,
+    "edu_library_guides": 1,
+    "startup_directories_by_country": 7
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.3852,
+     "proposed": 212,
+     "spam": 4,
+     "dup": 152,
+     "dead": 8,
+     "added": 48,
+     "followed": 22,
+     "nofollow": 3,
+     "noindex": 1,
+     "unknown": 22,
+     "needs_signup": 28
+    }
+   },
+   "category_summary": "list-builder: +48 new (total 4293; by category github_awesome_lists 10, startup_directories_by_country 7, saas_review_platforms 5, tool_roundups 5, communities_profiles 4, guest_post_pages 4, launch_sites 4, ai_saas_directories 3, journalist_platforms 2, resource_pages 2, edu_library_guides 1, podcasts_creators 1)",
+   "summary": "list-builder: sonnet +48 new (22 followed, $1.39) | deepseek +48 new (3 followed, $0.07)",
+   "total": 4293
   }
  },
  "rejected": [
@@ -448,7 +487,18 @@
   "foundrsos.com",
   "github.com/liviamags/beth123",
   "ia.br",
-  "diariodastartup.com.br"
+  "diariodastartup.com.br",
+  "webanas.com",
+  "smallbusinesscurrents.com",
+  "founderpin.com",
+  "editorialge.com",
+  "morethanafewwords.com",
+  "reporterexchange.com",
+  "journaliststoolbox.ai",
+  "finditinnigeria.com",
+  "browsenaija.com",
+  "yapace.com",
+  "entrepreneurs.ng"
  ],
- "last_summary": "list-builder: sonnet +104 new (30 followed, $2.84) | deepseek +16 new (3 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +48 new (22 followed, $1.39) | deepseek +48 new (3 followed, $0.07)"
 }

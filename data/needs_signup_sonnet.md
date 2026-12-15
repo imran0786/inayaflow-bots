@@ -4,6 +4,32 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Biz Listing Nigeria | https://bizlistingng.github.io/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-15 |
+| Euro Biz Guide Nigeria | https://eurobizguide.com/business-directory-in-nigeria | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-15 |
+| Nigeria Business Web | https://nigeriabusinessweb.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-15 |
+| NaijaTraffic | https://naijatraffic.ng/profile/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-15 |
+| StartupMapHub | https://startupmaphub.com/startups | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-15 |
+| Jewish Experts | https://jewishexperts.com/ | journalist_platforms | sonnet | UNKNOWN | 2026-12-15 |
+| Press Association Experts | https://experts.pressassociation.com/ | journalist_platforms | sonnet | UNKNOWN | 2026-12-15 |
+| How I Made It In Marketing (MarketingSherpa) | https://www.marketingsherpa.com/page/podcast-guest-application | podcasts_creators | sonnet | UNKNOWN | 2026-12-15 |
+| Founder Reports Communities | https://founderreports.com/entrepreneur-communities/ | communities_profiles | sonnet | UNKNOWN | 2026-12-15 |
+| Awesome Founder Communities | https://github.com/DirectorySurf/awesome-founder-communities | communities_profiles | sonnet | FOLLOWED | 2026-12-15 |
+| FounderUplift | https://founderuplift.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-15 |
+| Embarque Blog | https://www.embarque.io/guest-posts | guest_post_pages | sonnet | UNKNOWN | 2026-12-15 |
+| awesome-open-source-saas-alternatives | https://github.com/Anil-matcha/awesome-open-source-saas-alternatives | saas_review_platforms | sonnet | FOLLOWED | 2026-12-15 |
+| Open SaaS Directory (awesome-saas-directory) | https://github.com/open-saas-directory | saas_review_platforms | sonnet | FOLLOWED | 2026-12-15 |
+| marketingtoolslist/awesome-marketing-books | https://github.com/marketingtoolslist/awesome-marketing-books | github_awesome_lists | sonnet | FOLLOWED | 2026-12-15 |
+| ronakganatra/awesome-marketing | https://github.com/ronakganatra/awesome-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-12-15 |
+| EdoStra/Marketing-for-Founders | https://github.com/EdoStra/Marketing-for-Founders | github_awesome_lists | sonnet | FOLLOWED | 2026-12-15 |
+| arvidkahl/awesome-indie | https://github.com/arvidkahl/awesome-indie | github_awesome_lists | sonnet | FOLLOWED | 2026-12-15 |
+| bekatom/awesome-growth-hacking (fork: NathAston) | https://github.com/NathAston/awesome-growth-hacking | github_awesome_lists | sonnet | FOLLOWED | 2026-12-15 |
+| open-saas-directory/awesome-saas-directory | https://github.com/open-saas-directory/awesome-saas-directory | github_awesome_lists | sonnet | FOLLOWED | 2026-12-15 |
+| mahseema/awesome-saas-directories | https://github.com/mahseema/awesome-saas-directories | github_awesome_lists | sonnet | FOLLOWED | 2026-12-15 |
+| MrKomish/awesome-saas | https://github.com/MrKomish/awesome-saas | github_awesome_lists | sonnet | FOLLOWED | 2026-12-15 |
+| lendai/awesome-saas | https://github.com/lendai/awesome-saas | github_awesome_lists | sonnet | FOLLOWED | 2026-12-15 |
+| awelist/awesome-saas | https://github.com/awelist/awesome-saas | github_awesome_lists | sonnet | FOLLOWED | 2026-12-15 |
+| Where to Submit Your Startup (GitHub) | https://github.com/mmmmingos/where-to-submit-your-startup | launch_sites | sonnet | FOLLOWED | 2026-12-15 |
+| SohamLaunches Directories | https://sohamlaunches.com/directories | launch_sites | sonnet | FOLLOWED | 2026-12-15 |
 | Sebrae Startups | https://programas.sebraestartups.com.br/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-30 |
 | Startup Base (ABStartups) | https://startupbase.app/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-11-30 |
 | ShowMyProduct | https://showmyproduct.com/ | communities_profiles | sonnet | UNKNOWN | 2026-11-30 |
