@@ -4,6 +4,36 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Entrepo Business Directory | https://www.entrepo.co.za/business-directory/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-16 |
+| Freefind South Africa | https://www.freefind.co.za/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-16 |
+| Best Directory South Africa | https://www.bestdirectory.co.za/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-16 |
+| Small Businesses South Africa | https://smallbusinesses.co.za/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-16 |
+| Dot Star Media | https://dotstar.media/news/ | journalist_platforms | sonnet | UNKNOWN | 2026-12-16 |
+| Marketing Mentor Podcast | https://marketing-mentor.com/ | podcasts_creators | sonnet | FOLLOWED | 2026-12-16 |
+| eCommerce MasterPlan Podcast | https://ecommercemasterplan.com/guest/ | podcasts_creators | sonnet | UNKNOWN | 2026-12-16 |
+| LaunchPedia IndieMaker | https://launchpedia.co/list-my-saas/indiemaker/ | communities_profiles | sonnet | UNKNOWN | 2026-12-16 |
+| Maker Forums | https://forum.makerforums.info/c/community/made-makers/58 | communities_profiles | sonnet | UNKNOWN | 2026-12-16 |
+| IndieForge | https://indie-forge.net/ | communities_profiles | sonnet | UNKNOWN | 2026-12-16 |
+| innovation/newsroom | https://innovationnewsroom.com/submit-work | communities_profiles | sonnet | UNKNOWN | 2026-12-16 |
+| Love That Design | https://www.lovethatdesign.com/join-community/ | communities_profiles | sonnet | FOLLOWED | 2026-12-16 |
+| stackinfolio | https://www.stackinfolio.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-16 |
+| DevShowcase | https://devshowcase.dev/ | communities_profiles | sonnet | UNKNOWN | 2026-12-16 |
+| Commudle | https://www.commudle.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-16 |
+| Top Business Outreach | https://topbusinessoutreach.com/write-for-us/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-16 |
+| Social Media Sun | https://socialmediasun.com/contribute/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-16 |
+| Creately Blog | https://creately.com/blog/write-for-us/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-16 |
+| Revyse | https://revyse.com/for-vendors | saas_review_platforms | sonnet | UNKNOWN | 2026-12-16 |
+| awesome-startup-stack | https://github.com/cristobalcl/awesome-startup-stack | github_awesome_lists | sonnet | FOLLOWED | 2026-12-16 |
+| awesome-content-creation (tomaserben) | https://github.com/tomaserben/awesome-content-creation | github_awesome_lists | sonnet | FOLLOWED | 2026-12-16 |
+| awesome-marketing (nyyhao) | https://github.com/nyyhao/awesome-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-12-16 |
+| awesome-marketing-tools (Pocketaigc) | https://github.com/Pocketaigc/awesome-marketing-tools-1 | github_awesome_lists | sonnet | FOLLOWED | 2026-12-16 |
+| Impulze Blog | https://www.impulze.ai/post/11-best-influencer-analytics-platforms | tool_roundups | sonnet | UNKNOWN | 2026-12-16 |
+| Trender Blog | https://www.trndr.app/blog/best-social-media-analytics-tools-for-creators-in-2026 | tool_roundups | sonnet | UNKNOWN | 2026-12-16 |
+| Dr. Victor Blog | https://drvictor.app/blog/best-tiktok-analytics-tools-2026 | tool_roundups | sonnet | UNKNOWN | 2026-12-16 |
+| Shipstry | https://shipstry.com/blog/best-product-hunt-alternatives-2026 | launch_sites | sonnet | FOLLOWED | 2026-12-16 |
+| LaunchNest | https://launchnest.io/tools/startup-directories | launch_sites | sonnet | FOLLOWED | 2026-12-16 |
+| AgentLaunch Tools | https://agentlaunch.tools/ | ai_saas_directories | sonnet | FOLLOWED | 2026-12-16 |
+| ToolNest | https://toolnest.ai/ | ai_saas_directories | sonnet | FOLLOWED | 2026-12-16 |
 | Biz Listing Nigeria | https://bizlistingng.github.io/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-15 |
 | Euro Biz Guide Nigeria | https://eurobizguide.com/business-directory-in-nigeria | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-15 |
 | Nigeria Business Web | https://nigeriabusinessweb.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-15 |

@@ -1,5 +1,5 @@
 {
- "cursor": 168,
+ "cursor": 180,
  "spent": {
   "2026-11-24": 2.9261,
   "2026-11-25": 2.9326,
@@ -8,7 +8,8 @@
   "2026-11-28": 2.8237,
   "2026-11-29": 2.8877,
   "2026-11-30": 2.8438,
-  "2026-12-15": 1.3852
+  "2026-12-15": 1.3852,
+  "2026-12-16": 1.4236
  },
  "days": {
   "2026-11-24": {
@@ -297,6 +298,44 @@
    "category_summary": "list-builder: +48 new (total 4293; by category github_awesome_lists 10, startup_directories_by_country 7, saas_review_platforms 5, tool_roundups 5, communities_profiles 4, guest_post_pages 4, launch_sites 4, ai_saas_directories 3, journalist_platforms 2, resource_pages 2, edu_library_guides 1, podcasts_creators 1)",
    "summary": "list-builder: sonnet +48 new (22 followed, $1.39) | deepseek +48 new (3 followed, $0.07)",
    "total": 4293
+  },
+  "2026-12-16": {
+   "added": 59,
+   "by_category": {
+    "ai_saas_directories": 3,
+    "launch_sites": 2,
+    "tool_roundups": 9,
+    "github_awesome_lists": 5,
+    "saas_review_platforms": 1,
+    "guest_post_pages": 6,
+    "resource_pages": 7,
+    "communities_profiles": 10,
+    "podcasts_creators": 3,
+    "journalist_platforms": 1,
+    "edu_library_guides": 2,
+    "startup_directories_by_country": 10
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.4236,
+     "proposed": 214,
+     "spam": 6,
+     "dup": 140,
+     "dead": 9,
+     "added": 59,
+     "followed": 13,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 46,
+     "needs_signup": 30
+    }
+   },
+   "category_summary": "list-builder: +59 new (total 4370; by category communities_profiles 10, startup_directories_by_country 10, tool_roundups 9, resource_pages 7, guest_post_pages 6, github_awesome_lists 5, ai_saas_directories 3, podcasts_creators 3, edu_library_guides 2, launch_sites 2, journalist_platforms 1, saas_review_platforms 1)",
+   "summary": "list-builder: sonnet +59 new (13 followed, $1.42) | deepseek +18 new (0 followed, $0.02)",
+   "total": 4370
   }
  },
  "rejected": [
@@ -498,7 +537,21 @@
   "finditinnigeria.com",
   "browsenaija.com",
   "yapace.com",
-  "entrepreneurs.ng"
+  "entrepreneurs.ng",
+  "saascss.com",
+  "github.com/acolbry/awesome-content-creation",
+  "toolfountain.com",
+  "forcreators.com",
+  "neatletter.us",
+  "socialbuzzhive.com",
+  "leadxpress.com",
+  "shirelyon.com",
+  "github.com/reed-soul/awesome-content-creation",
+  "medium.com/awesomeindie/places-to-submit-your-project-4fdd088e6dcf",
+  "ecommercemarketingpodcast.com",
+  "journorequests.app",
+  "easydirectorysa.co.za",
+  "nichemarket.co.za"
  ],
- "last_summary": "list-builder: sonnet +48 new (22 followed, $1.39) | deepseek +48 new (3 followed, $0.07)"
+ "last_summary": "list-builder: sonnet +59 new (13 followed, $1.42) | deepseek +18 new (0 followed, $0.02)"
 }
