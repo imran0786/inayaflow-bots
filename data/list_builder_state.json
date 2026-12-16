@@ -315,7 +315,7 @@
     "edu_library_guides": 4,
     "startup_directories_by_country": 16
    },
-   "runs": 3,
+   "runs": 4,
    "calls": 24,
    "providers": {
     "claude": {
@@ -333,9 +333,9 @@
      "needs_signup": 46
     }
    },
-   "category_summary": "list-builder: +93 new (total 4457; by category startup_directories_by_country 16, tool_roundups 15, communities_profiles 12, guest_post_pages 10, resource_pages 10, github_awesome_lists 9, ai_saas_directories 6, edu_library_guides 4, podcasts_creators 4, journalist_platforms 3, launch_sites 3, saas_review_platforms 1)",
-   "summary": "list-builder: sonnet +93 new (23 followed, $2.85) | deepseek +71 new (16 followed, $0.09)",
-   "total": 4457
+   "category_summary": "list-builder: +93 new (total 4485; by category startup_directories_by_country 16, tool_roundups 15, communities_profiles 12, guest_post_pages 10, resource_pages 10, github_awesome_lists 9, ai_saas_directories 6, edu_library_guides 4, podcasts_creators 4, journalist_platforms 3, launch_sites 3, saas_review_platforms 1)",
+   "summary": "list-builder: sonnet +93 new (23 followed, $2.85) | deepseek +91 new (18 followed, $0.12)",
+   "total": 4485
   }
  },
  "rejected": [
@@ -556,5 +556,5 @@
   "akselera.tech",
   "reddit.com/r/contentcreators"
  ],
- "last_summary": "list-builder: sonnet +93 new (23 followed, $2.85) | deepseek +71 new (16 followed, $0.09)"
+ "last_summary": "list-builder: sonnet +93 new (23 followed, $2.85) | deepseek +91 new (18 followed, $0.12)"
 }
