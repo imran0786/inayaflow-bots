@@ -4,6 +4,21 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Irish-pages.ie | https://irish-pages.ie/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-16 |
+| Audry | https://www.podderapp.com/post/best-guesting-cross-promotion-for-podcasters | journalist_platforms | sonnet | UNKNOWN | 2026-12-16 |
+| PodBae | https://podbae.love/ | podcasts_creators | sonnet | UNKNOWN | 2026-12-16 |
+| Skool – TikTok Growth Community | https://www.skool.com/tiktok-growth-community-3289/about | communities_profiles | sonnet | UNKNOWN | 2026-12-16 |
+| The Influencer Program | https://theinfluencerprogram.com/join/ | communities_profiles | sonnet | FOLLOWED | 2026-12-16 |
+| SocialPlus Blog | https://socialplus.net/en/write-for-us/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-16 |
+| Blogwaves | https://blogwaves.com/write-for-us/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-16 |
+| Influencer Advisory | https://influenceradvisory.com/write-for-us/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-16 |
+| saguiitay/soasme-awesome-indies | https://github.com/saguiitay/soasme-awesome-indies | github_awesome_lists | sonnet | FOLLOWED | 2026-12-16 |
+| JarveeProAdmin/SocialMediaTools | https://github.com/JarveeProAdmin/SocialMediaTools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-16 |
+| twtdata/awesome-content | https://github.com/twtdata/awesome-content | github_awesome_lists | sonnet | FOLLOWED | 2026-12-16 |
+| ever-works/awesome-creator-tools | https://github.com/ever-works/awesome-creator-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-16 |
+| Aurelia Talent Insights | https://www.aureliatalent.com/insights/free-influencer-search-tools | tool_roundups | sonnet | UNKNOWN | 2026-12-16 |
+| Earlylaunch | https://www.earlylaunch.online/ | launch_sites | sonnet | FOLLOWED | 2026-12-16 |
+| PayAiX AI Directories List | https://github.com/PayAiX/ai-directories-list/blob/main/README.md | ai_saas_directories | sonnet | FOLLOWED | 2026-12-16 |
 | Entrepo Business Directory | https://www.entrepo.co.za/business-directory/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-16 |
 | Freefind South Africa | https://www.freefind.co.za/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-16 |
 | Best Directory South Africa | https://www.bestdirectory.co.za/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-16 |
