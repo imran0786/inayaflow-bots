@@ -4,6 +4,13 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Awesome Tools | https://awesome-tools.dev/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-16 |
+| The Big Idea | https://www.thebigidea.nz/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-16 |
+| NoCowboys | https://www.nocowboys.co.nz/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-16 |
+| RocketReach Journalist Requests | https://rocketreach.co/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-16 |
+| Traffic Think Tank | https://trafficthinktank.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-16 |
+| AccessWire | https://www.accesswire.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-16 |
+| AI App Directory | https://www.aiappdirectory.com/ | ai_saas_directories | deepseek | UNKNOWN | 2026-12-16 |
 | Chapman University Leatherby Libraries | https://libguides.chapman.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-16 |
 | Kalibrr | https://www.kalibrr.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-15 |
 | Library Guides (University of Nottingham) | https://www.nottingham.ac.uk/library/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-15 |

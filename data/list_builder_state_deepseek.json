@@ -1,5 +1,5 @@
 {
- "cursor": 948,
+ "cursor": 960,
  "spent": {
   "2026-12-03": 0.0868,
   "2026-12-04": 0.043,
@@ -14,7 +14,7 @@
   "2026-12-13": 0.0877,
   "2026-12-14": 0.091,
   "2026-12-15": 0.0726,
-  "2026-12-16": 0.0233
+  "2026-12-16": 0.0483
  },
  "days": {
   "2026-12-03": {
@@ -500,35 +500,39 @@
    "total": 4244
   },
   "2026-12-16": {
-   "added": 18,
+   "added": 35,
    "by_category": {
-    "ai_saas_directories": 2,
+    "ai_saas_directories": 3,
     "launch_sites": 1,
     "podcasts_creators": 3,
-    "edu_library_guides": 7,
-    "startup_directories_by_country": 5
+    "edu_library_guides": 8,
+    "startup_directories_by_country": 15,
+    "saas_review_platforms": 1,
+    "guest_post_pages": 2,
+    "communities_profiles": 1,
+    "journalist_platforms": 1
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 24,
    "providers": {
     "deepseek": {
-     "calls": 12,
-     "cost": 0.0233,
-     "proposed": 337,
-     "spam": 2,
-     "dup": 298,
-     "dead": 19,
-     "added": 18,
+     "calls": 24,
+     "cost": 0.0483,
+     "proposed": 697,
+     "spam": 3,
+     "dup": 600,
+     "dead": 59,
+     "added": 35,
      "followed": 0,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 18,
-     "needs_signup": 1
+     "unknown": 35,
+     "needs_signup": 8
     }
    },
-   "category_summary": "list-builder: +18 new (total 4311; by category edu_library_guides 7, startup_directories_by_country 5, podcasts_creators 3, ai_saas_directories 2, launch_sites 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +18 new (0 followed, $0.02)",
-   "total": 4311
+   "category_summary": "list-builder: +35 new (total 4387; by category startup_directories_by_country 15, edu_library_guides 8, ai_saas_directories 3, podcasts_creators 3, guest_post_pages 2, communities_profiles 1, journalist_platforms 1, launch_sites 1, saas_review_platforms 1)",
+   "summary": "list-builder: sonnet +59 new (13 followed, $1.42) | deepseek +35 new (0 followed, $0.05)",
+   "total": 4387
   }
  },
  "rejected": [
@@ -2662,7 +2666,50 @@
   "anexomx.com",
   "paginasamarillas.com.mx",
   "latamstartups.org",
-  "github.com/microwavedramen/awesome-startup-resources"
+  "github.com/microwavedramen/awesome-startup-resources",
+  "aitools.com",
+  "topaidirectory.com",
+  "chatbothub.co",
+  "forbesagencycouncil.com",
+  "github.com/mfts/awesome-saas",
+  "github.com/dennyzhang/awesome-startup",
+  "github.com/richard-burd/awesome-social-media",
+  "github.com/iamkanishka/awesome-growth-hacking",
+  "github.com/anshavi/awesome-digital-marketing",
+  "github.com/awesome-seo-tools/awesome-seo-tools",
+  "github.com/awesome-saas-marketing/awesome-saas-marketing",
+  "github.com/awesome-social-media-tools/awesome-social-media-tools",
+  "github.com/awesome-tiktok-tools/awesome-tiktok-tools",
+  "github.com/awesome-ai-startups/awesome-ai-startups",
+  "github.com/awesome-product-growth/awesome-product-growth",
+  "github.com/awesome-startup-marketing/awesome-startup-marketing",
+  "github.com/awesome-content-creation-tools/awesome-content-creation-tools",
+  "github.com/awesome-influencer-tools/awesome-influencer-tools",
+  "github.com/awesome-growth-tools/awesome-growth-tools",
+  "saasdaily.io",
+  "saasscout.com",
+  "spotler.com",
+  "blogcatalog.com",
+  "bloghub.io",
+  "reddit.com/r/contentmarketing",
+  "streams.com",
+  "dovetail.io",
+  "facebook.com/groups/indiehackers",
+  "socialsellingpodcast.com",
+  "jasmine-star.com",
+  "bulldogreporter.com",
+  "tiktok.com/creators",
+  "github.com/awesome/awesome-social-media",
+  "mydirectory.co.nz",
+  "zoodle.co.nz",
+  "localist.co.nz",
+  "startupnz.org",
+  "trademe.co.nz",
+  "nzherald.co.nz",
+  "nzentrepreneur.co.nz",
+  "startupdaily.com.au",
+  "founder2ceo.com",
+  "pitchedit.com"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +18 new (0 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +59 new (13 followed, $1.42) | deepseek +35 new (0 followed, $0.05)"
 }
