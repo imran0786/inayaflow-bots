@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| NuJ? skip | https://www.prnewsonline.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-16 |
+| Excellent Wire (Source of Sources) | https://www.excellentwire.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-16 |
+| The Bourbon Podcast | https://www.bourbonpodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-16 |
+| Awesome Creator | https://github.com/awesomecreator | resource_pages | deepseek | FOLLOWED | 2026-12-16 |
+| Awesome Marketing | https://github.com/awesome-marketing | resource_pages | deepseek | FOLLOWED | 2026-12-16 |
+| OpenAIRE | https://www.openaire.eu/ | resource_pages | deepseek | UNKNOWN | 2026-12-16 |
 | Aquinas College | https://www.aquinas.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-16 |
 | CareerOneStop | https://www.careeronestop.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-16 |
 | Saylor Academy | https://www.saylor.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-16 |
