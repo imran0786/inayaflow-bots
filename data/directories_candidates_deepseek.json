@@ -43546,7 +43546,7 @@
    "usable": true,
    "followed": "unknown",
    "checked": "2026-12-16",
-   "status": "TODO",
+   "status": "TRIED SOCIAL_LOGIN_ONLY 2026-11-26",
    "type": "directory",
    "found_by": "deepseek",
    "proof": "UNKNOWN",

@@ -64259,6 +64259,32 @@
    "found_by": "sonnet",
    "proof": "UNKNOWN",
    "needs_signup": true
+  },
+  {
+   "name": "Submit Here",
+   "domain": "peakstartups.com",
+   "submit_url": "https://peakstartups.com/launch",
+   "source": "list-builder: theshubh77/awesome-saas-directories",
+   "their_category": "",
+   "their_auto_flag": "",
+   "their_notes": "",
+   "their_status": null,
+   "http": 200,
+   "final_url": "https://peakstartups.com/",
+   "free_check": "free_with_paid_option",
+   "captcha_words_on_page": false,
+   "has_form_on_page": true,
+   "quality": "relevant",
+   "usable": false,
+   "followed": "followed",
+   "checked": "2026-12-16",
+   "judge_reason": "Free launch after review, but requires adding their badge to your website and signing in.",
+   "status": "BLOCKED needs a person (badge_or_backlink)",
+   "followed_sample": "5 followed / 0 not",
+   "needs": [
+    "badge_or_backlink",
+    "account"
+   ]
   }
  ]
 }
