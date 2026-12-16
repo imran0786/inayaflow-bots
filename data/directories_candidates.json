@@ -64305,7 +64305,7 @@
    "followed": "mixed",
    "checked": "2026-12-16",
    "judge_reason": "Listings and submissions are paid ($30 or $10 featured); no free option named.",
-   "status": "HOLD spam risk",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "202 followed / 10 not",
    "needs": [
     "payment"
@@ -64330,7 +64330,7 @@
    "followed": "unknown",
    "checked": "2026-12-16",
    "judge_reason": "Free weekly launch, no card needed; $4.99 optional boost; sign-in with Google or X.",
-   "status": "TODO",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "0 followed / 0 not",
    "needs": [
     "account"
@@ -64355,7 +64355,7 @@
    "followed": "mixed",
    "checked": "2026-12-16",
    "judge_reason": "Free forever plan with queue; AI/SaaS/dev-tool categories; submit flow not visible.",
-   "status": "TODO",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "12 followed / 15 not",
    "needs": [
     "account"
@@ -64380,7 +64380,7 @@
    "followed": "mixed",
    "checked": "2026-12-16",
    "judge_reason": "Free listing with votes ranking; wants a badge for the free queue; AI/SaaS focus.",
-   "status": "BLOCKED needs a person (badge_or_backlink)",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "2 followed / 9 not",
    "needs": [
     "badge_or_backlink"
@@ -64405,7 +64405,7 @@
    "followed": "mixed",
    "checked": "2026-12-16",
    "judge_reason": "Startup launch directory; free launch queue stated, paid skip-the-queue option; sign-up needed.",
-   "status": "TODO",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "6 followed / 26 not",
    "needs": [
     "account"
@@ -64430,7 +64430,7 @@
    "followed": "mixed",
    "checked": "2026-12-16",
    "judge_reason": "Free launch exists but requires DivvLaunches badge on your site for listing.",
-   "status": "HOLD spam risk",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "6 followed / 3 not",
    "needs": [
     "badge_or_backlink",
@@ -64456,7 +64456,7 @@
    "followed": "mixed",
    "checked": "2026-12-16",
    "judge_reason": "Free weekly launches for SaaS and indie products; needs sign-in and badge or 5 upvotes.",
-   "status": "BLOCKED needs a person (badge_or_backlink)",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "19 followed / 18 not",
    "needs": [
     "account",
