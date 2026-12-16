@@ -4,6 +4,17 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Aquinas College | https://www.aquinas.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-16 |
+| CareerOneStop | https://www.careeronestop.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-16 |
+| Saylor Academy | https://www.saylor.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-16 |
+| Free-ebooks Tutorials | https://www.free-ebooks.net/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-16 |
+| Curriki | https://www.curriki.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-16 |
+| Wikidata | https://www.wikidata.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-16 |
+| Open Library | https://openlibrary.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-16 |
+| Morningside AI community | https://www.morningside.ai/ | communities_profiles | deepseek | UNKNOWN | 2026-12-16 |
+| Relaunch | https://relaunch.io/ | communities_profiles | deepseek | UNKNOWN | 2026-12-16 |
+| Collabstr | https://collabstr.com/blog | guest_post_pages | deepseek | UNKNOWN | 2026-12-16 |
+| Chrome Web Store | https://developer.chrome.com/docs/webstore/publish | saas_review_platforms | deepseek | UNKNOWN | 2026-12-16 |
 | Small and Medium Enterprises Development Authority | https://smeda.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-16 |
 | Creator Hooks | https://www.creatorhooks.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-16 |
 | Instructables | https://www.instructables.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-16 |
