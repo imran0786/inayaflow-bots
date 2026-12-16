@@ -4,6 +4,18 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Bitly — Blog | https://bitly.com/blog | resource_pages | deepseek | FOLLOWED | 2026-12-16 |
+| awesome-ai-marketing-tools | https://github.com/topics/ai-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-16 |
+| awesome-startup-tools | https://github.com/topics/startup-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-16 |
+| awesome-indie-tools | https://github.com/topics/indie-hackers | github_awesome_lists | deepseek | FOLLOWED | 2026-12-16 |
+| awesome-social-media-marketing-tools | https://github.com/topics/social-media-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-16 |
+| awesome-growth-tools | https://github.com/topics/growth-hacking | github_awesome_lists | deepseek | FOLLOWED | 2026-12-16 |
+| awesome-creator-economy | https://github.com/topics/creator-economy | github_awesome_lists | deepseek | FOLLOWED | 2026-12-16 |
+| awesome-saas-tools | https://github.com/topics/awesome-saas | github_awesome_lists | deepseek | FOLLOWED | 2026-12-16 |
+| awesome-marketing-tools | https://github.com/topics/awesome-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-16 |
+| awesome-ai-tools-list | https://github.com/topics/awesome-ai-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-16 |
+| awesome-vibe-coding | https://github.com/filipecalegario/awesome-vibe-coding | github_awesome_lists | deepseek | FOLLOWED | 2026-12-16 |
+| Libraries.io | https://libraries.io/ | ai_saas_directories | deepseek | FOLLOWED | 2026-12-16 |
 | Awesome Tools | https://awesome-tools.dev/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-16 |
 | The Big Idea | https://www.thebigidea.nz/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-16 |
 | NoCowboys | https://www.nocowboys.co.nz/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-16 |
