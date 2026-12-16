@@ -4,6 +4,7 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Chapman University Leatherby Libraries | https://libguides.chapman.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-16 |
 | Kalibrr | https://www.kalibrr.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-15 |
 | Library Guides (University of Nottingham) | https://www.nottingham.ac.uk/library/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-15 |
 | Research Guides (University of Glasgow Library) | https://www.gla.ac.uk/myglasgow/library/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-15 |
