@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Small and Medium Enterprises Development Authority | https://smeda.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-16 |
+| Creator Hooks | https://www.creatorhooks.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-16 |
+| Instructables | https://www.instructables.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-16 |
+| Hackaday | https://hackaday.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-16 |
 | Bitly — Blog | https://bitly.com/blog | resource_pages | deepseek | FOLLOWED | 2026-12-16 |
 | awesome-ai-marketing-tools | https://github.com/topics/ai-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-16 |
 | awesome-startup-tools | https://github.com/topics/startup-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-16 |
