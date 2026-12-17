@@ -4,6 +4,27 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| PressConnect | https://www.pressconnect.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-17 |
+| The Creative Boom Podcast | https://www.creativeboom.com/podcast | podcasts_creators | deepseek | UNKNOWN | 2026-12-17 |
+| Midjourney Discord | https://discord.gg/midjourney | communities_profiles | deepseek | UNKNOWN | 2026-12-17 |
+| Discord AI Hub | https://discord.com/invite/aihit | communities_profiles | deepseek | UNKNOWN | 2026-12-17 |
+| Lablab.ai | https://lablab.ai/ | communities_profiles | deepseek | UNKNOWN | 2026-12-17 |
+| awesome-no-code-tools | https://github.com/topics/no-code-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-social-media-analytics | https://github.com/topics/social-media-analytics | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-open-source-marketing | https://github.com/topics/open-source-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-video-marketing | https://github.com/topics/video-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-creator-tools-list | https://github.com/topics/creator-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-marketing-automation | https://github.com/topics/marketing-automation | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-influencer-tools | https://github.com/topics/influencer-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-growth-marketing | https://github.com/topics/growth-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-podcast-tools | https://github.com/topics/podcast-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-ai-tools-list | https://github.com/topics/ai-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-saas-tools | https://github.com/topics/saas-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-content-marketing | https://github.com/topics/content-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-influencer-marketing | https://github.com/topics/influencer-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-video-tools | https://github.com/topics/video-editing-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| awesome-smm | https://github.com/topics/social-media-management | github_awesome_lists | deepseek | FOLLOWED | 2026-12-17 |
+| Twelve Key | https://www.twelvekey.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-17 |
 | NuJ? skip | https://www.prnewsonline.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-16 |
 | Excellent Wire (Source of Sources) | https://www.excellentwire.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-16 |
 | The Bourbon Podcast | https://www.bourbonpodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-16 |
@@ -583,12 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Awesome-LLM | https://github.com/Hannibal046/Awesome-LLM | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
 | awesome-llm-apps | https://github.com/Shubhamsaboo/awesome-llm-apps | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
 | awesome-chatgpt | https://github.com/humanloop/awesome-chatgpt | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| Search Engine Journal | https://www.searchenginejournal.com/ | tool_roundups | deepseek | UNKNOWN | 2026-11-25 |
-| Later Blog | https://later.com/blog | tool_roundups | deepseek | UNKNOWN | 2026-11-25 |
-| Buffer Blog | https://buffer.com/resources | tool_roundups | deepseek | UNKNOWN | 2026-11-25 |
-| Superhuman AI | https://www.superhuman.ai/ | tool_roundups | deepseek | FOLLOWED | 2026-11-25 |
-| Indie Worldwide | https://indieworldwide.com/ | launch_sites | deepseek | UNKNOWN | 2026-11-25 |
-| LaunchStory | https://launchstory.io/ | launch_sites | deepseek | UNKNOWN | 2026-11-25 |
-| Awesome LLM Agents (GitHub) | https://github.com/kaushikb11/awesome-llm-agents | ai_saas_directories | deepseek | FOLLOWED | 2026-11-25 |
-| Awesome AI Agents (GitHub) | https://github.com/e2b-dev/awesome-ai-agents | ai_saas_directories | deepseek | FOLLOWED | 2026-11-25 |
-| Approved Business | https://www.approvedbusiness.co.uk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-25 |
