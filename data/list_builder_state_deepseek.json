@@ -1,5 +1,5 @@
 {
- "cursor": 1044,
+ "cursor": 1056,
  "spent": {
   "2026-12-04": 0.043,
   "2026-12-05": 0.087,
@@ -14,7 +14,7 @@
   "2026-12-14": 0.091,
   "2026-12-15": 0.0726,
   "2026-12-16": 0.1389,
-  "2026-12-17": 0.0782
+  "2026-12-17": 0.1008
  },
  "days": {
   "2026-12-04": {
@@ -500,41 +500,42 @@
    "total": 4499
   },
   "2026-12-17": {
-   "added": 73,
+   "added": 86,
    "by_category": {
-    "tool_roundups": 4,
+    "tool_roundups": 5,
     "github_awesome_lists": 15,
     "guest_post_pages": 3,
-    "resource_pages": 6,
-    "communities_profiles": 5,
-    "podcasts_creators": 11,
-    "journalist_platforms": 3,
+    "resource_pages": 7,
+    "communities_profiles": 6,
+    "podcasts_creators": 13,
+    "journalist_platforms": 6,
     "launch_sites": 3,
-    "saas_review_platforms": 6,
-    "startup_directories_by_country": 15,
-    "ai_saas_directories": 2
+    "saas_review_platforms": 7,
+    "startup_directories_by_country": 17,
+    "ai_saas_directories": 3,
+    "edu_library_guides": 1
    },
-   "runs": 3,
-   "calls": 36,
+   "runs": 4,
+   "calls": 48,
    "providers": {
     "deepseek": {
-     "calls": 36,
-     "cost": 0.0782,
-     "proposed": 1139,
+     "calls": 48,
+     "cost": 0.1008,
+     "proposed": 1469,
      "spam": 11,
-     "dup": 943,
-     "dead": 112,
-     "added": 73,
-     "followed": 18,
+     "dup": 1205,
+     "dead": 167,
+     "added": 86,
+     "followed": 19,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 55,
-     "needs_signup": 36
+     "unknown": 67,
+     "needs_signup": 41
     }
    },
-   "category_summary": "list-builder: +73 new (total 4651; by category github_awesome_lists 15, startup_directories_by_country 15, podcasts_creators 11, resource_pages 6, saas_review_platforms 6, communities_profiles 5, tool_roundups 4, guest_post_pages 3, journalist_platforms 3, launch_sites 3, ai_saas_directories 2)",
-   "summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +73 new (18 followed, $0.08)",
-   "total": 4651
+   "category_summary": "list-builder: +86 new (total 4664; by category startup_directories_by_country 17, github_awesome_lists 15, podcasts_creators 13, resource_pages 7, saas_review_platforms 7, communities_profiles 6, journalist_platforms 6, tool_roundups 5, ai_saas_directories 3, guest_post_pages 3, launch_sites 3, edu_library_guides 1)",
+   "summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +86 new (19 followed, $0.10)",
+   "total": 4664
   }
  },
  "rejected": [
@@ -2959,7 +2960,62 @@
   "canadastartupvisa.ca",
   "edmontonbusinessdirectory.com",
   "vancouverbusinessdirectory.com",
-  "winnipegbusinessdirectory.com"
+  "winnipegbusinessdirectory.com",
+  "demos.site",
+  "github.com/tools/social-media-tools",
+  "saasmarketingguide.com",
+  "github.com/wojciechowski-p/awesome-gpt",
+  "github.com/awesome-ai-chat/awesome-ai-chat",
+  "github.com/awesome-ai-business/awesome-ai-for-business",
+  "github.com/ai-marketing-tools/awesome",
+  "github.com/gt-ripl/awesome-llm",
+  "github.com/deep-ai-safety/awesome-ai-safety",
+  "github.com/open-source-ai/awesome-open-source-ai",
+  "github.com/ai-video-tools/awesome-ai-video",
+  "github.com/ai-writing-tools/awesome",
+  "github.com/awesome-startup-tools/awesome",
+  "github.com/creator-economy/awesome",
+  "github.com/social-media-tools/awesome",
+  "github.com/awesome-productivity/awesome",
+  "github.com/awesome-chatgpt/awesome",
+  "github.com/awesome-gpts/awesome",
+  "github.com/awesome-ai-prompts/awesome",
+  "github.com/awesome-ai-design/awesome",
+  "github.com/awesome-ai-audio/awesome",
+  "github.com/awesome-ai-seo/awesome",
+  "github.com/awesome-no-code-ai/awesome",
+  "github.com/awesome-ai-automation/awesome",
+  "github.com/awesome-growth-tools/awesome",
+  "github.com/awesome-content-marketing/awesome",
+  "github.com/awesome-influencer-tools/awesome",
+  "github.com/awesome-short-video/awesome",
+  "github.com/awesome-youtube-tools/awesome",
+  "github.com/awesome-ai-newsletters/awesome",
+  "github.com/awesome-ai-datasets/awesome",
+  "saasdirect.io",
+  "toolsindex.io",
+  "nocodelist.com",
+  "saasframe.com",
+  "community.tiktok.com",
+  "creators.co",
+  "producthunt.com/leaderboard",
+  "businessofvideopodcast.com",
+  "socialmediashow.co.uk",
+  "creatoreconomy.co",
+  "theproductivelifeshow.com",
+  "socialmedialab.io",
+  "letstalksocial.com",
+  "growthmarketingpodcast.com",
+  "creatorcontentpodcast.com",
+  "interviewconnections.com",
+  "podcastertoolkit.com",
+  "podcastglossary.com",
+  "ifla.org",
+  "startupaustralia.org",
+  "australianstartups.com",
+  "ausbizdirectory.com.au",
+  "australiansmallbusinessdirectory.com.au",
+  "bluemountainsbusinessdirectory.com.au"
  ],
- "last_summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +73 new (18 followed, $0.08)"
+ "last_summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +86 new (19 followed, $0.10)"
 }

@@ -4,6 +4,11 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Whereis | https://www.whereis.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-17 |
+| PodBrother | https://podbrother.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-17 |
+| Makers Place | https://makersplace.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-17 |
+| Awesome Productivity | https://github.com/topics/productivity | resource_pages | deepseek | FOLLOWED | 2026-12-17 |
+| Croak | https://croak.io/ | tool_roundups | deepseek | UNKNOWN | 2026-12-17 |
 | Startup Calgary | https://startupcalgary.ca/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-17 |
 | OSC Innovation | https://www.oscinnovation.ca/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-17 |
 | Launch Academy | https://launchacademy.ca/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-17 |
@@ -599,8 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | PodcastGuestStar | https://podcastgueststar.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
 | The SaaS Podcast | https://saasclub.io/podcast/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
 | Radio Guest List | https://radioguestlist.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
-| Podchaser | https://www.podchaser.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
-| Podcast Guest Directory by MatchMaker.fm | https://www.matchmaker.fm/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
-| The Futur | https://www.thefutur.com/podcast | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
-| The AI Daily Brief | https://aidailybrief.ai/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
-| The Cognitive Revolution | https://www.cognitiverevolution.ai/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
