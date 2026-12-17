@@ -1,5 +1,5 @@
 {
- "cursor": 1020,
+ "cursor": 1032,
  "spent": {
   "2026-12-04": 0.043,
   "2026-12-05": 0.087,
@@ -14,7 +14,7 @@
   "2026-12-14": 0.091,
   "2026-12-15": 0.0726,
   "2026-12-16": 0.1389,
-  "2026-12-17": 0.0254
+  "2026-12-17": 0.0504
  },
  "days": {
   "2026-12-04": {
@@ -500,37 +500,40 @@
    "total": 4499
   },
   "2026-12-17": {
-   "added": 27,
+   "added": 45,
    "by_category": {
-    "tool_roundups": 1,
+    "tool_roundups": 2,
     "github_awesome_lists": 15,
-    "guest_post_pages": 1,
-    "resource_pages": 1,
+    "guest_post_pages": 3,
+    "resource_pages": 3,
     "communities_profiles": 5,
-    "podcasts_creators": 3,
-    "journalist_platforms": 1
+    "podcasts_creators": 7,
+    "journalist_platforms": 2,
+    "launch_sites": 1,
+    "saas_review_platforms": 1,
+    "startup_directories_by_country": 6
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 24,
    "providers": {
     "deepseek": {
-     "calls": 12,
-     "cost": 0.0254,
-     "proposed": 369,
-     "spam": 3,
-     "dup": 316,
-     "dead": 23,
-     "added": 27,
+     "calls": 24,
+     "cost": 0.0504,
+     "proposed": 732,
+     "spam": 6,
+     "dup": 612,
+     "dead": 69,
+     "added": 45,
      "followed": 15,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 12,
-     "needs_signup": 21
+     "unknown": 30,
+     "needs_signup": 29
     }
    },
-   "category_summary": "list-builder: +27 new (total 4572; by category github_awesome_lists 15, communities_profiles 5, podcasts_creators 3, guest_post_pages 1, journalist_platforms 1, resource_pages 1, tool_roundups 1)",
-   "summary": "list-builder: sonnet +46 new (12 followed, $1.50) | deepseek +27 new (15 followed, $0.03)",
-   "total": 4572
+   "category_summary": "list-builder: +45 new (total 4623; by category github_awesome_lists 15, podcasts_creators 7, startup_directories_by_country 6, communities_profiles 5, guest_post_pages 3, resource_pages 3, journalist_platforms 2, tool_roundups 2, launch_sites 1, saas_review_platforms 1)",
+   "summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +45 new (15 followed, $0.05)",
+   "total": 4623
   }
  },
  "rejected": [
@@ -2858,7 +2861,57 @@
   "bootstraped.io",
   "magicbento.co",
   "canvasite.com",
-  "launchible.com"
+  "launchible.com",
+  "startuplisting.com",
+  "launching.site",
+  "github.com/krishnaik/awesome-social-media-marketing",
+  "github.com/florinpop17/awesome-startups",
+  "github.com/awesome-ai/awesome-ai-tools",
+  "github.com/content-creation/awesome-content-creation",
+  "github.com/growth-marketing/awesome-growth-marketing",
+  "github.com/productivity-tools/awesome-productivity",
+  "github.com/marketing-resources/awesome-marketing-resources",
+  "github.com/social-media-marketing-tools/awesome-social-media-marketing-tools",
+  "github.com/influencer-tools/awesome-influencer-tools",
+  "github.com/marketing-stack/awesome-marketing-stack",
+  "github.com/startup-resources/awesome-startup-resources",
+  "github.com/marketing-analytics/awesome-marketing-analytics",
+  "github.com/content-marketing-tools/awesome-content-marketing-tools",
+  "github.com/social-media-analytics/awesome-social-media-analytics",
+  "github.com/marketing-tools/awesome-marketing-tools",
+  "github.com/startup-marketing/awesome-startup-marketing",
+  "github.com/marketing-tools-2024/awesome-marketing-tools",
+  "github.com/social-media-resources/awesome-social-media-resources",
+  "github.com/creator-economy-tools/awesome-creator-economy-tools",
+  "github.com/digital-marketing-tools/awesome-digital-marketing-tools",
+  "github.com/marketing-ai-tools/awesome-marketing-ai-tools",
+  "github.com/influencer-marketing-tools/awesome-influencer-marketing-tools",
+  "github.com/social-media-marketing-resources/awesome-social-media-marketing-resources",
+  "github.com/content-tools/awesome-content-tools",
+  "github.com/marketing-automation-tools/awesome-marketing-automation-tools",
+  "getmood.com",
+  "bizsmallbusiness.com",
+  "smallbizdaily.com",
+  "jumpstory.com",
+  "youtube.com/@prisuccess",
+  "smmhappyhour.com",
+  "marketingmillennials.com",
+  "russellbrunson.com",
+  "requestforsource.com",
+  "neu.edu",
+  "carleton.ca",
+  "yorku.ca",
+  "ukstartuphub.co.uk",
+  "gov.wales",
+  "shell-livewire.org",
+  "ukbusinessdirectory.co.uk",
+  "brightondigital.co.uk",
+  "techspark.co",
+  "businessinyorkshire.co.uk",
+  "birmingham-chamber.com",
+  "ukwebdirectory.co.uk",
+  "suffolkbusinessdirectory.co.uk",
+  "cornwallbusinessdirectory.co.uk"
  ],
- "last_summary": "list-builder: sonnet +46 new (12 followed, $1.50) | deepseek +27 new (15 followed, $0.03)"
+ "last_summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +45 new (15 followed, $0.05)"
 }

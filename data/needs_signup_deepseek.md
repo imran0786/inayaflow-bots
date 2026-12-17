@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Crowdfunder UK | https://www.crowdfunder.co.uk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-17 |
+| Silicon Brighton | https://www.siliconbrighton.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-17 |
+| The Graham Stephan Show | https://www.youtube.com/@GrahamStephan | podcasts_creators | deepseek | UNKNOWN | 2026-12-17 |
+| The Influence Podcast | https://www.youtube.com/@influencepodcast | podcasts_creators | deepseek | UNKNOWN | 2026-12-17 |
+| The Elon Musk Effect | https://www.youtube.com/@socialmedianews | podcasts_creators | deepseek | UNKNOWN | 2026-12-17 |
+| The Nick Nimmin Show | https://www.youtube.com/@NickNimmin | podcasts_creators | deepseek | UNKNOWN | 2026-12-17 |
+| Linknovate | https://www.linknovate.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-17 |
+| MarketersMEDIA | https://marketersmedia.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-17 |
 | PressConnect | https://www.pressconnect.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-17 |
 | The Creative Boom Podcast | https://www.creativeboom.com/podcast | podcasts_creators | deepseek | UNKNOWN | 2026-12-17 |
 | Midjourney Discord | https://discord.gg/midjourney | communities_profiles | deepseek | UNKNOWN | 2026-12-17 |
@@ -596,11 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | ProBlogger | https://problogger.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-25 |
 | Content Marketing Institute | https://contentmarketinginstitute.com/contact-us/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-25 |
 | Awesome-AI | https://github.com/amusi/awesome-ai-awesomeness | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-selfhosted | https://github.com/awesome-selfhosted/awesome-selfhosted | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-free-for-dev | https://github.com/ripienaar/free-for-dev | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-indie | https://github.com/mezod/awesome-indie | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-saas | https://github.com/GetStream/awesome-saas-services | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-ai | https://github.com/owainlewis/awesome-artificial-intelligence | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| Awesome-LLM | https://github.com/Hannibal046/Awesome-LLM | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-llm-apps | https://github.com/Shubhamsaboo/awesome-llm-apps | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-chatgpt | https://github.com/humanloop/awesome-chatgpt | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
