@@ -100,6 +100,10 @@ jobs:
           # FOUNDER_SINCE empty = founder path OFF (no model call, nothing marked). Set = drafts only, until REPLIER_FOUNDER_LIVE is "true".
           FOUNDER_SINCE: ${{ vars.REPLIER_FOUNDER_SINCE || '' }}
           REPLIER_FOUNDER_LIVE: ${{ vars.REPLIER_FOUNDER_LIVE || 'false' }}
+          # 17 Dec 2026 (board row 704): with the founder config on, every mail (replies to our outreach too) is read by the founder
+          # path; SEO mails are answered also inside a thread. Unanswered mail it has not read yet is looked at this many days back
+          # (never before REPLIER_FOUNDER_SINCE).
+          FOUNDER_LOOKBACK_DAYS: "7"
           # 15 Dec 2026 (Imran: "email them, chase them properly"): mails from listing / badge sites get a short FIXED answer at once,
           # also inside a thread and with an upsell line in it (the paid offer is ignored). "dry" = only the private list
           # ops/listing_threads_dryrun.md of who would get what; "live" = send; "off" = as before.
