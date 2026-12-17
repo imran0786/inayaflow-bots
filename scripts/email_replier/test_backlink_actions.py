@@ -1,5 +1,6 @@
 """Email replier <-> backlink watchdog (13 Dec 2026): listing / badge mails become rows in ops/backlink_actions.md and are never
-answered with a text that promises an action. Fake domains only."""
+answered with a text that says an action is done. 17 Dec 2026 (board row 704): they get the model's real answer (fixed ack when the
+model claims a done step). Fake domains only."""
 import contextlib, io, json, os, sys, tempfile, unittest
 import unittest.mock as mock
 from email.message import EmailMessage
@@ -14,6 +15,7 @@ import actions as ba   # noqa: E402
 CFG = {"signature": {"name": "Test Founder", "title": "Founder, ExampleCo", "website": "https://inayaflow.ai"},
        "profile": "ViralRocket reads public TikTok numbers. 16 free tools at https://inayaflow.ai/tools."}
 MODEL_DRAFT = "Thanks! We have added your badge to our homepage and it is live now."      # a promise the model might write
+GOOD_DRAFT = "Thank you for the note. The listing is ours and accurate. Our team will look at the badge on our side shortly."   # 17 Dec: a real answer
 BADGE = ("Thanks for listing InayaFlow. To switch your link to dofollow, add our badge or a link on the submitted page, then press "
          "Check now in the dashboard: https://badges-example.com/dashboard/42")
 DONE_TXT = "Finished, the link on your listing is switched to dofollow now."
@@ -68,7 +70,8 @@ def get(p):
         return f.read()
 
 
-def run(raw, llm_cat="DIRECTORY_ADMIN", tags=(), live=True, watch=WATCH, existing="", founder=True, outreach=False, outreach_cat="YES_SWAP"):
+def run(raw, llm_cat="DIRECTORY_ADMIN", tags=(), live=True, watch=WATCH, existing="", founder=True, outreach=False, outreach_cat="YES_SWAP",
+        draft=MODEL_DRAFT):
     imap, sent, calls = Imap(raw, tags), [], []
 
     class Smtp:
@@ -87,7 +90,7 @@ def run(raw, llm_cat="DIRECTORY_ADMIN", tags=(), live=True, watch=WATCH, existin
                 put("ops/backlink_watchlist.json", json.dumps(watch))
             if existing:
                 put("ops/backlink_actions.md", existing)
-            llm = json.dumps({"category": llm_cat, "summary": "about the listing", "draft": MODEL_DRAFT})
+            llm = json.dumps({"category": llm_cat, "summary": "about the listing", "draft": draft, "we_pay": False, "todo": ""})
             with mock.patch.dict(os.environ, {"CONTACT_EMAIL_PASSWORD": "x"}), \
                  mock.patch.object(r.imaplib, "IMAP4_SSL", lambda *a, **k: imap), \
                  mock.patch.object(r, "load_sent", lambda *a, **k: {}), \
@@ -110,7 +113,7 @@ def run(raw, llm_cat="DIRECTORY_ADMIN", tags=(), live=True, watch=WATCH, existin
 
 
 class Routing(unittest.TestCase):
-    def test_badge_ask_from_a_watched_site_is_tracked_and_gets_only_the_fixed_ack(self):
+    def test_badge_ask_from_a_watched_site_is_tracked_and_a_done_claim_falls_back_to_the_fixed_ack(self):
         res = run(mail())
         rows = ba.parse_rows(res["files"]["backlink_actions.md"])
         self.assertEqual(len(rows), 1)
@@ -122,42 +125,58 @@ class Routing(unittest.TestCase):
         self.assertEqual(len(json.loads(res["files"]["backlink_actions_new.json"])), 1)
         self.assertEqual(len(res["sent"]), 1)
         body = res["sent"][0].get_content()
-        self.assertTrue(body.startswith(r.ACK_TEXT))
-        self.assertNotIn("added", body)                               # the model's promise never goes out
+        self.assertIn(r.ACK_TEXT, body)
+        self.assertNotIn("added", body)                               # the model's "done" claim never goes out
         self.assertNotIn("live now", body)
 
-    def test_no_reply_promises_an_action(self):
-        """Whatever the model writes, a listing ask or status mail never carries model text."""
+    def test_badge_ask_gets_the_models_real_answer_when_it_promises_nothing_done(self):
+        """17 Dec (board row 704): a listing ask is answered with the model's real text (it answers their question)."""
+        res = run(mail(), draft=GOOD_DRAFT)
+        self.assertEqual(len(res["sent"]), 1)
+        self.assertIn(GOOD_DRAFT, res["sent"][0].get_content())
+        self.assertEqual(len(ba.parse_rows(res["files"]["backlink_actions.md"])), 1)    # still a tracked action
+
+    def test_no_reply_says_an_action_is_done(self):
+        """Whatever the model writes, a listing ask or status mail never carries a "we have added / it is live" text."""
         for raw in (mail(), mail(body=DONE_TXT, mid="<m2@badges-example.com>")):
             for cat in ("DIRECTORY_ADMIN", "PRODUCT_SUPPORT", "BACKLINK_PARTNER_FREE"):
                 res = run(raw, cat)
                 for m in res["sent"]:
                     self.assertNotIn(MODEL_DRAFT, m.get_content())
-                    self.assertTrue(m.get_content().startswith(r.ACK_TEXT))
+                    self.assertIn(r.ACK_TEXT, m.get_content())
 
     def test_action_needed_other_category_goes_to_imran_not_sent(self):
-        res = run(mail(), "PRODUCT_SUPPORT")
+        res = run(mail(), "PRODUCT_SUPPORT", draft=GOOD_DRAFT)
         self.assertEqual(res["sent"], [])
         self.assertIn("listing site asks us to do something", res["files"]["for_imran.md"])
         self.assertEqual(len(ba.parse_rows(res["files"]["backlink_actions.md"])), 1)
 
     def test_status_done_gets_no_reply_and_is_tracked(self):
-        res = run(mail(body=DONE_TXT))
-        self.assertEqual(res["sent"], [])
-        self.assertEqual(ba.parse_rows(res["files"]["backlink_actions.md"])[0]["kind"], "STATUS_DONE")
-        self.assertIn("listing site says it is done", res["files"]["email_replier_log.md"])
-        self.assertEqual(res["files"]["for_imran.md"], "")
+        for draft in (MODEL_DRAFT, GOOD_DRAFT):
+            res = run(mail(body=DONE_TXT), draft=draft)
+            self.assertEqual(res["sent"], [], draft)
+            self.assertEqual(ba.parse_rows(res["files"]["backlink_actions.md"])[0]["kind"], "STATUS_DONE")
+            self.assertIn("listing site says it is done", res["files"]["email_replier_log.md"])
+            self.assertEqual(res["files"]["for_imran.md"], "")
 
-    def test_status_done_with_a_question_goes_to_imran(self):
-        res = run(mail(body=DONE_TXT + " Can you share it on your socials?"))
+    def test_status_done_with_a_question_gets_a_real_answer(self):
+        """17 Dec: before, Imran decided; now the model answers (a "done" claim still never goes out)."""
+        res = run(mail(body=DONE_TXT + " Can you share it on your socials?"), draft=GOOD_DRAFT)
+        self.assertEqual(len(res["sent"]), 1)
+        self.assertIn(GOOD_DRAFT, res["sent"][0].get_content())
+        res = run(mail(body=DONE_TXT + " Can you share it on your socials?"))          # model claims a done step
         self.assertEqual(res["sent"], [])
-        self.assertIn("asks something", res["files"]["for_imran.md"])
+        self.assertIn("says a step is already done", res["files"]["for_imran.md"])
+
+    def test_status_done_in_a_thread_gets_a_thank_you(self):
+        res = run(mail(subj="Re: Your listing", body="Finished.", In_Reply_To="<ours@inayaflow.ai>"), draft=GOOD_DRAFT)
+        self.assertEqual(len(res["sent"]), 1)
 
     def test_info_mail_from_a_watched_site_is_unchanged(self):
-        res = run(mail(body="Can you confirm your category?"))
+        res = run(mail(body="Can you confirm your category?"), draft=GOOD_DRAFT)
         self.assertEqual(res["files"]["backlink_actions.md"], "")
         self.assertEqual(len(res["sent"]), 1)
-        self.assertIn(MODEL_DRAFT, res["sent"][0].get_content())          # today's founder behaviour, untouched
+        self.assertIn(GOOD_DRAFT, res["sent"][0].get_content())          # today's founder behaviour, untouched
 
     def test_unknown_site_without_router_tag_is_not_tracked(self):
         res = run(mail(frm="Bo <bo@unknown-example.com>"))
@@ -187,7 +206,7 @@ class Routing(unittest.TestCase):
         self.assertEqual(res["rc"], 0)
         self.assertIn("listing scan failed: OSError", res["out"])
         self.assertEqual(len(res["sent"]), 1)                    # the rest of the replier still ran (fixed ack, kind was known)
-        self.assertTrue(res["sent"][0].get_content().startswith(r.ACK_TEXT))
+        self.assertIn(r.ACK_TEXT, res["sent"][0].get_content())
 
     def test_noreply_sender_is_tracked_but_never_answered(self):
         res = run(mail(frm="Badges <noreply@badges-example.com>"))
@@ -206,8 +225,16 @@ class Routing(unittest.TestCase):
         self.assertEqual(again["files"]["backlink_actions_new.json"], "")
         self.assertEqual(len(ba.parse_rows(again["files"]["backlink_actions.md"])), 1)
 
-    def test_outreach_thread_listing_ask_is_not_auto_answered(self):
-        res = run(mail(subj="Re: link swap"), outreach=True)
+    def test_outreach_thread_listing_ask_goes_the_founder_way(self):
+        """17 Dec: with the founder config on, a reply to our outreach is read by the founder path (the old swap prompt is not used)."""
+        res = run(mail(subj="Re: link swap"), outreach=True, draft=GOOD_DRAFT)
+        self.assertEqual(len(res["calls"]), 1)                                   # the founder model, not the outreach model
+        self.assertEqual(len(res["sent"]), 1)
+        self.assertIn(GOOD_DRAFT, res["sent"][0].get_content())
+        self.assertNotIn("swap", res["sent"][0].get_content())
+
+    def test_outreach_thread_listing_ask_without_founder_config_is_not_auto_answered(self):
+        res = run(mail(subj="Re: link swap"), outreach=True, founder=False)
         self.assertEqual(res["sent"], [])
         self.assertIn("in an outreach thread (tracked in backlink actions)", res["files"]["for_imran.md"])
 
@@ -223,13 +250,17 @@ class Routing(unittest.TestCase):
         self.assertEqual(res["files"]["backlink_actions.md"], "")
 
     def test_override_rules(self):
-        k = ba.ACTION
-        self.assertEqual(r.listing_override(k, "send", "", "DIRECTORY_ADMIN", MODEL_DRAFT, "x", CFG)[2], r.ACK_TEXT)
+        k, sd = ba.ACTION, "guardrail: says a step is already done"
+        self.assertEqual(r.listing_override(k, "send", "", "DIRECTORY_ADMIN", GOOD_DRAFT, "x", CFG)[::2], ("send", GOOD_DRAFT))
+        self.assertEqual(r.listing_override(k, "imran", sd, "DIRECTORY_ADMIN", MODEL_DRAFT, "x", CFG)[::2], ("send", r.ACK_TEXT))
+        self.assertEqual(r.listing_override(k, "imran", sd, "PRODUCT_SUPPORT", MODEL_DRAFT, "x", CFG)[0], "imran")
         self.assertEqual(r.listing_override(k, "imran", "money", "DIRECTORY_ADMIN", MODEL_DRAFT, "x", CFG)[0], "imran")
+        self.assertEqual(r.listing_override(k, "send", "", "PRODUCT_SUPPORT", GOOD_DRAFT, "x", CFG)[0], "imran")
         self.assertEqual(r.listing_override(ba.DONE_KIND, "send", "", "DIRECTORY_ADMIN", MODEL_DRAFT, "see https://a.example/?x=1", CFG)[0], "ignore")
+        self.assertEqual(r.listing_override(ba.DONE_KIND, "send", "", "DIRECTORY_ADMIN", GOOD_DRAFT, "Finished.", CFG, True)[::2], ("send", GOOD_DRAFT))
+        self.assertEqual(r.listing_override(ba.DONE_KIND, "imran", "their mail mentions money", "DIRECTORY_ADMIN", GOOD_DRAFT, "x", CFG)[0], "imran")
         self.assertEqual(r.listing_override(None, "send", "", "DIRECTORY_ADMIN", MODEL_DRAFT, "x", CFG), ("send", "", MODEL_DRAFT))
         self.assertIsNone(fd.check_text(r.ACK_TEXT, CFG, ""))
-
 
 if __name__ == "__main__":
     unittest.main()

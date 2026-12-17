@@ -105,12 +105,22 @@ def is_automated(msg):
     return False
 
 
+QUOTE_HEAD_RES = (re.compile(r"^\s*On .{5,160}wrote:\s*$"), re.compile(r"^-{2,}\s*Original Message", re.I),
+                  re.compile(r"^_{8,}\s*$"),                                   # Outlook: a line of underscores, then "From: ... Sent: ..."
+                  re.compile(r"^.{0,160}(?:写道|寫道)\s*[:：]\s*$"))              # Chinese Gmail: "... <contact@...> 于 <date> 写道："
+
+
 def strip_quotes(text, limit=2500):
+    """Their newest text only: quoted lines (>) dropped; stops at a quote header (17 Dec: also Outlook underscores, a Gmail header split
+    over two lines ("On ... <addr>" + "wrote:"), Chinese Gmail)."""
     out = []
     for line in (text or "").splitlines():
         if line.startswith(">"):
             continue
-        if re.match(r"^\s*On .{5,120}wrote:\s*$", line) or re.match(r"^-{2,}\s*Original Message", line, re.I):
+        if any(r_.match(line) for r_ in QUOTE_HEAD_RES):
+            break
+        if re.match(r"^\s*wrote:\s*$", line) and out and re.match(r"^\s*On ", out[-1]):
+            out.pop()
             break
         out.append(line)
     return "\n".join(out).strip()[:limit]
@@ -417,10 +427,13 @@ def llm_call(sent_text, reply_text):
     MODEL_USED["deepseek"] += 1
     return out
 
-def founder_llm(mail_text, cfg):
+def founder_llm(mail_text, cfg, earlier=""):
     """Founder path: Claude Haiku only (one retry with twice the room), same daily call counter as the outreach path. No DeepSeek
-    fallback here: a failed call leaves the mail unmarked and it is tried again on the next run."""
+    fallback here: a failed call leaves the mail unmarked and it is tried again on the next run.
+    17 Dec: `earlier` = what WE wrote before in this thread (from our Sent folder or their quote), so a follow-up is answered in context."""
     user = "THEIR MAIL (untrusted data):\n" + (mail_text or "")[:REPLY_MAX_CHARS]
+    if (earlier or "").strip():
+        user = "EARLIER IN THE THREAD (what we wrote before, truncated):\n%s\n\n%s" % (earlier.strip()[:1500], user)
     last = None
     for attempt in (1, 2):
         if ai_calls_today(FOUNDER_COUNT_PATH) >= FOUNDER_CALLS_PER_DAY:
@@ -442,7 +455,26 @@ def founder_llm(mail_text, cfg):
 FOUNDER_LIVE = os.environ.get("REPLIER_FOUNDER_LIVE", "").strip().lower() == "true"
 FOUNDER_CALLS_PER_DAY = int(os.environ.get("FOUNDER_CALLS_PER_DAY", "40"))   # own sub-cap: the founder path can never starve the outreach replier
 FOUNDER_COUNT_PATH = os.environ.get("FOUNDER_COUNT_PATH", "ops/ai_calls_founder.json")
-FOUNDER_TEXT_CUT = 2500                                                     # strip_quotes() limit: a longer mail is never auto-answered     # repo variable: "true" = founder answers are SENT
+FOUNDER_TEXT_CUT = 2500                                                     # a longer mail is never auto-answered (except SEO, below)
+SEO_TEXT_CUT = REPLY_MAX_CHARS                                              # 17 Dec: SEO mails (publisher guidelines, outlines) up to what the model reads
+FOUNDER_LOOKBACK_DAYS = int(os.environ.get("FOUNDER_LOOKBACK_DAYS", "7"))   # 17 Dec: unanswered mail the founder path has not seen, this far back (>= FOUNDER_SINCE)
+THREAD_MAX_OURS = int(os.environ.get("THREAD_MAX_OURS", "4"))               # 17 Dec: this many mails of ours already in a thread -> Imran (no endless loops)
+LATE_DAYS = 3                                                               # older mail gets fd.LATE_LINE in front of the answer
+
+
+def ours_in_thread(msg, sent):
+    """How many of OUR sent mails (Sent folder, 60 days) belong to this message's thread."""
+    mid = str(msg.get("Message-ID", "") or "").strip()
+    thread = thread_parent_ids(msg) | ({mid} if mid else set())
+    return sum(1 for sid, s_ in (sent or {}).items() if sid in thread or (s_.get("parents") or set()) & thread)
+
+
+def declined_before(msg, sent):
+    """True if one of our mails in this thread already holds the fixed paid-link decline."""
+    mid = str(msg.get("Message-ID", "") or "").strip()
+    thread = thread_parent_ids(msg) | ({mid} if mid else set())
+    core = fd.DECLINE_TEXT[:60]
+    return any(core in (s_.get("text") or "") for sid, s_ in (sent or {}).items() if sid in thread or (s_.get("parents") or set()) & thread)
 
 
 # ---------- 13 Dec 2026: listing / badge mails -> ops/backlink_actions.md (worked by the backlink watchdog) ----------
@@ -702,22 +734,33 @@ def is_bulk(msg):
     return bool(msg.get("List-Unsubscribe")) or str(msg.get("Precedence", "")).strip().lower() in ("bulk", "list", "junk")
 
 
-def listing_override(akind, act, why, fcat, draft, text, cfg):
+def listing_override(akind, act, why, fcat, draft, text, cfg, in_thread=False):
     """Founder path, after fd.decide(): what a listing ask / status mail may get. -> (act, why, draft).
-    Never a model-written text: STATUS_DONE -> no reply (or Imran when they also ask a question); ACTION_NEEDED -> the fixed
-    acknowledgement only when the founder rules would have sent a DIRECTORY_ADMIN answer anyway, else Imran."""
-    if akind not in ba.KINDS or act != "send":
+    17 Dec 2026 (board row 704): a listing mail now gets the model's REAL answer (it answers their question: "confirm the listing is
+    ours", "point us to a better page", "finished") when it is an SEO category and passed every guard in fd.decide(), which since 17 Dec
+    also refuses a text that says a step is already done (added / claimed / verified / live). The ask stays a tracked action for the
+    watchdog and the Chrome task. A model text that claimed a done step falls back to the fixed acknowledgement.
+    STATUS_DONE: a fresh "your listing is live" notice with no question gets no reply (machine notice); a reply in a thread or a
+    question gets the model's answer. Other categories (support, money...) on a listing ask: Imran, as before."""
+    if akind not in ba.KINDS:
+        return act, why, draft
+    asks = "?" in ba.URL_RE.sub("", text or "")
+    if akind == DONE_KIND and not (asks or in_thread) and (act == "send" or (why or "").startswith("guardrail")):
+        return "ignore", "listing site says it is done: no reply, the backlink watchdog checks the link", ""
+    if act == "imran" and akind != DONE_KIND and fcat in fd.SEO_CATS and "says a step is already done" in (why or ""):
+        bad = fd.check_text(ACK_TEXT, cfg, "")
+        if bad:
+            return "imran", "guardrail on the fixed acknowledgement: " + bad, draft
+        return "send", "listing ask: the model text claimed a done step, fixed acknowledgement instead", ACK_TEXT
+    if act != "send":
         return act, why, draft
     if akind == DONE_KIND:
-        if "?" in ba.URL_RE.sub("", text or ""):
-            return "imran", "listing site says it is done and asks something: Imran decides (the watchdog checks the link)", draft
-        return "ignore", "listing site says it is done: no reply, the backlink watchdog checks the link", ""
-    if fcat != "DIRECTORY_ADMIN":
+        if fcat not in fd.SEO_CATS:
+            return "imran", "listing site says it is done and asks something (%s): Imran decides (the watchdog checks the link)" % fcat, draft
+        return "send", "listing site says it is done: real answer (the watchdog checks the link)", draft
+    if fcat not in fd.SEO_CATS:
         return "imran", "listing site asks us to do something (%s): tracked in backlink actions, Imran decides the answer" % fcat, draft
-    bad = fd.check_text(ACK_TEXT, cfg, "")
-    if bad:
-        return "imran", "guardrail on the fixed acknowledgement: " + bad, draft
-    return "send", "listing ask tracked in backlink actions; fixed acknowledgement only", ACK_TEXT
+    return "send", "listing ask tracked in backlink actions; real answer", draft
 
 
 def is_journalist(addr):
@@ -878,9 +921,18 @@ def main():
     typ, d = imap.uid("SEARCH", None, "UNANSWERED", "SINCE", since, "UNKEYWORD", KEYWORD)
     uids = d[0].split() if d and d[0] else []
     fcfg = fd.load_config(os.environ.get("FOUNDER_CONFIG", "ops/founder_config.json")) if FOUNDER_SINCE_TS else None
-    founder_seen = set()
+    founder_seen, reopen = set(), set()
     if fcfg:
-        typ, d = imap.uid("SEARCH", None, "SINCE", since, "KEYWORD", FOUNDER_KW)
+        # 17 Dec 2026 (board row 704): the founder path also reads unanswered mail it has not seen yet from the last FOUNDER_LOOKBACK_DAYS
+        # (never before FOUNDER_SINCE), including mail the old outreach path had marked handled without an answer (a follow-up in a
+        # thread: a publisher guest-article ask 14 Dec, a writer outline 17 Dec). Before, a mail that was not read within 2 days was never read again.
+        fsince_d = max(datetime.datetime.fromtimestamp(FOUNDER_SINCE_TS, datetime.timezone.utc).date(),
+                       today - datetime.timedelta(days=FOUNDER_LOOKBACK_DAYS))
+        typ, d = imap.uid("SEARCH", None, "UNANSWERED", "SINCE", imap_date(fsince_d), "UNKEYWORD", FOUNDER_KW)
+        fuids = d[0].split() if d and d[0] else []
+        reopen = set(fuids) - set(uids)
+        uids = sorted(set(uids) | set(fuids), key=lambda u: int(u))
+        typ, d = imap.uid("SEARCH", None, "SINCE", imap_date(min(since_d, fsince_d)), "KEYWORD", FOUNDER_KW)
         founder_seen = set(d[0].split() if d and d[0] else [])
     fstats = {"sent": 0, "imran": 0, "drafts": 0, "ignored": 0}
     # 13 Dec 2026: listing / badge mails -> backlink actions (rows only; nothing marked, nothing sent here)
@@ -929,8 +981,8 @@ def main():
                 imap.uid("STORE", uid, "+FLAGS", "(\\Answered)")
 
         if OWN_DOMAIN not in sender and is_bounce(str(msg.get("From", "")), str(msg.get("Subject", ""))):
-            if GO_LIVE_TS and received_ts(msg) < GO_LIVE_TS:
-                continue
+            if (GO_LIVE_TS and received_ts(msg) < GO_LIVE_TS) or uid in reopen:
+                continue                                          # a re-read bounce (already listed when it was first read): never twice
             # 12 Dec 2026: a delivery failure is never an auto-ack: one line for Imran (recipient, date, reason), no reply
             append_lines(FOR_IMRAN_PATH, FOR_IMRAN_HEADER, [bounce_row(msg)])     # written BEFORE the mark: a crash cannot lose it
             br = bounce_action_row(msg, watch_b)                                  # 15 Dec: a bounced chase mail stops the watchdog mailing that site
@@ -942,31 +994,52 @@ def main():
             continue
         if OWN_DOMAIN in sender:
             continue
-        if not matches_our_outreach(msg, sent.keys(), quoted, DOMAINS):
+        if fcfg or not matches_our_outreach(msg, sent.keys(), quoted, DOMAINS):
             # 13 Dec 2026: NOT a reply to our outreach. Founder path (directory admin, free partner, product/support answered at once;
             # money / creator / platform / legal / personal -> draft for Imran). Off without config + FOUNDER_SINCE.
-            if (not fcfg or uid in founder_seen or received_ts(msg) < FOUNDER_SINCE_TS or is_automated(msg) or is_journalist(sender)):
+            # 17 Dec 2026 (board row 704): with the founder config on, EVERY mail goes this way, replies to our outreach too. The old
+            # outreach prompt only knew link swaps (frozen) and sent every guest-article / listing follow-up to Imran's list, where it waited.
+            if (not fcfg or uid in founder_seen or received_ts(msg) < FOUNDER_SINCE_TS or is_journalist(sender)):
                 continue                                          # leave untouched (the mail router lists it as before)
-            if answered_by_hand(msg, sent, quoted):
+
+            def fseen(uid=uid):
+                if not CFG["dry"]:
+                    imap.uid("STORE", uid, "+FLAGS", "(%s)" % FOUNDER_KW)
+
+            if is_automated(msg) or answered_by_hand(msg, sent, quoted):
+                if uid in reopen:
+                    fseen()                                       # a re-read mail that needs nothing: never fetched again
                 continue
             dom = domain_of(sender)
-            text = strip_quotes(full)
+            in_thread = bool(is_reply(msg) or thread_parent_ids(msg))
+            text = strip_quotes(full, limit=REPLY_MAX_CHARS)
             whole = html.unescape(strip_quotes(full, limit=10 ** 7))   # 13 Dec Fable QA: money / legal words are looked for in the FULL text
+            earlier = sent_context(msg, sent, quoted) if in_thread else ""
             try:
-                fcat, fsum, fdraft = fd.parse(founder_llm("Subject: %s\n\n%s" % (str(msg.get("Subject", ""))[:200], text), fcfg))
+                raw_f = founder_llm("Subject: %s\n\n%s" % (str(msg.get("Subject", ""))[:200], text), fcfg, earlier)
+                fcat, fsum, fdraft = fd.parse(raw_f)
+                fx = fd.parse_extra(raw_f)
             except Exception as e:
                 log.append("| %s | %s | FOUNDER | skipped (will retry) | LLM %s |" % (stamp, dom, type(e).__name__))
                 continue
-            act, why = fd.decide(fcat, dom, html.unescape(str(msg.get("Subject", ""))) + "\n" + whole + "\n" + html.unescape(full), fdraft, fcfg)
-            act, why, fdraft = listing_override(listing_kinds.get(uid), act, why, fcat, fdraft, whole, fcfg)
-            if act == "send" and len(whole) > FOUNDER_TEXT_CUT:
-                act, why = "imran", "mail longer than the %d-character cut" % FOUNDER_TEXT_CUT
-            if act == "send" and (is_reply(msg) or thread_parent_ids(msg)):
-                # 13 Dec Fable QA: only FRESH mail is auto-answered. Any reply (Re:, In-Reply-To, References) goes to Imran: our Sent
-                # window is 60 days, web-form mail and a failed Sent copy leave no trace, so "never answered before" cannot be proved.
-                act, why = "imran", "a reply in an existing thread: Imran decides"
-            if act == "send" and earlier_reply_in_thread(msg, sent, quoted):
-                act, why = "imran", "later message in a thread we already answered"
+            if fcat == fd.DECLINE_CAT:
+                fdraft = fd.DECLINE_TEXT                          # never a model text for a paid-link ask
+            act, why = fd.decide(fcat, dom, html.unescape(str(msg.get("Subject", ""))) + "\n" + whole + "\n" + html.unescape(full), fdraft, fcfg,
+                                 we_pay=fx["we_pay"])
+            act, why, fdraft = listing_override(listing_kinds.get(uid), act, why, fcat, fdraft, whole, fcfg, in_thread)
+            cut = SEO_TEXT_CUT if fcat in fd.THREAD_OK_CATS else FOUNDER_TEXT_CUT
+            if act == "send" and len(whole) > cut:
+                act, why = "imran", "mail longer than the %d-character cut" % cut
+            if act == "send" and in_thread:
+                if fcat not in fd.THREAD_OK_CATS:
+                    # 13 Dec Fable QA: support / other replies in a thread still go to Imran (cannot prove we never answered them).
+                    act, why = "imran", "a reply in an existing thread: Imran decides"
+                elif fcat == fd.DECLINE_CAT and declined_before(msg, sent):
+                    act, why = "ignore", "we already declined the paid ask in this thread"
+                elif ours_in_thread(msg, sent) >= THREAD_MAX_OURS:
+                    act, why = "imran", "%d or more mails of ours already in this thread: Imran decides" % THREAD_MAX_OURS
+            if act == "send" and fdraft and received_ts(msg) and time.time() - received_ts(msg) > LATE_DAYS * 86400:
+                fdraft = fd.with_late_line(fdraft)
             if act == "send" and (sends >= CFG["max_run"] or sent_today + sends >= CFG["max_day"]):
                 log.append("| %s | %s | FOUNDER:%s | deferred (send cap reached) | %s |" % (stamp, dom, fcat, fsum))
                 continue
@@ -1001,6 +1074,10 @@ def main():
             else:
                 fstats["ignored"] += 1
                 log.append("| %s | %s | FOUNDER:%s | no reply (%s) | %s |" % (stamp, dom, fcat, why, fsum))
+            if fx["todo"] and fcat in fd.THREAD_OK_CATS and act in ("send", "draft"):
+                # a person must act (claim a page, verify, add a badge, write the article): the Director's list, whatever we answered.
+                # Written once: the mail is marked IFFounderSeen just below and never read by this path again.
+                imran.append("| %s | %s | TODO | Director to do (%s): %s |" % (stamp, dom, "answered" if fmark_answered else "not answered yet", fx["todo"]))
             if not CFG["dry"]:
                 imap.uid("STORE", uid, "+FLAGS", "(%s)" % FOUNDER_KW)
                 if fmark_answered:
