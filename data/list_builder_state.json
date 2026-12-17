@@ -354,7 +354,7 @@
     "startup_directories_by_country": 5,
     "edu_library_guides": 1
    },
-   "runs": 3,
+   "runs": 4,
    "calls": 23,
    "providers": {
     "claude": {
@@ -372,9 +372,9 @@
      "needs_signup": 38
     }
    },
-   "category_summary": "list-builder: +79 new (total 4623; by category github_awesome_lists 11, resource_pages 10, communities_profiles 9, launch_sites 8, podcasts_creators 8, ai_saas_directories 6, saas_review_platforms 6, tool_roundups 6, guest_post_pages 5, startup_directories_by_country 5, journalist_platforms 4, edu_library_guides 1)",
-   "summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +45 new (15 followed, $0.05)",
-   "total": 4623
+   "category_summary": "list-builder: +79 new (total 4651; by category github_awesome_lists 11, resource_pages 10, communities_profiles 9, launch_sites 8, podcasts_creators 8, ai_saas_directories 6, saas_review_platforms 6, tool_roundups 6, guest_post_pages 5, startup_directories_by_country 5, journalist_platforms 4, edu_library_guides 1)",
+   "summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +73 new (18 followed, $0.08)",
+   "total": 4651
   }
  },
  "rejected": [
@@ -621,5 +621,5 @@
   "grandlifebalance.com",
   "robertplank.com"
  ],
- "last_summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +45 new (15 followed, $0.05)"
+ "last_summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +73 new (18 followed, $0.08)"
 }
