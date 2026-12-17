@@ -4,6 +4,27 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Floancer Sweden Startups | https://floancer.com/startups/sweden | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-17 |
+| Best Places to Post Your Startup (areeb26) | https://github.com/areeb26/best-places-to-post-your-startup | journalist_platforms | sonnet | FOLLOWED | 2026-12-17 |
+| Business Growth Architect Show | https://beatechelette.com/our-podcast/ | podcasts_creators | sonnet | UNKNOWN | 2026-12-17 |
+| Taking My Time Back | https://www.takingmytimeback.com/ | podcasts_creators | sonnet | UNKNOWN | 2026-12-17 |
+| Social Media Geekout | https://www.heyorca.com/blog/facebook-groups-every-social-media-manager-should-join | communities_profiles | sonnet | UNKNOWN | 2026-12-17 |
+| Social Media Forums | https://socialmediaforums.net/ | communities_profiles | sonnet | UNKNOWN | 2026-12-17 |
+| deshabhishek007/awesome-social-media-referencing-resources | https://github.com/deshabhishek007/awesome-social-media-referencing-resources | resource_pages | sonnet | FOLLOWED | 2026-12-17 |
+| mrchen1225-awesome-tiktok-ai | https://github.com/aaroncolbry22-cyber/mrchen1225-awesome-tiktok-ai | resource_pages | sonnet | FOLLOWED | 2026-12-17 |
+| awelist/awesome-tiktok | https://github.com/awelist/awesome-tiktok | resource_pages | sonnet | FOLLOWED | 2026-12-17 |
+| Bulkoid | https://bulkoid.com/write-for-us | guest_post_pages | sonnet | UNKNOWN | 2026-12-17 |
+| Feeling Creative | https://feeling-creative.com/write-for-us | guest_post_pages | sonnet | UNKNOWN | 2026-12-17 |
+| Xero App Store | https://apps.xero.com/ | saas_review_platforms | sonnet | FOLLOWED | 2026-12-17 |
+| ToolIndex | https://toolindex.org/submit | saas_review_platforms | sonnet | FOLLOWED | 2026-12-17 |
+| y2hhbw/awesome-indie-launch | https://github.com/y2hhbw/awesome-indie-launch | github_awesome_lists | sonnet | FOLLOWED | 2026-12-17 |
+| itx-sherazi/best-hootsuite-alternatives | https://github.com/itx-sherazi/best-hootsuite-alternatives | github_awesome_lists | sonnet | FOLLOWED | 2026-12-17 |
+| fdarkaou/awesome-marketing | https://github.com/fdarkaou/awesome-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-12-17 |
+| FlowJam | https://www.flowjam.com/blog/best-ai-video-editors-social-media-2026 | tool_roundups | sonnet | UNKNOWN | 2026-12-17 |
+| TikTok Creator Tools | https://tiktokcreatortools.com/ | tool_roundups | sonnet | UNKNOWN | 2026-12-17 |
+| Best AI Brands | https://bestaibrands.com/submit | launch_sites | sonnet | UNKNOWN | 2026-12-17 |
+| AI Listingo | https://ailistingo.com/add-listing/ | ai_saas_directories | sonnet | UNKNOWN | 2026-12-17 |
+| Skillwaala AI Tools | https://www.skillwaala.com/submit-ai-tools | ai_saas_directories | sonnet | UNKNOWN | 2026-12-17 |
 | Irish-pages.ie | https://irish-pages.ie/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-16 |
 | Audry | https://www.podderapp.com/post/best-guesting-cross-promotion-for-podcasters | journalist_platforms | sonnet | UNKNOWN | 2026-12-16 |
 | PodBae | https://podbae.love/ | podcasts_creators | sonnet | UNKNOWN | 2026-12-16 |

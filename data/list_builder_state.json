@@ -1,5 +1,5 @@
 {
- "cursor": 192,
+ "cursor": 204,
  "spent": {
   "2026-11-24": 2.9261,
   "2026-11-25": 2.9326,
@@ -9,7 +9,8 @@
   "2026-11-29": 2.8877,
   "2026-11-30": 2.8438,
   "2026-12-15": 1.3852,
-  "2026-12-16": 2.8501
+  "2026-12-16": 2.8501,
+  "2026-12-17": 1.4984
  },
  "days": {
   "2026-11-24": {
@@ -336,6 +337,43 @@
    "category_summary": "list-builder: +93 new (total 4485; by category startup_directories_by_country 16, tool_roundups 15, communities_profiles 12, guest_post_pages 10, resource_pages 10, github_awesome_lists 9, ai_saas_directories 6, edu_library_guides 4, podcasts_creators 4, journalist_platforms 3, launch_sites 3, saas_review_platforms 1)",
    "summary": "list-builder: sonnet +93 new (23 followed, $2.85) | deepseek +91 new (18 followed, $0.12)",
    "total": 4485
+  },
+  "2026-12-17": {
+   "added": 46,
+   "by_category": {
+    "ai_saas_directories": 4,
+    "launch_sites": 3,
+    "tool_roundups": 5,
+    "github_awesome_lists": 3,
+    "saas_review_platforms": 5,
+    "guest_post_pages": 3,
+    "resource_pages": 5,
+    "communities_profiles": 3,
+    "podcasts_creators": 6,
+    "journalist_platforms": 4,
+    "startup_directories_by_country": 5
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.4984,
+     "proposed": 235,
+     "spam": 4,
+     "dup": 174,
+     "dead": 11,
+     "added": 46,
+     "followed": 12,
+     "nofollow": 2,
+     "noindex": 0,
+     "unknown": 32,
+     "needs_signup": 21
+    }
+   },
+   "category_summary": "list-builder: +46 new (total 4545; by category podcasts_creators 6, resource_pages 5, saas_review_platforms 5, startup_directories_by_country 5, tool_roundups 5, ai_saas_directories 4, journalist_platforms 4, communities_profiles 3, github_awesome_lists 3, guest_post_pages 3, launch_sites 3)",
+   "summary": "list-builder: sonnet +46 new (12 followed, $1.50)",
+   "total": 4545
   }
  },
  "rejected": [
@@ -554,7 +592,22 @@
   "nichemarket.co.za",
   "ahacreator.com",
   "akselera.tech",
-  "reddit.com/r/contentcreators"
+  "reddit.com/r/contentcreators",
+  "aibirdview.com",
+  "flowstacker.ai",
+  "itechguides.com",
+  "laptop251.com",
+  "sekin.in",
+  "github.com/awesomelistsio/awesome-social-media",
+  "openuserjs.org",
+  "legalbrief.substack.com",
+  "trendzip.co",
+  "launchsmm.com",
+  "founder911.media",
+  "sabguthrie.info",
+  "localsweden.net",
+  "allbiz.se",
+  "infobel.se"
  ],
- "last_summary": "list-builder: sonnet +93 new (23 followed, $2.85) | deepseek +91 new (18 followed, $0.12)"
+ "last_summary": "list-builder: sonnet +46 new (12 followed, $1.50)"
 }
