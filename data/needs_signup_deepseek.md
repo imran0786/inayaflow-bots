@@ -4,6 +4,13 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Startup Calgary | https://startupcalgary.ca/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-17 |
+| OSC Innovation | https://www.oscinnovation.ca/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-17 |
+| Launch Academy | https://launchacademy.ca/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-17 |
+| Agency Vista | https://www.agencyvista.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-17 |
+| SaaSy Trends | https://www.saasytrends.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-17 |
+| IndieHackers: Product Hunt Alternative SaasAble | https://www.saasable.io/ | launch_sites | deepseek | UNKNOWN | 2026-12-17 |
+| Launch Series: First 1000 | https://www.first1000.co/ | launch_sites | deepseek | UNKNOWN | 2026-12-17 |
 | Crowdfunder UK | https://www.crowdfunder.co.uk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-17 |
 | Silicon Brighton | https://www.siliconbrighton.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-17 |
 | The Graham Stephan Show | https://www.youtube.com/@GrahamStephan | podcasts_creators | deepseek | UNKNOWN | 2026-12-17 |
@@ -597,10 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | The Futur | https://www.thefutur.com/podcast | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
 | The AI Daily Brief | https://aidailybrief.ai/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
 | The Cognitive Revolution | https://www.cognitiverevolution.ai/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
-| OpenAI Community Forum | https://community.openai.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| Glide Community | https://community.glideapps.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| Softr Community | https://community.softr.io/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| SendPulse Blog | https://sendpulse.com/blog | resource_pages | deepseek | FOLLOWED | 2026-11-25 |
-| ProBlogger | https://problogger.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-25 |
-| Content Marketing Institute | https://contentmarketinginstitute.com/contact-us/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-25 |
-| Awesome-AI | https://github.com/amusi/awesome-ai-awesomeness | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
