@@ -462,11 +462,55 @@ THREAD_MAX_OURS = int(os.environ.get("THREAD_MAX_OURS", "4"))               # 17
 LATE_DAYS = 3                                                               # older mail gets fd.LATE_LINE in front of the answer
 
 
+def thread_ids(msg, sent):
+    """Every message-id of this thread we can see: its own id + In-Reply-To + References, widened through OUR sent mails (their
+    parents) until nothing new is added. 17 Dec Fable FAIL #1 (1): a mailer that sets only In-Reply-To (no References) still shows
+    the whole chain, because each of our replies carries the References of the mail it answered."""
+    mid = str(msg.get("Message-ID", "") or "").strip()
+    ids = thread_parent_ids(msg) | ({mid} if mid else set())
+    while True:
+        more = set()
+        for sid, s_ in (sent or {}).items():
+            par = s_.get("parents") or set()
+            if sid in ids or par & ids:
+                more |= ({sid} | par) - ids
+        if not more:
+            return ids
+        ids |= more
+
+
 def ours_in_thread(msg, sent):
     """How many of OUR sent mails (Sent folder, 60 days) belong to this message's thread."""
-    mid = str(msg.get("Message-ID", "") or "").strip()
-    thread = thread_parent_ids(msg) | ({mid} if mid else set())
-    return sum(1 for sid, s_ in (sent or {}).items() if sid in thread or (s_.get("parents") or set()) & thread)
+    ids = thread_ids(msg, sent)
+    return sum(1 for sid, s_ in (sent or {}).items() if sid in ids or (s_.get("parents") or set()) & ids)
+
+
+ADDR_WAIT_HOURS = 20          # 17 Dec Fable FAIL #1 (1): at most one automatic answer per address (and per company domain) in 20 h
+ADDR_MAX_60D = 4              # ... and at most this many mails of ours to one address in the Sent window (60 days)
+
+
+def address_wait(sender, sent, now_ts):
+    """-> reason or None. One of our mails went to this address (or, when it is not a free-mail domain, to its company domain) in the
+    last ADDR_WAIT_HOURS: the founder path does not even call the model; the mail stays unmarked and is read again after the wait."""
+    sender = (sender or "").lower()
+    sdom = ba.reg_domain(domain_of(sender))
+    company = sdom not in ba.FREE_MAIL
+    for s_ in (sent or {}).values():
+        if now_ts - s_.get("ts", 0.0) < ADDR_WAIT_HOURS * 3600 and (sender in (s_.get("to_addrs") or set()) or (company and s_.get("to_dom") == sdom)):
+            return "we wrote to this address / company in the last %d hours" % ADDR_WAIT_HOURS
+    return None
+
+
+def address_guard(sender, msg_ts, sent):
+    """-> None (ok to send) or the reason the founder path must NOT send (the mail goes to Imran): a mail of ours to that address
+    written after their mail arrived (already answered, maybe by hand, or a lost Answered flag), or ADDR_MAX_60D in the Sent window."""
+    sender = (sender or "").lower()
+    to_addr = [s_ for s_ in (sent or {}).values() if sender in (s_.get("to_addrs") or set())]
+    if any(s_.get("ts", 0.0) > (msg_ts or 0.0) for s_ in to_addr):
+        return "we already wrote to this address after their mail arrived"
+    if len(to_addr) >= ADDR_MAX_60D:
+        return "%d or more mails of ours to this address in 60 days" % ADDR_MAX_60D
+    return None
 
 
 def declined_before(msg, sent):
@@ -652,7 +696,7 @@ def listing_threads_pass(imap, sent, watch, today, deliver, sends_left, fcfg, mo
             continue
         sends += 1
         sent[str(out["Message-ID"])] = {"text": body, "is_reply": True, "parents": thread_parent_ids(out), "ts": now_ts,
-                                        "to_dom": ba.reg_domain(dom)}       # counts at once for the next mail of this run
+                                        "to_dom": ba.reg_domain(dom), "to_addrs": {sender}}   # counts at once for the next mail of this run
         imap.uid("STORE", uid, "+FLAGS", "(%s %s \\Answered)" % (KEYWORD, LISTING_KW))
         log.append("| %s | %s | LISTING:%s | SENT fixed reply %s | %s |" % (stamp, site, kind, which, ask))
     return log, dry, sends
@@ -811,6 +855,12 @@ def body_text(msg):
     return txt
 
 
+def to_addresses(m):
+    """Lower-case addresses in To + Cc of one of our sent mails (17 Dec: per-address guards)."""
+    from email.utils import getaddresses
+    return {a.lower() for _n, a in getaddresses([str(m.get("To", "") or ""), str(m.get("Cc", "") or "")]) if "@" in a}
+
+
 def load_sent(imap, sent_folder, days=60):
     """Return {message_id: {text, is_reply}} for mail we sent in the last `days` days."""
     imap.select('"%s"' % sent_folder, readonly=True)
@@ -825,7 +875,8 @@ def load_sent(imap, sent_folder, days=60):
         if mid:
             out[mid] = {"text": body_text(m), "is_reply": bool(m.get("In-Reply-To")),
                         "parents": thread_parent_ids(m), "ts": received_ts(m),
-                        "to_dom": ba.reg_domain(domain_of(str(m.get("To", ""))))}
+                        "to_dom": ba.reg_domain(domain_of(str(m.get("To", "")))),
+                        "to_addrs": to_addresses(m)}
     return out
 
 # ---------- main ----------
@@ -934,7 +985,7 @@ def main():
         uids = sorted(set(uids) | set(fuids), key=lambda u: int(u))
         typ, d = imap.uid("SEARCH", None, "SINCE", imap_date(min(since_d, fsince_d)), "KEYWORD", FOUNDER_KW)
         founder_seen = set(d[0].split() if d and d[0] else [])
-    fstats = {"sent": 0, "imran": 0, "drafts": 0, "ignored": 0}
+    fstats = {"sent": 0, "imran": 0, "drafts": 0, "ignored": 0, "waiting": 0}
     # 13 Dec 2026: listing / badge mails -> backlink actions (rows only; nothing marked, nothing sent here)
     listing_kinds, lstats, new_rows = {}, {"mails": 0, ACTION_KIND: 0, DONE_KIND: 0, "info": 0}, []
     if ACTIONS_ON:
@@ -1006,9 +1057,12 @@ def main():
                 if not CFG["dry"]:
                     imap.uid("STORE", uid, "+FLAGS", "(%s)" % FOUNDER_KW)
 
-            if is_automated(msg) or answered_by_hand(msg, sent, quoted):
+            if is_automated(msg) or is_bulk(msg) or answered_by_hand(msg, sent, quoted):   # 17 Dec Fable FAIL #1: + is_bulk (lists never answered)
                 if uid in reopen:
                     fseen()                                       # a re-read mail that needs nothing: never fetched again
+                continue
+            if address_wait(sender, sent, time.time()):
+                fstats["waiting"] += 1                            # no model call, not marked: read again after the 20-hour wait
                 continue
             dom = domain_of(sender)
             in_thread = bool(is_reply(msg) or thread_parent_ids(msg))
@@ -1024,8 +1078,8 @@ def main():
                 continue
             if fcat == fd.DECLINE_CAT:
                 fdraft = fd.DECLINE_TEXT                          # never a model text for a paid-link ask
-            act, why = fd.decide(fcat, dom, html.unescape(str(msg.get("Subject", ""))) + "\n" + whole + "\n" + html.unescape(full), fdraft, fcfg,
-                                 we_pay=fx["we_pay"])
+            mtext = html.unescape(str(msg.get("Subject", ""))) + "\n" + whole + "\n" + html.unescape(full)
+            act, why = fd.decide(fcat, dom, mtext, fdraft, fcfg, we_pay=fx["we_pay"])
             act, why, fdraft = listing_override(listing_kinds.get(uid), act, why, fcat, fdraft, whole, fcfg, in_thread)
             cut = SEO_TEXT_CUT if fcat in fd.THREAD_OK_CATS else FOUNDER_TEXT_CUT
             if act == "send" and len(whole) > cut:
@@ -1038,6 +1092,12 @@ def main():
                     act, why = "ignore", "we already declined the paid ask in this thread"
                 elif ours_in_thread(msg, sent) >= THREAD_MAX_OURS:
                     act, why = "imran", "%d or more mails of ours already in this thread: Imran decides" % THREAD_MAX_OURS
+            if act == "send":
+                guard = address_guard(sender, received_ts(msg), sent)
+                if guard:
+                    act, why = "imran", guard + ": Imran decides"
+            if act == "send":
+                fdraft = fd.seo_text(fcat, mtext, fdraft)        # money words in their mail: code adds "We will stay with the free option."
             if act == "send" and fdraft and received_ts(msg) and time.time() - received_ts(msg) > LATE_DAYS * 86400:
                 fdraft = fd.with_late_line(fdraft)
             if act == "send" and (sends >= CFG["max_run"] or sent_today + sends >= CFG["max_day"]):
@@ -1060,6 +1120,8 @@ def main():
                     sends += 1
                     fstats["sent"] += 1
                     fmark_answered = True
+                    sent[str(out["Message-ID"])] = {"text": fdraft, "is_reply": True, "parents": thread_parent_ids(out), "ts": time.time(),
+                                                    "to_dom": ba.reg_domain(dom), "to_addrs": {sender}}   # guards see it in this run
                     log.append("| %s | %s | FOUNDER:%s | SENT founder reply | %s |" % (stamp, dom, fcat, fsum))
                 except Exception as e:
                     log.append("| %s | %s | FOUNDER:%s | SEND FAILED (%s) | %s |" % (stamp, dom, fcat, type(e).__name__, fsum))
@@ -1077,7 +1139,7 @@ def main():
             if fx["todo"] and fcat in fd.THREAD_OK_CATS and act in ("send", "draft"):
                 # a person must act (claim a page, verify, add a badge, write the article): the Director's list, whatever we answered.
                 # Written once: the mail is marked IFFounderSeen just below and never read by this path again.
-                imran.append("| %s | %s | TODO | Director to do (%s): %s |" % (stamp, dom, "answered" if fmark_answered else "not answered yet", fx["todo"]))
+                imran.append("| %s | %s | TODO | Director to do (%s; robot's note, from their mail): %s |" % (stamp, dom, "answered" if fmark_answered else "not answered yet", fx["todo"]))
             if not CFG["dry"]:
                 imap.uid("STORE", uid, "+FLAGS", "(%s)" % FOUNDER_KW)
                 if fmark_answered:
@@ -1160,8 +1222,8 @@ def main():
     append_lines("ops/email_replier_drafts.md", "# Dry-run drafts (our text only)\n\n", drafts)
     print("model_used haiku=%d deepseek=%d" % (MODEL_USED["haiku"], MODEL_USED["deepseek"]))
     print("checked=%d handled=%d replied=%d for_imran=%d bounces=%d" % (checked, len(log), sends, len(imran) + imran_now, bounces))
-    print("founder: on=%s live=%s sent=%d for_imran=%d drafts=%d ignored=%d" % (bool(fcfg), FOUNDER_LIVE, fstats["sent"], fstats["imran"],
-                                                                                 fstats["drafts"], fstats["ignored"]))
+    print("founder: on=%s live=%s sent=%d for_imran=%d drafts=%d ignored=%d waiting_20h=%d" % (bool(fcfg), FOUNDER_LIVE, fstats["sent"],
+                                                                                 fstats["imran"], fstats["drafts"], fstats["ignored"], fstats["waiting"]))
     print("listing threads: mode=%s sent=%d logged=%d dry_rows=%d bounce_rows=%d" % (LISTING_THREADS, listing_sends, len(listing_log), len(listing_dry), len(bounce_rows)))
     print("listing mails: on=%s read=%d action=%d said_done=%d info=%d new_rows=%d" % (ACTIONS_ON, lstats["mails"], lstats[ACTION_KIND],
                                                                                     lstats[DONE_KIND], lstats["info"], len(new_rows)))

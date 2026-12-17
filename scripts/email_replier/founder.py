@@ -62,15 +62,36 @@ HARD_MONEY_RE = re.compile(r"\binvoice|\brefund|\bretainer|\bcontract\b|\bbillin
                            r"\baffiliate|\brevenue share|\bpayout|\bsalary|\brate card|\bpayment (?:is )?(?:due|overdue)|\bpayment details", re.I)
 # our answer to a mail with a paid upsell must not touch the upsell
 UPSELL_RE = re.compile(r"\bupgrade|\bfeatured\b|\bpremium\b|\bboost|\bfast[- ]?track|\bpriority\b|\bsponsor|\bpro plan\b", re.I)
-# a reply never says a step is DONE (the badge, the claim, the verification are done later by a person; the watchdog checks them)
-DONE_CLAIM_RE = re.compile(r"\bwe(?:'ve| have)?\s+(?:now\s+|already\s+|just\s+)?(?:added|placed|put up|claimed|verified|fixed|updated|"
-                           r"published|uploaded|installed|linked)\b|"
-                           r"\b(?:badge|link|file|token)\s+(?:is|has been)\s+(?:now\s+)?(?:added|placed|live|up|in place)\b", re.I)
+# a reply never says a step is DONE (the badge, the claim, the verification are done later by a person; the watchdog checks them).
+# 17 Dec Fable FAIL #1 (4): widened ("our team has claimed", "the page is now verified", "has been published", "you will find the badge").
+DONE_CLAIM_RE = re.compile(r"\b(?:we|we've|we have|we've now|our team|our team has|our team have)\s+(?:has\s+|have\s+)?"
+                           r"(?:now\s+|already\s+|just\s+)?(?:added|placed|put up|claimed|verified|fixed|updated|published|uploaded|"
+                           r"installed|linked|submitted|confirmed the (?:verification|domain))\b|"
+                           r"\b(?:badge|link|file|token)\s+(?:is|has been|was)\s+(?:now\s+)?(?:added|placed|live|up|in place)\b|"
+                           r"\b(?:listing|page|profile|badge|link|domain)\s+(?:is|was)\s+(?:now\s+)?(?:claimed|verified|published|updated|fixed)\b|"
+                           r"\bha(?:s|ve) been (?:added|placed|claimed|verified|published|updated|uploaded|installed|fixed)\b|"
+                           r"\byou(?:'ll| will| can)? (?:now )?(?:find|see) (?:the |our |your )?(?:badge|link)\b", re.I)
+# 17 Dec Fable FAIL #1 (3): never a link swap / link back offer, whatever the model writes
+SWAP_RE = re.compile(r"\bswap|\bexchange|\breciprocal|\bin return\b|\blink(?:ing)? back\b|\blinks? (?:to you |to your \w+ )?from our "
+                     r"(?:site|blog|website|page|homepage|guide)|\bwe(?: will|'ll| can| could| would| are happy to| would be happy to)"
+                     r"(?: also)? link\b", re.I)
+# 17 Dec Fable FAIL #1 (2): with money words in their mail, these words send the mail to Imran even in an SEO category
+CREATOR_DEAL_RE = re.compile(r"\binfluencers?\b|\bugc\b|\bcollab(?:oration|orate)?s?\b|\bper (?:video|post)\b|"
+                             r"\bcreators?\b(?![- ](?:tools?|toolset|economy|search|insights|studio))", re.I)
+DEAL_RE = re.compile(r"\bdiscount|\bdeals?\b|\bsponsor", re.I)
+FREE_OPTION_LINE = "We will stay with the free option."      # added by CODE to every SEO answer to a mail that talks money
 
 
 def money_hit(text):
     """MONEY_RE on the text with metric phrases ("engagement rate") taken out. -> the match or None."""
     return MONEY_RE.search(METRIC_RATE_RE.sub(" ", text or ""))
+
+
+def seo_text(cat, mail_text, draft):
+    """The text that goes out for an SEO category: when their mail talks money, CODE adds FREE_OPTION_LINE (never left to the model)."""
+    if cat in SEO_CATS and draft and money_hit(mail_text or "") and FREE_OPTION_LINE.lower().rstrip(".") not in draft.lower():
+        return draft.rstrip() + "\n\n" + FREE_OPTION_LINE
+    return draft
 LEGAL_RE = re.compile(r"\blawyer|\blegal\b|\bsolicitor|\bcourt\b|\bgdpr\b|\bcopyright|\bdmca\b|\btrademark|\blawsuit|\bsubpoena|\bpolice\b", re.I)
 FIRST_PERSON_RE = re.compile(r"\bI\b|\bI'm\b|\bI've\b|\bI'll\b|\bI'd\b|\bme\b|\bmy\b|\bmine\b|\bmyself\b")
 PROMISE_RE = re.compile(r"\bguarantee|\bgo viral\b.*\bpromise|\bpromise\b.*\bviews|\bwill go viral", re.I)
@@ -154,6 +175,8 @@ def check_text(body, cfg, allowed_text, min_words=1, max_words=MAX_REPLY_WORDS, 
         return "promise of results"
     if DONE_CLAIM_RE.search(body):
         return "says a step is already done"
+    if SWAP_RE.search(body):
+        return "offers a link swap / link back"
     for u in URL_RE.findall(body):
         if not _host_ok(u, allowed_hosts(cfg)):
             return "foreign link"
@@ -192,14 +215,15 @@ NOTICE: a plain notice that needs no answer (thank-you, confirmation, newsletter
 UNCLEAR: cannot tell.
 How to answer (DIRECTORY_ADMIN, BACKLINK_PARTNER_FREE, GUEST_ARTICLE):
 - Answer exactly what their NEWEST message asks, briefly; do not repeat what EARLIER IN THE THREAD already says.
-- A listing: thank them; when they ask, confirm the listing is ours and accurate, or name a better page from the facts. If a step needs a
+- A listing: thank them; when they ask, confirm it is ours and say we will check the details on our side, or name a better page from the
+  facts. If a step needs a
   click on their site (claim the page, verify, a form, a badge, a domain file), say our team will do it on our side shortly. If they say
   it is done or "finished", thank them and say we will check the listing on our side. If free listings cannot be dofollow, say that is
   fine and we are glad to keep the listing.
 - A badge: never promise to add it; say we will look at adding it on our side.
 - A paid option inside the mail (upgrade, featured, fast track, boost): do not mention it; you may add "We will stay with the free option."
-- A publisher inviting us to write: say yes, we would be glad to write it and will read their guidelines carefully, and ask one useful
-  question (topic focus or deadline) only if their mail does not answer it. Do NOT list or repeat their requirements and never promise
+- A publisher inviting us to write: thank them and say our team will read the guidelines and come back to you (no flat yes), and ask
+  one useful question (topic focus or deadline) only if their mail does not answer it. Do NOT list or repeat their requirements and never promise
   how it will be written, AI use, reviewers, fact-checkers, names, profiles, dates or word counts: our team confirms those with the draft.
 - A writer offering us an article or outline: thank them and react to THEIR idea or outline point by point in one or two sentences
   (what works, one concrete steer). Their article may link only to neutral, useful sources: no links to commercial or third-party tools
@@ -277,11 +301,13 @@ def decide(cat, sender_domain, mail_text, draft, cfg, we_pay=None):
             return "imran", "their mail mentions money"
         if HARD_MONEY_RE.search(mail_text or ""):
             return "imran", "their mail mentions money (invoice / contract / payout kind)"
+        if CREATOR_DEAL_RE.search(mail_text or "") or DEAL_RE.search(mail_text or ""):
+            return "imran", "their mail mentions money with creator / deal / discount / sponsor words"
         if we_pay is not False:
             return "imran", "their mail mentions money and it is not clear that our answer is free"
         if UPSELL_RE.search(draft or ""):
             return "imran", "our answer touches their paid option"
-    bad = check_text(draft, cfg, mail_text)
+    bad = check_text(seo_text(cat, mail_text, draft), cfg, mail_text)
     if bad:
         return "imran", "guardrail: " + bad
     return "send", "auto answer"

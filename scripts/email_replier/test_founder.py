@@ -12,6 +12,7 @@ import replier as r    # noqa: E402
 CFG = {"signature": {"name": "Test Founder", "title": "Founder, ExampleCo", "website": "https://inayaflow.ai",
                      "linkedin": "https://www.linkedin.com/in/test-founder"},
        "profile": "ViralRocket reads public TikTok numbers. 16 free tools at https://inayaflow.ai/tools. Pro $19.99/month."}
+T13 = __import__("email.utils").utils.parsedate_to_datetime("Sun, 13 Dec 2026 10:00:00 +0000").timestamp()   # the test mails' date
 GOOD = "Thanks for the note. Our listing details are right: the tool is free to start at https://inayaflow.ai/tools with 16 free tools. We are happy to add a badge if that helps."
 
 
@@ -387,7 +388,7 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(fd.with_late_line("Hi Sam,\n\nThanks."), "Hi Sam,\n\n" + fd.LATE_LINE + " Thanks.")
         self.assertEqual(fd.with_late_line(fd.with_late_line("Thanks.")), fd.LATE_LINE + " Thanks.")
         self.assertEqual(res["files"]["for_imran.md"].count("| TODO |"), 1)
-        self.assertIn("Director to do (answered): claim the listing page today", res["files"]["for_imran.md"])
+        self.assertIn("Director to do (answered; robot's note, from their mail): claim the listing page today", res["files"]["for_imran.md"])
 
     def test_dry_run_writes_the_would_send_text_and_sends_nothing(self):
         res = self.run_main(mail(), self.j("DIRECTORY_ADMIN"), dry=True)
@@ -419,6 +420,110 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(fd.parse_extra('{"we_pay": false, "todo": "claim\npage"}'), {"we_pay": False, "todo": "claim page"})
         self.assertEqual(fd.parse_extra('{"we_pay": "no"}')["we_pay"], None)
         self.assertEqual(fd.parse_extra("garbage"), {"we_pay": None, "todo": ""})
+
+    # ---- 17 Dec Fable FAIL #1 must-fixes ----
+    def test_in_reply_to_only_loop_hits_the_thread_cap(self):
+        """A mailer that sets only In-Reply-To: the chain is found through our own replies' parents."""
+        sent, prev = {}, "<t0@site.org>"
+        for i in range(4):
+            oid = "<o%d@inayaflow.ai>" % i
+            sent[oid] = {"text": "x", "is_reply": True, "parents": {prev}, "ts": 1.0, "to_addrs": set()}
+            prev = "<t%d@site.org>" % (i + 1)
+            sent[oid]["parents"] |= {"<t%d@site.org>" % j for j in range(i + 1)} | {"<o%d@inayaflow.ai>" % j for j in range(i)}
+        raw = mail(subj="Re: Our listing", In_Reply_To="<o3@inayaflow.ai>")
+        m = r.email.message_from_bytes(raw, policy=r.policy.default)
+        self.assertEqual(r.ours_in_thread(m, sent), 4)
+        res = self.run_main(raw, self.j("DIRECTORY_ADMIN"), sent_folder=sent)
+        self.assertEqual(res["sent"], [])
+        self.assertIn("4 or more mails of ours already in this thread", res["files"]["for_imran.md"])
+
+    def test_per_address_guards(self):
+        from email.utils import formatdate
+        now = __import__("time").time()
+        fresh = formatdate(now - 60)
+        waits = (
+            {"<a@inayaflow.ai>": {"text": "x", "ts": now - 7200, "to_addrs": {"sam@directory-example.org"}}},
+            {"<a@inayaflow.ai>": {"text": "x", "ts": now - 7200, "to_addrs": {"jo@directory-example.org"}, "to_dom": "directory-example.org"}},
+        )
+        for sent in waits:                                                       # 20 h: no model call, not marked, read again later
+            res = self.run_main(mail(date=fresh), self.j("DIRECTORY_ADMIN"), sent_folder=sent)
+            self.assertEqual((res["sent"], res["calls"], res["stores"]), ([], [], []))
+            self.assertIn("waiting_20h=1", res["out"])
+        imran_cases = (
+            ({"<a%d@inayaflow.ai>" % i: {"text": "x", "ts": now - 86400 * (10 + i), "to_addrs": {"sam@directory-example.org"}} for i in range(4)},
+             fresh, "4 or more mails of ours to this address"),
+            ({"<a@inayaflow.ai>": {"text": "x", "ts": T13 + 3600, "to_addrs": {"sam@directory-example.org"}}},
+             "Sun, 13 Dec 2026 10:00:00 +0000", "after their mail arrived"),
+        )
+        for sent, date, why in imran_cases:
+            res = self.run_main(mail(date=date), self.j("DIRECTORY_ADMIN"), sent_folder=sent)
+            self.assertEqual(res["sent"], [], why)
+            self.assertIn(why, res["files"]["for_imran.md"], why)
+        free = {"<a@inayaflow.ai>": {"text": "x", "ts": now - 7200, "to_addrs": {"other@gmail.com"}, "to_dom": "gmail.com"}}
+        res = self.run_main(mail(frm="Sam <sam@gmail.com>", date=fresh), self.j("DIRECTORY_ADMIN"), sent_folder=free)
+        self.assertEqual(len(res["sent"]), 1)                                    # a free-mail domain is not one company
+
+    def test_no_double_reply_on_the_7_day_re_read(self):
+        """The robot answered, but the Answered flag was lost: the re-read finds our Sent copy to that address and sends nothing."""
+        class Reopen(FakeImap):
+            def uid(self, cmd, *a):
+                if cmd == "SEARCH" and "UNANSWERED" in a:
+                    return "OK", [b"1" if r.FOUNDER_KW in a else b""]
+                return super().uid(cmd, *a)
+        raw = mail(subj="Question about your listing")
+        sent = {"<ours@inayaflow.ai>": {"text": "Thanks!", "is_reply": True, "parents": {"<other@x.org>"}, "ts": T13 + 600,
+                                        "to_addrs": {"sam@directory-example.org"}}}
+        res = self.run_main(raw, self.j("DIRECTORY_ADMIN"), imap=Reopen(raw), sent_folder=sent)
+        self.assertEqual(res["sent"], [])
+
+    def test_two_mails_from_one_address_in_one_run_get_one_answer(self):
+        class Two(FakeImap):
+            def uid(self, cmd, *a):
+                if cmd == "SEARCH" and "UNANSWERED" in a:
+                    return "OK", [b"1 2"]
+                if cmd == "FETCH":
+                    return "OK", [(b"1 (BODY[] {1})", self.raw.replace(b"<q1@", b"<q%s@" % a[0]))]
+                return super().uid(cmd, *a)
+        from email.utils import formatdate
+        raw = mail(date=formatdate(__import__("time").time() - 60))
+        res = self.run_main(raw, self.j("DIRECTORY_ADMIN"), imap=Two(raw))
+        self.assertEqual(len(res["sent"]), 1)
+        self.assertIn("waiting_20h=1", res["out"])                             # the 2nd mail waits: our 1st answer now sits in the Sent list
+
+    def test_bulk_mail_is_never_answered(self):
+        for kw in ({"List_Unsubscribe": "<https://site.org/u>"}, {"Precedence": "list"}):
+            res = self.run_main(mail(**kw), self.j("DIRECTORY_ADMIN"))
+            self.assertEqual((res["sent"], res["calls"]), ([], []), kw)
+
+    def test_money_mail_gets_the_free_line_from_code(self):
+        up = "Your listing is live, please confirm it is yours. Fast track review is $19."
+        res = self.run_main(mail(body=up), self.j("DIRECTORY_ADMIN", we_pay=False))
+        body = res["sent"][0].get_content()
+        self.assertIn(fd.FREE_OPTION_LINE, body)
+        self.assertEqual(body.count(fd.FREE_OPTION_LINE), 1)
+        self.assertEqual(fd.seo_text("DIRECTORY_ADMIN", "$5", "We will stay with the free option and come back."),
+                         "We will stay with the free option and come back.")          # never twice
+        res = self.run_main(mail(body="Can you confirm your category?"), self.j("DIRECTORY_ADMIN"))
+        self.assertNotIn(fd.FREE_OPTION_LINE, res["sent"][0].get_content())       # no money words: no line
+        for extra in (" We also do UGC collabs for $50 per video.", " Our sponsor deal gives a discount."):
+            res = self.run_main(mail(body=up + extra), self.j("DIRECTORY_ADMIN", we_pay=False))
+            self.assertEqual(res["sent"], [], extra)
+            self.assertIn("creator / deal / discount / sponsor", res["files"]["for_imran.md"])
+        self.assertFalse(fd.CREATOR_DEAL_RE.search("a free TikTok analytics and creator toolset for creator-tools lists"))
+
+    def test_swap_offer_in_the_draft_never_goes_out(self):
+        for d in ("Thanks. We can link to your guide from our blog.", "Happy to swap links with you.", "We would link back in return.",
+                  "A reciprocal mention works for us."):
+            self.assertIn("swap", fd.check_text(d, CFG, ""), d)
+            res = self.run_main(mail(), self.j("BACKLINK_PARTNER_FREE", draft=d))
+            self.assertEqual(res["sent"], [], d)
+
+    def test_widened_done_claims(self):
+        for d in ("Our team has claimed the page.", "The listing is now verified.", "It has been published on our side.",
+                  "You will find the badge on our homepage.", "We have added the token."):
+            self.assertIn("already done", fd.check_text(d, CFG, ""), d)
+        for d in ("We will check the details on our side.", "The listing is ours.", "Glad to hear the listing is live."):
+            self.assertIsNone(fd.check_text(d, CFG, ""), d)
 
     def test_workflow_wiring(self):
         wf = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".github", "workflows", "email-replier.yml"), encoding="utf-8").read()
