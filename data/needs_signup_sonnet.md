@@ -4,6 +4,23 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Live Local Warm Marketing Podcast | https://www.livelocalwarmmarketing.com/be-podcast-guest | podcasts_creators | sonnet | UNKNOWN | 2026-12-17 |
+| Tempi | https://www.tempi.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-17 |
+| Creator Economy Community (YouTubers) | https://creatoreconomy.gg/ | communities_profiles | sonnet | UNKNOWN | 2026-12-17 |
+| HerPaperRoute Creator Community | https://herpaperroute.com/%20join/ | communities_profiles | sonnet | UNKNOWN | 2026-12-17 |
+| CreatorClub | https://creatorclubofficial.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-17 |
+| Afluencer | https://afluencer.com/what-is-your-influencer-community-and-why-is-it-important/ | communities_profiles | sonnet | UNKNOWN | 2026-12-17 |
+| Influencer Igloo | https://www.influencerigloo.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-17 |
+| Social Grow Local | https://socialgrowlocal.com/write-for-us/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-17 |
+| Best Software Reviewed | https://bestsoftwarereviewed.com/ | saas_review_platforms | sonnet | FOLLOWED | 2026-12-17 |
+| tioraicom/awesome-ai-marketing-tools | https://github.com/tioraicom/awesome-ai-marketing-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-17 |
+| shalintripathi/awesome-ai-marketing | https://github.com/shalintripathi/awesome-ai-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-12-17 |
+| rahulsharmamat/awesome-ai-marketing | https://github.com/rahulsharmamat/awesome-ai-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-12-17 |
+| awelist/awesome-ai-content-pipelines | https://github.com/awelist/awesome-ai-content-pipelines | github_awesome_lists | sonnet | FOLLOWED | 2026-12-17 |
+| candytools-ai/awesome-ai-video | https://github.com/candytools-ai/awesome-ai-video | github_awesome_lists | sonnet | FOLLOWED | 2026-12-17 |
+| voyageinai/awesome-ai-video-generators | https://github.com/voyageinai/awesome-ai-video-generators | github_awesome_lists | sonnet | FOLLOWED | 2026-12-17 |
+| rohitg00/awesome-ai-apps | https://github.com/rohitg00/awesome-ai-apps/pulls | github_awesome_lists | sonnet | FOLLOWED | 2026-12-17 |
+| pingan8787/awesome-ai-tools | https://github.com/pingan8787/awesome-ai-tools/pulls | github_awesome_lists | sonnet | FOLLOWED | 2026-12-17 |
 | Floancer Sweden Startups | https://floancer.com/startups/sweden | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-17 |
 | Best Places to Post Your Startup (areeb26) | https://github.com/areeb26/best-places-to-post-your-startup | journalist_platforms | sonnet | FOLLOWED | 2026-12-17 |
 | Business Growth Architect Show | https://beatechelette.com/our-podcast/ | podcasts_creators | sonnet | UNKNOWN | 2026-12-17 |
