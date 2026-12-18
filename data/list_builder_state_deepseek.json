@@ -1,7 +1,6 @@
 {
- "cursor": 1056,
+ "cursor": 1068,
  "spent": {
-  "2026-12-04": 0.043,
   "2026-12-05": 0.087,
   "2026-12-06": 0.085,
   "2026-12-07": 0.0641,
@@ -14,45 +13,10 @@
   "2026-12-14": 0.091,
   "2026-12-15": 0.0726,
   "2026-12-16": 0.1389,
-  "2026-12-17": 0.1008
+  "2026-12-17": 0.1008,
+  "2026-12-18": 0.0253
  },
  "days": {
-  "2026-12-04": {
-   "added": 41,
-   "by_category": {
-    "ai_saas_directories": 3,
-    "guest_post_pages": 4,
-    "communities_profiles": 1,
-    "podcasts_creators": 5,
-    "journalist_platforms": 1,
-    "edu_library_guides": 4,
-    "startup_directories_by_country": 17,
-    "tool_roundups": 1,
-    "saas_review_platforms": 4,
-    "resource_pages": 1
-   },
-   "runs": 2,
-   "calls": 24,
-   "providers": {
-    "deepseek": {
-     "calls": 24,
-     "cost": 0.043,
-     "proposed": 652,
-     "spam": 3,
-     "dup": 545,
-     "dead": 63,
-     "added": 41,
-     "followed": 1,
-     "nofollow": 1,
-     "noindex": 0,
-     "unknown": 39,
-     "needs_signup": 14
-    }
-   },
-   "category_summary": "list-builder: +41 new (total 3662; by category startup_directories_by_country 17, podcasts_creators 5, edu_library_guides 4, guest_post_pages 4, saas_review_platforms 4, ai_saas_directories 3, communities_profiles 1, journalist_platforms 1, resource_pages 1, tool_roundups 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +41 new (1 followed, $0.04)",
-   "total": 3662
-  },
   "2026-12-05": {
    "added": 66,
    "by_category": {
@@ -536,6 +500,41 @@
    "category_summary": "list-builder: +86 new (total 4664; by category startup_directories_by_country 17, github_awesome_lists 15, podcasts_creators 13, resource_pages 7, saas_review_platforms 7, communities_profiles 6, journalist_platforms 6, tool_roundups 5, ai_saas_directories 3, guest_post_pages 3, launch_sites 3, edu_library_guides 1)",
    "summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +86 new (19 followed, $0.10)",
    "total": 4664
+  },
+  "2026-12-18": {
+   "added": 22,
+   "by_category": {
+    "ai_saas_directories": 1,
+    "launch_sites": 1,
+    "guest_post_pages": 7,
+    "resource_pages": 1,
+    "communities_profiles": 1,
+    "podcasts_creators": 1,
+    "journalist_platforms": 3,
+    "edu_library_guides": 3,
+    "startup_directories_by_country": 4
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "deepseek": {
+     "calls": 12,
+     "cost": 0.0253,
+     "proposed": 371,
+     "spam": 4,
+     "dup": 317,
+     "dead": 28,
+     "added": 22,
+     "followed": 1,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 21,
+     "needs_signup": 9
+    }
+   },
+   "category_summary": "list-builder: +22 new (total 4718; by category guest_post_pages 7, startup_directories_by_country 4, edu_library_guides 3, journalist_platforms 3, ai_saas_directories 1, communities_profiles 1, launch_sites 1, podcasts_creators 1, resource_pages 1)",
+   "summary": "list-builder: sonnet +30 new (9 followed, $1.44) | deepseek +22 new (1 followed, $0.03)",
+   "total": 4718
   }
  },
  "rejected": [
@@ -3015,7 +3014,37 @@
   "australianstartups.com",
   "ausbizdirectory.com.au",
   "australiansmallbusinessdirectory.com.au",
-  "bluemountainsbusinessdirectory.com.au"
+  "bluemountainsbusinessdirectory.com.au",
+  "github.com/ankitskvmdam/awesome-growth-hacking",
+  "github.com/ayr-ton/awesome-startups",
+  "github.com/indiehackers/awesome-creator-economy",
+  "github.com/mezod/awesome-makerlog",
+  "github.com/launchingday/awesome-launch",
+  "github.com/johnbryan201/awesome-no-code-tools",
+  "github.com/runa-oss/awesome-oss-alternatives",
+  "github.com/erikw/awesome-productivity",
+  "github.com/dgrees/awesome-digital-nomads",
+  "github.com/andrewcstewart/awesome-influencer-marketing",
+  "github.com/codrow/awesome-saas-boilerplates",
+  "github.com/tools-for-marketers/awesome-ai-marketing-tools",
+  "fsf.org",
+  "marketerguild.com",
+  "bloggersidekick.com",
+  "leverageedu.com",
+  "contentvidhya.co",
+  "predis.ai",
+  "startup.chat",
+  "indieworldwide.co",
+  "milestonehackers.com",
+  "thefoundersjourney.com",
+  "startuplifeshow.com",
+  "podcastguestplatform.com",
+  "thesaasypodcast.com",
+  "riseoftheindiepreneur.com",
+  "streetinsider.com",
+  "tide.co",
+  "indianweb2.com",
+  "bangalorestartsup.com"
  ],
- "last_summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +86 new (19 followed, $0.10)"
+ "last_summary": "list-builder: sonnet +30 new (9 followed, $1.44) | deepseek +22 new (1 followed, $0.03)"
 }

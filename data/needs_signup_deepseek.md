@@ -4,6 +4,15 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| ExportersIndia | https://www.exportersindia.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-18 |
+| IndiaBizClub | https://www.indiabizclub.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-18 |
+| Oregon State University Libraries Guides | https://guides.library.oregonstate.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-18 |
+| Newsfile | https://www.newsfilecorp.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-18 |
+| IssueWire | https://www.issuewire.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-18 |
+| Press Release Power | https://www.pressreleasepower.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-18 |
+| Software Engineering Daily | https://softwareengineeringdaily.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-18 |
+| ReferralCandy Blog | https://www.referralcandy.com/blog | guest_post_pages | deepseek | UNKNOWN | 2026-12-18 |
+| Awesome SaaS | https://github.com/awesome-saas | ai_saas_directories | deepseek | FOLLOWED | 2026-12-18 |
 | Whereis | https://www.whereis.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-17 |
 | PodBrother | https://podbrother.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-17 |
 | Makers Place | https://makersplace.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-17 |
@@ -595,12 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | TeacherTube | https://www.teachertube.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
 | DPLA | https://dp.la/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
 | WebJunction | https://www.webjunction.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
-| Internet Archive | https://archive.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
-| Merlot | https://www.merlot.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
-| PBS LearningMedia | https://www.pbslearningmedia.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
-| MediaSmarts | https://mediasmarts.ca/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
-| Common Sense Education | https://www.commonsense.org/education | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
-| Help a B2B Writer | https://helpab2bwriter.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
-| PodcastGuestStar | https://podcastgueststar.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
-| The SaaS Podcast | https://saasclub.io/podcast/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
-| Radio Guest List | https://radioguestlist.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
