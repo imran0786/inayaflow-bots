@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import founder as fd                                         # 13 Dec 2026: founder-signed answers (board row 605)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "backlink_watchdog"))
 import actions as ba                                         # 13 Dec 2026: listing / badge mail asks -> backlink watchdog
+import promises as pr                                        # 18 Dec 2026: sent ledger + promises + follow-ups (board row 720)
 
 KEYWORD = "IFBotHandled"
 FOUNDER_KW = "IFFounderSeen"     # 13 Dec: the founder path read this mail (draft / ignore). NOT a "handled" flag: the mail router still lists it for Imran
@@ -702,6 +703,102 @@ def listing_threads_pass(imap, sent, watch, today, deliver, sends_left, fcfg, mo
     return log, dry, sends
 
 
+# ---------- 18 Dec 2026 (board row 720): sent ledger + promises + ONE proven follow-up ----------
+# Imran 18 Dec ~01:00 UK: "it emailed him and then said 'We are going to get back to you.' Did it give us a follow up? No. What is the
+# SOP for that?" Every run: (1) ops/sent_ledger.json + .md = every mail in our Sent folder of the last 21 days (our text only);
+# (2) ops/promises.json + ops/promises_open.md = every promise in that mail, owner, due = sent + 2 days, status DUE when nothing of ours
+# went to that address / thread since (the report robot puts DUE rows at the top of actions_open; the pipeline routine makes a board row);
+# (3) the ONLY automatic follow-up: a "we will check the listing" promise whose listing the link checker now sees LIVE gets one fixed
+# line ("we checked ... it is live"). PROMISE_FOLLOWUPS: off | dry (default: list only) | live.
+PROMISE_FOLLOWUPS = os.environ.get("PROMISE_FOLLOWUPS", "dry").strip().lower()
+PROMISE_MAX_SENDS = 3
+PROMISES_DONE_PATH = os.environ.get("PROMISES_DONE", "ops/promises_done.md")
+
+
+def live_listing_domains(path=None):
+    """Registered domains the link checker shows LIVE (ops/live_links.md, restored from ops-directory-logs)."""
+    try:
+        with open(path or LIVE_LINKS_PATH, encoding="utf-8") as f_:
+            text = f_.read()
+    except OSError:
+        return set()
+    out = set()
+    for r in ba.parse_live_links(text):
+        if r["status"].strip().upper() == "LIVE":
+            d = ba.reg_domain(r["url"] if r["url"].startswith("http") else r["site"])
+            if d:
+                out.add(d)
+    return out
+
+
+def build_followup(row, body, fcfg=None):
+    """A follow-up in the thread of OUR earlier mail (row = a promise row). Only recipient: the person we promised."""
+    m = EmailMessage()
+    name = (fcfg or {}).get("signature", {}).get("name") or "InayaFlow team"
+    m["From"] = "%s <%s>" % (re.sub(r"[^A-Za-z .,'()-]", "", name)[:60] or "InayaFlow team", OWN_ADDR)
+    m["To"] = row["to"][0]
+    subj = re.sub(r"\s+", " ", row.get("subject") or "").strip() or "Your listing"
+    m["Subject"] = subj if re.match(r"(?i)^re:", subj) else "Re: " + subj
+    m["Date"] = formatdate(localtime=False)
+    m["Message-ID"] = make_msgid(domain=OWN_DOMAIN)
+    if row.get("message_id"):
+        m["In-Reply-To"] = row["message_id"]
+        m["References"] = row["message_id"]
+    signoff = fd.signature(fcfg) if fcfg else "The InayaFlow team"
+    m.set_content(body.rstrip() + "\n\n" + signoff)
+    return m
+
+
+def promises_pass(sent, now_ts, deliver, mode, fcfg, sends_left, out_dir="ops"):
+    """-> (log rows, sends). Writes the ledger + promise files in every mode (also "off"). `deliver(msg)` -> True when sent."""
+    try:
+        with open(PROMISES_DONE_PATH, encoding="utf-8") as f_:
+            done = pr.done_ids_from(f_.read())
+    except OSError:
+        done = set()
+    live = live_listing_domains()
+    rows = pr.promise_rows(sent, now_ts, done, live, reg=ba.reg_domain)
+    stamp = datetime.datetime.fromtimestamp(now_ts, datetime.timezone.utc).strftime("%Y-%m-%d")
+    log, sends = [], 0
+    for r in rows:
+        body = pr.followup_text(r)
+        if not body or not r["to"] or mode == "off":
+            continue
+        if fcfg:
+            bad = fd.check_text(body, fcfg, "")
+            if bad:
+                log.append("| %s | %s | PROMISE:%s | no follow-up (guardrail: %s) | %s |" % (stamp, r["to_dom"], r["kind"], bad, r["promise"][:120]))
+                continue
+        if address_wait(r["to"][0], sent, now_ts):
+            continue                                              # something of ours went there in the last 20 h: next run
+        if mode != "live":
+            log.append("| %s | %s | PROMISE:%s | WOULD SEND proven follow-up (dry) | %s |" % (stamp, r["to_dom"], r["kind"], r["promise"][:120]))
+            continue
+        if sends >= min(sends_left, PROMISE_MAX_SENDS):
+            break
+        out = build_followup(r, body, fcfg)
+        if not deliver(out):
+            log.append("| %s | %s | PROMISE:%s | SEND FAILED (follow-up) | %s |" % (stamp, r["to_dom"], r["kind"], r["promise"][:120]))
+            continue
+        sends += 1
+        r["status"] = "FOLLOWED_UP"
+        sent[str(out["Message-ID"])] = {"text": body, "is_reply": True, "parents": thread_parent_ids(out), "ts": now_ts,
+                                        "to_dom": r["to_dom"], "to_addrs": {r["to"][0]}, "subject": str(out["Subject"])}
+        log.append("| %s | %s | PROMISE:%s | SENT proven follow-up | %s |" % (stamp, r["to_dom"], r["kind"], r["promise"][:120]))
+    now_str = datetime.datetime.fromtimestamp(now_ts, datetime.timezone.utc).strftime("%Y-%m-%d")   # day only: no commit every 5 minutes
+    ledger = pr.ledger_rows(sent, now_ts, reg=ba.reg_domain)
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "sent_ledger.json"), "w", encoding="utf-8") as f_:
+        json.dump(ledger, f_, indent=1, ensure_ascii=False)
+    with open(os.path.join(out_dir, "sent_ledger.md"), "w", encoding="utf-8") as f_:
+        f_.write(pr.ledger_md(ledger, now_str))
+    with open(os.path.join(out_dir, "promises.json"), "w", encoding="utf-8") as f_:
+        json.dump(rows, f_, indent=1, ensure_ascii=False)
+    with open(os.path.join(out_dir, "promises_open.md"), "w", encoding="utf-8") as f_:
+        f_.write(pr.promises_md(rows, now_str))
+    return log, sends
+
+
 def search_uids(imap, *crit):
     typ, d = imap.uid("SEARCH", None, *crit)
     return [u for u in (d[0].split() if d and d[0] else []) if u]
@@ -876,7 +973,8 @@ def load_sent(imap, sent_folder, days=60):
             out[mid] = {"text": body_text(m), "is_reply": bool(m.get("In-Reply-To")),
                         "parents": thread_parent_ids(m), "ts": received_ts(m),
                         "to_dom": ba.reg_domain(domain_of(str(m.get("To", "")))),
-                        "to_addrs": to_addresses(m)}
+                        "to_addrs": to_addresses(m),
+                        "subject": re.sub(r"\s+", " ", str(m.get("Subject", "") or "")).strip()}   # 18 Dec: for the sent ledger
     return out
 
 # ---------- main ----------
@@ -1079,7 +1177,7 @@ def main():
             if fcat == fd.DECLINE_CAT:
                 fdraft = fd.DECLINE_TEXT                          # never a model text for a paid-link ask
             mtext = html.unescape(str(msg.get("Subject", ""))) + "\n" + whole + "\n" + html.unescape(full)
-            act, why = fd.decide(fcat, dom, mtext, fdraft, fcfg, we_pay=fx["we_pay"])
+            act, why = fd.decide(fcat, dom, mtext, fdraft, fcfg, we_pay=fx["we_pay"], ours=ours_in_thread(msg, sent) > 0)
             act, why, fdraft = listing_override(listing_kinds.get(uid), act, why, fcat, fdraft, whole, fcfg, in_thread)
             cut = SEO_TEXT_CUT if fcat in fd.THREAD_OK_CATS else FOUNDER_TEXT_CUT
             if act == "send" and len(whole) > cut:
@@ -1209,6 +1307,29 @@ def main():
             imran.append("| %s | %s | %s | %s |" % (stamp, dom, cat, summary))
         log.append("| %s | %s | %s | %s | %s |" % (stamp, dom, cat, action, summary))
         mark(action.startswith("SENT"))
+    # 18 Dec 2026 (board row 720): sent ledger + promises, and the ONE proven follow-up (never stops the replier)
+    def deliver_p(out):
+        if CFG["dry"]:
+            return False
+        try:
+            with smtplib.SMTP_SSL(CFG["smtp_host"], 465, context=ssl.create_default_context()) as s_:
+                s_.login(CFG["user"], pw)
+                s_.send_message(out)
+        except Exception:
+            return False
+        try:
+            imap.append('"%s"' % sent_folder, "\\Seen", imaplib.Time2Internaldate(time.time()), out.as_bytes())
+        except Exception:
+            pass
+        return True
+    p_sends = 0
+    try:
+        p_log, p_sends = promises_pass(sent, time.time(), deliver_p, "dry" if CFG["dry"] else PROMISE_FOLLOWUPS,
+                                       fd.load_config(os.environ.get("FOUNDER_CONFIG", "ops/founder_config.json")),
+                                       max(0, min(CFG["max_run"] - sends, CFG["max_day"] - sent_today - sends)))
+        log.extend(p_log)
+    except Exception as e:
+        print("promises pass failed: %s" % type(e).__name__)
     imap.logout()
     os.makedirs("ops", exist_ok=True)
     if bounce_rows:
@@ -1224,6 +1345,7 @@ def main():
     print("checked=%d handled=%d replied=%d for_imran=%d bounces=%d" % (checked, len(log), sends, len(imran) + imran_now, bounces))
     print("founder: on=%s live=%s sent=%d for_imran=%d drafts=%d ignored=%d waiting_20h=%d" % (bool(fcfg), FOUNDER_LIVE, fstats["sent"],
                                                                                  fstats["imran"], fstats["drafts"], fstats["ignored"], fstats["waiting"]))
+    print("promises: mode=%s follow-ups sent=%d" % (PROMISE_FOLLOWUPS, p_sends))
     print("listing threads: mode=%s sent=%d logged=%d dry_rows=%d bounce_rows=%d" % (LISTING_THREADS, listing_sends, len(listing_log), len(listing_dry), len(bounce_rows)))
     print("listing mails: on=%s read=%d action=%d said_done=%d info=%d new_rows=%d" % (ACTIONS_ON, lstats["mails"], lstats[ACTION_KIND],
                                                                                     lstats[DONE_KIND], lstats["info"], len(new_rows)))

@@ -1,0 +1,42 @@
+name: Weekly reply review (10 sent mails checked by Haiku, report to Imran)
+
+# 18 Dec 2026, board row 720 (Imran: "Did anyone do a proper scrutiny audit of the emails that it is sending? ... Is it right? Is it wrong?").
+# Runs every Monday inside the daily robots report job (robots-report.yml, 07:30 UTC; a weekly cron does not fit the keep-alive's
+# daily slots), or by hand here. Up to 10 mails from the sent ledger (PRIVATE genie ops-email-logs ops/sent_ledger.json, written by the email
+# replier) are graded RIGHT / WRONG / RISKY by ONE Haiku call (~$0.002). Result: genie ops-reports ops/reply_review_latest.md +
+# ops/history/reply_review_<date>.md, and ONE email queued in genie ops-outbox (recipients ONLY from the private ops-reports
+# ops/report_recipients.json). Public log = counts only.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = grade and print counts only, save nothing, queue no email"
+        default: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-reply-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (a failure stops the run)
+        run: python3 scripts/email_replier/test_weekly_review.py
+      - name: Grade 10 sent mails and queue the report (private repo, never here)
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          MAX_AI_CALLS: "2"
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          python3 scripts/email_replier/weekly_review.py 2>/dev/null

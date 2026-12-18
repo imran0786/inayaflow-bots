@@ -120,6 +120,15 @@ class Outbox(unittest.TestCase):
         self.assertEqual(st["outreach"]["d.com"]["followup_id"], "fu-ok")
 
 
+class FollowupOnce(unittest.TestCase):
+    """18 Dec 2026 (row 720): the same follow-up went to one site up to 5 times in 7 days."""
+
+    def test_empty_outbox_read_keeps_followup_ids(self):
+        st = {"outreach": {"c.com": {"status": "sent", "id": "id-ok", "followup_id": "fu-1"}}}
+        bb.reconcile(st, bb.outbox_index({}))
+        self.assertEqual(st["outreach"]["c.com"]["followup_id"], "fu-1")
+
+
 class Order(unittest.TestCase):
     def test_state_is_saved_before_the_outbox_push_and_a_failed_push_cannot_double_send(self):
         shutil.rmtree(TMP, ignore_errors=True)

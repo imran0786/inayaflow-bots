@@ -376,5 +376,47 @@ class ReadOnlyMailbox(unittest.TestCase):
                 self.assertNotIn("BODY[", a[1])
 
 
+class AuditFixes1218(unittest.TestCase):
+    """18 Dec 2026 (board row 720): replies to free-mail senders + .co.uk senders were shown OPEN; promises block."""
+
+    def test_co_uk_domain(self):
+        self.assertEqual(c.reg_domain("agency.co.uk"), "agency.co.uk")
+        self.assertEqual(c.reg_domain("mail.agency.co.uk"), "agency.co.uk")
+        self.assertEqual(c.reg_domain("news.example.com"), "example.com")
+
+    def test_gmail_reply_found_in_sent_ledger(self):
+        m = mail("writer@gmail.com", "Re: Captions people can actually read", 20)
+        ledger = json.dumps([{"ts": (NOW - dt.timedelta(hours=2)).timestamp(), "to": ["writer@gmail.com"]}])
+        ctx = {"sent": at.sent_index_ledger(ledger), "live": [], "listing": [], "verify": [], "replier": [], "imran": []}
+        self.assertEqual(at.decide(m, "reply", {"needs_action": True, "kind": "person_reply"}, ctx, NOW)["status"], "REPLIED")
+
+    def test_gmail_reply_before_their_mail_does_not_count(self):
+        m = mail("writer@gmail.com", "Re: Captions people can actually read", 2)
+        ledger = json.dumps([{"ts": (NOW - dt.timedelta(hours=20)).timestamp(), "to": ["writer@gmail.com"]}])
+        ctx = {"sent": at.sent_index_ledger(ledger), "live": [], "listing": [], "verify": [], "replier": [], "imran": []}
+        self.assertNotEqual(at.decide(m, "reply", {"needs_action": True, "kind": "person_reply"}, ctx, NOW)["status"], "REPLIED")
+
+    def test_same_day_earlier_reply_does_not_close_a_later_mail(self):
+        m = mail("ed@pub.example", "Re: Exclusive data", 1)            # their mail 1 h ago, our reply 3 h ago (same day)
+        ledger = json.dumps([{"ts": (NOW - dt.timedelta(hours=3)).timestamp(), "to": ["ed@pub.example"]}])
+        replier = [[(NOW - dt.timedelta(hours=3)).strftime("%Y-%m-%d"), "pub.example", "FOUNDER:GUEST_ARTICLE", "SENT founder reply", "x"]]
+        ctx = {"sent": at.sent_index_ledger(ledger), "live": [], "listing": [], "verify": [], "replier": replier, "imran": [], "ledger_ok": True}
+        self.assertNotEqual(at.decide(m, "reply", {"needs_action": True, "kind": "person_reply"}, ctx, NOW)["status"], "REPLIED")
+
+    def test_bad_ledger_is_ignored(self):
+        self.assertEqual(at.sent_index_ledger("not json"), [])
+
+    def test_promises_block(self):
+        rows = [{"id": "abc1234567", "status": "DUE", "sent": "2026-12-17", "due": "2026-12-19", "to_dom": "pub.example",
+                 "subject": "Re: study", "promise": "Our team will read the guidelines and come back to you.", "owner": "Director -> Imran"},
+                {"id": "def1234567", "status": "FOLLOWED_UP", "sent": "2026-12-10", "due": "2026-12-12", "to_dom": "x.example",
+                 "subject": "Re: x", "promise": "We will check the listing.", "owner": "Director"}]
+        b = at.promises_block(json.dumps(rows))
+        self.assertIn("PROMISES DUE (1)", b)
+        self.assertIn("abc1234567", b)
+        self.assertNotIn("def1234567", b)
+        self.assertEqual(at.promises_block(""), "PROMISES DUE: none\n")
+
+
 if __name__ == "__main__":
     unittest.main()

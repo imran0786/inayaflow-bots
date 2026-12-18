@@ -39,6 +39,7 @@ jobs:
           python3 scripts/email_replier/test_founder.py
           python3 scripts/email_replier/test_backlink_actions.py
           python3 scripts/email_replier/test_listing_threads.py
+          python3 scripts/email_replier/test_promises.py
 
       - name: Restore logs and target list from the private repo
         env:
@@ -47,7 +48,7 @@ jobs:
           echo "::add-mask::$GENIE_LOGS_TOKEN"
           mkdir -p ops
           if git clone -q --branch ops-email-logs --depth 1 "https://x-access-token:${GENIE_LOGS_TOKEN}@github.com/imran0786/genie.git" /tmp/logs 2>/dev/null; then
-            for f in email_replier_log.md for_imran.md email_replier_drafts.md ai_calls_replier.json ai_calls_founder.json; do
+            for f in email_replier_log.md for_imran.md email_replier_drafts.md ai_calls_replier.json ai_calls_founder.json promises_done.md; do
               cp "/tmp/logs/ops/$f" "ops/$f" 2>/dev/null || true
             done
             echo "logs restored"
@@ -108,6 +109,9 @@ jobs:
           # also inside a thread and with an upsell line in it (the paid offer is ignored). "dry" = only the private list
           # ops/listing_threads_dryrun.md of who would get what; "live" = send; "off" = as before.
           LISTING_THREADS: "live"       # dry run read 15 Dec 22:21 UTC (ops-email-logs ops/listing_threads_dryrun.md), then switched to live
+          # 18 Dec 2026 (board row 720): every run writes ops/sent_ledger.* + ops/promises* (private). The ONE automatic follow-up (a "we will
+          # check the listing" promise whose listing the link checker sees LIVE) is "dry" (logged as WOULD SEND) until the Director reads it.
+          PROMISE_FOLLOWUPS: ${{ vars.PROMISE_FOLLOWUPS || 'dry' }}
         run: python3 scripts/email_replier/replier.py
 
       - name: Save logs to the private repo (ops-email-logs, never here)
@@ -126,7 +130,8 @@ jobs:
             find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} + ; cd - >/dev/null
           fi
           mkdir -p /tmp/push/ops
-          for f in email_replier_log.md for_imran.md email_replier_drafts.md ai_calls_replier.json ai_calls_founder.json listing_threads_dryrun.md; do
+          for f in email_replier_log.md for_imran.md email_replier_drafts.md ai_calls_replier.json ai_calls_founder.json listing_threads_dryrun.md \
+                   sent_ledger.json sent_ledger.md promises.json promises_open.md; do
             [ -f "ops/$f" ] && cp "ops/$f" "/tmp/push/ops/$f" || true
           done
           cd /tmp/push
@@ -134,6 +139,7 @@ jobs:
           git config user.email "contact@inayaflow.ai"
           git add ops/email_replier_log.md ops/for_imran.md ops/email_replier_drafts.md ops/ai_calls_replier.json ops/ai_calls_founder.json 2>/dev/null || true
           git add ops/listing_threads_dryrun.md 2>/dev/null || true
+          git add ops/sent_ledger.json ops/sent_ledger.md ops/promises.json ops/promises_open.md 2>/dev/null || true
           if git diff --cached --quiet; then echo "no log changes"; exit 0; fi
           git commit -q -m "ops: email replier log"
           ok=0

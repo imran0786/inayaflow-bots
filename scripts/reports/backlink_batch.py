@@ -708,7 +708,9 @@ def in_outbox(key, emails, idx):
 
 def reconcile(state, idx):
     """Compare our memory with the outbox itself. 'queued' + file there -> sent. 'queued' + no file (the outbox push
-    failed last run) -> forgotten, so it is tried again. A follow-up id with no file -> cleared."""
+    failed last run) -> forgotten, so it is tried again. A follow-up id with no file -> cleared.
+    18 Dec 2026 (board row 720, email audit): 2-8 Dec the SAME follow-up went to 11 sites 2-5 times each (3 sites got it 5x
+    in 7 days). An outbox read that comes back empty must never clear a follow-up id (no files seen = keep every follow-up id)."""
     for k in list(state.get("outreach", {})):
         e = state["outreach"][k]
         if e.get("status") == "queued":
@@ -717,7 +719,7 @@ def reconcile(state, idx):
             else:
                 del state["outreach"][k]
                 continue
-        if e.get("followup_id") and (e["followup_id"] + ".json") not in idx["names"]:
+        if e.get("followup_id") and idx.get("names") and (e["followup_id"] + ".json") not in idx["names"]:
             e.pop("followup_id", None)
             e.pop("followup_date", None)
 
@@ -740,6 +742,11 @@ def run_outreach(work, state, send, get=c.http_get, ai=c.haiku):
     for k, e in due_followups(state, today):
         if room <= 0:
             break
+        earlier = sorted(n for n in idx["names"] if ("-robot-followup-" + k) in n)
+        if earlier:                                   # 18 Dec (row 720): ONE follow-up per site, ever (the outbox is the truth)
+            e["followup_id"] = earlier[0][:-5] if earlier[0].endswith(".json") else earlier[0]
+            skipped.append((k, "follow-up already in the outbox"))
+            continue
         sent_meta = c.json_obj(outbox_files.get("outbox/sent/%s.json" % e["id"], ""))
         if not sent_meta or not sent_meta.get("message_id"):
             skipped.append((k, "follow-up: first mail has no sent record"))

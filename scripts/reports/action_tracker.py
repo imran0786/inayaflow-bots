@@ -165,6 +165,26 @@ def sent_index(files):
     return out
 
 
+def sent_index_ledger(text):
+    """18 Dec 2026 (board row 720): the email replier writes EVERY mail in our Sent folder (its own replies, outbox mails, Director mails)
+    to ops-email-logs ops/sent_ledger.json with the exact recipient addresses. -> [(sent_at, [addresses], True)]. Before this, a robot
+    reply to a gmail.com sender could never be matched (the replier log keeps the domain only), so answered mails stayed OPEN."""
+    try:
+        rows = json.loads(text or "[]")
+    except Exception:
+        return []
+    out = []
+    for r in rows if isinstance(rows, list) else []:
+        try:
+            when = dt.datetime.fromtimestamp(float(r.get("ts") or 0), dt.timezone.utc)
+        except Exception:
+            continue
+        to = [str(x).lower() for x in (r.get("to") or [])]
+        if to and when.year > 2000:
+            out.append((when, to, True))
+    return out
+
+
 def replied_by_outbox(m, sent):
     """True only when a SENT file addressed to the sender (exact address; domain too unless a free-mail domain)
     was sent after their mail."""
@@ -303,7 +323,9 @@ def decide(m, hint, cls, ctx, now):
     if (cls and cls.get("needs_action") is False) or vo in VERIFY_IGNORE:
         row["status"], row["owner"], row["note"] = "IGNORED-newsletter", "-", vo.lower() if vo in VERIFY_IGNORE else ""
         return row
-    if replied_by_outbox(m, ctx["sent"]) or replied_by_log(m, ctx["replier"]):
+    # 18 Dec 2026 (row 720): with the sent ledger (exact address + exact time) the day-only replier-log match is not used: it called
+    # a publisher's 17 Dec 14:38 follow-up REPLIED because our robot reply went out at 14:03 the same day (BEFORE their mail).
+    if replied_by_outbox(m, ctx["sent"]) or (not ctx.get("ledger_ok") and replied_by_log(m, ctx["replier"])):
         row["status"], row["owner"], row["note"] = "REPLIED", "-", "our reply found"
         return row
     proof = done_proof(m, ctx["live"], ctx["listing"], ctx["verify"]) if (hint == "listing" or kind == "listing_step") else ""
@@ -466,7 +488,9 @@ def build_rows(mails, state, inputs, now, read_body=None, ai=c.haiku, max_calls=
     verify = [r for r in c.md_rows(inputs.get("verify_log", "")) if len(r) >= 4 and re.match(r"\d\d-\d\d \d\d:\d\d", r[0].strip())]
     replier = [r for r in c.md_rows(inputs.get("email_replier_log", "")) if len(r) >= 4]
     imran = [r for r in c.md_rows(inputs.get("mail_audit", ""), "FOR IMRAN") if len(r) >= 3]
-    ctx = {"sent": sent_index(inputs.get("outbox", {})), "live": live, "listing": listing, "verify": verify, "replier": replier, "imran": imran}
+    ledger = sent_index_ledger(inputs.get("sent_ledger", ""))
+    ctx = {"sent": sent_index(inputs.get("outbox", {})) + ledger, "live": live, "listing": listing,
+           "verify": verify, "replier": replier, "imran": imran, "ledger_ok": bool(ledger)}
     known = known_listing_domains(listing, live, verify)
 
     memory = dict(state.get("mails", {}))
@@ -596,7 +620,27 @@ def read_inputs():
         "email_replier_log": c.fetch_file("ops-email-logs", "ops/email_replier_log.md"),
         "for_imran": c.fetch_file("ops-email-logs", "ops/for_imran.md"),
         "outbox": c.read_tree("ops-outbox", ["outbox/sent", "outbox/pending"]),
+        "sent_ledger": c.fetch_file("ops-email-logs", "ops/sent_ledger.json"),     # 18 Dec (row 720): every Sent-folder mail, exact addresses
+        "promises": c.fetch_file("ops-email-logs", "ops/promises.json"),           # 18 Dec (row 720): promises in our sent mail
     }
+
+
+def promises_block(text):
+    """18 Dec 2026 (board row 720): every promise in our sent mail that is DUE (sent + 2 days, nothing of ours since) or PROVED.
+    Shown at the very top of the report, before the mail rows: a promise nobody keeps is how 'we will get back to you' was lost."""
+    try:
+        rows = json.loads(text or "[]")
+    except Exception:
+        rows = []
+    due = [r for r in rows if isinstance(r, dict) and r.get("status") in ("DUE", "PROVED")]
+    if not due:
+        return "PROMISES DUE: none\n"
+    L = ["## PROMISES DUE (%d): we told someone we would do something and nothing went out since" % len(due), "",
+         "| id | sent | due | to | subject | our promise | owner |", "|---|---|---|---|---|---|---|"]
+    for r in sorted(due, key=lambda r: r.get("due", "")):
+        L.append("| %s | %s | %s | %s | %s | %s | %s |" % (r.get("id", ""), r.get("sent", ""), r.get("due", ""), c.cell(r.get("to_dom", ""), 40),
+                                                         c.cell(r.get("subject", ""), 70), c.cell(r.get("promise", ""), 140), r.get("owner", "")))
+    return "\n".join(L) + "\n"
 
 
 def run(work, report, now=None):
@@ -610,9 +654,9 @@ def run(work, report, now=None):
         rows, new_state, stats = build_rows(mails, state, inputs, now, read_body=box.body)
     finally:
         box.close()
-    c.write_text(os.path.join(work, OPEN_FILE), open_file(rows, stats, now))
+    c.write_text(os.path.join(work, OPEN_FILE), put_on_top(open_file(rows, stats, now), promises_block(inputs.get("promises", ""))))
     if not c.DRY:
         c.write_json(os.path.join(work, STATE), new_state)
     stats["needed"] = len(needed(rows))
     report = re.sub(r"AI use this run:[^\n]*", lambda _m: c.cost_line(), report)
-    return put_on_top(report, mail_health(rows) + "\n" + action_block(rows, stats)), stats
+    return put_on_top(report, mail_health(rows) + "\n" + promises_block(inputs.get("promises", "")) + "\n" + action_block(rows, stats)), stats

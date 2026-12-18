@@ -371,8 +371,16 @@ def http_get(url, timeout=15, limit=600000):
         return 0, url, ""
 
 
+# 18 Dec 2026 (board row 720, email robot audit): "<name>.co.uk" came out as "co.uk", so the action tracker showed the sender as
+# "(co.uk)" and could never match our replies to it. Same two-part endings as the backlink watchdog (watchdog.SLD) plus a few more.
+SLD = {"co.uk", "org.uk", "ac.uk", "gov.uk", "me.uk", "ltd.uk", "plc.uk", "com.au", "net.au", "org.au", "co.in", "com.br", "co.nz",
+       "co.za", "com.sg", "com.my", "co.jp", "com.mx", "com.tr", "com.pk", "com.ng", "co.ke", "com.ph", "com.cn", "com.hk", "co.id"}
+
+
 def reg_domain(host):
     parts = (host or "").lower().split(":")[0].split(".")
+    if len(parts) >= 3 and ".".join(parts[-2:]) in SLD:
+        return ".".join(parts[-3:])
     return ".".join(parts[-2:]) if len(parts) >= 2 else (host or "").lower()
 
 

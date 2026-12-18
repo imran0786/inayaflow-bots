@@ -45,3 +45,19 @@ jobs:
           echo "::add-mask::$GENIE_LOGS_TOKEN"
           if [ -n "$SOCIAL_READ_TOKEN" ]; then echo "::add-mask::$SOCIAL_READ_TOKEN"; fi
           python3 scripts/watchdogs/robots_report.py 2>/dev/null
+      # 18 Dec 2026 (board row 720): every MONDAY, also the weekly sample check of 10 sent mails (Haiku grades RIGHT / WRONG / RISKY;
+      # report saved on ops-reports + one email via the outbox, recipients from the same private config). A failure here never fails the
+      # daily report.
+      - name: Weekly reply review (Mondays only)
+        if: always()
+        env:
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          MAX_AI_CALLS: "2"
+          REPORTS_WORK: /tmp/reply_review_reports
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          if [ "$(date -u +%u)" != "1" ]; then echo "reply-review: not Monday"; exit 0; fi
+          python3 scripts/email_replier/test_weekly_review.py >/dev/null 2>&1 || { echo "reply-review: unit tests FAILED"; exit 0; }
+          python3 scripts/email_replier/weekly_review.py 2>/dev/null || echo "reply-review: run failed (see private logs)"

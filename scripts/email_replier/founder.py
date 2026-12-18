@@ -229,6 +229,8 @@ How to answer (DIRECTORY_ADMIN, BACKLINK_PARTNER_FREE, GUEST_ARTICLE):
   (what works, one concrete steer). Their article may link only to neutral, useful sources: no links to commercial or third-party tools
   or products; we review before anything is published and cannot promise a date. Never offer a link from our site in return.
 - Never offer a link swap, a link from our site, money, or anything not asked for.
+Promises: every "we will ..." sentence becomes a task with a 2-day deadline for our team, so promise as little as possible and only
+  what the instructions above allow; never "soon", "shortly" or "in due course"; never promise a date, an article, a badge or a change.
 Answer rules: plain text, warm, short (40-140 words), company voice "we" (never I / me / my), "Hello," or "Hi <first name>," only if the
 name is in their mail, no sign-off and no name (the signature is added by code). Use ONLY the facts below; if the facts do not answer the
 question, say we will check and come back. Never write a number that is not in the facts or in their mail. Never say a step is already
@@ -275,14 +277,35 @@ def parse_extra(raw):
     return {"we_pay": wp if isinstance(wp, bool) else None, "todo": todo}
 
 
-def decide(cat, sender_domain, mail_text, draft, cfg, we_pay=None):
+# 18 Dec 2026 (board row 720, email robot audit): two ad agencies (12-17 Dec, 4 mails) answered OUR enquiries about a US ad
+# account and were filed SALES_PITCH = silently ignored. An ad agency / ad account mail, and any mail in a thread WE started, is never
+# ignored: it goes to Imran's list (he decides; 18 Dec he said ignore those two, which is his call, not the robot's).
+AGENCY_RE = re.compile(r"\bad accounts?\b|\bagency ad account|\bads? agency\b|\bspark ads?\b|\bmedia buy|\bad spend\b|\btop[- ]?ups?\b|"
+                       r"\bmanaged ads\b|\bads? (?:service|management)\b|\bwhatsapp\b|\btelegram\b|\bpilot (?:call|campaign|month)\b", re.I)
+# 18 Dec 2026: one-time sign-in codes / links and TestFlight build notices filled Imran's list as "founder draft waiting" (13-17 Dec:
+# 9 sign-in codes / links / password resets from directory sites, TestFlight x9). Nobody can act on them: ignored + logged.
+ONE_TIME_RE = re.compile(r"sign[- ]?in (?:link|code)|log[- ]?in (?:link|code)|verification code|one[- ]time (?:login )?code|magic link|"
+                         r"reset your password|password reset|\bis your [\w .-]{0,30}code\b|\byour [\w .-]{0,30}code:? ?\d{4,8}", re.I)
+TESTFLIGHT_RE = re.compile(r"is now available to test|has invited you to test|ready to test|testflight", re.I)
+
+
+def decide(cat, sender_domain, mail_text, draft, cfg, we_pay=None, ours=False):
     """-> (action, reason). action: "send" (auto answer), "imran" (draft + line for Imran), "ignore" (no answer needed).
     17 Dec: for SEO_CATS money words in THEIR mail no longer block on their own (directories put upsells in every mail): the answer goes out
     when the model says we pay nothing (we_pay False), no hard-money word is in their mail and our draft does not touch the upsell.
     DECLINE_CAT gets DECLINE_TEXT only, and only when their mail really talks money."""
+    head = (mail_text or "")[:400]
+    if TESTFLIGHT_RE.search(head) and cat in ("NOTICE", "PLATFORM_LEGAL", "UNCLEAR") and not LEGAL_RE.search(mail_text or ""):
+        return "ignore", "TestFlight build notice"
+    if ONE_TIME_RE.search(head) and cat in ("NOTICE", "PLATFORM_LEGAL", "UNCLEAR") and not LEGAL_RE.search(mail_text or ""):
+        return "ignore", "one-time sign-in code / link (dead within hours)"
     if domain_blocked(sender_domain):
         return "imran", "platform / payment / supplier sender: Imran decides"
     if cat in IGNORE_CATS:
+        if ours:
+            return "imran", "a reply in a thread we started is never ignored: Imran decides"
+        if AGENCY_RE.search(mail_text or ""):
+            return "imran", "ad agency / ad account mail: Imran decides"
         return "ignore", cat.lower().replace("_", " ")
     if cat not in AUTO_CATS:
         return "imran", "category %s is never auto-sent" % cat
