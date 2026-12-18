@@ -1,5 +1,5 @@
 {
- "cursor": 215,
+ "cursor": 227,
  "spent": {
   "2026-11-24": 2.9261,
   "2026-11-25": 2.9326,
@@ -10,7 +10,8 @@
   "2026-11-30": 2.8438,
   "2026-12-15": 1.3852,
   "2026-12-16": 2.8501,
-  "2026-12-17": 2.8609
+  "2026-12-17": 2.8609,
+  "2026-12-18": 1.4404
  },
  "days": {
   "2026-11-24": {
@@ -375,6 +376,40 @@
    "category_summary": "list-builder: +79 new (total 4651; by category github_awesome_lists 11, resource_pages 10, communities_profiles 9, launch_sites 8, podcasts_creators 8, ai_saas_directories 6, saas_review_platforms 6, tool_roundups 6, guest_post_pages 5, startup_directories_by_country 5, journalist_platforms 4, edu_library_guides 1)",
    "summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +73 new (18 followed, $0.08)",
    "total": 4651
+  },
+  "2026-12-18": {
+   "added": 30,
+   "by_category": {
+    "startup_directories_by_country": 14,
+    "ai_saas_directories": 1,
+    "launch_sites": 2,
+    "github_awesome_lists": 3,
+    "guest_post_pages": 2,
+    "communities_profiles": 4,
+    "podcasts_creators": 3,
+    "journalist_platforms": 1
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.4404,
+     "proposed": 188,
+     "spam": 3,
+     "dup": 149,
+     "dead": 6,
+     "added": 30,
+     "followed": 9,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 21,
+     "needs_signup": 14
+    }
+   },
+   "category_summary": "list-builder: +30 new (total 4696; by category startup_directories_by_country 14, communities_profiles 4, github_awesome_lists 3, podcasts_creators 3, guest_post_pages 2, launch_sites 2, ai_saas_directories 1, journalist_platforms 1)",
+   "summary": "list-builder: sonnet +30 new (9 followed, $1.44)",
+   "total": 4696
   }
  },
  "rejected": [
@@ -619,7 +654,15 @@
   "growdigitalhub.com",
   "businessdigitalmarketing.com",
   "grandlifebalance.com",
-  "robertplank.com"
+  "robertplank.com",
+  "mambiznes.pl",
+  "bazapro.pl",
+  "launchleague.xyz",
+  "github.com/brandonhimpfen/awesome-saas",
+  "producthunt.com/forums",
+  "reddit.com/r/sideproject",
+  "meredithandthemedia.substack.com",
+  "gijn.org"
  ],
- "last_summary": "list-builder: sonnet +79 new (26 followed, $2.86) | deepseek +73 new (18 followed, $0.08)"
+ "last_summary": "list-builder: sonnet +30 new (9 followed, $1.44)"
 }

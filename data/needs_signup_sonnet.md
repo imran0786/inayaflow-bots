@@ -4,6 +4,20 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Reporting on Addiction Expert Database | https://reportingonaddiction.org/for-experts | journalist_platforms | sonnet | UNKNOWN | 2026-12-18 |
+| Launch It Solo | https://www.launchitsolo.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-18 |
+| MyIndieSpace | https://myindie.space/ | communities_profiles | sonnet | UNKNOWN | 2026-12-18 |
+| peerlist.store | https://peerlist.store/ | communities_profiles | sonnet | FOLLOWED | 2026-12-18 |
+| indie_hacking_resources (jacoblangston) | https://github.com/jacoblangston/indie_hacking_resources | github_awesome_lists | sonnet | FOLLOWED | 2026-12-18 |
+| saas-starter-stack (timb-103) | https://github.com/timb-103/saas-starter-stack | github_awesome_lists | sonnet | FOLLOWED | 2026-12-18 |
+| awesome-startup-resources (lognorm) | https://github.com/lognorm/awesome-startup-resources | github_awesome_lists | sonnet | FOLLOWED | 2026-12-18 |
+| Promoting App | https://promoting-app.store/ | launch_sites | sonnet | FOLLOWED | 2026-12-18 |
+| KatalogFirm.us | https://katalogfirm.us/advertise | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-18 |
+| Polish Pages | https://polishpages.com/en/add-a-business/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-18 |
+| FirmyPolski | https://www.firmypolski.pl/katalog/przed-dodaniem | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-18 |
+| AtlasOfert | https://atlasofert.pl/darmowy-katalog-firm | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-18 |
+| SFC Poland Startup Directory | https://sfcompl.com/startups | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-18 |
+| polskamaxxing | https://www.polskamaxxing.pl/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-18 |
 | Live Local Warm Marketing Podcast | https://www.livelocalwarmmarketing.com/be-podcast-guest | podcasts_creators | sonnet | UNKNOWN | 2026-12-17 |
 | Tempi | https://www.tempi.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-17 |
 | Creator Economy Community (YouTubers) | https://creatoreconomy.gg/ | communities_profiles | sonnet | UNKNOWN | 2026-12-17 |
