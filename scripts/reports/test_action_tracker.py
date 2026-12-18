@@ -269,23 +269,23 @@ class RobotNeverHoldsForDays(unittest.TestCase):
         return at.build_rows([mail(addr, subject, hours)], {}, INPUTS, NOW, read_body=lambda m: "body", ai=ai_answer(ans))[0][0]
 
     def test_openai_plugin_approval_is_info(self):
-        r = self.one("noreply@tm.openai.com", "ChatGPT Plugin Submission Approved [asdk_app_6afba]", 140, "Publish the approved plugin")
+        r = self.one("noreply@tm.openai.com", "ChatGPT Plugin Submission Approved [asdk_app_000example]", 140, "Publish the approved plugin")
         self.assertEqual((r["status"], r["owner"]), ("IGNORED-info", "-"))
         self.assertIn("already published", r["note"])
 
     def test_optional_steps_are_info(self):
-        for addr, subj, ask in (("hi@starterstory.com", "Don't forget to submit your story (InayaFlow)", "Submit the story in the story editor"),
-                                ("hi@mcptry.com", "TikTok Scripts / InayaFlow is listed on mcptry (score 83/100)", "Optionally claim the listing by signing in with GitHub"),
-                                ("diogo@awesomeindie.com", "Welcome to Awesome Indie", "Finish profile setup (photo and bio), follow makers, and optionally submit a product")):
+        for addr, subj, ask in (("hi@storysite.example", "Don't forget to submit your story (InayaFlow)", "Submit the story in the story editor"),
+                                ("hi@toolsite.example", "TikTok Scripts / InayaFlow is listed on toolsite (score 83/100)", "Optionally claim the listing by signing in with GitHub"),
+                                ("maker@launchsite.example", "Welcome to Launch Site", "Finish profile setup (photo and bio), follow makers, and optionally submit a product")):
             r = self.one(addr, subj, 80, ask)
             self.assertEqual((r["status"], r["owner"]), ("IGNORED-info", "-"), subj)
 
     def test_paid_plan_ask_is_closed(self):
-        r = self.one("hello@aiagentslive.com", "InayaFlow is one step from going live", 5, "Choose a paid plan ($7 or $10) to take the listing live")
+        r = self.one("hello@agentdir.example", "InayaFlow is one step from going live", 5, "Choose a paid plan ($7 or $10) to take the listing live")
         self.assertEqual(r["status"], "IGNORED-paid offer")
 
     def test_non_verify_step_goes_to_director_not_robot(self):
-        r = self.one("hi@aidirs.best", "Finish listing InayaFlow on Aidirs.best", 100, "Finish the submission via the dashboard link")
+        r = self.one("hi@finishdir.example", "Finish listing InayaFlow on Finishdir", 100, "Finish the submission via the dashboard link")
         self.assertEqual((r["status"], r["owner"]), ("OPEN", "Director"))
         self.assertIn("not a verify link", r["note"])
 

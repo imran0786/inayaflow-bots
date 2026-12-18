@@ -73,7 +73,7 @@ class T(unittest.TestCase):
         self.assertFalse(r.answered_by_hand(mk(), sent, ""))                 # our earlier reply is a PARENT of this mail: not an answer to it
 
     def test_new_message_in_thread_we_answered_before_is_not_dropped(self):
-        # pitch P -> their R1 -> our reply S1 -> their NEW R2 (agrowth 12 Dec, favoured 9 Dec, affmaven + smartpostly 8 Dec)
+        # pitch P -> their R1 -> our reply S1 -> their NEW R2 (two agencies 9 + 12 Dec, two publishers 8 Dec)
         r2 = mk(irt="<s1@inayaflow.ai>", refs="<p@inayaflow.ai> <r1@site.com> <s1@inayaflow.ai>", mid="<r2@site.com>",
                 Date="Sat, 12 Dec 2026 10:00:00 +0000")
         t = lambda d: r.received_ts(mk(Date=d))

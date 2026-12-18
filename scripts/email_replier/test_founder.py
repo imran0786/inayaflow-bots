@@ -236,7 +236,7 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual((res["sent"], res["calls"], res["stores"]), ([], [], []))
 
     def test_journalist_digest_and_automated_mail_untouched(self):
-        for raw in (mail(frm="Peter <peter@sourceofsources.com>"), mail(frm="No <noreply@site.org>"), mail(Auto_Submitted="auto-replied")):
+        for raw in (mail(frm="SOS Desk <desk@sourceofsources.com>"), mail(frm="No <noreply@site.org>"), mail(Auto_Submitted="auto-replied")):
             res = self.run_main(raw, self.j("DIRECTORY_ADMIN"))
             self.assertEqual((res["sent"], res["calls"]), ([], []))
 

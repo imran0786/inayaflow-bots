@@ -62,17 +62,17 @@ class Replies(unittest.TestCase):
 
 class Outbox(unittest.TestCase):
     FILES = {
-        "outbox/sent/2026-11-19-seo-swap-techpresso-1.json": json.dumps({"id": "x", "to": ["techpresso@dupple.com"], "cc": ["boss@partner.org"]}),
-        "outbox/pending/2026-11-19-robot-outreach-affninja.com.json": json.dumps({"id": "y", "to": ["ali@affmaven.com"]}),
+        "outbox/sent/2026-11-19-seo-swap-sitebeta-1.json": json.dumps({"id": "x", "to": ["desk@newsletterco.example"], "cc": ["boss@partner.org"]}),
+        "outbox/pending/2026-11-19-robot-outreach-sitealpha.example.json": json.dumps({"id": "y", "to": ["ali@sitealpha-old.example"]}),
         "outbox/failed/2026-11-18-old.json": json.dumps({"id": "z", "to": ["writer@gmail.com"]}),
         "outbox/sent/broken.json": "not json",
     }
 
     def test_site_in_any_outbox_file_is_skipped(self):
         idx = bb.outbox_index(self.FILES)
-        self.assertTrue(bb.in_outbox("affninja.com", ["ali@affninja.io"], idx))          # by file name (site key)
-        self.assertTrue(bb.in_outbox("techpresso.co", ["techpresso@dupple.com"], idx))   # by the exact address
-        self.assertTrue(bb.in_outbox("dupple.com", [], idx))                             # by recipient domain = site
+        self.assertTrue(bb.in_outbox("sitealpha.example", ["ali@sitealpha-mail.example"], idx))          # by file name (site key)
+        self.assertTrue(bb.in_outbox("sitebeta.example", ["desk@newsletterco.example"], idx))   # by the exact address
+        self.assertTrue(bb.in_outbox("newsletterco.example", [], idx))                             # by recipient domain = site
         self.assertTrue(bb.in_outbox("other.com", ["new@partner.org"], idx))             # cc domain counts
         self.assertTrue(bb.in_outbox("blog.net", ["writer@gmail.com"], idx))             # failed folder counts, exact address
         self.assertFalse(bb.in_outbox("blog.net", ["someone.else@gmail.com"], idx))      # free-mail domain alone is not a match
@@ -87,8 +87,8 @@ class Outbox(unittest.TestCase):
             open(p, "w", encoding="utf-8").write(text)
         work = os.environ["REPORTS_WORK"]
         os.makedirs(os.path.join(work, "ops"), exist_ok=True)
-        prospects = [{"n": 1, "site": "AffNinja", "page": "https://affninja.com/p", "match": "/tools", "emails": ["ali@affninja.io"], "pri": "B"},
-                     {"n": 2, "site": "Techpresso", "page": "https://academy.techpresso.co/p", "match": "scripts", "emails": ["techpresso@dupple.com"], "pri": "B"},
+        prospects = [{"n": 1, "site": "SiteAlpha", "page": "https://sitealpha.example/p", "match": "/tools", "emails": ["ali@sitealpha-mail.example"], "pri": "B"},
+                     {"n": 2, "site": "SiteBeta", "page": "https://academy.sitebeta.example/p", "match": "scripts", "emails": ["desk@newsletterco.example"], "pri": "B"},
                      {"n": 3, "site": "Fresh", "page": "https://fresh.com/p", "match": "hashtags", "emails": ["ed@fresh.com"], "pri": "B"}]
         json.dump(prospects, open(os.path.join(work, "ops", "outreach_prospects.json"), "w"))
         fetched = []
@@ -102,8 +102,8 @@ class Outbox(unittest.TestCase):
         state = {}
         queued, skipped, _h = bb.run_outreach(work, state, True, get, ai)
         self.assertEqual([q["_key"] for q in queued], ["fresh.com"])
-        self.assertEqual(sorted(k for k, w in skipped if w == "already in the outbox"), ["affninja.com", "techpresso.co"])
-        self.assertFalse([u for u in fetched if "affninja" in u or "techpresso" in u])     # not even opened
+        self.assertEqual(sorted(k for k, w in skipped if w == "already in the outbox"), ["sitealpha.example", "sitebeta.example"])
+        self.assertFalse([u for u in fetched if "sitealpha" in u or "sitebeta" in u])     # not even opened
         self.assertEqual(state["outreach"]["fresh.com"]["status"], "queued")               # not "sent" before the hand-over
         self.assertGreaterEqual(state["days"][c.today()], 1)
 

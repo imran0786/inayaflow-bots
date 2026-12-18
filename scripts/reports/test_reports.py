@@ -113,7 +113,7 @@ class Report(unittest.TestCase):
         self.assertIn("backlink_watchdog", ir.OPTIONAL_INPUTS)
 
     def test_digest_fit_and_retry(self):
-        dig = [("k1", "Peter <p@sourceofsources.com>", "[SOS] Morning", "d", "query text")]
+        dig = [("k1", "SOS Desk <p@sourceofsources.com>", "[SOS] Morning", "d", "query text")]
         ok = lambda s, u, m=0: '{"fits": [{"title": "TikTok creators wanted", "outlet": "X", "deadline": "Fri", "why": "our topic"}]}'
         rep, st, n = ir.build(INPUTS, {}, dig, ai=ok)
         self.assertEqual((n["digests"], n["fits"]), (1, 1))
@@ -126,7 +126,7 @@ class Report(unittest.TestCase):
         self.assertNotIn("k1", st["digests"])  # read again next run
 
     def test_journalist_sender(self):
-        self.assertTrue(ir.is_journalist("Peter <peter@sourceofsources.com>"))
+        self.assertTrue(ir.is_journalist("SOS Desk <desk@sourceofsources.com>"))
         self.assertTrue(ir.is_journalist("x@mail.qwoted.com"))
         self.assertFalse(ir.is_journalist("x@notqwoted.com.evil.io"))
 

@@ -36,7 +36,7 @@ class T(unittest.TestCase):
 
     def test_ai_used_for_rest(self):
         ai = lambda u: '{"bucket":"JOURNALIST_REQUEST","reason":"SOS digest","action":"review"}'
-        self.assertEqual(run("peter@sourceofsources.com", "[SOS] Tuesday Afternoon Media Queries", ai=ai)[0], "JOURNALIST_REQUEST")
+        self.assertEqual(run("desk@sourceofsources.com", "[SOS] Tuesday Afternoon Media Queries", ai=ai)[0], "JOURNALIST_REQUEST")
         ai = lambda u: '{"bucket":"PLATFORM_ACCOUNT","reason":"google notice","action":"none"}'
         self.assertEqual(run("noreply-accounts@google.com", "You shared some Google Account data with X", ai=ai)[0], "PLATFORM_ACCOUNT")
         ai = lambda u: '{"bucket":"NEWSLETTER_PROMO","reason":"newsletter","action":"skip"}'

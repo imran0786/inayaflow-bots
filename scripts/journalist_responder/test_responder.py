@@ -190,7 +190,7 @@ class SafetyFixes13Dec(unittest.TestCase):
         self.assertFalse(jr.addr_in("a@b.com", "Email: ba@b.com"))
 
     def test_authentication(self):
-        frm = "Peter <peter@sourceofsources.com>"
+        frm = "SOS Desk <desk@sourceofsources.com>"
         self.assertTrue(jr.auth_ok(["mx.example; dkim=pass header.d=sourceofsources.com; spf=fail"], frm))
         self.assertTrue(jr.auth_ok(["mx.example; spf=pass smtp.mailfrom=bounce@mail.sourceofsources.com"], frm))
         self.assertFalse(jr.auth_ok(["mx.example; dkim=pass header.d=evil-example.com; spf=pass smtp.mailfrom=x@evil-example.com"], frm))

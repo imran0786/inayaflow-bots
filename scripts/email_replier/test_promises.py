@@ -237,6 +237,21 @@ class PassInReplier(unittest.TestCase):
         log, n = self.r.promises_pass(sent, now, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)
         self.assertEqual(n, 0)
 
+    def test_blocked_domain_gets_no_followup(self):
+        """A platform / supplier domain (fd.BLOCK_DOMAINS) never gets the automatic follow-up, even when the listing is PROVED."""
+        import time
+        now = time.time()
+        live = os.path.join(self.tmp, "live_links.md")
+        with open(live, "a", encoding="utf-8") as f:
+            f.write("| github.com | LIVE | followed | https://github.com/x | 2026-12-10 | %s | / |\n"
+                    % __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%d"))
+        sent = {"<g@inayaflow.ai>": mail("Thank you. We will check the listing on our side.", now - 3 * DAY, to="support@github.com", dom="github.com")}
+        out = []
+        rows = __import__("promises").promise_rows(sent, now, live_domains=self.r.live_listing_domains())
+        self.assertEqual(rows[0]["status"], "PROVED")                    # proved, but...
+        log, n = self.r.promises_pass(sent, now, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)
+        self.assertEqual((n, out), (0, []))                              # ...never mailed
+
 
 if __name__ == "__main__":
     unittest.main()

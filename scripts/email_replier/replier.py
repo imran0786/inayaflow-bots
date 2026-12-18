@@ -207,7 +207,7 @@ def answered_by_hand(msg, sent, quoted=""):
     """True only if one of OUR sent mails answers THIS message: its In-Reply-To/References hold this message's id,
     or it is in the same thread and was sent after this message arrived.
     12 Dec 2026: before, ANY earlier reply of ours in the thread (or 3+ References with InayaFlow in the quote) counted,
-    so a NEW message in a thread we once answered (agrowth 12 Dec, favoured 9 Dec, affmaven + smartpostly 8 Dec) was
+    so a NEW message in a thread we once answered (two agencies 9 + 12 Dec, two publishers 8 Dec) was
     marked handled and dropped. Our earlier replies are parents of the new message, i.e. OLDER than it: never an answer to it.
     All contact@ mail goes out through Namecheap since 19 Nov (outbox robot saves a Sent copy), so the Sent folder is the truth."""
     mid = str(msg.get("Message-ID", "") or "").strip()
@@ -665,6 +665,10 @@ def listing_threads_pass(imap, sent, watch, today, deliver, sends_left, fcfg, mo
             which, body = None, "a fresh notice, not a reply to a mail of ours: tracked as an action, no answer needed"
         if which and answered_by_hand(msg, sent, quoted_text(full)):
             which, body = None, "we already answered this mail by hand"
+        if which and ours_in_thread(msg, sent) > 0:
+            # Imran 18 Dec 2026 (board row 720, Fable re-check): a reply in a thread WE started is never answered automatically; the
+            # founder path (it reads every unanswered mail) puts it on Imran's list with a draft.
+            which, body = None, "a reply in a thread we started: Imran decides (founder path lists it, never auto-sent)"
         if which:
             n_thread, n_recent = fixed_replies_before(msg, sent, ba.reg_domain(dom), now_ts)
             if n_thread >= 2:

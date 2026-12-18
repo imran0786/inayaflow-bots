@@ -139,13 +139,17 @@ class Pass(unittest.TestCase):
         self.assertNotIn(b"4", res["imap"].flags)
 
     def test_owner_answers_from_gmail_in_a_thread_we_started(self):
+        """Imran 18 Dec 2026 (row 720): a reply in a thread WE started is never auto-answered; it is left for Imran's list."""
         sent = {"<chase1@inayaflow.ai>": {"text": "we checked https://badges-example.com/p/inayaflow", "is_reply": False, "parents": set(), "ts": NOW - 90000,
                                           "to_dom": "gmail.com"}}
         body = DONE + "\n\n> We cannot find a followed link on our listing yet (we checked https://badges-example.com/p/inayaflow)."
         res = run_pass({7: mail(frm="Owner <owner@gmail.com>", body=body, mid="<g@mail.gmail.com>", In_Reply_To="<chase1@inayaflow.ai>")}, sent=sent)
-        self.assertEqual(res["n"], 1)
-        self.assertIn(r.THANKS_TEXT, res["out"][0].get_content())
-        self.assertIn("| badges-example.com | LISTING:STATUS_DONE | SENT fixed reply THANKS", res["log"][0])
+        self.assertEqual((res["n"], res["out"]), (0, []))
+        self.assertIn("| badges-example.com | LISTING:STATUS_DONE | no fixed reply (a reply in a thread we started: Imran decides", res["log"][0])
+        res = run_pass({7: mail(frm="Owner <owner@gmail.com>", body=body, mid="<g@mail.gmail.com>", In_Reply_To="<chase1@inayaflow.ai>")},
+                       sent=sent, mode="dry")
+        self.assertEqual(res["out"], [])
+        self.assertIn("thread we started", res["dry"][0])
 
     def test_loop_guards(self):
         recent = {"<r1@inayaflow.ai>": {"text": "Hello,\n\n" + r.ACK_TEXT, "is_reply": True, "parents": {"<old@x>"}, "ts": NOW - 3600,
@@ -157,7 +161,7 @@ class Pass(unittest.TestCase):
                for i in (1, 2)}
         res = run_pass({7: mail(References="<root@x> <r1@inayaflow.ai> <r2@inayaflow.ai>")}, sent=two)
         self.assertEqual(res["n"], 0)
-        self.assertIn("2 fixed answers already in this thread", res["log"][0])
+        self.assertIn("a reply in a thread we started", res["log"][0])            # 18 Dec: our own thread -> Imran, before the 2-answer cap
         res = run_pass({1: mail(mid="<a@x>"), 2: mail(frm="Zed <zed@dir-example.com>", mid="<b@x>")}, sends_left=1)
         self.assertEqual(res["n"], 1)
         self.assertIn("deferred (send cap reached)", res["log"][1])
