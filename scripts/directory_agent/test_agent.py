@@ -1137,9 +1137,11 @@ class PushPagesAndBadges(unittest.TestCase):
         self.assertTrue(any(k == "guide" for k in kinds))
         prio = ag.load_priority()
         tools = [p["id"] for p in prods if p["kind"] == "tool"]
-        self.assertEqual(tools[:4], [t for t in ("shadowban-checker", "analyze", "follower-count-checker", "hashtag-generator")])   # tiers 1 then 2
+        # 18 Dec buyer-only priority (data/push_priority.json): tier 1 buyer tools in order, then tier 2
+        self.assertEqual(tools[:5], ["analyze", "follower-count-checker", "best-time-to-post", "shadowban-checker", "hashtag-generator"])
+        self.assertEqual([prio.get(t, 99) for t in tools], sorted(prio.get(t, 99) for t in tools))
         guides = [p["id"] for p in prods if p["kind"] == "guide"]
-        self.assertEqual(guides[0], "guide-no-views")
+        self.assertEqual(guides[0], "guide-growth-tool")
         self.assertEqual([prio.get(g, 99) for g in guides], sorted(prio.get(g, 99) for g in guides))
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len({p["url"] for p in prods}), len(prods))
