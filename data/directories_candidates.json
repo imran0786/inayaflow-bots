@@ -67257,7 +67257,7 @@
    "usable": true,
    "followed": "unknown",
    "checked": "2026-12-18",
-   "status": "TODO",
+   "status": "TRIED OTHER 2026-12-18",
    "type": "community",
    "found_by": "sonnet",
    "proof": "FOLLOWED",
@@ -68180,6 +68180,31 @@
    "found_by": "sonnet",
    "proof": "UNKNOWN",
    "needs_signup": true
+  },
+  {
+   "name": "Submit Here",
+   "domain": "launchindieapps.com",
+   "submit_url": "https://launchindieapps.com/submit",
+   "source": "list-builder: theshubh77/awesome-saas-directories",
+   "their_category": "",
+   "their_auto_flag": "",
+   "their_notes": "",
+   "their_status": null,
+   "http": 200,
+   "final_url": "https://launchindieapps.com/",
+   "free_check": "free_with_paid_option",
+   "captcha_words_on_page": false,
+   "has_form_on_page": true,
+   "quality": "relevant",
+   "usable": true,
+   "followed": "unknown",
+   "checked": "2026-12-18",
+   "judge_reason": "Free listing exists, but the free line is currently full; paid launch options shown.",
+   "status": "TODO",
+   "followed_sample": "0 followed / 0 not",
+   "needs": [
+    "account"
+   ]
   }
  ]
 }
