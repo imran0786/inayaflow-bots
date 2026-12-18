@@ -174,9 +174,15 @@ class PassInReplier(unittest.TestCase):
         self._fol = replier.PROMISES_FOLLOWED_PATH
         replier.LIVE_LINKS_PATH = live
         replier.PROMISES_FOLLOWED_PATH = os.path.join(self.tmp, "promises_followed.json")
+        self._mem = os.environ.get("AI_COUNTER_OK")
+        os.environ["AI_COUNTER_OK"] = "true"                       # the private logs branch was restored (the normal case)
 
     def tearDown(self):
         import shutil
+        if self._mem is None:
+            os.environ.pop("AI_COUNTER_OK", None)
+        else:
+            os.environ["AI_COUNTER_OK"] = self._mem
         self.r.LIVE_LINKS_PATH = self._live
         self.r.PROMISES_FOLLOWED_PATH = self._fol
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -255,6 +261,48 @@ class PassInReplier(unittest.TestCase):
         self.assertEqual(len([k for k, v in followed.items() if v.get("to_dom") == "dir.example"]), 2)   # both promises closed
         log, n = self.r.promises_pass(two(), now + 3600, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)
         self.assertEqual((n, len(out)), (0, 1))                                                    # never a second one
+
+    def test_no_followup_when_the_memory_was_not_restored(self):
+        """Fable 18 Dec: the logs clone failed -> follow-up memory empty -> live mode must send nothing this run."""
+        import time
+        now = time.time()
+        os.environ.pop("AI_COUNTER_OK", None)
+        out = []
+        log, n = self.r.promises_pass(self.sent(now), now, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)
+        self.assertEqual((n, out), (0, []))
+        self.assertTrue(any("follow-ups held" in x for x in log))
+
+    def test_sent_folder_is_a_second_memory(self):
+        """Fable 18 Dec: the save of promises_followed.json failed, but the Sent folder holds our earlier follow-up to that site."""
+        import time
+        now = time.time()
+        promise = "We will check the details with our founder and come back to you."
+        sent = {"<p1@inayaflow.ai>": mail(promise, now - 4 * DAY, to="hello@dir.example", dom="dir.example", subject="Re: Notice A"),
+                "<p2@inayaflow.ai>": mail(promise, now - 3 * DAY, to="team@dir.example", dom="dir.example", subject="Re: Notice B"),
+                "<f1@inayaflow.ai>": mail(self.r.pr.FOLLOWUP_LISTING + "\n\nSam Founder", now - 1 * DAY, to="hello@dir.example",
+                                          dom="dir.example", subject="Re: Notice A", parents={"<p1@inayaflow.ai>"})}
+        out = []
+        log, n = self.r.promises_pass(sent, now, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)   # followed file empty
+        self.assertEqual((n, out), (0, []))
+
+    def test_smtp_quit_error_after_accept_counts_as_sent(self):
+        class Fake:
+            def __init__(self, *a, **k): self.sent = []
+            def login(self, *a): pass
+            def send_message(self, m): self.sent.append(m)
+            def quit(self): raise OSError("connection reset on QUIT")
+            def close(self): pass
+
+        class Refuse(Fake):
+            def send_message(self, m): raise OSError("550 rejected")
+        self.assertTrue(self.r.smtp_send(object(), "pw", factory=Fake))
+        self.assertFalse(self.r.smtp_send(object(), "pw", factory=Refuse))
+
+    def test_machine_address_variants(self):
+        for a in ("no_reply", "no.reply", "noreply", "no-reply", "do_not_reply", "do.not.reply", "donotreply", "system", "mailer-daemon"):
+            self.assertTrue(self.r.MACHINE_LOCAL_RE.match(a), a)
+        for a in ("hello", "team", "nora", "editor"):
+            self.assertFalse(self.r.MACHINE_LOCAL_RE.match(a), a)
 
     def test_system_address_gets_no_followup(self):
         import time

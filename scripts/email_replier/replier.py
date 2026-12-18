@@ -790,7 +790,33 @@ def build_followup(row, body, fcfg=None):
     return m
 
 
-MACHINE_LOCAL_RE = re.compile(r"^(?:no-?reply|do-?not-?reply|donotreply|system|notifications?|notify|mailer|bounces?|postmaster)\b", re.I)
+MACHINE_LOCAL_RE = re.compile(r"^(?:no[-_.]?reply|do[-_.]?not[-_.]?reply|system|notifications?|notify|mailer|bounces?|postmaster|mailer[-_.]?daemon)\b", re.I)
+FOLLOWUP_MARK = pr.FOLLOWUP_LISTING.split("\n\n", 1)[-1][:60]      # a sentence only our proven follow-up carries
+
+
+def smtp_send(out, pw, factory=None):
+    """Send one mail. True as soon as the server ACCEPTED it (send_message returned): an error while closing the connection after
+    that (QUIT) must not count as "not sent", or the next run would send it again (Fable 18 Dec)."""
+    s_ = (factory or smtplib.SMTP_SSL)(CFG["smtp_host"], 465, context=ssl.create_default_context())
+    try:
+        s_.login(CFG["user"], pw)
+        s_.send_message(out)
+    except Exception:
+        try:
+            s_.close()
+        except Exception:
+            pass
+        return False
+    try:
+        s_.quit()
+    except Exception:
+        pass
+    return True
+
+
+def memory_restored():
+    """The workflow sets AI_COUNTER_OK=true only when the private logs branch (with ops/promises_followed.json) was restored."""
+    return os.environ.get("AI_COUNTER_OK", "").strip().lower() == "true"
 
 
 def promises_pass(sent, now_ts, deliver, mode, fcfg, sends_left, out_dir="ops"):
@@ -809,6 +835,11 @@ def promises_pass(sent, now_ts, deliver, mode, fcfg, sends_left, out_dir="ops"):
     # ONE follow-up per listing domain, ever: a domain already followed up (persisted) or handled in this run is skipped, and when
     # one is sent every promise row to that domain is marked followed.
     done_doms = {v.get("to_dom") for v in followed.values() if isinstance(v, dict) and v.get("to_dom")}
+    # second memory, independent of the private file (Fable 18 Dec): every follow-up we ever sent sits in the Sent folder (60 days)
+    done_doms |= {ba.reg_domain(s_.get("to_dom") or "") for s_ in (sent or {}).values() if FOLLOWUP_MARK in (s_.get("text") or "")}
+    if mode == "live" and not memory_restored():
+        mode = "dry"                                              # follow-up memory not restored this run: list only, never send
+        log.append("| %s | - | PROMISE | follow-ups held this run (private follow-up memory not restored) | - |" % stamp)
     for r in rows:
         body = pr.followup_text(r)
         if not body or len(r["to"]) != 1 or mode == "off" or r["id"] in followed or r["to_dom"] in done_doms:
@@ -1362,11 +1393,7 @@ def main():
     def deliver_p(out):
         if CFG["dry"]:
             return False
-        try:
-            with smtplib.SMTP_SSL(CFG["smtp_host"], 465, context=ssl.create_default_context()) as s_:
-                s_.login(CFG["user"], pw)
-                s_.send_message(out)
-        except Exception:
+        if not smtp_send(out, pw):
             return False
         try:
             imap.append('"%s"' % sent_folder, "\\Seen", imaplib.Time2Internaldate(time.time()), out.as_bytes())
