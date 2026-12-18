@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| awesome-free-tools | https://github.com/topics/awesome-resources | github_awesome_lists | deepseek | FOLLOWED | 2026-12-18 |
+| awesome-startups | https://github.com/topics/startups | github_awesome_lists | deepseek | FOLLOWED | 2026-12-18 |
+| awesome-saas | https://github.com/topics/saas | github_awesome_lists | deepseek | FOLLOWED | 2026-12-18 |
+| awesome-video-editing | https://github.com/topics/video-editing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-18 |
+| awesome-tiktok | https://github.com/topics/tiktok | github_awesome_lists | deepseek | FOLLOWED | 2026-12-18 |
+| Circleboom Blog | https://circleboom.com/blog | tool_roundups | deepseek | UNKNOWN | 2026-12-18 |
 | Europages | https://www.europages.fr/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-18 |
 | JournoLink | https://www.journolink.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-18 |
 | Anatomy of a Leader | https://www.anatomyofaleader.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-18 |
@@ -598,9 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | awesome-remote-job | https://github.com/lukasz-madon/awesome-remote-job | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
 | awesome-product-management | https://github.com/dend/awesome-product-management | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
 | awesome-video (krzemienski) | https://github.com/krzemienski/awesome-video | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-design-tools | https://github.com/goabstract/Awesome-Design-Tools | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-web-apps | https://github.com/unicodeveloper/awesome-opensource-apps | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-mac | https://github.com/jaywcjlove/awesome-mac | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-oss-alternatives | https://github.com/RunaCapital/awesome-oss-alternatives | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-for-beginners | https://github.com/MunGell/awesome-for-beginners | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| Product Lift | https://www.productlift.dev/ | launch_sites | deepseek | FOLLOWED | 2026-11-25 |
