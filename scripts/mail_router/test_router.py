@@ -26,7 +26,7 @@ class T(unittest.TestCase):
 
     def test_status(self):
         for frm, s in [("approvals@launchingnext.com", "InayaFlow submission, plus get published in 1 day"),
-                       ("chris@updates.tinylaunch.com", "Launch Scheduled!"),
+                       ("launches@updates.tinylaunch.com", "Launch Scheduled!"),
                        ("hello@sideprojectors.com", "Your project has been received!")]:
             self.assertEqual(run(frm, s)[0], "DIRECTORY_STATUS", s)
 
