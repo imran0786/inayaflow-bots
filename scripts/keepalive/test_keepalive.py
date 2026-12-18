@@ -142,6 +142,12 @@ class Main(unittest.TestCase):
 class Slots(unittest.TestCase):
     """25 Nov 2026 clock fix: robots that run a few times a day are judged by their real UTC slots, not 1.5 x interval."""
 
+    def setUp(self):
+        k.SLOTS["daily-test.yml"] = ["09:41"]          # a plain every-day robot for the generic slot tests
+
+    def tearDown(self):
+        k.SLOTS.pop("daily-test.yml", None)
+
     def at(self, hh, mm):
         return datetime.datetime(2026, 11, 25, hh, mm, 0, tzinfo=UTC)
 
@@ -151,22 +157,22 @@ class Slots(unittest.TestCase):
 
     def test_daily_robot_is_not_36_hours_late(self):
         now = self.at(10, 5)                      # platform poster slot 09:41 passed 24 min ago, last run was yesterday 09:45 (24 h 20 min ago: the old rule says "on time")
-        self.assertEqual(k.decide(1440, [self.r(now, 1, 9, 45)], now, "platform-poster.yml")[0], "dispatch")
+        self.assertEqual(k.decide(1440, [self.r(now, 1, 9, 45)], now, "daily-test.yml")[0], "dispatch")
 
     def test_grace_period(self):
         now = self.at(9, 55)                      # 14 min after the slot: GitHub may still be on its way
-        self.assertEqual(k.decide(1440, [self.r(now, 1, 9, 45)], now, "platform-poster.yml")[0], "skip")
+        self.assertEqual(k.decide(1440, [self.r(now, 1, 9, 45)], now, "daily-test.yml")[0], "skip")
 
     def test_served_slot_is_not_dispatched_again(self):
         now = self.at(10, 30)
-        self.assertEqual(k.decide(1440, [self.r(now, 0, 9, 50)], now, "platform-poster.yml")[0], "skip")
-        self.assertEqual(k.decide(1440, [self.r(now, 0, 9, 50, conclusion="failure")], now, "platform-poster.yml")[0], "skip")   # failed = ran, no storm
-        self.assertEqual(k.decide(1440, [self.r(now, 0, 9, 50, conclusion="cancelled"), self.r(now, 1, 9, 45)], now, "platform-poster.yml")[0], "dispatch")
+        self.assertEqual(k.decide(1440, [self.r(now, 0, 9, 50)], now, "daily-test.yml")[0], "skip")
+        self.assertEqual(k.decide(1440, [self.r(now, 0, 9, 50, conclusion="failure")], now, "daily-test.yml")[0], "skip")   # failed = ran, no storm
+        self.assertEqual(k.decide(1440, [self.r(now, 0, 9, 50, conclusion="cancelled"), self.r(now, 1, 9, 45)], now, "daily-test.yml")[0], "dispatch")
 
     def test_before_todays_slot_uses_yesterdays(self):
         now = self.at(8, 0)                       # platform slot of today not yet reached; yesterday's was served
-        self.assertEqual(k.decide(1440, [self.r(now, 1, 9, 45)], now, "platform-poster.yml")[0], "skip")
-        self.assertEqual(k.decide(1440, [self.r(now, 3, 9, 45)], now, "platform-poster.yml")[0], "dispatch")   # nothing for 3 days
+        self.assertEqual(k.decide(1440, [self.r(now, 1, 9, 45)], now, "daily-test.yml")[0], "skip")
+        self.assertEqual(k.decide(1440, [self.r(now, 3, 9, 45)], now, "daily-test.yml")[0], "dispatch")   # nothing for 3 days
 
     def test_three_hourly_robot_slots(self):
         now = self.at(12, 45)                     # hunter slot 12:17 passed 28 min ago
@@ -175,14 +181,14 @@ class Slots(unittest.TestCase):
 
     def test_one_dispatch_per_hour_and_busy_still_apply(self):
         now = self.at(10, 30)
-        self.assertEqual(k.decide(1440, [self.r(now, 0, 10, 5, event="workflow_dispatch", conclusion="cancelled"), self.r(now, 1, 9, 45)], now, "platform-poster.yml")[0], "skip")
+        self.assertEqual(k.decide(1440, [self.r(now, 0, 10, 5, event="workflow_dispatch", conclusion="cancelled"), self.r(now, 1, 9, 45)], now, "daily-test.yml")[0], "skip")
         busy = dict(self.r(now, 0, 10, 0), status="in_progress", conclusion=None)
-        self.assertEqual(k.decide(1440, [busy, self.r(now, 1, 9, 45)], now, "platform-poster.yml")[0], "skip")
+        self.assertEqual(k.decide(1440, [busy, self.r(now, 1, 9, 45)], now, "daily-test.yml")[0], "skip")
 
     def test_flag_missed_slot(self):
         now = self.at(10, 30)
-        self.assertEqual(k.flag(1440, [self.r(now, 1, 9, 45)], now, "platform-poster.yml"), "RED (missed slot)")
-        self.assertEqual(k.flag(1440, [self.r(now, 0, 9, 50)], now, "platform-poster.yml"), "ok")
+        self.assertEqual(k.flag(1440, [self.r(now, 1, 9, 45)], now, "daily-test.yml"), "RED (missed slot)")
+        self.assertEqual(k.flag(1440, [self.r(now, 0, 9, 50)], now, "daily-test.yml"), "ok")
 
     def test_fresh_busy_heartbeat_is_not_red(self):
         now = self.at(10, 30)
@@ -205,15 +211,29 @@ class Slots(unittest.TestCase):
             if interval >= 180:
                 self.assertIn(f, k.SLOTS, f)
 
+    def test_weekday_only_robot(self):
+        # platform poster runs Mon + Thu only (18 Dec 2026). 25 Nov 2026 is a Wednesday, 26 Nov a Thursday.
+        wed = self.at(10, 5)
+        mon_run = self.r(wed, 2, 9, 45)                                   # Monday 23 Nov 09:45
+        self.assertEqual(k.decide(1440, [mon_run], wed, "platform-poster.yml")[0], "skip")       # no slot on Tue/Wed
+        self.assertEqual(k.flag(1440, [mon_run], wed, "platform-poster.yml"), "ok")
+        thu = datetime.datetime(2026, 11, 26, 10, 5, 0, tzinfo=UTC)
+        self.assertEqual(k.decide(1440, [mon_run], thu, "platform-poster.yml")[0], "dispatch")   # Thursday slot missed
+
     def test_slots_equal_the_workflow_crons(self):
         wfdir = os.path.join(ROOT, ".github", "workflows")
         for f, slots in k.SLOTS.items():
+            if f == "daily-test.yml":            # test-only robot from setUp, has no workflow file
+                continue
             text = open(os.path.join(wfdir, f), encoding="utf8").read()
-            got = set()
-            for m, h in re.findall(r'^\s+- cron: "(\d+) ([^ ]+) \* \* \*"', text, re.M):
+            got, dows = set(), set()
+            for m, h, dow in re.findall(r'^\s+- cron: "(\d+) ([^ ]+) \* \* ([^" ]+)"', text, re.M):
                 hours = range(0, 24, int(h[2:])) if h.startswith("*/") else ([24] if h == "*" else [int(x) for x in h.split(",")])
                 got |= {"%02d:%02d" % (hh, int(m)) for hh in hours}
+                dows.add(dow)
             self.assertEqual(set(slots), got, f)
+            want = "*" if f not in k.SLOT_DAYS else ",".join(str((d + 1) % 7) for d in sorted(k.SLOT_DAYS[f]))
+            self.assertEqual(dows, {want}, f)            # cron weekdays (Sun=0) must match SLOT_DAYS (Mon=0)
 
 
 class ApiRetry(unittest.TestCase):

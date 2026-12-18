@@ -107,6 +107,11 @@ SLOTS = {
     "journey-daily.yml": ["06:30"],
 }
 
+# Robots whose cron runs only on some weekdays (Python weekday: Mon=0 ... Sun=6). Their slots count only on these days.
+SLOT_DAYS = {
+    "platform-poster.yml": (0, 3),   # 18 Dec 2026 (Imran "Cut to 2 a week"): cron "41 9 * * 1,4" = Mondays + Thursdays
+}
+
 
 def parse_time(s):
     return datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
@@ -133,10 +138,15 @@ def stuck_busy(wf, runs, now):
     return any(r.get("status") in BUSY and (now - parse_time(r["created_at"])).total_seconds() > lim * 60 for r in runs)
 
 
-def last_slot(slots, now):
-    """Newest slot time (UTC datetime) that is not in the future, today or yesterday."""
+def last_slot(slots, now, days=None):
+    """Newest slot time (UTC datetime) that is not in the future: today or yesterday, or for weekday-only robots
+    (days = allowed weekdays) the newest allowed day in the last 8 days."""
     best = None
-    for day in (now.date() - datetime.timedelta(days=1), now.date()):
+    back = 1 if days is None else 8
+    for n in range(back, -1, -1):
+        day = now.date() - datetime.timedelta(days=n)
+        if days is not None and day.weekday() not in days:
+            continue
         for hm in slots:
             h, m = hm.split(":")
             t = datetime.datetime(day.year, day.month, day.day, int(h), int(m), tzinfo=datetime.timezone.utc)
@@ -160,7 +170,7 @@ def decide(interval, runs, now, wf=""):
         return "skip", "dispatched less than 1 h ago"
     nr = newest_run(runs)
     if wf in SLOTS:
-        slot = last_slot(SLOTS[wf], now)
+        slot = last_slot(SLOTS[wf], now, SLOT_DAYS.get(wf))
         if slot is None or (now - slot).total_seconds() <= SLOT_GRACE_MIN * 60:
             return "skip", "no slot is overdue"
         if nr is None or parse_time(nr["created_at"]) < slot:
@@ -182,7 +192,7 @@ def flag(interval, runs, now, wf=""):
     if wf in SLOTS:
         if any(r.get("status") in BUSY for r in runs):      # a fresh busy run (the heartbeat legitimately runs 5h40m) is a run in progress: ok (a stuck one returned RED above)
             return "ok"
-        slot = last_slot(SLOTS[wf], now)
+        slot = last_slot(SLOTS[wf], now, SLOT_DAYS.get(wf))
         late = slot is not None and (now - slot).total_seconds() > 2 * SLOT_GRACE_MIN * 60 and (nr is None or parse_time(nr["created_at"]) < slot)
         return "RED (missed slot)" if late else "ok"
     if age is None or age > RED_FACTOR * interval:
