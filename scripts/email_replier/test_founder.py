@@ -324,10 +324,11 @@ class EndToEnd(unittest.TestCase):
         sent = {i: {"text": "x", "is_reply": True, "parents": set(), "ts": 1.0} for i in ids}
         res = self.run_main(mail(subj="Re: Our listing", In_Reply_To=ids[-1], References=" ".join(ids)), self.j("DIRECTORY_ADMIN"), sent_folder=sent)
         self.assertEqual(res["sent"], [])
-        self.assertIn("4 or more mails of ours already in this thread", res["files"]["for_imran.md"])
+        self.assertIn("a reply in a thread we started", res["files"]["for_imran.md"])
         res = self.run_main(mail(subj="Re: Our listing", In_Reply_To=ids[2], References=" ".join(ids[:3])), self.j("DIRECTORY_ADMIN"),
                             sent_folder={i: sent[i] for i in ids[:3]})
-        self.assertEqual(len(res["sent"]), 1)                                     # 3 of ours: still answered
+        self.assertEqual(res["sent"], [])                                         # 18 Dec (Imran, row 720): ANY mail of ours in the thread -> Imran
+        self.assertIn("a reply in a thread we started", res["files"]["for_imran.md"])
 
     def test_earlier_text_of_ours_reaches_the_model_in_a_thread(self):
         sent = {"<ours1@inayaflow.ai>": {"text": "We would be glad to look at an outline first.", "is_reply": True, "parents": set(), "ts": 1.0}}
@@ -335,7 +336,8 @@ class EndToEnd(unittest.TestCase):
                             self.j("GUEST_ARTICLE"), sent_folder=sent)
         self.assertEqual(len(res["calls"]), 1)
         self.assertIn("outline first", res["calls"][0][2])
-        self.assertEqual(len(res["sent"]), 1)
+        self.assertEqual(res["sent"], [])                                         # 18 Dec (row 720): our own thread -> Imran's list
+        self.assertIn("a reply in a thread we started", res["files"]["for_imran.md"])
 
     def test_metric_rate_is_not_money(self):
         body = "Your TikTok Engagement Rate Calculator is live. Please confirm the listing is yours and accurate, or point us to a better page."
@@ -373,7 +375,7 @@ class EndToEnd(unittest.TestCase):
         res = self.run_main(mail(subj="Re: x", body="Are you sure? We pay well.", In_Reply_To="<d1@inayaflow.ai>"),
                             self.j("PAID_LINK_DECLINE"), sent_folder=sent)
         self.assertEqual(res["sent"], [])
-        self.assertIn("already declined", res["files"]["email_replier_log.md"])
+        self.assertIn("a reply in a thread we started", res["files"]["for_imran.md"])     # 18 Dec (row 720): Imran decides
 
     def test_done_claim_never_goes_out(self):
         self.assertIn("already done", fd.check_text("Thanks, we have added the badge to our homepage.", CFG, ""))
@@ -435,7 +437,7 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(r.ours_in_thread(m, sent), 4)
         res = self.run_main(raw, self.j("DIRECTORY_ADMIN"), sent_folder=sent)
         self.assertEqual(res["sent"], [])
-        self.assertIn("4 or more mails of ours already in this thread", res["files"]["for_imran.md"])
+        self.assertIn("a reply in a thread we started", res["files"]["for_imran.md"])
 
     def test_per_address_guards(self):
         from email.utils import formatdate

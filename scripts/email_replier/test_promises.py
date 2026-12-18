@@ -82,6 +82,15 @@ class PromiseRows(unittest.TestCase):
         self.assertEqual(pr.followup_text(rows[0]), pr.FOLLOWUP_LISTING)
         self.assertIsNone(fd.check_text(pr.FOLLOWUP_LISTING, CFG, ""))      # the fixed text passes the founder guardrails
 
+    def test_proved_only_after_due_and_never_free_mail(self):
+        now = 10 * DAY
+        early = {"<a@us>": mail("We will check the listing on our side.", now - 1 * DAY, to="hi@dir.example", dom="dir.example")}
+        self.assertEqual(pr.promise_rows(early, now, live_domains={"dir.example"})[0]["status"], "OPEN")
+        free = {"<a@us>": mail("We will check the listing on our side.", now - 3 * DAY, to="x@gmail.com", dom="gmail.com")}
+        self.assertEqual(pr.promise_rows(free, now, live_domains={"gmail.com"})[0]["status"], "DUE")
+        old_check = {"<a@us>": mail("We will check the listing on our side.", now - 3 * DAY, to="hi@dir.example", dom="dir.example")}
+        self.assertEqual(pr.promise_rows(old_check, now, live_domains={"dir.example": "1970-01-01"})[0]["status"], "DUE")
+
     def test_no_followup_for_article_promise(self):
         now = 10 * DAY
         sent = {"<a@us>": mail("Our team will read the guidelines and come back to you.", now - 3 * DAY)}
@@ -124,8 +133,24 @@ class DecideRules(unittest.TestCase):
         self.assertEqual(fd.decide("PLATFORM_LEGAL", "todays.example", text, "", CFG)[0], "ignore")
 
     def test_testflight_notice_ignored_even_from_apple(self):
-        text = "ViralRocket 1.1 (11) for iOS is now available to test."
+        text = "Our App 1.1 (11) for iOS is now available to test."
         self.assertEqual(fd.decide("NOTICE", "email.apple.com", text, "", CFG)[0], "ignore")
+
+    def test_testflight_rejection_goes_to_imran(self):
+        text = "Our App 1.1 (11) for iOS is now available to test. Beta App Review: your build was rejected (Guideline 2.1)."
+        self.assertEqual(fd.decide("NOTICE", "email.apple.com", text, "", CFG)[0], "imran")
+        self.assertEqual(fd.decide("NOTICE", "email.apple.com", "TestFlight: ready to test? We found an issue.", "", CFG)[0], "imran")
+
+    def test_testflight_words_from_other_sender_not_ignored_by_that_rule(self):
+        self.assertEqual(fd.decide("PLATFORM_LEGAL", "tool.example", "Your build for iOS is now available to test", "", CFG)[0], "imran")
+
+    def test_agency_mail_never_auto_sent_in_any_category(self):
+        text = "Thanks for listing request. We run a TikTok ad account service for US app installs."
+        for cat in ("DIRECTORY_ADMIN", "BACKLINK_PARTNER_FREE", "GUEST_ARTICLE", "PRODUCT_SUPPORT"):
+            self.assertEqual(fd.decide(cat, "agency.example", text, "Thank you.", CFG, we_pay=False)[0], "imran", cat)
+
+    def test_own_thread_never_auto_sent(self):
+        self.assertEqual(fd.decide("DIRECTORY_ADMIN", "dir.example", "Your listing is live.", "Thank you.", CFG, we_pay=False, ours=True)[0], "imran")
 
     def test_app_review_mail_still_goes_to_imran(self):
         text = "There's an issue with your ViralRocket submission. Guideline 2.3.7."
@@ -143,13 +168,17 @@ class PassInReplier(unittest.TestCase):
         live = os.path.join(self.tmp, "live_links.md")
         with open(live, "w", encoding="utf-8") as f:
             f.write("| site | status | link rel | listing URL | first seen live | last checked | our page |\n|---|---|---|---|---|---|---|\n"
-                    "| dir.example | LIVE | followed | https://dir.example/x | 2026-12-10 | 2026-12-17 | / |\n")
+                    "| dir.example | LIVE | followed | https://dir.example/x | 2026-12-10 | %s | / |\n"
+                    % __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%d"))
         self._live = replier.LIVE_LINKS_PATH
+        self._fol = replier.PROMISES_FOLLOWED_PATH
         replier.LIVE_LINKS_PATH = live
+        replier.PROMISES_FOLLOWED_PATH = os.path.join(self.tmp, "promises_followed.json")
 
     def tearDown(self):
         import shutil
         self.r.LIVE_LINKS_PATH = self._live
+        self.r.PROMISES_FOLLOWED_PATH = self._fol
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def sent(self, now):
@@ -185,6 +214,28 @@ class PassInReplier(unittest.TestCase):
         # next run: the follow-up is in `sent` -> FOLLOWED_UP, nothing more is sent
         log2, n2 = self.r.promises_pass(sent, now + 60, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)
         self.assertEqual(n2, 0)
+
+    def test_no_second_followup_when_the_sent_copy_is_lost(self):
+        """Fable FAIL 18 Dec #1: the IMAP append of the follow-up failed -> next run must still not send again."""
+        import time
+        now = time.time()
+        out = []
+        sent = self.sent(now)
+        log, n = self.r.promises_pass(sent, now, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)
+        self.assertEqual(n, 1)
+        self.assertTrue(os.path.exists(self.r.PROMISES_FOLLOWED_PATH))
+        fresh = self.sent(now)                                    # next run: Sent folder has NO copy of the follow-up
+        log2, n2 = self.r.promises_pass(fresh, now + 300, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)
+        self.assertEqual((n2, len(out)), (0, 1))
+
+    def test_blocked_or_many_recipients_get_no_followup(self):
+        import time
+        now = time.time()
+        out = []
+        sent = {"<a@inayaflow.ai>": dict(mail("We will check the listing on our side.", now - 3 * DAY, to="hi@dir.example", dom="dir.example"),
+                                         to_addrs={"hi@dir.example", "b@dir.example"})}
+        log, n = self.r.promises_pass(sent, now, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)
+        self.assertEqual(n, 0)
 
 
 if __name__ == "__main__":

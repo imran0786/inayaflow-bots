@@ -48,7 +48,7 @@ jobs:
           echo "::add-mask::$GENIE_LOGS_TOKEN"
           mkdir -p ops
           if git clone -q --branch ops-email-logs --depth 1 "https://x-access-token:${GENIE_LOGS_TOKEN}@github.com/imran0786/genie.git" /tmp/logs 2>/dev/null; then
-            for f in email_replier_log.md for_imran.md email_replier_drafts.md ai_calls_replier.json ai_calls_founder.json promises_done.md; do
+            for f in email_replier_log.md for_imran.md email_replier_drafts.md ai_calls_replier.json ai_calls_founder.json promises_done.md promises_followed.json; do
               cp "/tmp/logs/ops/$f" "ops/$f" 2>/dev/null || true
             done
             echo "logs restored"
@@ -131,7 +131,7 @@ jobs:
           fi
           mkdir -p /tmp/push/ops
           for f in email_replier_log.md for_imran.md email_replier_drafts.md ai_calls_replier.json ai_calls_founder.json listing_threads_dryrun.md \
-                   sent_ledger.json sent_ledger.md promises.json promises_open.md; do
+                   sent_ledger.json sent_ledger.md promises.json promises_open.md promises_followed.json; do
             [ -f "ops/$f" ] && cp "ops/$f" "/tmp/push/ops/$f" || true
           done
           cd /tmp/push
@@ -139,7 +139,7 @@ jobs:
           git config user.email "contact@inayaflow.ai"
           git add ops/email_replier_log.md ops/for_imran.md ops/email_replier_drafts.md ops/ai_calls_replier.json ops/ai_calls_founder.json 2>/dev/null || true
           git add ops/listing_threads_dryrun.md 2>/dev/null || true
-          git add ops/sent_ledger.json ops/sent_ledger.md ops/promises.json ops/promises_open.md 2>/dev/null || true
+          git add ops/sent_ledger.json ops/sent_ledger.md ops/promises.json ops/promises_open.md ops/promises_followed.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no log changes"; exit 0; fi
           git commit -q -m "ops: email replier log"
           ok=0

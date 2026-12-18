@@ -124,9 +124,11 @@ class FollowupOnce(unittest.TestCase):
     """18 Dec 2026 (row 720): the same follow-up went to one site up to 5 times in 7 days."""
 
     def test_empty_outbox_read_keeps_followup_ids(self):
-        st = {"outreach": {"c.com": {"status": "sent", "id": "id-ok", "followup_id": "fu-1"}}}
+        st = {"outreach": {"c.com": {"status": "sent", "id": "id-ok", "followup_id": "fu-1"},
+                           "q.com": {"status": "queued", "id": "id-q"}}}
         bb.reconcile(st, bb.outbox_index({}))
         self.assertEqual(st["outreach"]["c.com"]["followup_id"], "fu-1")
+        self.assertEqual(st["outreach"]["q.com"]["status"], "queued")        # not forgotten: the first mail is never repeated
 
 
 class Order(unittest.TestCase):
@@ -164,7 +166,7 @@ class Order(unittest.TestCase):
             self.assertEqual(saved_states[0], "queued")
             # next run: the file is not in the outbox, so the entry is forgotten and may be tried again (exactly once more)
             st = json.load(open(os.path.join(work, bb.STATE)))
-            bb.reconcile(st, bb.outbox_index({}))
+            bb.reconcile(st, bb.outbox_index({"outbox/sent/other.json": "{}"}))   # a real outbox read (other files there, not ours)
             self.assertNotIn("fresh.com", st["outreach"])
             # and when the push DID work but the run died right after it: the next run sees the file and marks it sent
             st2 = {"outreach": {"fresh.com": {"status": "queued", "id": q["id"]}}}

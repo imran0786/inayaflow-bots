@@ -105,13 +105,20 @@ def followed_up(mid, s, sent):
     return False
 
 
-def promise_rows(sent, now_ts, done_ids=(), live_domains=(), days=LEDGER_DAYS, reg=None):
+FREE_MAIL = {"gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "yahoo.com", "icloud.com", "me.com", "aol.com",
+             "proton.me", "protonmail.com", "gmx.com", "zoho.com", "yandex.com", "mail.com"}
+
+
+def promise_rows(sent, now_ts, done_ids=(), live_domains=(), days=LEDGER_DAYS, reg=None, followed_ids=()):
     """One row per promise in our sent mail of the last `days` days. `sent` = {message_id: {text, ts, to_addrs, to_dom, subject,
     parents}} (the replier's load_sent). `done_ids` = promise ids closed by hand. `live_domains` = registered domains whose listing the
-    link checker shows LIVE (a check_listing promise there is DONE by proof). Newest first."""
+    link checker shows LIVE: a set, or {domain: last checked "YYYY-MM-DD"} (Fable 18 Dec: the check must be on or after the promise day).
+    `followed_ids` = promise ids the robot already followed up (persisted on the private branch: never a second follow-up even when the
+    Sent-folder copy of the first one is missing). Newest first."""
+    followed_ids = set(followed_ids or ())
     reg = reg or (lambda d: d)
     done_ids = set(done_ids or ())
-    live = set(live_domains or ())
+    live = live_domains if isinstance(live_domains, dict) else set(live_domains or ())
     rows = []
     for mid, s in (sent or {}).items():
         ts = s.get("ts") or 0.0
@@ -121,12 +128,14 @@ def promise_rows(sent, now_ts, done_ids=(), live_domains=(), days=LEDGER_DAYS, r
             pid = promise_id(mid, i)
             due_ts = ts + PROMISE_DAYS * 86400
             dom = reg(s.get("to_dom") or "")
+            checked = live.get(dom, "") if isinstance(live, dict) else ("9999" if dom in live else "")
             if pid in done_ids:
                 status = "DONE"
-            elif followed_up(mid, s, sent):
+            elif pid in followed_ids or followed_up(mid, s, sent):
                 status = "FOLLOWED_UP"
-            elif kind == "check_listing" and dom in live:
-                status = "PROVED"                   # the link checker sees the listing live: one fixed follow-up may close it
+            elif (kind == "check_listing" and now_ts >= due_ts and dom and dom not in FREE_MAIL and checked
+                  and checked >= _day(ts) and len(s.get("to_addrs") or ()) == 1):
+                status = "PROVED"                   # due, ONE recipient at the listing's own domain, the link checker saw it live since
             elif now_ts >= due_ts:
                 status = "DUE"
             else:

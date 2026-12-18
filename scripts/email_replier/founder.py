@@ -280,13 +280,16 @@ def parse_extra(raw):
 # 18 Dec 2026 (board row 720, email robot audit): two ad agencies (12-17 Dec, 4 mails) answered OUR enquiries about a US ad
 # account and were filed SALES_PITCH = silently ignored. An ad agency / ad account mail, and any mail in a thread WE started, is never
 # ignored: it goes to Imran's list (he decides; 18 Dec he said ignore those two, which is his call, not the robot's).
-AGENCY_RE = re.compile(r"\bad accounts?\b|\bagency ad account|\bads? agency\b|\bspark ads?\b|\bmedia buy|\bad spend\b|\btop[- ]?ups?\b|"
-                       r"\bmanaged ads\b|\bads? (?:service|management)\b|\bwhatsapp\b|\btelegram\b|\bpilot (?:call|campaign|month)\b", re.I)
+AGENCY_RE = re.compile(r"\bad accounts?\b|\bagency ad account|\bads? agency\b|\bspark ads?\b|\bmedia buy|\bad spend\b|"
+                       r"\bmanaged ads\b|\bads? (?:service|management)\b|\bpilot (?:call|campaign|month)\b|"
+                       r"\b(?:whatsapp|telegram)\b[^.\n]{0,80}\b(?:ads?|agency|account|campaigns?)\b", re.I)
 # 18 Dec 2026: one-time sign-in codes / links and TestFlight build notices filled Imran's list as "founder draft waiting" (13-17 Dec:
 # 9 sign-in codes / links / password resets from directory sites, TestFlight x9). Nobody can act on them: ignored + logged.
 ONE_TIME_RE = re.compile(r"sign[- ]?in (?:link|code)|log[- ]?in (?:link|code)|verification code|one[- ]time (?:login )?code|magic link|"
                          r"reset your password|password reset|\bis your [\w .-]{0,30}code\b|\byour [\w .-]{0,30}code:? ?\d{4,8}", re.I)
-TESTFLIGHT_RE = re.compile(r"is now available to test|has invited you to test|ready to test|testflight", re.I)
+# Fable FAIL 18 Dec: only the two exact Apple build notices; anything with review / reject words (a Beta App Review rejection) is NOT one
+TESTFLIGHT_RE = re.compile(r"\bfor iOS is now available to test\b|\bhas invited you to test\b", re.I)
+APPLE_ISSUE_RE = re.compile(r"reject|not approved|issue|guideline|review|resubmit|removed|action required|missing", re.I)
 
 
 def decide(cat, sender_domain, mail_text, draft, cfg, we_pay=None, ours=False):
@@ -295,17 +298,21 @@ def decide(cat, sender_domain, mail_text, draft, cfg, we_pay=None, ours=False):
     when the model says we pay nothing (we_pay False), no hard-money word is in their mail and our draft does not touch the upsell.
     DECLINE_CAT gets DECLINE_TEXT only, and only when their mail really talks money."""
     head = (mail_text or "")[:400]
-    if TESTFLIGHT_RE.search(head) and cat in ("NOTICE", "PLATFORM_LEGAL", "UNCLEAR") and not LEGAL_RE.search(mail_text or ""):
+    apple = (sender_domain or "").lower().rstrip(".").endswith("apple.com")
+    if (apple and TESTFLIGHT_RE.search(head) and cat in ("NOTICE", "PLATFORM_LEGAL", "UNCLEAR")
+            and not APPLE_ISSUE_RE.search(mail_text or "") and not LEGAL_RE.search(mail_text or "")):
         return "ignore", "TestFlight build notice"
+    if domain_blocked(sender_domain):
+        return "imran", "platform / payment / supplier sender: Imran decides"     # every other apple.com mail: Imran
     if ONE_TIME_RE.search(head) and cat in ("NOTICE", "PLATFORM_LEGAL", "UNCLEAR") and not LEGAL_RE.search(mail_text or ""):
         return "ignore", "one-time sign-in code / link (dead within hours)"
-    if domain_blocked(sender_domain):
-        return "imran", "platform / payment / supplier sender: Imran decides"
+    # Fable FAIL 18 Dec: checked for EVERY category, before any auto answer. Imran 18 Dec (row 720): replies in a thread WE started are
+    # never sent automatically and never ignored: all go to his list.
+    if AGENCY_RE.search(mail_text or ""):
+        return "imran", "ad agency / ad account mail: Imran decides"
+    if ours:
+        return "imran", "a reply in a thread we started: Imran decides (never auto-sent, never ignored)"
     if cat in IGNORE_CATS:
-        if ours:
-            return "imran", "a reply in a thread we started is never ignored: Imran decides"
-        if AGENCY_RE.search(mail_text or ""):
-            return "imran", "ad agency / ad account mail: Imran decides"
         return "ignore", cat.lower().replace("_", " ")
     if cat not in AUTO_CATS:
         return "imran", "category %s is never auto-sent" % cat

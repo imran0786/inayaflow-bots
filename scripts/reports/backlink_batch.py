@@ -714,6 +714,8 @@ def reconcile(state, idx):
     for k in list(state.get("outreach", {})):
         e = state["outreach"][k]
         if e.get("status") == "queued":
+            if not idx.get("names"):
+                continue                      # Fable 18 Dec: an empty outbox read proves nothing; deleting would send the first mail again
             if (e.get("id", "") + ".json") in idx["names"]:
                 e["status"] = "sent"
             else:

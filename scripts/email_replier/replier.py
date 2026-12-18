@@ -713,21 +713,41 @@ def listing_threads_pass(imap, sent, watch, today, deliver, sends_left, fcfg, mo
 PROMISE_FOLLOWUPS = os.environ.get("PROMISE_FOLLOWUPS", "dry").strip().lower()
 PROMISE_MAX_SENDS = 3
 PROMISES_DONE_PATH = os.environ.get("PROMISES_DONE", "ops/promises_done.md")
+# Fable FAIL 18 Dec: the Sent-folder copy is not enough memory (an IMAP append can fail silently). Every follow-up sent is written HERE
+# first thing after the send (private ops-email-logs, restored + saved by the workflow): a promise id in it never gets a second one.
+PROMISES_FOLLOWED_PATH = os.environ.get("PROMISES_FOLLOWED", "ops/promises_followed.json")
+
+
+def load_followed(path=None):
+    try:
+        with open(path or PROMISES_FOLLOWED_PATH, encoding="utf-8") as f_:
+            d = json.load(f_)
+        return {str(k): v for k, v in d.items()} if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_followed(d, path=None):
+    p = path or PROMISES_FOLLOWED_PATH
+    os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f_:
+        json.dump(d, f_, indent=1, sort_keys=True)
 
 
 def live_listing_domains(path=None):
-    """Registered domains the link checker shows LIVE (ops/live_links.md, restored from ops-directory-logs)."""
+    """{registered domain: last checked day} of every listing the link checker shows LIVE (ops/live_links.md, from ops-directory-logs)."""
     try:
         with open(path or LIVE_LINKS_PATH, encoding="utf-8") as f_:
             text = f_.read()
     except OSError:
         return set()
-    out = set()
-    for r in ba.parse_live_links(text):
-        if r["status"].strip().upper() == "LIVE":
-            d = ba.reg_domain(r["url"] if r["url"].startswith("http") else r["site"])
+    out = {}
+    for line in text.splitlines():                       # site | status | rel | url | first seen | last checked | page
+        c_ = [x.strip() for x in line.strip().strip("|").split("|")]
+        if len(c_) >= 6 and c_[1].upper() == "LIVE" and re.match(r"\d{4}-\d\d-\d\d", c_[5]):
+            d = ba.reg_domain(c_[3] if c_[3].startswith("http") else c_[0])
             if d:
-                out.add(d)
+                out[d] = max(out.get(d, ""), c_[5][:10])
     return out
 
 
@@ -757,13 +777,16 @@ def promises_pass(sent, now_ts, deliver, mode, fcfg, sends_left, out_dir="ops"):
     except OSError:
         done = set()
     live = live_listing_domains()
-    rows = pr.promise_rows(sent, now_ts, done, live, reg=ba.reg_domain)
+    followed = load_followed()
+    rows = pr.promise_rows(sent, now_ts, done, live, reg=ba.reg_domain, followed_ids=followed)
     stamp = datetime.datetime.fromtimestamp(now_ts, datetime.timezone.utc).strftime("%Y-%m-%d")
     log, sends = [], 0
     for r in rows:
         body = pr.followup_text(r)
-        if not body or not r["to"] or mode == "off":
+        if not body or len(r["to"]) != 1 or mode == "off" or r["id"] in followed:
             continue
+        if fd.domain_blocked(r["to_dom"]) or fd.domain_blocked(domain_of(r["to"][0])):
+            continue                                              # platforms / suppliers never get an automatic mail
         if fcfg:
             bad = fd.check_text(body, fcfg, "")
             if bad:
@@ -780,6 +803,8 @@ def promises_pass(sent, now_ts, deliver, mode, fcfg, sends_left, out_dir="ops"):
         if not deliver(out):
             log.append("| %s | %s | PROMISE:%s | SEND FAILED (follow-up) | %s |" % (stamp, r["to_dom"], r["kind"], r["promise"][:120]))
             continue
+        followed[r["id"]] = {"sent": stamp, "to_dom": r["to_dom"]}
+        save_followed(followed)                                   # FIRST, before anything else can fail: never a second follow-up
         sends += 1
         r["status"] = "FOLLOWED_UP"
         sent[str(out["Message-ID"])] = {"text": body, "is_reply": True, "parents": thread_parent_ids(out), "ts": now_ts,

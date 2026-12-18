@@ -385,19 +385,19 @@ class AuditFixes1218(unittest.TestCase):
         self.assertEqual(c.reg_domain("news.example.com"), "example.com")
 
     def test_gmail_reply_found_in_sent_ledger(self):
-        m = mail("writer@gmail.com", "Re: Captions people can actually read", 20)
-        ledger = json.dumps([{"ts": (NOW - dt.timedelta(hours=2)).timestamp(), "to": ["writer@gmail.com"]}])
+        m = mail("writer@example-free.com", "Re: An idea for your blog", 20)
+        ledger = json.dumps([{"ts": (NOW - dt.timedelta(hours=2)).timestamp(), "to": ["writer@example-free.com"]}])
         ctx = {"sent": at.sent_index_ledger(ledger), "live": [], "listing": [], "verify": [], "replier": [], "imran": []}
         self.assertEqual(at.decide(m, "reply", {"needs_action": True, "kind": "person_reply"}, ctx, NOW)["status"], "REPLIED")
 
     def test_gmail_reply_before_their_mail_does_not_count(self):
-        m = mail("writer@gmail.com", "Re: Captions people can actually read", 2)
-        ledger = json.dumps([{"ts": (NOW - dt.timedelta(hours=20)).timestamp(), "to": ["writer@gmail.com"]}])
+        m = mail("writer@example-free.com", "Re: An idea for your blog", 2)
+        ledger = json.dumps([{"ts": (NOW - dt.timedelta(hours=20)).timestamp(), "to": ["writer@example-free.com"]}])
         ctx = {"sent": at.sent_index_ledger(ledger), "live": [], "listing": [], "verify": [], "replier": [], "imran": []}
         self.assertNotEqual(at.decide(m, "reply", {"needs_action": True, "kind": "person_reply"}, ctx, NOW)["status"], "REPLIED")
 
     def test_same_day_earlier_reply_does_not_close_a_later_mail(self):
-        m = mail("ed@pub.example", "Re: Exclusive data", 1)            # their mail 1 h ago, our reply 3 h ago (same day)
+        m = mail("ed@pub.example", "Re: Your data study", 1)            # their mail 1 h ago, our reply 3 h ago (same day)
         ledger = json.dumps([{"ts": (NOW - dt.timedelta(hours=3)).timestamp(), "to": ["ed@pub.example"]}])
         replier = [[(NOW - dt.timedelta(hours=3)).strftime("%Y-%m-%d"), "pub.example", "FOUNDER:GUEST_ARTICLE", "SENT founder reply", "x"]]
         ctx = {"sent": at.sent_index_ledger(ledger), "live": [], "listing": [], "verify": [], "replier": replier, "imran": [], "ledger_ok": True}
