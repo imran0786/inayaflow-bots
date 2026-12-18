@@ -96,8 +96,15 @@ class FixedText(unittest.TestCase):
 
 
 class Pass(unittest.TestCase):
+    def test_own_domain_parent_without_sent_copy_is_our_thread(self):
+        """Fable 18 Dec: an In-Reply-To / References id on our own domain = a thread we started, even with no Sent-folder copy."""
+        for h in ({"In_Reply_To": "<our1@inayaflow.ai>"}, {"References": "<x@badges-example.com> <our1@inayaflow.ai>"}):
+            res = run_pass({7: mail(**h)})
+            self.assertEqual((res["n"], res["out"]), (0, []), h)
+            self.assertIn("a reply in a thread we started", res["log"][0])
+
     def test_reply_in_a_thread_gets_the_fixed_text(self):
-        res = run_pass({7: mail(In_Reply_To="<our1@inayaflow.ai>", References="<our1@inayaflow.ai>")})
+        res = run_pass({7: mail(In_Reply_To="<n1@badges-example.com>", References="<n1@badges-example.com>")})   # their thread, not ours
         self.assertEqual(res["n"], 1)
         m = res["out"][0]
         self.assertEqual(m["To"], "ana@badges-example.com")

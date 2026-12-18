@@ -480,10 +480,16 @@ def thread_ids(msg, sent):
         ids |= more
 
 
+OWN_ID_RE = re.compile(r"@(?:[\w-]+\.)*(?:inayaflow\.ai|viralrocket\.ai)>?$", re.I)
+
+
 def ours_in_thread(msg, sent):
-    """How many of OUR sent mails (Sent folder, 60 days) belong to this message's thread."""
+    """How many of OUR mails belong to this message's thread: our Sent-folder copies (60 days) PLUS every message id in its
+    In-Reply-To / References on our own domain that has no Sent copy (Fable 18 Dec: a lost or older Sent copy must not make our own
+    thread look like a stranger's; any such id = a thread we started -> Imran's list, never an automatic answer)."""
     ids = thread_ids(msg, sent)
-    return sum(1 for sid, s_ in (sent or {}).items() if sid in ids or (s_.get("parents") or set()) & ids)
+    n = sum(1 for sid, s_ in (sent or {}).items() if sid in ids or (s_.get("parents") or set()) & ids)
+    return n + sum(1 for i in thread_parent_ids(msg) if OWN_ID_RE.search(i) and i not in (sent or {}))
 
 
 ADDR_WAIT_HOURS = 20          # 17 Dec Fable FAIL #1 (1): at most one automatic answer per address (and per company domain) in 20 h

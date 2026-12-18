@@ -5,7 +5,7 @@ import unittest.mock
 
 DIRS = {"agenthunter.io", "aidirs.best", "indiehunt.io", "earlyhunt.com", "buildlist.io", "launchingnext.com",
         "tinylaunch.com", "sideprojectors.com"}
-OUTR = {"lilachbullock.com"}
+OUTR = {"blogsite-example.com"}
 SENT = {"<sent1@inayaflow.ai>"}
 
 
@@ -31,7 +31,7 @@ class T(unittest.TestCase):
             self.assertEqual(run(frm, s)[0], "DIRECTORY_STATUS", s)
 
     def test_outreach_by_domain_and_thread(self):
-        self.assertEqual(run("lilach@lilachbullock.com", "Re: Your TikTok pay per 1000 views article...")[0], "OUTREACH_REPLY")
+        self.assertEqual(run("lee@blogsite-example.com", "Re: Your article about TikTok views...")[0], "OUTREACH_REPLY")
         self.assertEqual(run("x@unknown.example", "Re: hi", irt="<sent1@inayaflow.ai>")[0], "OUTREACH_REPLY")
 
     def test_ai_used_for_rest(self):

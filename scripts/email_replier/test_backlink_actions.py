@@ -169,8 +169,11 @@ class Routing(unittest.TestCase):
         self.assertIn("says a step is already done", res["files"]["for_imran.md"])
 
     def test_status_done_in_a_thread_gets_a_thank_you(self):
-        res = run(mail(subj="Re: Your listing", body="Finished.", In_Reply_To="<ours@inayaflow.ai>"), draft=GOOD_DRAFT)
+        res = run(mail(subj="Re: Your listing", body="Finished.", In_Reply_To="<n1@badges-example.com>"), draft=GOOD_DRAFT)   # their thread
         self.assertEqual(len(res["sent"]), 1)
+        res = run(mail(subj="Re: Your listing", body="Finished.", In_Reply_To="<ours@inayaflow.ai>"), draft=GOOD_DRAFT)       # OUR thread (18 Dec)
+        self.assertEqual(res["sent"], [])
+        self.assertIn("a reply in a thread we started", res["files"]["for_imran.md"])
 
     def test_info_mail_from_a_watched_site_is_unchanged(self):
         res = run(mail(body="Can you confirm your category?"), draft=GOOD_DRAFT)

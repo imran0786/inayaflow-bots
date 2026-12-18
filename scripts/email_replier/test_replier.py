@@ -56,8 +56,8 @@ class T(unittest.TestCase):
         self.assertFalse(r.earlier_swap_offer_in_thread(mk(refs="<a@x>"), {}, "we could swap links"))
 
     def test_domain_match(self):
-        m = mk(frm="Lil <lil@lilachbullock.com>", irt="<q@weird>", refs="<q@weird>")
-        self.assertTrue(r.matches_our_outreach(m, [], "", {"lilachbullock.com"}))
+        m = mk(frm="Lee <lee@blogsite-example.com>", irt="<q@weird>", refs="<q@weird>")
+        self.assertTrue(r.matches_our_outreach(m, [], "", {"blogsite-example.com"}))
         self.assertFalse(r.matches_our_outreach(m, [], "", {"other.com"}))
         sub = mk(frm="x@mail.klap.app", irt=None, refs=None, subj="Re: hi")
         self.assertTrue(r.matches_our_outreach(sub, [], "", {"klap.app"}))

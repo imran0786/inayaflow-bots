@@ -315,9 +315,16 @@ class EndToEnd(unittest.TestCase):
 
     # ---- 17 Dec 2026 (board row 704): SEO mails are answered by themselves ----
     def test_seo_reply_in_a_thread_is_answered(self):
-        for cat in ("DIRECTORY_ADMIN", "BACKLINK_PARTNER_FREE", "GUEST_ARTICLE"):
-            res = self.run_main(mail(subj="Re: Our listing", In_Reply_To="<ours1@inayaflow.ai>", References="<ours1@inayaflow.ai>"), self.j(cat))
+        for cat in ("DIRECTORY_ADMIN", "BACKLINK_PARTNER_FREE", "GUEST_ARTICLE"):     # a thread THEY started: answered
+            res = self.run_main(mail(subj="Re: Our listing", In_Reply_To="<n1@directory-example.org>", References="<n1@directory-example.org>"), self.j(cat))
             self.assertEqual(len(res["sent"]), 1, cat)
+
+    def test_own_domain_parent_without_sent_copy_goes_to_imran(self):
+        """Fable 18 Dec: an id on our own domain in In-Reply-To / References = our thread, even when the Sent copy is missing."""
+        for cat in ("DIRECTORY_ADMIN", "GUEST_ARTICLE"):
+            res = self.run_main(mail(subj="Re: Our listing", In_Reply_To="<ours1@inayaflow.ai>", References="<ours1@inayaflow.ai>"), self.j(cat))
+            self.assertEqual(res["sent"], [], cat)
+            self.assertIn("a reply in a thread we started", res["files"]["for_imran.md"])
 
     def test_thread_with_many_answers_of_ours_goes_to_imran(self):
         ids = ["<o%d@inayaflow.ai>" % i for i in range(4)]
@@ -403,7 +410,7 @@ class EndToEnd(unittest.TestCase):
                 if cmd == "SEARCH" and "UNANSWERED" in a:
                     return "OK", [b"1" if r.FOUNDER_KW in a else b""]          # only the founder search finds it (IFBotHandled already set)
                 return super().uid(cmd, *a)
-        raw = mail(subj="Re: data study", In_Reply_To="<ours1@inayaflow.ai>", body="Could you write a 600-word guest article for our readers?")
+        raw = mail(subj="Re: data study", In_Reply_To="<p1@pub-example.org>", body="Could you write a 600-word guest article for our readers?")
         res = self.run_main(raw, self.j("GUEST_ARTICLE"), imap=Reopen(raw))
         self.assertEqual(len(res["sent"]), 1)
         bounce = mail(frm="Mail Delivery System <mailer-daemon@mx.example.org>", subj="Undelivered Mail Returned to Sender")
