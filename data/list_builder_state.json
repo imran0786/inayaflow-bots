@@ -391,7 +391,7 @@
     "tool_roundups": 4,
     "resource_pages": 1
    },
-   "runs": 3,
+   "runs": 4,
    "calls": 23,
    "providers": {
     "claude": {
@@ -409,9 +409,9 @@
      "needs_signup": 26
     }
    },
-   "category_summary": "list-builder: +57 new (total 4763; by category startup_directories_by_country 25, ai_saas_directories 7, communities_profiles 5, github_awesome_lists 4, launch_sites 4, tool_roundups 4, guest_post_pages 3, podcasts_creators 3, journalist_platforms 1, resource_pages 1)",
-   "summary": "list-builder: sonnet +57 new (15 followed, $2.86) | deepseek +39 new (4 followed, $0.05)",
-   "total": 4763
+   "category_summary": "list-builder: +57 new (total 4777; by category startup_directories_by_country 25, ai_saas_directories 7, communities_profiles 5, github_awesome_lists 4, launch_sites 4, tool_roundups 4, guest_post_pages 3, podcasts_creators 3, journalist_platforms 1, resource_pages 1)",
+   "summary": "list-builder: sonnet +57 new (15 followed, $2.86) | deepseek +53 new (4 followed, $0.07)",
+   "total": 4777
   }
  },
  "rejected": [
@@ -675,5 +675,5 @@
   "listmy.site",
   "discourse.group"
  ],
- "last_summary": "list-builder: sonnet +57 new (15 followed, $2.86) | deepseek +39 new (4 followed, $0.05)"
+ "last_summary": "list-builder: sonnet +57 new (15 followed, $2.86) | deepseek +53 new (4 followed, $0.07)"
 }
