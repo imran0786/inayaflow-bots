@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| JournoResources | https://www.journoresources.org.uk/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-18 |
+| awesome-free-tools | https://github.com/awesome-selfhosted/awesome-selfhosted-data | github_awesome_lists | deepseek | FOLLOWED | 2026-12-18 |
 | ExportersIndia | https://www.exportersindia.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-18 |
 | IndiaBizClub | https://www.indiabizclub.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-18 |
 | Oregon State University Libraries Guides | https://guides.library.oregonstate.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-18 |
@@ -602,5 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | TrueLocal | https://www.truelocal.com.au/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-25 |
 | Yellow Pages Australia | https://www.yellowpages.com.au/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-25 |
 | TeacherTube | https://www.teachertube.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
-| DPLA | https://dp.la/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
-| WebJunction | https://www.webjunction.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
