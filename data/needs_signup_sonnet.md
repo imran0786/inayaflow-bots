@@ -4,6 +4,18 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| CreatorsToolbox | https://creatorstoolbox.app/getting_started.php | communities_profiles | sonnet | UNKNOWN | 2026-12-18 |
+| Crawl Your Link | https://crawlyourlink.com/ | resource_pages | sonnet | UNKNOWN | 2026-12-18 |
+| valentin-vogel/awesome-nocode-lowcode | https://github.com/valentin-vogel/awesome-nocode-lowcode | github_awesome_lists | sonnet | FOLLOWED | 2026-12-18 |
+| Website.show directories | https://www.website.show/directories | launch_sites | sonnet | FOLLOWED | 2026-12-18 |
+| agentwork.tools | https://agentwork.tools/ | ai_saas_directories | sonnet | FOLLOWED | 2026-12-18 |
+| AgentAtlas | https://agentatlas.org/ | ai_saas_directories | sonnet | UNKNOWN | 2026-12-18 |
+| AgentIndexed | https://agentindexed.com/ | ai_saas_directories | sonnet | UNKNOWN | 2026-12-18 |
+| Submit AI Agent | https://submitaiagent.com/ | ai_saas_directories | sonnet | UNKNOWN | 2026-12-18 |
+| Database Aziende Italiane | https://www.databaseaziendali.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-18 |
+| DirectoryAziende.it | https://directoryaziende.it/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-18 |
+| Vetrina d'Italia | https://www.vetrinaditalia.it/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-18 |
+| ItalyFrontiers / Startup e PMI Innovative (InfoCamere) | https://www.infocamere.it/startup-e-pmi-innovative | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-18 |
 | Reporting on Addiction Expert Database | https://reportingonaddiction.org/for-experts | journalist_platforms | sonnet | UNKNOWN | 2026-12-18 |
 | Launch It Solo | https://www.launchitsolo.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-18 |
 | MyIndieSpace | https://myindie.space/ | communities_profiles | sonnet | UNKNOWN | 2026-12-18 |

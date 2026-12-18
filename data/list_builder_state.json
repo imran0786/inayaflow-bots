@@ -1,5 +1,5 @@
 {
- "cursor": 227,
+ "cursor": 238,
  "spent": {
   "2026-11-24": 2.9261,
   "2026-11-25": 2.9326,
@@ -11,7 +11,7 @@
   "2026-12-15": 1.3852,
   "2026-12-16": 2.8501,
   "2026-12-17": 2.8609,
-  "2026-12-18": 1.4404
+  "2026-12-18": 2.8554
  },
  "days": {
   "2026-11-24": {
@@ -378,38 +378,40 @@
    "total": 4651
   },
   "2026-12-18": {
-   "added": 30,
+   "added": 57,
    "by_category": {
-    "startup_directories_by_country": 14,
-    "ai_saas_directories": 1,
-    "launch_sites": 2,
-    "github_awesome_lists": 3,
-    "guest_post_pages": 2,
-    "communities_profiles": 4,
+    "startup_directories_by_country": 25,
+    "ai_saas_directories": 7,
+    "launch_sites": 4,
+    "github_awesome_lists": 4,
+    "guest_post_pages": 3,
+    "communities_profiles": 5,
     "podcasts_creators": 3,
-    "journalist_platforms": 1
+    "journalist_platforms": 1,
+    "tool_roundups": 4,
+    "resource_pages": 1
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 23,
    "providers": {
     "claude": {
-     "calls": 12,
-     "cost": 1.4404,
-     "proposed": 188,
-     "spam": 3,
-     "dup": 149,
-     "dead": 6,
-     "added": 30,
-     "followed": 9,
+     "calls": 23,
+     "cost": 2.8554,
+     "proposed": 390,
+     "spam": 6,
+     "dup": 314,
+     "dead": 13,
+     "added": 57,
+     "followed": 15,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 21,
-     "needs_signup": 14
+     "unknown": 42,
+     "needs_signup": 26
     }
    },
-   "category_summary": "list-builder: +30 new (total 4696; by category startup_directories_by_country 14, communities_profiles 4, github_awesome_lists 3, podcasts_creators 3, guest_post_pages 2, launch_sites 2, ai_saas_directories 1, journalist_platforms 1)",
-   "summary": "list-builder: sonnet +30 new (9 followed, $1.44)",
-   "total": 4696
+   "category_summary": "list-builder: +57 new (total 4745; by category startup_directories_by_country 25, ai_saas_directories 7, communities_profiles 5, github_awesome_lists 4, launch_sites 4, tool_roundups 4, guest_post_pages 3, podcasts_creators 3, journalist_platforms 1, resource_pages 1)",
+   "summary": "list-builder: sonnet +57 new (15 followed, $2.86) | deepseek +22 new (1 followed, $0.03)",
+   "total": 4745
   }
  },
  "rejected": [
@@ -662,7 +664,16 @@
   "producthunt.com/forums",
   "reddit.com/r/sideproject",
   "meredithandthemedia.substack.com",
-  "gijn.org"
+  "gijn.org",
+  "freeonline.org",
+  "vetrinaziende.it",
+  "reteimprese.it",
+  "portale-internet.net",
+  "doforai.com",
+  "relevanceai.com",
+  "capterra.co.uk",
+  "listmy.site",
+  "discourse.group"
  ],
- "last_summary": "list-builder: sonnet +30 new (9 followed, $1.44)"
+ "last_summary": "list-builder: sonnet +57 new (15 followed, $2.86) | deepseek +22 new (1 followed, $0.03)"
 }
