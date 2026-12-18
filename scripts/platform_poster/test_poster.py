@@ -165,8 +165,8 @@ class Convert(unittest.TestCase):
 
 
 class PushPriority(unittest.TestCase):
-    TIER1 = ["guide-no-views", "guide-views-going-down", "guide-shadowban", "guide-hashtag-strategy", "shadowban-checker", "guide-captions", "analyze", "guide-hooks", "guide-how-many-views"]
-    TIER2 = ["follower-count-checker", "guide-trending-hashtags", "hashtag-generator", "guide-growth-tool"]
+    TIER1 = ["analyze", "guide-growth-tool", "follower-count-checker", "guide-analytics", "best-time-to-post", "guide-best-time"]  # 18 Dec buyer-only
+    TIER2 = ["shadowban-checker", "hashtag-generator", "engagement-rate-calculator", "money-calculator"]
 
     def setUp(self):
         self._p = P.D.PRIORITY_PATH
@@ -186,16 +186,17 @@ class PushPriority(unittest.TestCase):
         return days, seen
 
     def test_tier1_first_three_distinct_each_day(self):
-        days, _ = self.run_days(9)
+        days, _ = self.run_days(len(self.TIER1) // 3)
         for d in days:
             self.assertEqual(len(set(d.values())), 3)
             self.assertTrue(set(d.values()) <= set(self.TIER1))
 
     def test_each_platform_covers_all_tier1_before_repeating_then_tier2(self):
-        _, seen = self.run_days(13)
+        n1, n2 = len(self.TIER1), len(self.TIER2)
+        _, seen = self.run_days(n1 + n2)
         for pl, s in seen.items():
-            self.assertEqual(sorted(s[:9]), sorted(self.TIER1))
-            self.assertEqual(sorted(s[9:13]), sorted(self.TIER2))
+            self.assertEqual(sorted(s[:n1]), sorted(self.TIER1))
+            self.assertEqual(sorted(s[n1:n1 + n2]), sorted(self.TIER2))
 
     def test_new_pages_are_targets_with_anchor_keywords(self):
         slugs = {t[0] for t in P.TARGETS}
@@ -552,7 +553,7 @@ class Config(unittest.TestCase):
 
     def test_workflow_switch_cron_and_no_secret_echo(self):
         t = open(os.path.join(HERE, "..", "..", ".github", "workflows", "platform-poster.yml"), encoding="utf8").read()
-        self.assertIn('cron: "41 9 * * *"', t)
+        self.assertIn('cron: "41 9 * * 1,4"', t)   # 18 Dec: 2 a week
         self.assertIn("vars.PLATFORM_POSTER_LIVE == 'true'", t)
         self.assertIn("workflow_dispatch", t)
         self.assertIn("python3 scripts/platform_poster/poster.py 2>/dev/null", t)

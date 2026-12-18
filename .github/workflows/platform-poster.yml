@@ -10,7 +10,7 @@ name: Platform poster (one article a day each on WordPress.com, Blogger, Notion)
 # SPEND: the cap below is part of the $16.98 a day of the LISTED robots (README, test_keepalive WorstCase reads this value). Public log = platform, page slug, status words, cost only.
 on:
   schedule:
-    - cron: "41 9 * * *"
+    - cron: "41 9 * * 1,4"   # 18 Dec (Imran "Cut to 2 a week"): Mondays + Thursdays only, one article per platform per run
   workflow_dispatch:
     inputs:
       dry_run:
