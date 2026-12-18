@@ -121,21 +121,22 @@ class QuickWinDefault(unittest.TestCase):
 
 
 class PushPriority(unittest.TestCase):
-    TIER1 = ["guide-no-views", "guide-views-going-down", "guide-shadowban", "guide-hashtag-strategy", "shadowban-checker", "guide-captions", "analyze", "guide-hooks", "guide-how-many-views"]
-    TIER2 = ["follower-count-checker", "guide-trending-hashtags", "hashtag-generator", "guide-growth-tool"]
+    TIER1 = ["analyze", "guide-growth-tool", "follower-count-checker", "guide-analytics", "best-time-to-post", "guide-best-time"]  # 18 Dec buyer-only
+    TIER2 = ["shadowban-checker", "hashtag-generator", "engagement-rate-calculator", "money-calculator"]
 
     def tearDown(self):
         P.PRIORITY_PATH = os.path.join(P.ROOT, "data", "push_priority.json")
 
     def test_tier_order_then_lru_daily(self):
         st, order = {"posts": []}, []
-        for i in range(13):
+        for i in range(len(self.TIER1) + len(self.TIER2)):
             day = (__import__("datetime").date(2026, 12, 1) + __import__("datetime").timedelta(days=i)).isoformat()
             p = REAL_PICK(st, day)
             order.append(p[0])
             st["posts"].append({"slug": p[0], "date": day})
-        self.assertEqual(sorted(order[:9]), sorted(self.TIER1))
-        self.assertEqual(sorted(order[9:]), sorted(self.TIER2))
+        n = len(self.TIER1)
+        self.assertEqual(sorted(order[:n]), sorted(self.TIER1))
+        self.assertEqual(sorted(order[n:]), sorted(self.TIER2))
 
     def test_new_pages_and_anchor_keywords(self):
         urls = {p[0]: p[1] for p in P.PAGES}
