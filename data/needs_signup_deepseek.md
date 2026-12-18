@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Europages | https://www.europages.fr/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-18 |
+| JournoLink | https://www.journolink.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-18 |
+| Anatomy of a Leader | https://www.anatomyofaleader.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-18 |
+| Quuu Blog | https://quuu.co/blog | guest_post_pages | deepseek | UNKNOWN | 2026-12-18 |
 | JournoResources | https://www.journoresources.org.uk/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-18 |
 | awesome-free-tools | https://github.com/awesome-selfhosted/awesome-selfhosted-data | github_awesome_lists | deepseek | FOLLOWED | 2026-12-18 |
 | ExportersIndia | https://www.exportersindia.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-18 |
@@ -600,7 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | awesome-oss-alternatives | https://github.com/RunaCapital/awesome-oss-alternatives | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
 | awesome-for-beginners | https://github.com/MunGell/awesome-for-beginners | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
 | Product Lift | https://www.productlift.dev/ | launch_sites | deepseek | FOLLOWED | 2026-11-25 |
-| IndieMaker | https://indiemaker.co/ | ai_saas_directories | deepseek | UNKNOWN | 2026-11-25 |
-| TrueLocal | https://www.truelocal.com.au/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-25 |
-| Yellow Pages Australia | https://www.yellowpages.com.au/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-25 |
-| TeacherTube | https://www.teachertube.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
