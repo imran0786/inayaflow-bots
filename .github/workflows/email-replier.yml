@@ -137,9 +137,12 @@ jobs:
           cd /tmp/push
           git config user.name "inayaflow-bot"
           git config user.email "contact@inayaflow.ai"
-          git add ops/email_replier_log.md ops/for_imran.md ops/email_replier_drafts.md ops/ai_calls_replier.json ops/ai_calls_founder.json 2>/dev/null || true
-          git add ops/listing_threads_dryrun.md 2>/dev/null || true
-          git add ops/sent_ledger.json ops/sent_ledger.md ops/promises.json ops/promises_open.md ops/promises_followed.json 2>/dev/null || true
+          # 18 Dec 2026: ONE file per git add. A multi-file add stops at the first missing file (promises_followed.json exists only
+          # after the first follow-up), so the sent ledger + promise files were never saved.
+          for f in email_replier_log.md for_imran.md email_replier_drafts.md ai_calls_replier.json ai_calls_founder.json listing_threads_dryrun.md \
+                   sent_ledger.json sent_ledger.md promises.json promises_open.md promises_followed.json; do
+            [ -f "ops/$f" ] && git add "ops/$f" || true
+          done
           if git diff --cached --quiet; then echo "no log changes"; exit 0; fi
           git commit -q -m "ops: email replier log"
           ok=0
