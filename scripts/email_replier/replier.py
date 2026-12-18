@@ -483,6 +483,17 @@ def thread_ids(msg, sent):
 OWN_ID_RE = re.compile(r"@(?:[\w-]+\.)*(?:inayaflow\.ai|viralrocket\.ai)>?$", re.I)
 
 
+# Fable note 18 Dec: threads we started from the old Gmail copy (before 19 Nov) carry Gmail message ids, not ours; the quoted
+# header of our earlier mail ("On <date>, InayaFlow <contact@inayaflow.ai> wrote:" / Outlook "From: ... contact@inayaflow.ai") shows it.
+QUOTED_US_RE = re.compile(r"(?:contact@(?:inayaflow|viralrocket)\.ai>?\s*(?:\r?\n\s*>?\s*)?wrote\s*:|"
+                          r"^\s*>?\s*From:[^\n]{0,80}contact@(?:inayaflow|viralrocket)\.ai)", re.I | re.M)
+
+
+def quoted_from_us(full):
+    """True when their mail quotes an earlier mail OF OURS (a thread we started, also one started from the old Gmail copy)."""
+    return bool(QUOTED_US_RE.search(full or ""))
+
+
 def ours_in_thread(msg, sent):
     """How many of OUR mails belong to this message's thread: our Sent-folder copies (60 days) PLUS every message id in its
     In-Reply-To / References on our own domain that has no Sent copy (Fable 18 Dec: a lost or older Sent copy must not make our own
@@ -671,7 +682,7 @@ def listing_threads_pass(imap, sent, watch, today, deliver, sends_left, fcfg, mo
             which, body = None, "a fresh notice, not a reply to a mail of ours: tracked as an action, no answer needed"
         if which and answered_by_hand(msg, sent, quoted_text(full)):
             which, body = None, "we already answered this mail by hand"
-        if which and ours_in_thread(msg, sent) > 0:
+        if which and (ours_in_thread(msg, sent) > 0 or quoted_from_us(full)):
             # Imran 18 Dec 2026 (board row 720, Fable re-check): a reply in a thread WE started is never answered automatically; the
             # founder path (it reads every unanswered mail) puts it on Imran's list with a draft.
             which, body = None, "a reply in a thread we started: Imran decides (founder path lists it, never auto-sent)"
@@ -779,6 +790,9 @@ def build_followup(row, body, fcfg=None):
     return m
 
 
+MACHINE_LOCAL_RE = re.compile(r"^(?:no-?reply|do-?not-?reply|donotreply|system|notifications?|notify|mailer|bounces?|postmaster)\b", re.I)
+
+
 def promises_pass(sent, now_ts, deliver, mode, fcfg, sends_left, out_dir="ops"):
     """-> (log rows, sends). Writes the ledger + promise files in every mode (also "off"). `deliver(msg)` -> True when sent."""
     try:
@@ -791,12 +805,18 @@ def promises_pass(sent, now_ts, deliver, mode, fcfg, sends_left, out_dir="ops"):
     rows = pr.promise_rows(sent, now_ts, done, live, reg=ba.reg_domain, followed_ids=followed)
     stamp = datetime.datetime.fromtimestamp(now_ts, datetime.timezone.utc).strftime("%Y-%m-%d")
     log, sends = [], 0
+    # 18 Dec 2026 (first dry run): two promises in two threads to the same listing site (saashub.com) both said WOULD SEND.
+    # ONE follow-up per listing domain, ever: a domain already followed up (persisted) or handled in this run is skipped, and when
+    # one is sent every promise row to that domain is marked followed.
+    done_doms = {v.get("to_dom") for v in followed.values() if isinstance(v, dict) and v.get("to_dom")}
     for r in rows:
         body = pr.followup_text(r)
-        if not body or len(r["to"]) != 1 or mode == "off" or r["id"] in followed:
+        if not body or len(r["to"]) != 1 or mode == "off" or r["id"] in followed or r["to_dom"] in done_doms:
             continue
         if fd.domain_blocked(r["to_dom"]) or fd.domain_blocked(domain_of(r["to"][0])):
             continue                                              # platforms / suppliers never get an automatic mail
+        if MACHINE_LOCAL_RE.match(r["to"][0].split("@")[0]):
+            continue                                              # a system / no-reply address never gets a follow-up
         if fcfg:
             bad = fd.check_text(body, fcfg, "")
             if bad:
@@ -805,6 +825,7 @@ def promises_pass(sent, now_ts, deliver, mode, fcfg, sends_left, out_dir="ops"):
         if address_wait(r["to"][0], sent, now_ts):
             continue                                              # something of ours went there in the last 20 h: next run
         if mode != "live":
+            done_doms.add(r["to_dom"])
             log.append("| %s | %s | PROMISE:%s | WOULD SEND proven follow-up (dry) | %s |" % (stamp, r["to_dom"], r["kind"], r["promise"][:120]))
             continue
         if sends >= min(sends_left, PROMISE_MAX_SENDS):
@@ -813,7 +834,12 @@ def promises_pass(sent, now_ts, deliver, mode, fcfg, sends_left, out_dir="ops"):
         if not deliver(out):
             log.append("| %s | %s | PROMISE:%s | SEND FAILED (follow-up) | %s |" % (stamp, r["to_dom"], r["kind"], r["promise"][:120]))
             continue
-        followed[r["id"]] = {"sent": stamp, "to_dom": r["to_dom"]}
+        for r2 in rows:                                           # every promise to this listing domain is closed by this one mail
+            if r2["to_dom"] == r["to_dom"] and r2["kind"] == r["kind"]:
+                followed[r2["id"]] = {"sent": stamp, "to_dom": r["to_dom"]}
+                if r2 is not r:
+                    r2["status"] = "FOLLOWED_UP"
+        done_doms.add(r["to_dom"])
         save_followed(followed)                                   # FIRST, before anything else can fail: never a second follow-up
         sends += 1
         r["status"] = "FOLLOWED_UP"
@@ -1212,7 +1238,7 @@ def main():
             if fcat == fd.DECLINE_CAT:
                 fdraft = fd.DECLINE_TEXT                          # never a model text for a paid-link ask
             mtext = html.unescape(str(msg.get("Subject", ""))) + "\n" + whole + "\n" + html.unescape(full)
-            act, why = fd.decide(fcat, dom, mtext, fdraft, fcfg, we_pay=fx["we_pay"], ours=ours_in_thread(msg, sent) > 0)
+            act, why = fd.decide(fcat, dom, mtext, fdraft, fcfg, we_pay=fx["we_pay"], ours=ours_in_thread(msg, sent) > 0 or quoted_from_us(full))
             act, why, fdraft = listing_override(listing_kinds.get(uid), act, why, fcat, fdraft, whole, fcfg, in_thread)
             cut = SEO_TEXT_CUT if fcat in fd.THREAD_OK_CATS else FOUNDER_TEXT_CUT
             if act == "send" and len(whole) > cut:
@@ -1323,21 +1349,11 @@ def main():
                 action = "DRAFT only (dry run)"
                 drafts.append("### %s - %s (%s)\n\n%s\n" % (stamp, dom, cat, draft))
             else:
-                out = build_reply(msg, draft)
-                assert parseaddr(out["To"])[1].lower() == sender
-                try:
-                    with smtplib.SMTP_SSL(CFG["smtp_host"], 465, context=ssl.create_default_context()) as s:
-                        s.login(CFG["user"], pw)
-                        s.send_message(out)
-                    try:
-                        imap.append('"%s"' % sent_folder, "\\Seen", imaplib.Time2Internaldate(time.time()), out.as_bytes())
-                    except Exception:
-                        pass
-                    sends += 1
-                    action = "SENT reply"
-                except Exception as e:
-                    log.append("| %s | %s | %s | SEND FAILED (%s) | %s |" % (stamp, dom, cat, type(e).__name__, summary))
-                    continue
+                # 18 Dec 2026 (Imran, board row 720; Fable note): this old path only reads replies to OUR outreach (it runs when the
+                # founder config is missing), i.e. always a thread we started: never an automatic answer, a draft on Imran's list.
+                action = "DRAFT for Imran (a reply in a thread we started)"
+                drafts.append("### %s - %s (%s; a reply in a thread we started: Imran decides)\n\n%s\n" % (stamp, dom, cat, draft))
+                imran.append("| %s | %s | %s | a reply in a thread we started (draft waiting): %s |" % (stamp, dom, cat, summary))
         elif cat in ("MONEY_DEAL_OTHER", "PERSONAL_OR_CREATOR", "UNCLEAR"):
             imran.append("| %s | %s | %s | %s |" % (stamp, dom, cat, summary))
         log.append("| %s | %s | %s | %s | %s |" % (stamp, dom, cat, action, summary))

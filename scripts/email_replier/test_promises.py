@@ -237,6 +237,33 @@ class PassInReplier(unittest.TestCase):
         log, n = self.r.promises_pass(sent, now, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)
         self.assertEqual(n, 0)
 
+    def test_two_promises_to_one_listing_site_get_one_followup(self):
+        """18 Dec first dry run: two threads to the same listing site both said WOULD SEND. One follow-up per listing domain."""
+        import time
+        now = time.time()
+        promise = "We will check the details with our founder and come back to you."
+
+        def two():
+            return {"<p1@inayaflow.ai>": mail(promise, now - 4 * DAY, to="hello@dir.example", dom="dir.example", subject="Re: Notice A"),
+                    "<p2@inayaflow.ai>": mail(promise, now - 3 * DAY, to="team@dir.example", dom="dir.example", subject="Re: Notice B")}
+        out = []
+        log, n = self.r.promises_pass(two(), now, lambda m: out.append(m) or True, "dry", CFG, 5, out_dir=self.tmp)
+        self.assertEqual(sum("WOULD SEND" in x for x in log), 1)
+        log, n = self.r.promises_pass(two(), now, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)
+        self.assertEqual((n, len(out)), (1, 1))
+        followed = self.r.load_followed()
+        self.assertEqual(len([k for k, v in followed.items() if v.get("to_dom") == "dir.example"]), 2)   # both promises closed
+        log, n = self.r.promises_pass(two(), now + 3600, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)
+        self.assertEqual((n, len(out)), (0, 1))                                                    # never a second one
+
+    def test_system_address_gets_no_followup(self):
+        import time
+        now = time.time()
+        sent = {"<s@inayaflow.ai>": mail("We will check the listing on our side.", now - 3 * DAY, to="system@dir.example", dom="dir.example")}
+        out = []
+        log, n = self.r.promises_pass(sent, now, lambda m: out.append(m) or True, "live", CFG, 5, out_dir=self.tmp)
+        self.assertEqual((n, out), (0, []))
+
     def test_blocked_domain_gets_no_followup(self):
         """A platform / supplier domain (fd.BLOCK_DOMAINS) never gets the automatic follow-up, even when the listing is PROVED."""
         import time

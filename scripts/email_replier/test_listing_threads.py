@@ -103,6 +103,15 @@ class Pass(unittest.TestCase):
             self.assertEqual((res["n"], res["out"]), (0, []), h)
             self.assertIn("a reply in a thread we started", res["log"][0])
 
+    def test_thread_started_from_old_gmail_copy_is_our_thread(self):
+        """Fable note 18 Dec: Gmail-era threads have no id on our domain; the quoted header of our mail shows it is ours."""
+        body = ASK + "\n\nOn Mon, 23 Nov 2026 at 10:00, InayaFlow <contact@inayaflow.ai> wrote:\n> Hello, a quick question about our listing."
+        res = run_pass({7: mail(body=body, In_Reply_To="<CAold@mail.gmail.com>", References="<CAold@mail.gmail.com>")})
+        self.assertEqual((res["n"], res["out"]), (0, []))
+        self.assertIn("a reply in a thread we started", res["log"][0])
+        self.assertTrue(r.quoted_from_us("x\nFrom: InayaFlow <contact@inayaflow.ai>\nSent: Monday"))
+        self.assertFalse(r.quoted_from_us("Write to contact@inayaflow.ai any time."))
+
     def test_reply_in_a_thread_gets_the_fixed_text(self):
         res = run_pass({7: mail(In_Reply_To="<n1@badges-example.com>", References="<n1@badges-example.com>")})   # their thread, not ours
         self.assertEqual(res["n"], 1)

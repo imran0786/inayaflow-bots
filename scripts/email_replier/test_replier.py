@@ -175,8 +175,9 @@ class StdoutAudit(unittest.TestCase):
                 os.chdir(old)
         text = out.getvalue()
         self.assertEqual(rc, 0)
-        self.assertEqual(len(sent), 1)  # the logic did run and replied
-        self.assertIn("replied=1", text)
+        self.assertEqual(len(sent), 0)  # the logic did run; since 18 Dec a reply in our own outreach thread is a draft for Imran
+        self.assertIn("replied=0", text)
+        self.assertIn("for_imran=1", text)
         for needle in (secret_addr, "thirdparty-example", "Zed", "Qux", secret_subj, secret_body):
             self.assertNotIn(needle, text)
 
