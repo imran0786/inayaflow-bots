@@ -4,6 +4,9 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| San Diego State University Library - Research Guides | https://libguides.sdsu.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-19 |
+| Creator Lab | https://www.creatorlab.co/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-19 |
+| The Editing Podcast | https://www.theeditingpodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-19 |
 | awesome-free-tools | https://github.com/topics/awesome-resources | github_awesome_lists | deepseek | FOLLOWED | 2026-12-18 |
 | awesome-startups | https://github.com/topics/startups | github_awesome_lists | deepseek | FOLLOWED | 2026-12-18 |
 | awesome-saas | https://github.com/topics/saas | github_awesome_lists | deepseek | FOLLOWED | 2026-12-18 |
@@ -601,6 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | GitHub Marketplace | https://github.com/marketplace | saas_review_platforms | deepseek | FOLLOWED | 2026-11-25 |
 | Chrome Web Store | https://chromewebstore.google.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-11-25 |
 | awesome-youtubers | https://github.com/JoseDeFreitas/awesome-youtubers | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-remote-job | https://github.com/lukasz-madon/awesome-remote-job | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-product-management | https://github.com/dend/awesome-product-management | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |
-| awesome-video (krzemienski) | https://github.com/krzemienski/awesome-video | github_awesome_lists | deepseek | FOLLOWED | 2026-11-25 |

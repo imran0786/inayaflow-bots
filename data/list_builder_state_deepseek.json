@@ -1,7 +1,6 @@
 {
- "cursor": 1104,
+ "cursor": 1116,
  "spent": {
-  "2026-12-05": 0.087,
   "2026-12-06": 0.085,
   "2026-12-07": 0.0641,
   "2026-12-08": 0.0856,
@@ -14,46 +13,10 @@
   "2026-12-15": 0.0726,
   "2026-12-16": 0.1389,
   "2026-12-17": 0.1008,
-  "2026-12-18": 0.0954
+  "2026-12-18": 0.0954,
+  "2026-12-19": 0.0243
  },
  "days": {
-  "2026-12-05": {
-   "added": 66,
-   "by_category": {
-    "tool_roundups": 2,
-    "github_awesome_lists": 9,
-    "saas_review_platforms": 2,
-    "resource_pages": 5,
-    "podcasts_creators": 5,
-    "journalist_platforms": 3,
-    "startup_directories_by_country": 18,
-    "launch_sites": 2,
-    "edu_library_guides": 17,
-    "guest_post_pages": 1,
-    "communities_profiles": 2
-   },
-   "runs": 4,
-   "calls": 48,
-   "providers": {
-    "deepseek": {
-     "calls": 48,
-     "cost": 0.087,
-     "proposed": 1313,
-     "spam": 3,
-     "dup": 1184,
-     "dead": 60,
-     "added": 66,
-     "followed": 16,
-     "nofollow": 0,
-     "noindex": 0,
-     "unknown": 50,
-     "needs_signup": 24
-    }
-   },
-   "category_summary": "list-builder: +66 new (total 3728; by category startup_directories_by_country 18, edu_library_guides 17, github_awesome_lists 9, podcasts_creators 5, resource_pages 5, journalist_platforms 3, communities_profiles 2, launch_sites 2, saas_review_platforms 2, tool_roundups 2, guest_post_pages 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +66 new (16 followed, $0.09)",
-   "total": 3728
-  },
   "2026-12-06": {
    "added": 61,
    "by_category": {
@@ -538,6 +501,39 @@
    "category_summary": "list-builder: +68 new (total 4792; by category startup_directories_by_country 16, guest_post_pages 12, podcasts_creators 9, github_awesome_lists 6, journalist_platforms 6, edu_library_guides 4, tool_roundups 4, ai_saas_directories 3, launch_sites 3, communities_profiles 2, resource_pages 2, saas_review_platforms 1)",
    "summary": "list-builder: sonnet +57 new (15 followed, $2.86) | deepseek +68 new (11 followed, $0.10)",
    "total": 4792
+  },
+  "2026-12-19": {
+   "added": 10,
+   "by_category": {
+    "ai_saas_directories": 1,
+    "saas_review_platforms": 1,
+    "guest_post_pages": 2,
+    "resource_pages": 1,
+    "podcasts_creators": 3,
+    "edu_library_guides": 1,
+    "startup_directories_by_country": 1
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "deepseek": {
+     "calls": 12,
+     "cost": 0.0243,
+     "proposed": 353,
+     "spam": 0,
+     "dup": 318,
+     "dead": 25,
+     "added": 10,
+     "followed": 0,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 10,
+     "needs_signup": 3
+    }
+   },
+   "category_summary": "list-builder: +10 new (total 4836; by category podcasts_creators 3, guest_post_pages 2, ai_saas_directories 1, edu_library_guides 1, resource_pages 1, saas_review_platforms 1, startup_directories_by_country 1)",
+   "summary": "list-builder: sonnet +34 new (10 followed, $1.45) | deepseek +10 new (0 followed, $0.02)",
+   "total": 4836
   }
  },
  "rejected": [
@@ -3122,7 +3118,33 @@
   "thepitchdeckpodcast.com",
   "socialmediamanagerpodcast.com",
   "growthpodcast.co",
-  "auntiesos.com"
+  "auntiesos.com",
+  "nocodement.com",
+  "aiproducthunt.com",
+  "microsaasshowcase.com",
+  "github.com/thenaturalhacker/awesome-influencer-marketing",
+  "github.com/akashsdas/awesome-saas-boilerplates",
+  "github.com/ggiacomelli/awesome-growth-hacking",
+  "github.com/marketingtoolslist/awesome-social-media-marketing",
+  "github.com/thenaturalhacker/awesome-tiktok",
+  "github.com/ai-marketing-tools/awesome-ai-marketing-tools",
+  "github.com/video-editing/awesome-video-editing",
+  "github.com/digital-creator-tools/awesome-digital-creator-tools",
+  "github.com/content-calendar/awesome-content-calendar",
+  "github.com/social-media-scheduling/awesome-social-media-scheduling",
+  "github.com/creator-monetization/awesome-creator-monetization",
+  "github.com/influencer-management/awesome-influencer-management",
+  "github.com/short-form-video/awesome-short-form-video",
+  "trustradius.co.uk",
+  "amychristine.com",
+  "andresavvymedia.com",
+  "theshowrunnerpodcast.com",
+  "growthmarketingtoolbox.com",
+  "customer-experience-podcast.com",
+  "newsletterwire.com",
+  "birthmoviesdeath.com",
+  "dutchstartupmap.nl",
+  "amsterdamsmartcity.com"
  ],
- "last_summary": "list-builder: sonnet +57 new (15 followed, $2.86) | deepseek +68 new (11 followed, $0.10)"
+ "last_summary": "list-builder: sonnet +34 new (10 followed, $1.45) | deepseek +10 new (0 followed, $0.02)"
 }
