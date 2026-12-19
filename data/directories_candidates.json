@@ -70327,7 +70327,7 @@
    "followed": "mixed",
    "checked": "2026-12-19",
    "judge_reason": "Free listing with nofollow; dofollow requires badge. Footer lists dozens of link-network directories.",
-   "status": "HOLD spam risk",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "849 followed / 6 not",
    "needs": [
     "badge_or_backlink"
@@ -70352,7 +70352,7 @@
    "followed": "mixed",
    "checked": "2026-12-19",
    "judge_reason": "Listings are free but require a sitewide backlink badge; footer shows a link-network of directories.",
-   "status": "HOLD spam risk",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "1532 followed / 24 not",
    "needs": [
     "badge_or_backlink"
@@ -70377,7 +70377,7 @@
    "followed": "mixed",
    "checked": "2026-12-19",
    "judge_reason": "Free listing requires badge; directory is Mac-app only, not web/TikTok tools.",
-   "status": "HOLD not relevant",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "12 followed / 3 not",
    "needs": [
     "badge_or_backlink"
@@ -70402,7 +70402,7 @@
    "followed": "nofollow",
    "checked": "2026-12-19",
    "judge_reason": "Header says free submits with badge; curated AI and SaaS tools directory with real listings.",
-   "status": "BLOCKED needs a person (badge_or_backlink)",
+   "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "0 followed / 2 not",
    "needs": [
     "badge_or_backlink"
