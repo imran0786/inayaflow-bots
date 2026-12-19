@@ -4,6 +4,24 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| CoPromote | https://www.copromote.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-19 |
+| Surfing Stops Link Directory | https://surfingstops.xyz/ | resource_pages | sonnet | UNKNOWN | 2026-12-19 |
+| Buzzsonic | https://buzzsonic.com/collection/social-media/ | resource_pages | sonnet | UNKNOWN | 2026-12-19 |
+| How Not to Suck at Marketing | https://www.hownottosuckatmarketing.com/marketing-resources | resource_pages | sonnet | UNKNOWN | 2026-12-19 |
+| RentalWise | https://www.getrentalwise.com/software/vendors | saas_review_platforms | sonnet | UNKNOWN | 2026-12-19 |
+| Free SaaS Directories | https://freesaasdirectories.com/ | saas_review_platforms | sonnet | FOLLOWED | 2026-12-19 |
+| GetGTM | https://getgtmos.com/ | saas_review_platforms | sonnet | FOLLOWED | 2026-12-19 |
+| ammohitchaprana/Awesome-SaaS-Directories | https://github.com/ammohitchaprana/Awesome-SaaS-Directories | github_awesome_lists | sonnet | FOLLOWED | 2026-12-19 |
+| vihar/awesome-oss-saas | https://github.com/vihar/awesome-oss-saas | github_awesome_lists | sonnet | FOLLOWED | 2026-12-19 |
+| georgezouq/awesome-saas | https://github.com/georgezouq/awesome-saas | github_awesome_lists | sonnet | FOLLOWED | 2026-12-19 |
+| RadarMakers | https://radarmakers.com/ | launch_sites | sonnet | FOLLOWED | 2026-12-19 |
+| Firma Rehberinde | https://www.firmarehberinde.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-19 |
+| Sektör Dizini | https://www.sektordizini.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-19 |
+| Sektör Rehberim | https://www.sektorrehberim.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-19 |
+| Turkey Local Search (TurkeyTurism) | https://community.turkeyturism.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-19 |
+| İşyerleri | https://isyerleri.com.tr/firma-ekle/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-19 |
+| FreeStartupDirectories | https://freestartupdirectories.com/submit-tool | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-19 |
+| Product-Tower | https://www.product-tower.com/en | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-19 |
 | CreatorsToolbox | https://creatorstoolbox.app/getting_started.php | communities_profiles | sonnet | UNKNOWN | 2026-12-18 |
 | Crawl Your Link | https://crawlyourlink.com/ | resource_pages | sonnet | UNKNOWN | 2026-12-18 |
 | valentin-vogel/awesome-nocode-lowcode | https://github.com/valentin-vogel/awesome-nocode-lowcode | github_awesome_lists | sonnet | FOLLOWED | 2026-12-18 |

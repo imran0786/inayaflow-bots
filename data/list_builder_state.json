@@ -1,5 +1,5 @@
 {
- "cursor": 238,
+ "cursor": 250,
  "spent": {
   "2026-11-24": 2.9261,
   "2026-11-25": 2.9326,
@@ -11,7 +11,8 @@
   "2026-12-15": 1.3852,
   "2026-12-16": 2.8501,
   "2026-12-17": 2.8609,
-  "2026-12-18": 2.8554
+  "2026-12-18": 2.8554,
+  "2026-12-19": 1.4517
  },
  "days": {
   "2026-11-24": {
@@ -412,6 +413,41 @@
    "category_summary": "list-builder: +57 new (total 4777; by category startup_directories_by_country 25, ai_saas_directories 7, communities_profiles 5, github_awesome_lists 4, launch_sites 4, tool_roundups 4, guest_post_pages 3, podcasts_creators 3, journalist_platforms 1, resource_pages 1)",
    "summary": "list-builder: sonnet +57 new (15 followed, $2.86) | deepseek +53 new (4 followed, $0.07)",
    "total": 4777
+  },
+  "2026-12-19": {
+   "added": 34,
+   "by_category": {
+    "startup_directories_by_country": 14,
+    "ai_saas_directories": 1,
+    "launch_sites": 1,
+    "tool_roundups": 2,
+    "github_awesome_lists": 3,
+    "saas_review_platforms": 3,
+    "resource_pages": 8,
+    "communities_profiles": 1,
+    "podcasts_creators": 1
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.4517,
+     "proposed": 201,
+     "spam": 2,
+     "dup": 156,
+     "dead": 9,
+     "added": 34,
+     "followed": 10,
+     "nofollow": 1,
+     "noindex": 0,
+     "unknown": 23,
+     "needs_signup": 19
+    }
+   },
+   "category_summary": "list-builder: +34 new (total 4826; by category startup_directories_by_country 14, resource_pages 8, github_awesome_lists 3, saas_review_platforms 3, tool_roundups 2, ai_saas_directories 1, communities_profiles 1, launch_sites 1, podcasts_creators 1)",
+   "summary": "list-builder: sonnet +34 new (10 followed, $1.45)",
+   "total": 4826
   }
  },
  "rejected": [
@@ -673,7 +709,17 @@
   "relevanceai.com",
   "capterra.co.uk",
   "listmy.site",
-  "discourse.group"
+  "discourse.group",
+  "e-turkiyerehberi.com",
+  "firmarehberim.com",
+  "webde.biz",
+  "find.com.tr",
+  "firmaonline.com.tr",
+  "eubusinessnews.com",
+  "powerful-marketers.com",
+  "growthandseo.com",
+  "toprankmarketing.com",
+  "podcastonmarketing.com"
  ],
- "last_summary": "list-builder: sonnet +57 new (15 followed, $2.86) | deepseek +53 new (4 followed, $0.07)"
+ "last_summary": "list-builder: sonnet +34 new (10 followed, $1.45)"
 }
