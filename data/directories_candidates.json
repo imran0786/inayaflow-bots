@@ -70307,6 +70307,106 @@
    "status": "TRIED SUBMITTED 2026-11-21",
    "followed_sample": "6 followed / 0 not",
    "needs": []
+  },
+  {
+   "name": "Submit Here",
+   "domain": "penguinstartup.com",
+   "submit_url": "https://penguinstartup.com/submit",
+   "source": "list-builder: theshubh77/awesome-saas-directories",
+   "their_category": "",
+   "their_auto_flag": "",
+   "their_notes": "",
+   "their_status": null,
+   "http": 200,
+   "final_url": "https://penguinstartup.com/",
+   "free_check": "free_confirmed_on_page",
+   "captcha_words_on_page": false,
+   "has_form_on_page": true,
+   "quality": "not relevant",
+   "usable": false,
+   "followed": "mixed",
+   "checked": "2026-12-19",
+   "judge_reason": "Free listing with nofollow; dofollow requires badge. Footer lists dozens of link-network directories.",
+   "status": "HOLD spam risk",
+   "followed_sample": "849 followed / 6 not",
+   "needs": [
+    "badge_or_backlink"
+   ]
+  },
+  {
+   "name": "Submit Here",
+   "domain": "aiservicesindex.com",
+   "submit_url": "https://aiservicesindex.com/submit",
+   "source": "list-builder: theshubh77/awesome-saas-directories",
+   "their_category": "",
+   "their_auto_flag": "",
+   "their_notes": "",
+   "their_status": null,
+   "http": 200,
+   "final_url": "https://aiservicesindex.com/",
+   "free_check": "free_confirmed_on_page",
+   "captcha_words_on_page": false,
+   "has_form_on_page": true,
+   "quality": "not relevant",
+   "usable": false,
+   "followed": "mixed",
+   "checked": "2026-12-19",
+   "judge_reason": "Listings are free but require a sitewide backlink badge; footer shows a link-network of directories.",
+   "status": "HOLD spam risk",
+   "followed_sample": "1532 followed / 24 not",
+   "needs": [
+    "badge_or_backlink"
+   ]
+  },
+  {
+   "name": "Submit Here",
+   "domain": "trymacapps.com",
+   "submit_url": "https://www.trymacapps.com/submit",
+   "source": "list-builder: theshubh77/awesome-saas-directories",
+   "their_category": "",
+   "their_auto_flag": "",
+   "their_notes": "",
+   "their_status": null,
+   "http": 200,
+   "final_url": "https://www.trymacapps.com/",
+   "free_check": "free_with_paid_option",
+   "captcha_words_on_page": false,
+   "has_form_on_page": true,
+   "quality": "not relevant",
+   "usable": false,
+   "followed": "mixed",
+   "checked": "2026-12-19",
+   "judge_reason": "Free listing requires badge; directory is Mac-app only, not web/TikTok tools.",
+   "status": "HOLD not relevant",
+   "followed_sample": "12 followed / 3 not",
+   "needs": [
+    "badge_or_backlink"
+   ]
+  },
+  {
+   "name": "Submit Here",
+   "domain": "neuro.pizza",
+   "submit_url": "https://neuro.pizza/?utm_source=launchdb.vercel.app&via=launchdb",
+   "source": "list-builder: theshubh77/awesome-saas-directories",
+   "their_category": "",
+   "their_auto_flag": "",
+   "their_notes": "",
+   "their_status": null,
+   "http": 200,
+   "final_url": "https://neuro.pizza/",
+   "free_check": "free_confirmed_on_page",
+   "captcha_words_on_page": false,
+   "has_form_on_page": true,
+   "quality": "relevant",
+   "usable": false,
+   "followed": "nofollow",
+   "checked": "2026-12-19",
+   "judge_reason": "Header says free submits with badge; curated AI and SaaS tools directory with real listings.",
+   "status": "BLOCKED needs a person (badge_or_backlink)",
+   "followed_sample": "0 followed / 2 not",
+   "needs": [
+    "badge_or_backlink"
+   ]
   }
  ]
 }
