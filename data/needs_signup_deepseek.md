@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Expertise Finder | https://www.expertisefinder.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-19 |
+| The Art of Small Business | https://artofsmallbusiness.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-19 |
+| Mastodon Art | https://mastodon.art/ | communities_profiles | deepseek | UNKNOWN | 2026-12-19 |
+| Dev.to Design | https://dev.to/t/design | communities_profiles | deepseek | UNKNOWN | 2026-12-19 |
+| Hackaday.io | https://hackaday.io/ | communities_profiles | deepseek | FOLLOWED | 2026-12-19 |
+| SEOPressor Blog | https://seopressor.com/blog/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-19 |
 | WooCommerce Marketplace | https://woocommerce.com/products/ | saas_review_platforms | deepseek | FOLLOWED | 2026-12-19 |
 | awesome-ai-tools (jamesmurdza) | https://github.com/jamesmurdza/awesome-ai-devtools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-19 |
 | awesome-nlp | https://github.com/keon/awesome-nlp | github_awesome_lists | deepseek | FOLLOWED | 2026-12-19 |
@@ -598,9 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | PR.com | https://www.pr.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
 | OpenPR | https://www.openpr.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
 | The Startup Chat | https://thestartupchat.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
-| This Week in Startups | https://thisweekinstartups.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
-| Startup.co | https://startup.co/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| ShoutMeLoud | https://www.shoutmeloud.com/write-for-us | guest_post_pages | deepseek | UNKNOWN | 2026-11-25 |
-| AllBusiness | https://www.allbusiness.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-25 |
-| Social Media Explorer | https://socialmediaexplorer.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-25 |
-| Trello Power-Ups | https://trello.com/power-ups | saas_review_platforms | deepseek | UNKNOWN | 2026-11-25 |
