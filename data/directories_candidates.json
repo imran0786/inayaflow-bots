@@ -70284,6 +70284,29 @@
    "found_by": "sonnet",
    "proof": "UNKNOWN",
    "needs_signup": false
+  },
+  {
+   "name": "Submit Here",
+   "domain": "macappslibrary.com",
+   "submit_url": "https://www.macappslibrary.com/submit",
+   "source": "list-builder: theshubh77/awesome-saas-directories",
+   "their_category": "",
+   "their_auto_flag": "",
+   "their_notes": "",
+   "their_status": null,
+   "http": 200,
+   "final_url": "https://www.macappslibrary.com/",
+   "free_check": "free_with_paid_option",
+   "captcha_words_on_page": false,
+   "has_form_on_page": true,
+   "quality": "relevant",
+   "usable": true,
+   "followed": "followed",
+   "checked": "2026-12-19",
+   "judge_reason": "Free queue listing with a person review; paid Fast Track is optional. AI and Media categories fit.",
+   "status": "TODO",
+   "followed_sample": "6 followed / 0 not",
+   "needs": []
   }
  ]
 }
