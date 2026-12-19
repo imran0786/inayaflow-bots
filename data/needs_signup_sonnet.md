@@ -4,6 +4,24 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Product Launch Platforms (GitHub) | https://github.com/productlaunchify/product-launch-platforms | communities_profiles | sonnet | FOLLOWED | 2026-12-19 |
+| IndieDebut | https://indiedebut.com/ | communities_profiles | sonnet | FOLLOWED | 2026-12-19 |
+| AI Generators | https://ai-generators.org/ | communities_profiles | sonnet | FOLLOWED | 2026-12-19 |
+| Zeroqode Forum | https://forum.zeroqode.com/c/no-code-startups/12 | communities_profiles | sonnet | UNKNOWN | 2026-12-19 |
+| Crystil Community | https://growth.crystil.com/community/share-your-ai-projects-and-collaborations-02bfcd3e | communities_profiles | sonnet | UNKNOWN | 2026-12-19 |
+| AI Forum (ai-forum.org) | https://ai-forum.org/community/ | communities_profiles | sonnet | FOLLOWED | 2026-12-19 |
+| The NoCode Community | https://thenocodecommunity.org/ | communities_profiles | sonnet | UNKNOWN | 2026-12-19 |
+| LearnEarnInfo | https://learnearninfo.com/write-for-us-guest-posting-content-writing/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-19 |
+| BacklinkExchange.org | https://backlinkexchange.org/blog/write-for-us-seo-digital-marketing | guest_post_pages | sonnet | UNKNOWN | 2026-12-19 |
+| awesome-ai (hades217) | https://github.com/hades217/awesome-ai | github_awesome_lists | sonnet | FOLLOWED | 2026-12-19 |
+| Awesome-AI-Tools-Resources (dr-mushtaq) | https://github.com/dr-mushtaq/Awesome-AI-Tools-Resources | github_awesome_lists | sonnet | FOLLOWED | 2026-12-19 |
+| awesome-ai-tools (kbmjj123 / aifindr) | https://github.com/kbmjj123/awesome-ai-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-19 |
+| awesome-marketing (martinlasek) | https://github.com/martinlasek/awesome-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-12-19 |
+| Social by IDM Creator Tools Directory | https://socialbyidm.com/creator-tools/ | tool_roundups | sonnet | FOLLOWED | 2026-12-19 |
+| AISocialTools | https://aisocialtools.co/ | tool_roundups | sonnet | UNKNOWN | 2026-12-19 |
+| Beta Directory (Softr) | https://fleta2461.softr.app/ | launch_sites | sonnet | UNKNOWN | 2026-12-19 |
+| ABBON Creative Business Directory | https://abboncreative.id/daftar | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-19 |
+| Indonesia Business Directory (indcompanies) | https://indcompanies.org/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-19 |
 | CoPromote | https://www.copromote.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-19 |
 | Surfing Stops Link Directory | https://surfingstops.xyz/ | resource_pages | sonnet | UNKNOWN | 2026-12-19 |
 | Buzzsonic | https://buzzsonic.com/collection/social-media/ | resource_pages | sonnet | UNKNOWN | 2026-12-19 |
