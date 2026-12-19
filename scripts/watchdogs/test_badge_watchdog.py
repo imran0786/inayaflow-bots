@@ -152,7 +152,8 @@ class Run(unittest.TestCase):
         wf = open(os.path.join(HERE, "..", "..", ".github", "workflows", "badge-watchdog.yml"), encoding="utf-8").read()
         self.assertIn('cron: "31 6 * * *"', wf)
         self.assertIn("ops-directory-logs", wf)
-        self.assertIn("ops/badge_watchdog.md ops/badge_watchdog.json ops/badge_watchdog_state.json", wf)   # only its own files are saved
+        self.assertIn("for f in badge_watchdog.md badge_watchdog.json badge_watchdog_state.json; do", wf)   # only its own files are saved
+        self.assertIn('[ -f "ops/$f" ] && git add "ops/$f" || true', wf)   # 19 Dec (row 777): one file per git add
         self.assertNotIn("featuredOn", wf.split("Save", 1)[1])
 
 

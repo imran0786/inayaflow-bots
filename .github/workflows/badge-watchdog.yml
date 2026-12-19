@@ -59,7 +59,10 @@ jobs:
           cd /tmp/badge_logs
           git config user.name "inayaflow-bot"
           git config user.email "contact@inayaflow.ai"
-          git add ops/badge_watchdog.md ops/badge_watchdog.json ops/badge_watchdog_state.json 2>/dev/null || true
+          # 19 Dec 2026 (board row 777): ONE file per git add. A multi-file add stages NOTHING when one file is missing.
+          for f in badge_watchdog.md badge_watchdog.json badge_watchdog_state.json; do
+            [ -f "ops/$f" ] && git add "ops/$f" || true
+          done
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "ops: badge watchdog"
           ok=0

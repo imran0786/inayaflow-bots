@@ -69,7 +69,11 @@ jobs:
           cd /tmp/push
           git config user.name "inayaflow-bot"
           git config user.email "contact@inayaflow.ai"
-          git add ops/mail_router_log.md ops/mail_audit.md ops/listing_status.md ops/ai_calls_router.json 2>/dev/null || git add ops/mail_router_log.md ops/mail_audit.md ops/listing_status.md
+          # 19 Dec 2026 (board row 777): ONE file per git add. A multi-file add stages NOTHING when one file is missing
+          # (e.g. a fresh logs branch, or a run that wrote no model-call counter).
+          for f in mail_router_log.md mail_audit.md listing_status.md ai_calls_router.json; do
+            [ -f "ops/$f" ] && git add "ops/$f" || true
+          done
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -q -m "ops: mail router"
           ok=0

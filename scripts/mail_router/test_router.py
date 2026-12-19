@@ -163,7 +163,8 @@ class DailyAiCap(unittest.TestCase):
         restore = w.split('echo "log branch restored"', 1)[1].split("else", 1)[0]
         self.assertIn("AI_COUNTER_OK=true", restore)               # only on the branch that really restored the log branch
         self.assertIn("ROUTER_OUT_DIR: /tmp/push/ops", w)          # the counter lives in the restored folder
-        self.assertIn("ops/ai_calls_router.json", w)
+        self.assertIn("listing_status.md ai_calls_router.json; do", w)   # 19 Dec (row 777): saved one file per git add
+        self.assertIn('[ -f "ops/$f" ] && git add "ops/$f" || true', w)
 
     def test_daily_cap_counts_and_resets(self):
         import tempfile
@@ -182,7 +183,8 @@ class DailyAiCap(unittest.TestCase):
 
     def test_workflow_saves_the_counter(self):
         w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".github", "workflows", "mail-router.yml"), encoding="utf8").read()
-        self.assertIn("ops/ai_calls_router.json", w)
+        self.assertIn("listing_status.md ai_calls_router.json; do", w)   # 19 Dec (row 777): saved one file per git add
+        self.assertIn('[ -f "ops/$f" ] && git add "ops/$f" || true', w)
 
 
 class HaikuRoom26Nov(unittest.TestCase):
