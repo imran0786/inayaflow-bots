@@ -429,7 +429,7 @@
     "edu_library_guides": 6,
     "guest_post_pages": 9
    },
-   "runs": 2,
+   "runs": 3,
    "calls": 23,
    "providers": {
     "claude": {
@@ -447,9 +447,9 @@
      "needs_signup": 37
     }
    },
-   "category_summary": "list-builder: +77 new (total 4879; by category startup_directories_by_country 18, resource_pages 12, communities_profiles 9, guest_post_pages 9, github_awesome_lists 7, edu_library_guides 6, tool_roundups 5, launch_sites 4, saas_review_platforms 3, ai_saas_directories 2, podcasts_creators 2)",
-   "summary": "list-builder: sonnet +77 new (20 followed, $2.81) | deepseek +10 new (0 followed, $0.02)",
-   "total": 4879
+   "category_summary": "list-builder: +77 new (total 4896; by category startup_directories_by_country 18, resource_pages 12, communities_profiles 9, guest_post_pages 9, github_awesome_lists 7, edu_library_guides 6, tool_roundups 5, launch_sites 4, saas_review_platforms 3, ai_saas_directories 2, podcasts_creators 2)",
+   "summary": "list-builder: sonnet +77 new (20 followed, $2.81) | deepseek +27 new (3 followed, $0.05)",
+   "total": 4896
   }
  },
  "rejected": [
@@ -731,5 +731,5 @@
   "nocodeops.com",
   "indieshowcase.io"
  ],
- "last_summary": "list-builder: sonnet +77 new (20 followed, $2.81) | deepseek +10 new (0 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +77 new (20 followed, $2.81) | deepseek +27 new (3 followed, $0.05)"
 }
