@@ -8953,7 +8953,7 @@
    "followed": "followed",
    "checked": "2026-11-20",
    "judge_reason": "Own tool site; partner form is for service providers, Chinese-language, no listing or pricing info.",
-   "status": "HOLD not a directory",
+   "status": "TRIED CAPTCHA 2026-12-20",
    "followed_sample": "1 followed / 0 not",
    "needs": []
   },
