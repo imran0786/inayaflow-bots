@@ -468,7 +468,7 @@
     "communities_profiles": 4,
     "podcasts_creators": 1
    },
-   "runs": 2,
+   "runs": 3,
    "calls": 23,
    "providers": {
     "claude": {
@@ -486,9 +486,9 @@
      "needs_signup": 46
     }
    },
-   "category_summary": "list-builder: +84 new (total 5023; by category startup_directories_by_country 20, guest_post_pages 10, github_awesome_lists 9, journalist_platforms 8, edu_library_guides 7, resource_pages 7, saas_review_platforms 6, tool_roundups 6, ai_saas_directories 4, communities_profiles 4, launch_sites 2, podcasts_creators 1)",
-   "summary": "list-builder: sonnet +84 new (20 followed, $2.82) | deepseek +11 new (1 followed, $0.02)",
-   "total": 5023
+   "category_summary": "list-builder: +84 new (total 5040; by category startup_directories_by_country 20, guest_post_pages 10, github_awesome_lists 9, journalist_platforms 8, edu_library_guides 7, resource_pages 7, saas_review_platforms 6, tool_roundups 6, ai_saas_directories 4, communities_profiles 4, launch_sites 2, podcasts_creators 1)",
+   "summary": "list-builder: sonnet +84 new (20 followed, $2.82) | deepseek +28 new (2 followed, $0.05)",
+   "total": 5040
   }
  },
  "rejected": [
@@ -787,5 +787,5 @@
   "cpoclub.com",
   "sideprojecthub.substack.com"
  ],
- "last_summary": "list-builder: sonnet +84 new (20 followed, $2.82) | deepseek +11 new (1 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +84 new (20 followed, $2.82) | deepseek +28 new (2 followed, $0.05)"
 }
