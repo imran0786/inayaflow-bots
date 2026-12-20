@@ -4,6 +4,7 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| SnapScan Directory of SA businesses | https://www.snapscan.co.za/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-20 |
 | Nigeria Business Directory | https://www.nigeriabusinessdirectory.com/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-20 |
 | The Media Co-op | https://www.mediacoop.ca/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-20 |
 | Storyhunter | https://www.storyhunter.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-20 |
@@ -603,4 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Replit | https://replit.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
 | Wix Blog | https://www.wix.com/blog | tool_roundups | deepseek | UNKNOWN | 2026-11-25 |
 | ProductNation/iSPIRT | https://www.ispirt.in/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-25 |
-| Khan Academy | https://www.khanacademy.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
