@@ -1,5 +1,5 @@
 {
- "cursor": 261,
+ "cursor": 273,
  "spent": {
   "2026-11-24": 2.9261,
   "2026-11-25": 2.9326,
@@ -12,7 +12,8 @@
   "2026-12-16": 2.8501,
   "2026-12-17": 2.8609,
   "2026-12-18": 2.8554,
-  "2026-12-19": 2.8085
+  "2026-12-19": 2.8085,
+  "2026-12-20": 1.423
  },
  "days": {
   "2026-11-24": {
@@ -450,6 +451,44 @@
    "category_summary": "list-builder: +77 new (total 4917; by category startup_directories_by_country 18, resource_pages 12, communities_profiles 9, guest_post_pages 9, github_awesome_lists 7, edu_library_guides 6, tool_roundups 5, launch_sites 4, saas_review_platforms 3, ai_saas_directories 2, podcasts_creators 2)",
    "summary": "list-builder: sonnet +77 new (20 followed, $2.81) | deepseek +43 new (8 followed, $0.07)",
    "total": 4917
+  },
+  "2026-12-20": {
+   "added": 42,
+   "by_category": {
+    "journalist_platforms": 7,
+    "edu_library_guides": 3,
+    "startup_directories_by_country": 10,
+    "ai_saas_directories": 1,
+    "launch_sites": 1,
+    "tool_roundups": 3,
+    "github_awesome_lists": 4,
+    "saas_review_platforms": 5,
+    "guest_post_pages": 3,
+    "resource_pages": 2,
+    "communities_profiles": 2,
+    "podcasts_creators": 1
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.423,
+     "proposed": 213,
+     "spam": 0,
+     "dup": 163,
+     "dead": 8,
+     "added": 42,
+     "followed": 10,
+     "nofollow": 1,
+     "noindex": 1,
+     "unknown": 30,
+     "needs_signup": 27
+    }
+   },
+   "category_summary": "list-builder: +42 new (total 4970; by category startup_directories_by_country 10, journalist_platforms 7, saas_review_platforms 5, github_awesome_lists 4, edu_library_guides 3, guest_post_pages 3, tool_roundups 3, communities_profiles 2, resource_pages 2, ai_saas_directories 1, launch_sites 1, podcasts_creators 1)",
+   "summary": "list-builder: sonnet +42 new (10 followed, $1.42)",
+   "total": 4970
   }
  },
  "rejected": [
@@ -729,7 +768,16 @@
   "listmysaas.com",
   "outranking.io",
   "nocodeops.com",
-  "indieshowcase.io"
+  "indieshowcase.io",
+  "audaciouslybytangiarenee.substack.com",
+  "aasl.org",
+  "acompio.com",
+  "aipo.st",
+  "productreveal.online",
+  "github.com/wlain/awesome-ai-video",
+  "startupsilicon.com",
+  "whatadigital.com",
+  "ramenclub.so"
  ],
- "last_summary": "list-builder: sonnet +77 new (20 followed, $2.81) | deepseek +43 new (8 followed, $0.07)"
+ "last_summary": "list-builder: sonnet +42 new (10 followed, $1.42)"
 }

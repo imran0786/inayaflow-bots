@@ -4,6 +4,32 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| startups.town | https://startups.town/launch | communities_profiles | sonnet | FOLLOWED | 2026-12-20 |
+| foundercentre | https://circlemount.wixstudio.com/time2fund | communities_profiles | sonnet | UNKNOWN | 2026-12-20 |
+| NJ Content Creators Social Media Resources | https://njcontentcreators.com/social-media-resources | resource_pages | sonnet | UNKNOWN | 2026-12-20 |
+| Social Tools List | https://socialtoolslist.com/ | resource_pages | sonnet | FOLLOWED | 2026-12-20 |
+| WP Blog Help | https://wpbloghelp.com/submit-guest-blog-post/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-20 |
+| Rapid App Store Listing Sites | https://rapidappstore.com/blog/best-app-listing-sites-2025 | saas_review_platforms | sonnet | UNKNOWN | 2026-12-20 |
+| Super Monitoring App Directories | https://www.supermonitoring.com/blog/30-application-directories-to-submit-your-saas/ | saas_review_platforms | sonnet | FOLLOWED | 2026-12-20 |
+| Adobe Developer Distribution | https://developer.adobe.com/premiere-pro/uxp/plugins/distribution/listing | saas_review_platforms | sonnet | UNKNOWN | 2026-12-20 |
+| NS Marketplace | https://www.nsmarketplace.com/faq | saas_review_platforms | sonnet | FOLLOWED | 2026-12-20 |
+| jyguyomarch/awesome-productivity | https://github.com/jyguyomarch/awesome-productivity | github_awesome_lists | sonnet | FOLLOWED | 2026-12-20 |
+| captainChaozi/awesome-ai-video-generators-1 | https://github.com/captainChaozi/awesome-ai-video-generators-1 | github_awesome_lists | sonnet | FOLLOWED | 2026-12-20 |
+| jeeva-durai/awesome-ai-social-media-tools | https://github.com/jeeva-durai/awesome-ai-social-media-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-20 |
+| ever-works/awesome-social-media-tools | https://github.com/ever-works/awesome-social-media-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-20 |
+| Klap Blog | https://klap.app/blog/tiktok-tools | tool_roundups | sonnet | UNKNOWN | 2026-12-20 |
+| Awesome Creator Economy (GitHub) | https://github.com/infoinletdebug2/awesome-creator-economy | tool_roundups | sonnet | FOLLOWED | 2026-12-20 |
+| Philippines ClassifiedsFree companies | https://philippines.classifiedsfree.co/companies | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-20 |
+| Philippines Directory | https://philippinesdirectory.net/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-20 |
+| BusinessTips.ph Business Directory | https://businesstips.ph/directory/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-20 |
+| Startup Philippines (startup.gov.ph) | https://startup.gov.ph/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-20 |
+| StartupHub PH | https://www.startuphubph.com/submit-startup | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-20 |
+| Texas A&M San Antonio Digital Literacy Modules | https://libguides.tamusa.edu/digital_literacy/digital_citizenship | edu_library_guides | sonnet | UNKNOWN | 2026-12-20 |
+| Rankite Journalist Platforms Comparison | https://rankite.com/blog/best-platform-to-connect-with-journalists | journalist_platforms | sonnet | UNKNOWN | 2026-12-20 |
+| Presslei Journalist Request Platforms | https://presslei.com/journalist-request-platforms-qwoted-sourcebottle/ | journalist_platforms | sonnet | FOLLOWED | 2026-12-20 |
+| Linkforce HARO Alternatives | https://blog.linkforce.io/haro-alternatives/ | journalist_platforms | sonnet | UNKNOWN | 2026-12-20 |
+| Podorax Guest Matching Platforms Roundup | https://blog.podorax.com/blog/best-podcast-guest-matching-platforms | journalist_platforms | sonnet | UNKNOWN | 2026-12-20 |
+| Podzay (via Podwires PodToolbox) | https://podwires.com/podtoolbox/resource/podzay/ | journalist_platforms | sonnet | UNKNOWN | 2026-12-20 |
 | Product Launch Platforms (GitHub) | https://github.com/productlaunchify/product-launch-platforms | communities_profiles | sonnet | FOLLOWED | 2026-12-19 |
 | IndieDebut | https://indiedebut.com/ | communities_profiles | sonnet | FOLLOWED | 2026-12-19 |
 | AI Generators | https://ai-generators.org/ | communities_profiles | sonnet | FOLLOWED | 2026-12-19 |
