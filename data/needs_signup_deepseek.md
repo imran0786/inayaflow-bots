@@ -4,6 +4,9 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| I Need A Speaker | https://ineedaspeaker.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-20 |
+| Sujan Patel | https://www.sujanpatel.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-20 |
+| Favikon | https://www.favikon.com/ | tool_roundups | deepseek | FOLLOWED | 2026-12-20 |
 | Expertise Finder | https://www.expertisefinder.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-19 |
 | The Art of Small Business | https://artofsmallbusiness.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-19 |
 | Mastodon Art | https://mastodon.art/ | communities_profiles | deepseek | UNKNOWN | 2026-12-19 |
@@ -601,6 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | MicroStartups | https://microstartups.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
 | No CS Degree | https://www.nocsdegree.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
 | Betanews / WinBeta | https://betanews.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
-| PR.com | https://www.pr.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
-| OpenPR | https://www.openpr.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
-| The Startup Chat | https://thestartupchat.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
