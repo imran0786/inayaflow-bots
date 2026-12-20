@@ -4,6 +4,11 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Quote.com | https://www.quote.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-20 |
+| Awesome Startup Resources | https://github.com/trending | communities_profiles | deepseek | FOLLOWED | 2026-12-20 |
+| Awesome Automation | https://github.com/meirwah/awesome-workflow-engines | ai_saas_directories | deepseek | FOLLOWED | 2026-12-20 |
+| Smart Tools AI | https://smarttoolsai.com/ | ai_saas_directories | deepseek | UNKNOWN | 2026-12-20 |
+| Aitrends.io | https://www.aitrends.io/ | ai_saas_directories | deepseek | UNKNOWN | 2026-12-20 |
 | SnapScan Directory of SA businesses | https://www.snapscan.co.za/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-20 |
 | Nigeria Business Directory | https://www.nigeriabusinessdirectory.com/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-20 |
 | The Media Co-op | https://www.mediacoop.ca/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-20 |
@@ -599,8 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | PyPI | https://pypi.org/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
 | DEV Community | https://dev.to/new | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
 | Gravatar | https://gravatar.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| GitLab | https://gitlab.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| GitHub | https://github.com/ | communities_profiles | deepseek | FOLLOWED | 2026-11-25 |
-| Replit | https://replit.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| Wix Blog | https://www.wix.com/blog | tool_roundups | deepseek | UNKNOWN | 2026-11-25 |
-| ProductNation/iSPIRT | https://www.ispirt.in/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-25 |
