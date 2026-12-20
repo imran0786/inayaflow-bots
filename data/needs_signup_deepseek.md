@@ -4,6 +4,11 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Nigeria Business Directory | https://www.nigeriabusinessdirectory.com/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-20 |
+| The Media Co-op | https://www.mediacoop.ca/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-20 |
+| Storyhunter | https://www.storyhunter.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-20 |
+| Qnary | https://www.qnary.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-20 |
+| Recode / Vox Media | https://vox.com/recode | podcasts_creators | deepseek | UNKNOWN | 2026-12-20 |
 | I Need A Speaker | https://ineedaspeaker.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-20 |
 | Sujan Patel | https://www.sujanpatel.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-20 |
 | Favikon | https://www.favikon.com/ | tool_roundups | deepseek | FOLLOWED | 2026-12-20 |
@@ -599,8 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Wix Blog | https://www.wix.com/blog | tool_roundups | deepseek | UNKNOWN | 2026-11-25 |
 | ProductNation/iSPIRT | https://www.ispirt.in/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-25 |
 | Khan Academy | https://www.khanacademy.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
-| Startup Basecamp | https://startupbasecamp.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
-| Startup.info | https://startup.info/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
-| MicroStartups | https://microstartups.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
-| No CS Degree | https://www.nocsdegree.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
-| Betanews / WinBeta | https://betanews.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
