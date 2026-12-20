@@ -4,6 +4,24 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| NextCommunity Developer Directory | https://github.com/atu92345-web/NextCommunity.github.io | communities_profiles | sonnet | FOLLOWED | 2026-12-20 |
+| Devboard | https://www.devboard.me/ | communities_profiles | sonnet | UNKNOWN | 2026-12-20 |
+| Linkody | https://blog.linkody.com/write-for-us | guest_post_pages | sonnet | UNKNOWN | 2026-12-20 |
+| Social Planner | https://socialplanner.io/blog/marketing-write-for-us/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-20 |
+| Growth Folks | https://growthfolks.io/digital-marketing/write-for-us/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-20 |
+| 0voice/awesome-ai-tools | https://github.com/0voice/awesome-ai-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-20 |
+| conorbronsdon/ai-tools-for-creators | https://github.com/conorbronsdon/ai-tools-for-creators | github_awesome_lists | sonnet | FOLLOWED | 2026-12-20 |
+| robrosenast/awesome-ai-tools-for-creators | https://github.com/robrosenast/awesome-ai-tools-for-creators | github_awesome_lists | sonnet | FOLLOWED | 2026-12-20 |
+| BlueSkyID666/awesome-ai-tools-for-content-creators | https://github.com/BlueSkyID666/awesome-ai-tools-for-content-creators | github_awesome_lists | sonnet | FOLLOWED | 2026-12-20 |
+| marketingtoolslist (org) | https://github.com/marketingtoolslist | github_awesome_lists | sonnet | FOLLOWED | 2026-12-20 |
+| Awesome AI Tools Directory (GitHub) | https://github.com/lourdespaul/awesome-ai-tools-directory/ | ai_saas_directories | sonnet | FOLLOWED | 2026-12-20 |
+| Ya lo Encontré | https://www.yaloencontre.mx/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-20 |
+| Business México | https://businessmexico.com.mx/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-20 |
+| Directorio El Regional | https://registro.gratis.directorioelregional.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-20 |
+| Directorio Empresarial México | https://directorioempresarialmexico.com/plataforma/registro.php | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-20 |
+| Directorio Empresarial de México (SWI) | https://directorioempresarial-app.swi.mx/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-20 |
+| MiDirectorioORG | https://midirectorio.org/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-20 |
+| DirectoriodeNegocios.com.mx | https://directoriodenegocios.com.mx/registrar-empresa-gratis/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-20 |
 | startups.town | https://startups.town/launch | communities_profiles | sonnet | FOLLOWED | 2026-12-20 |
 | foundercentre | https://circlemount.wixstudio.com/time2fund | communities_profiles | sonnet | UNKNOWN | 2026-12-20 |
 | NJ Content Creators Social Media Resources | https://njcontentcreators.com/social-media-resources | resource_pages | sonnet | UNKNOWN | 2026-12-20 |
