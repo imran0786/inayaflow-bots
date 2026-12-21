@@ -1,5 +1,5 @@
 {
- "cursor": 284,
+ "cursor": 296,
  "spent": {
   "2026-11-24": 2.9261,
   "2026-11-25": 2.9326,
@@ -13,7 +13,8 @@
   "2026-12-17": 2.8609,
   "2026-12-18": 2.8554,
   "2026-12-19": 2.8085,
-  "2026-12-20": 2.8237
+  "2026-12-20": 2.8237,
+  "2026-12-21": 1.5401
  },
  "days": {
   "2026-11-24": {
@@ -489,6 +490,41 @@
    "category_summary": "list-builder: +84 new (total 5051; by category startup_directories_by_country 20, guest_post_pages 10, github_awesome_lists 9, journalist_platforms 8, edu_library_guides 7, resource_pages 7, saas_review_platforms 6, tool_roundups 6, ai_saas_directories 4, communities_profiles 4, launch_sites 2, podcasts_creators 1)",
    "summary": "list-builder: sonnet +84 new (20 followed, $2.82) | deepseek +39 new (3 followed, $0.07)",
    "total": 5051
+  },
+  "2026-12-21": {
+   "added": 30,
+   "by_category": {
+    "journalist_platforms": 3,
+    "edu_library_guides": 1,
+    "startup_directories_by_country": 8,
+    "ai_saas_directories": 1,
+    "tool_roundups": 2,
+    "github_awesome_lists": 7,
+    "guest_post_pages": 1,
+    "resource_pages": 2,
+    "communities_profiles": 5
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.5401,
+     "proposed": 236,
+     "spam": 5,
+     "dup": 196,
+     "dead": 5,
+     "added": 30,
+     "followed": 12,
+     "nofollow": 1,
+     "noindex": 0,
+     "unknown": 17,
+     "needs_signup": 17
+    }
+   },
+   "category_summary": "list-builder: +30 new (total 5092; by category startup_directories_by_country 8, github_awesome_lists 7, communities_profiles 5, journalist_platforms 3, resource_pages 2, tool_roundups 2, ai_saas_directories 1, edu_library_guides 1, guest_post_pages 1)",
+   "summary": "list-builder: sonnet +30 new (12 followed, $1.54)",
+   "total": 5092
   }
  },
  "rejected": [
@@ -785,7 +821,14 @@
   "launchbuck.com",
   "metacreations.com",
   "cpoclub.com",
-  "sideprojecthub.substack.com"
+  "sideprojecthub.substack.com",
+  "podimo.com",
+  "vcu.edu",
+  "nzwebz.co.nz",
+  "bizwin.co.nz",
+  "github.com/acolbry/awesome-ai-marketing-tools",
+  "thelighthouse.social",
+  "salesseoandsocialmedia.com"
  ],
- "last_summary": "list-builder: sonnet +84 new (20 followed, $2.82) | deepseek +39 new (3 followed, $0.07)"
+ "last_summary": "list-builder: sonnet +30 new (12 followed, $1.54)"
 }

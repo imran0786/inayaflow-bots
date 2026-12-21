@@ -4,6 +4,23 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Social Media Casa | https://socialmediacasa.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-21 |
+| Social Booster Up | https://socialboosterup.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-21 |
+| Social Growth Chain | https://socialgrowthchain.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-21 |
+| Tiktok growth (Discord Bot List) | https://discordbotlist.com/servers/tiktok-growth | communities_profiles | sonnet | UNKNOWN | 2026-12-21 |
+| Tiktok Growth Discord (Discord listing) | https://discord.com/servers/tiktok-promotion-follow4follow-to-grow-tiktok-1107601484230701086 | communities_profiles | sonnet | UNKNOWN | 2026-12-21 |
+| thenanosoft/awesome-ai-marketing | https://github.com/thenanosoft/awesome-ai-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-12-21 |
+| best-of-ai/awesome-ai-seo | https://github.com/best-of-ai/awesome-ai-seo | github_awesome_lists | sonnet | FOLLOWED | 2026-12-21 |
+| garylab/ai-video-generators | https://github.com/garylab/ai-video-generators | github_awesome_lists | sonnet | FOLLOWED | 2026-12-21 |
+| Scottcjn/awesome-ai-video-generation | https://github.com/Scottcjn/awesome-ai-video-generation | github_awesome_lists | sonnet | FOLLOWED | 2026-12-21 |
+| mrbizarro/awesome-video-generation | https://github.com/mrbizarro/awesome-video-generation | github_awesome_lists | sonnet | FOLLOWED | 2026-12-21 |
+| edwardtay/awesome-ai | https://github.com/edwardtay/awesome-ai | github_awesome_lists | sonnet | FOLLOWED | 2026-12-21 |
+| swiftsimplify/awesome-open-source-ai-tools | https://github.com/swiftsimplify/awesome-open-source-ai-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-21 |
+| Behind The Scenes Blog | https://behindthescenes.com/blogs/best-analytics-tools-for-creators-in-2026-we-use-3 | tool_roundups | sonnet | UNKNOWN | 2026-12-21 |
+| Business Networking NZ Directory | https://www.businessnetworking.nz/how-to-join-our-business-directory | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-21 |
+| GetListedNZ | https://www.getlistednz.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-21 |
+| MentionMatch (Help a B2B Writer) | https://www.google.com/search?q=MentionMatch+Help+a+B2B+Writer | journalist_platforms | sonnet | UNKNOWN | 2026-12-21 |
+| Source of Sources | https://www.marketraa.com/tools/source-of-sources/ | journalist_platforms | sonnet | FOLLOWED | 2026-12-21 |
 | NextCommunity Developer Directory | https://github.com/atu92345-web/NextCommunity.github.io | communities_profiles | sonnet | FOLLOWED | 2026-12-20 |
 | Devboard | https://www.devboard.me/ | communities_profiles | sonnet | UNKNOWN | 2026-12-20 |
 | Linkody | https://blog.linkody.com/write-for-us | guest_post_pages | sonnet | UNKNOWN | 2026-12-20 |
