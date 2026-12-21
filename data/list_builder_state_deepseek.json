@@ -1,5 +1,5 @@
 {
- "cursor": 1212,
+ "cursor": 1224,
  "spent": {
   "2026-12-08": 0.0856,
   "2026-12-09": 0.0865,
@@ -14,7 +14,7 @@
   "2026-12-18": 0.0954,
   "2026-12-19": 0.0943,
   "2026-12-20": 0.0915,
-  "2026-12-21": 0.0258
+  "2026-12-21": 0.0475
  },
  "days": {
   "2026-12-08": {
@@ -504,36 +504,37 @@
    "total": 5062
   },
   "2026-12-21": {
-   "added": 14,
+   "added": 20,
    "by_category": {
     "ai_saas_directories": 1,
     "saas_review_platforms": 3,
-    "guest_post_pages": 1,
-    "podcasts_creators": 2,
+    "guest_post_pages": 3,
+    "podcasts_creators": 3,
     "journalist_platforms": 2,
-    "startup_directories_by_country": 5
+    "startup_directories_by_country": 7,
+    "edu_library_guides": 1
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 24,
    "providers": {
     "deepseek": {
-     "calls": 12,
-     "cost": 0.0258,
-     "proposed": 380,
-     "spam": 1,
-     "dup": 343,
-     "dead": 22,
-     "added": 14,
-     "followed": 1,
+     "calls": 24,
+     "cost": 0.0475,
+     "proposed": 699,
+     "spam": 2,
+     "dup": 635,
+     "dead": 42,
+     "added": 20,
+     "followed": 2,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 13,
+     "unknown": 18,
      "needs_signup": 3
     }
    },
-   "category_summary": "list-builder: +14 new (total 5106; by category startup_directories_by_country 5, saas_review_platforms 3, journalist_platforms 2, podcasts_creators 2, ai_saas_directories 1, guest_post_pages 1)",
-   "summary": "list-builder: sonnet +30 new (12 followed, $1.54) | deepseek +14 new (1 followed, $0.03)",
-   "total": 5106
+   "category_summary": "list-builder: +20 new (total 5131; by category startup_directories_by_country 7, guest_post_pages 3, podcasts_creators 3, saas_review_platforms 3, journalist_platforms 2, ai_saas_directories 1, edu_library_guides 1)",
+   "summary": "list-builder: sonnet +49 new (17 followed, $2.83) | deepseek +20 new (2 followed, $0.05)",
+   "total": 5131
   }
  },
  "rejected": [
@@ -3385,7 +3386,29 @@
   "yrkesregistret.se",
   "foretag.nu",
   "nyaföretag.se",
-  "startupdel.se"
+  "startupdel.se",
+  "mobileaction.co",
+  "github.com/tensorchord/awesome-ai-tools",
+  "github.com/ai-marketing/awesome-marketing-ai",
+  "github.com/tornadomeet/awesome-machine-learning",
+  "github.com/themeselection/awesome-content-marketing",
+  "github.com/anil-matcha/awesome-open-source-ai",
+  "github.com/ai-for-marketers/awesome-ai-tools",
+  "github.com/ai-video/awesome-video-generation",
+  "github.com/producthunt/awesome",
+  "github.com/kickball/awesome-selfhosted",
+  "iconfinder.com",
+  "flowmapp.com",
+  "growthmachine.com",
+  "socialmediaclub.org",
+  "houstonwehaveaproblempodcast.com",
+  "untappedpodcast.com",
+  "avenue.so",
+  "wikipedia.org",
+  "polandstartupmap.com",
+  "com.pl",
+  "polandbusinessdirectory.com",
+  "gowork.pl"
  ],
- "last_summary": "list-builder: sonnet +30 new (12 followed, $1.54) | deepseek +14 new (1 followed, $0.03)"
+ "last_summary": "list-builder: sonnet +49 new (17 followed, $2.83) | deepseek +20 new (2 followed, $0.05)"
 }
