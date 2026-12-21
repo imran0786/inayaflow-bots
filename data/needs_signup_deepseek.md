@@ -4,6 +4,13 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Skokie Public Library Digital Media | https://skokielibrary.info/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-21 |
+| Grand Rapids Community College Library | https://www.grcc.edu/library | edu_library_guides | deepseek | UNKNOWN | 2026-12-21 |
+| Bucks County Community College Library | https://www.bucks.edu/library/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-21 |
+| Expert Contributors | https://expertcontributors.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-21 |
+| Remote OK / Indie Hacker community | https://remoteok.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-21 |
+| AwesomeProductTools | https://github.com/DovAmir/awesome-design-patterns | resource_pages | deepseek | FOLLOWED | 2026-12-21 |
+| Starting Business | https://startingbusiness.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-21 |
 | Startup Italiane | https://www.startupitaliane.it/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-21 |
 | University of Texas Arlington Libraries Guides | https://libguides.uta.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-21 |
 | Socialbakers Blog | https://www.emberlytics.com/ | resource_pages | deepseek | UNKNOWN | 2026-12-21 |
@@ -597,10 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | CoSchedule Blog | https://coschedule.com/blog | resource_pages | deepseek | UNKNOWN | 2026-11-26 |
 | Missinglettr Blog | https://missinglettr.com/blog | resource_pages | deepseek | UNKNOWN | 2026-11-26 |
 | Skedsocial Blog | https://skedsocial.com/blog | resource_pages | deepseek | UNKNOWN | 2026-11-26 |
-| BlogHer | https://www.blogher.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-26 |
-| MicroSaaS.substack | https://microsaas.substack.com/ | launch_sites | deepseek | UNKNOWN | 2026-11-26 |
-| Awesome Chrome Extensions (GitHub) | https://github.com/learn-anything/chrome-extensions | ai_saas_directories | deepseek | FOLLOWED | 2026-11-26 |
-| Chrome Web Store Developer Dashboard | https://chrome.google.com/webstore/devconsole | ai_saas_directories | deepseek | UNKNOWN | 2026-11-26 |
-| Handelsregister | https://www.handelsregister.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-25 |
-| 11880 | https://www.11880.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-25 |
-| Gelbe Seiten | https://www.gelbeseiten.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-25 |

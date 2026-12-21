@@ -1,5 +1,5 @@
 {
- "cursor": 1236,
+ "cursor": 1248,
  "spent": {
   "2026-12-08": 0.0856,
   "2026-12-09": 0.0865,
@@ -14,7 +14,7 @@
   "2026-12-18": 0.0954,
   "2026-12-19": 0.0943,
   "2026-12-20": 0.0915,
-  "2026-12-21": 0.0693
+  "2026-12-21": 0.0945
  },
  "days": {
   "2026-12-08": {
@@ -504,40 +504,41 @@
    "total": 5062
   },
   "2026-12-21": {
-   "added": 42,
+   "added": 62,
    "by_category": {
     "ai_saas_directories": 2,
     "saas_review_platforms": 3,
-    "guest_post_pages": 3,
-    "podcasts_creators": 4,
-    "journalist_platforms": 2,
-    "startup_directories_by_country": 19,
-    "edu_library_guides": 2,
-    "launch_sites": 1,
+    "guest_post_pages": 7,
+    "podcasts_creators": 5,
+    "journalist_platforms": 3,
+    "startup_directories_by_country": 21,
+    "edu_library_guides": 9,
+    "launch_sites": 2,
     "github_awesome_lists": 5,
-    "resource_pages": 1
+    "resource_pages": 3,
+    "communities_profiles": 2
    },
-   "runs": 3,
-   "calls": 36,
+   "runs": 4,
+   "calls": 48,
    "providers": {
     "deepseek": {
-     "calls": 36,
-     "cost": 0.0693,
-     "proposed": 1015,
-     "spam": 6,
-     "dup": 906,
-     "dead": 61,
-     "added": 42,
-     "followed": 8,
+     "calls": 48,
+     "cost": 0.0945,
+     "proposed": 1385,
+     "spam": 9,
+     "dup": 1212,
+     "dead": 102,
+     "added": 62,
+     "followed": 9,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 34,
-     "needs_signup": 11
+     "unknown": 53,
+     "needs_signup": 18
     }
    },
-   "category_summary": "list-builder: +42 new (total 5153; by category startup_directories_by_country 19, github_awesome_lists 5, podcasts_creators 4, guest_post_pages 3, saas_review_platforms 3, ai_saas_directories 2, edu_library_guides 2, journalist_platforms 2, launch_sites 1, resource_pages 1)",
-   "summary": "list-builder: sonnet +49 new (17 followed, $2.83) | deepseek +42 new (8 followed, $0.07)",
-   "total": 5153
+   "category_summary": "list-builder: +62 new (total 5173; by category startup_directories_by_country 21, edu_library_guides 9, guest_post_pages 7, github_awesome_lists 5, podcasts_creators 5, journalist_platforms 3, resource_pages 3, saas_review_platforms 3, ai_saas_directories 2, communities_profiles 2, launch_sites 2)",
+   "summary": "list-builder: sonnet +49 new (17 followed, $2.83) | deepseek +62 new (9 followed, $0.09)",
+   "total": 5173
   }
  },
  "rejected": [
@@ -3431,7 +3432,51 @@
   "paginebianche.it",
   "innovatoritaly.it",
   "italianbusinessdirectory.com",
-  "aziendeitaliane.it"
+  "aziendeitaliane.it",
+  "github.com/paulhendricks/awesome-free-software",
+  "github.com/maniartech/awesome-nocode",
+  "github.com/thedaviddias/awesome-free-tools",
+  "github.com/award4web/awesome-saas-boilerplates",
+  "github.com/ashishb/awesome-marketing",
+  "github.com/ahmedbhs/awesome-growth-hacking",
+  "github.com/mhuckstepp/awesome-video",
+  "github.com/tomars/awesome-ai-tools",
+  "github.com/nocodebros/awesome-nocode-tools",
+  "github.com/ducphamdev/awesome-growth",
+  "github.com/samirsaci/awesome-lead-generation",
+  "github.com/marketingtoolslist/awesome-video-marketing",
+  "github.com/up-to-date/awesome-startups",
+  "github.com/akiltipu/awesome-free-websites",
+  "github.com/cyberokys/awesome-tiktok",
+  "github.com/hamzahejja/awesome-social-media",
+  "github.com/tools-awesome/awesome-tools",
+  "github.com/nocode-academy/awesome-no-code",
+  "github.com/marketingtoolslist/awesome-free-tools",
+  "github.com/social-tools/awesome-social",
+  "toolsradar.io",
+  "feedfront.com",
+  "saasmarketingblog.com",
+  "themarketingintern.com",
+  "saasmarketing.io",
+  "github.com/alli-flirt/awesome-indie",
+  "github.com/ignitus/awesome-startup-resources",
+  "marketergeeks.com",
+  "thecreativemarketingshow.com",
+  "trafficandconversionsummit.com",
+  "marvelousmarketingpodcast.com",
+  "reachcreator.com",
+  "influenceandco.com",
+  "businessofcontentpodcast.com",
+  "journalists-source.com",
+  "jccc.edu",
+  "columbuslibrary.org",
+  "saclibrary.org",
+  "turkishbusinessdirectory.com",
+  "yellosa.com",
+  "turkishe.com",
+  "startupdirectory.co",
+  "istanbulstartup.com",
+  "startupmena.net"
  ],
- "last_summary": "list-builder: sonnet +49 new (17 followed, $2.83) | deepseek +42 new (8 followed, $0.07)"
+ "last_summary": "list-builder: sonnet +49 new (17 followed, $2.83) | deepseek +62 new (9 followed, $0.09)"
 }
