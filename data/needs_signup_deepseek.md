@@ -4,6 +4,9 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| MediaSource | https://www.mediasource.info/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-21 |
+| ExpertQuote | https://www.expertquote.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-21 |
+| Revill | https://www.revill.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-21 |
 | Quote.com | https://www.quote.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-20 |
 | Awesome Startup Resources | https://github.com/trending | communities_profiles | deepseek | FOLLOWED | 2026-12-20 |
 | Awesome Automation | https://github.com/meirwah/awesome-workflow-engines | ai_saas_directories | deepseek | FOLLOWED | 2026-12-20 |
@@ -601,6 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Blender Artists | https://blenderartists.org/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
 | DEV.to Listings | https://dev.to/listings | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
 | CodeNewbie | https://www.codenewbie.org/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| PyPI | https://pypi.org/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| DEV Community | https://dev.to/new | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| Gravatar | https://gravatar.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
