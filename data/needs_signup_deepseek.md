@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Startup Italiane | https://www.startupitaliane.it/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-21 |
+| University of Texas Arlington Libraries Guides | https://libguides.uta.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-21 |
+| Socialbakers Blog | https://www.emberlytics.com/ | resource_pages | deepseek | UNKNOWN | 2026-12-21 |
+| awesome-oss-marketing | https://github.com/PostHog/posthog | github_awesome_lists | deepseek | FOLLOWED | 2026-12-21 |
+| awesome-startup-tools | https://github.com/alexpate/awesome-design-systems | github_awesome_lists | deepseek | FOLLOWED | 2026-12-21 |
+| jbhuang0604/awesome-computer-vision | https://github.com/jbhuang0604/awesome-computer-vision | github_awesome_lists | deepseek | FOLLOWED | 2026-12-21 |
+| bgp/bots | https://github.com/botwiki/botwiki.org | github_awesome_lists | deepseek | FOLLOWED | 2026-12-21 |
+| kdeldycke/awesome-falsehood | https://github.com/kdeldycke/awesome-falsehood | github_awesome_lists | deepseek | FOLLOWED | 2026-12-21 |
 | MediaSource | https://www.mediasource.info/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-21 |
 | ExpertQuote | https://www.expertquote.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-21 |
 | Revill | https://www.revill.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-21 |
@@ -596,11 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Handelsregister | https://www.handelsregister.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-25 |
 | 11880 | https://www.11880.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-25 |
 | Gelbe Seiten | https://www.gelbeseiten.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-25 |
-| Das Oertliche | https://www.dasoertliche.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-25 |
-| University of Texas Libraries Guides | https://guides.lib.utexas.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-25 |
-| Prowly | https://prowly.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-25 |
-| HBR IdeaCast | https://hbr.org/podcasts/ideacast | podcasts_creators | deepseek | UNKNOWN | 2026-11-25 |
-| itch.io | https://itch.io/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| Blender Artists | https://blenderartists.org/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| DEV.to Listings | https://dev.to/listings | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
-| CodeNewbie | https://www.codenewbie.org/ | communities_profiles | deepseek | UNKNOWN | 2026-11-25 |
