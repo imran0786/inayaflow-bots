@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| free-tools (litonarefin) | https://github.com/litonarefin/free-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-21 |
+| awesome-startup-credits | https://github.com/dakshshah96/awesome-startup-credits | github_awesome_lists | sonnet | FOLLOWED | 2026-12-21 |
+| IsraeliYP | https://www.israeliyp.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-21 |
+| Glovisor Podcast | https://glovisor.com/podcast-guest | podcasts_creators | sonnet | UNKNOWN | 2026-12-21 |
 | Social Media Casa | https://socialmediacasa.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-21 |
 | Social Booster Up | https://socialboosterup.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-21 |
 | Social Growth Chain | https://socialgrowthchain.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-21 |
@@ -600,4 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | PitchResponse | https://pitchresponse.com/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-25 |
 | Featured – Journalist Requests | https://featured.com/product/features/journalist-requests | journalist_platforms | sonnet | UNKNOWN | 2026-11-25 |
 | SourceBottle | https://www.sourcebottle.com/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-25 |
-| PodcastGuests.com | https://podcastguests.com/ | podcasts_creators | sonnet | UNKNOWN | 2026-11-25 |
