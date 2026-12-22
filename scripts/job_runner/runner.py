@@ -54,7 +54,9 @@ DEEPSEEK_ON = os.environ.get("JOB_DEEPSEEK_FALLBACK", "false").strip().lower() =
 
 MODELS = {  # USD per million tokens, official pricing page read 19 Nov 2026. (in, out); long = Haiku prompts over 100K tokens
     "haiku": {"id": "claude-haiku-5-5", "in": 0.10, "out": 0.50, "long_in": 0.50, "long_out": 2.50, "cache_read": 0.01},
-    "sonnet": {"id": "claude-sonnet-5-6", "in": 2.00, "out": 10.00, "long_in": 2.00, "long_out": 10.00, "cache_read": 0.10},
+    # 22 Dec 2026: a live job on 5.6 got HTTP 400 on its 2nd turn, so "sonnet" is back on 5.5 until the cause is fixed; "sonnet56" = test jobs only
+    "sonnet": {"id": "claude-sonnet-5-5", "in": 2.00, "out": 10.00, "long_in": 2.00, "long_out": 10.00, "cache_read": 0.10},
+    "sonnet56": {"id": "claude-sonnet-5-6", "in": 2.00, "out": 10.00, "long_in": 2.00, "long_out": 10.00, "cache_read": 0.10},
     # added 27 Nov 2026, platform.claude.com/docs/en/about-claude/pricing (read 27 Nov): flat price over the whole 1M context
     "opus": {"id": "claude-opus-5-5", "in": 4.00, "out": 20.00, "long_in": 4.00, "long_out": 20.00, "cache_read": 0.20},
     "fable": {"id": "claude-fable-5-2", "in": 8.00, "out": 40.00, "long_in": 8.00, "long_out": 40.00, "cache_read": 0.20},
@@ -430,6 +432,15 @@ def post_json(url, body, headers, timeout=180):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.load(r)
+
+
+def api_reason(e):
+    """The API's error message from an HTTPError (": <message>", one line, max 400 characters), or "" when there is none."""
+    try:
+        msg = str((json.loads(e.read().decode("utf-8", "replace")).get("error") or {}).get("message", ""))
+    except Exception:
+        return ""
+    return ": " + " ".join(msg.split())[:400] if msg else ""
 
 
 def affordable_tokens(job, meter, prompt_chars, last_in):
@@ -848,6 +859,8 @@ def process(name, spend, today):
             maker = "Claude"
         except Exception as e:
             err = "HTTP %d" % e.code if isinstance(e, urllib.error.HTTPError) else type(e).__name__
+            if isinstance(e, urllib.error.HTTPError):      # the API's own reason, for the PRIVATE result file only (never printed)
+                err += api_reason(e)
             if type(e) is RuntimeError:      # raised by this file only: short fixed texts, never a secret
                 err = "RuntimeError: %s" % str(e)[:80]
             # `meter` still holds every Claude call that was paid for before the error: it is never replaced
