@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| University of Nebraska Omaha Libraries LibGuides | https://libguides.unomaha.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-22 |
+| The Expert List | https://www.theexpertlist.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-22 |
+| The Social Media Podcast | https://socialmediapodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-22 |
+| Snapfiles | https://www.snapfiles.com/submit/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-22 |
+| vinta/awesome-python | https://github.com/vinta/awesome-python | github_awesome_lists | deepseek | FOLLOWED | 2026-12-22 |
+| SocialBu Blog | https://socialbu.com/blog | tool_roundups | deepseek | UNKNOWN | 2026-12-22 |
+| Steve.ai Blog | https://www.steve.ai/blog | tool_roundups | deepseek | FOLLOWED | 2026-12-22 |
+| Getsitecontrol Blog | https://getsitecontrol.com/blog | tool_roundups | deepseek | FOLLOWED | 2026-12-22 |
 | Kickstart.ph | https://kickstart.ph/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-22 |
 | Mynimo | https://www.mynimo.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-22 |
 | Trabaho.com | https://www.trabaho.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-22 |
@@ -596,11 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | awesome-devtools | https://github.com/moimikey/awesome-devtools | github_awesome_lists | deepseek | FOLLOWED | 2026-11-26 |
 | awesome-saas | https://github.com/awesome-saas/awesome-saas | github_awesome_lists | deepseek | FOLLOWED | 2026-11-26 |
 | AI Collection | https://aicollection.io/ | ai_saas_directories | deepseek | UNKNOWN | 2026-11-26 |
-| Yelp Espana | https://www.yelp.es/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-26 |
-| Wikimedia Commons | https://commons.wikimedia.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-26 |
-| The Strategy Hour Podcast (Think Creative Collective) | https://thinkcreativecollective.com/podcast/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-26 |
-| Meetup | https://www.meetup.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-26 |
-| Brandwatch Blog | https://www.brandwatch.com/blog | resource_pages | deepseek | FOLLOWED | 2026-11-26 |
-| ContentMender | https://contentmender.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-26 |
-| awesome-seo | https://github.com/marcobiedermann/search-engine-optimization | github_awesome_lists | deepseek | FOLLOWED | 2026-11-26 |
-| Awesome ChatGPT | https://github.com/f/awesome-chatgpt-prompts | ai_saas_directories | deepseek | FOLLOWED | 2026-11-26 |
