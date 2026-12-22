@@ -52,7 +52,7 @@ jobs:
           MAX_SEARCHES_CEILING: "15"
           DEFAULT_JOB_MODEL: "sonnet"   # Imran 15 Dec: "lets stop the opus code builds on the cloud now ... the sonnet boats should only be using the cloud"
           # was opus (Imran 27 Nov)  #: "I don't trust Haiku or Sonnet. I think we should put Opus for that."
-          CLOUD_JOB_MODELS: "sonnet,sonnet56"   # Imran 15 Dec: no Opus in the cloud (was "opus,sonnet")   # Imran 4 Dec: Opus for the cloud; 9 Dec: "Yes, Sonnet for writing" (code stays Opus)
+          CLOUD_JOB_MODELS: "sonnet"   # Imran 15 Dec: no Opus in the cloud (was "opus,sonnet")   # Imran 4 Dec: Opus for the cloud; 9 Dec: "Yes, Sonnet for writing" (code stays Opus)
           DEFAULT_JOB_COST_CAP: "1.00"   # Opus default: 0.20 would stop most jobs
           CODE_JOB_COST_CAP: "2.00"
           CODE_ROLE_ON: "false"   # Imran 15 Dec: code is built on the PC, not in the cloud (was "true")
