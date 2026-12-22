@@ -209,6 +209,24 @@ class Loop(unittest.TestCase):
         self.assertEqual((status, text, len(seen)), ("DONE", "PARTIAL LIST", 2))
         self.assertIn("BUDGET NEARLY USED", seen[1])
 
+    def test_budget_note_never_follows_a_tool_result(self):
+        """22 Dec: text after the tool results + a web search still waiting = HTTP 400. The note must sit inside the tool_result."""
+        job = r.parse_brief(BRIEF.replace("model: haiku", "model: sonnet").replace("max_cost: 0.15", "max_cost: 0.30"), "x")
+        seen = []
+        def post(url, body, headers):
+            seen.append(json.loads(json.dumps(body["messages"])))
+            if len(seen) == 1:
+                return {"stop_reason": "tool_use", "usage": {"input_tokens": 27000, "output_tokens": 160}, "content": [
+                    {"type": "server_tool_use", "id": "srvtoolu_1", "name": "web_search", "input": {"query": "q"}},
+                    {"type": "tool_use", "id": "t1", "name": "read_file", "input": {"repo": "docs", "path": "docs/CORE_RULES.md"}}]}
+            return {"stop_reason": "tool_use", "usage": {"input_tokens": 10, "output_tokens": 10}, "content": [
+                {"type": "tool_use", "id": "t2", "name": "submit_result", "input": {"result": "partial"}}]}
+        status, text, _ = r.run_claude(job, post=post)
+        self.assertEqual((status, text), ("DONE", "partial"))
+        last = seen[1][-1]["content"]
+        self.assertEqual([b["type"] for b in last], ["tool_result"])
+        self.assertIn("BUDGET NEARLY USED", last[-1]["content"])
+
     def test_long_prompt_price_and_sonnet(self):
         m = r.Meter("haiku")
         m.add({"input_tokens": 150000, "output_tokens": 1000})

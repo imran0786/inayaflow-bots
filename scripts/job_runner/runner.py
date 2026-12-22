@@ -501,8 +501,13 @@ def run_claude(job, post=post_json, clock=time.time, meter=None):
             if final or meter.calls == 0 or not meter.last_in or room < 1500 or messages[-1].get("role") != "user":
                 return "COST_CAP", last_text, meter
             c = messages[-1]["content"]
-            messages[-1] = {"role": "user", "content": (c + [{"type": "text", "text": note}]) if isinstance(c, list)
-                            else [{"type": "text", "text": str(c)}, {"type": "text", "text": note}]}
+            if isinstance(c, list) and c and c[-1].get("type") == "tool_result":
+                # 22 Dec 2026: the note goes INSIDE the last tool_result. Text after the results tells the API the turn is over, and a web
+                # search the model started next to a file read is then "without a corresponding result" (HTTP 400; official server-tools page)
+                c = c[:-1] + [dict(c[-1], content=str(c[-1].get("content", "")) + "\n\n" + note)]
+            else:
+                c = (c if isinstance(c, list) else [{"type": "text", "text": str(c)}]) + [{"type": "text", "text": note}]
+            messages[-1] = {"role": "user", "content": c}
             can = min(room, 16000)
         # top-level cache_control = automatic prompt caching: each turn re-reads the earlier turns at the cache price
         body = {"model": meter.m["id"], "max_tokens": min(want, can), "cache_control": {"type": "ephemeral"},
