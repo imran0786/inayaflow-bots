@@ -4,6 +4,27 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Free Guest Posts | https://freeguestposts.com/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-22 |
+| Awesome Social Media Skills | https://github.com/UnderleveledBuilder/awesome-social-media-skills | github_awesome_lists | sonnet | FOLLOWED | 2026-12-22 |
+| Awesome Marketing (gokepelemo) | https://github.com/gokepelemo/awesome-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-12-22 |
+| Awesome Marketing (akii-technologies) | https://github.com/akii-technologies/awesome_marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-12-22 |
+| Awesome Growth Hacking (johnisanerd fork) | https://github.com/johnisanerd/awesome-growth-hacking | github_awesome_lists | sonnet | FOLLOWED | 2026-12-22 |
+| Awesome SaaS Directories (johnxie fork) | https://github.com/johnxie/awesome-saas-directories-1 | github_awesome_lists | sonnet | FOLLOWED | 2026-12-22 |
+| Awesome SaaS Directories (LaunchDB) | https://github.com/Alexlovereading/awesome-saas-directories | github_awesome_lists | sonnet | FOLLOWED | 2026-12-22 |
+| Awesome SaaS Launch List | https://github.com/tomrzv/Awesome-SaaS-Launch-List | github_awesome_lists | sonnet | FOLLOWED | 2026-12-22 |
+| 0xmetaschool AI-Agents-Directory | https://github.com/0xmetaschool/AI-Agents-Directory | ai_saas_directories | sonnet | FOLLOWED | 2026-12-22 |
+| Brainito Kenya Directories List | https://brainito.com/blog/kenya-business-directories | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-22 |
+| East Africa Tenders Kenya Directory | https://eastafricatenders.com/kenya-businesses/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-22 |
+| BusinessFinder.co.ke | https://businessfinder.co.ke/post/free-business-directories-in-kenya-best-places-to-list-your-business-online | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-22 |
+| Fimbo | https://fimbo.co.ke/list-your-business | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-22 |
+| BizGO Kenya | https://bizgo.co.ke/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-22 |
+| EAdirectory | https://eadirectory.com/list-your-business/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-22 |
+| Bizna Directory Kenya | https://directory.biznakenya.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-22 |
+| Kenya Startup Portal (KeNIA) | https://startup-portal.kenia.go.ke/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-22 |
+| Journalist Requests Finder (Apify) | https://apify.com/rowfeed/journalist-requests | journalist_platforms | sonnet | UNKNOWN | 2026-12-22 |
+| PressPlugs | https://pressplugs.co.uk/ | journalist_platforms | sonnet | UNKNOWN | 2026-12-22 |
+| Streamer Factory | https://www.thestreamerfactory.com/apply | communities_profiles | sonnet | UNKNOWN | 2026-12-22 |
+| Creator Growth Circle | https://thecreatorgrowthcircle.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-22 |
 | Jobbit | https://jobbit.uk/en/blog/best-ai-video-tools-short-form-2026 | tool_roundups | sonnet | UNKNOWN | 2026-12-22 |
 | Somiibo Blog | https://somiibo.com/blog/5-best-ai-video-tools-for-short-form-content | tool_roundups | sonnet | UNKNOWN | 2026-12-22 |
 | Jicksons AI Journal | https://www.jicksons-ai-journal.com/short-form-video-without-the-grind-a-practical-ai-tool-roundup-and-workflow/ | tool_roundups | sonnet | UNKNOWN | 2026-12-22 |
@@ -583,24 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Software Finder | https://softwarefinder.com/vendor-terms-of-service | saas_review_platforms | sonnet | UNKNOWN | 2026-11-25 |
 | bassemawhoob/awesome-startup-tools | https://github.com/bassemawhoob/awesome-startup-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
 | avinash201199/founders-kit | https://github.com/avinash201199/founders-kit | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| Ibexoft/awesome-startup-tools-list | https://github.com/Ibexoft/awesome-startup-tools-list | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| eferrares/awesome-startup-resources | https://github.com/eferrares/awesome-startup-resources | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| KrishMunot/awesome-startup | https://github.com/KrishMunot/awesome-startup | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| niladridutt/awesome-startup | https://github.com/niladridutt/awesome-startup | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| nowork-studio/awesome-ai-startups | https://github.com/nowork-studio/awesome-ai-startups | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| mikiarlo3/awesome-growth-hacking-skills | https://github.com/mikiarlo3/awesome-growth-hacking-skills | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| LeCoupa/awesome-bootstrappers | https://github.com/LeCoupa/awesome-bootstrappers | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| dariubs/awesome-lead-generation | https://github.com/dariubs/awesome-lead-generation | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| toofast1/awesome-ai-lead-generation | https://github.com/toofast1/awesome-ai-lead-generation | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| theshubh77/awesome-saas-directories | https://github.com/theshubh77/awesome-saas-directories | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| Gingiris/growth-tools | https://github.com/Gingiris/growth-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| bekatom/awesome-growth-hacking | https://github.com/bekatom/awesome-growth-hacking | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| Suganthan-Mohanadasan/awesome-seo-tools | https://github.com/Suganthan-Mohanadasan/awesome-seo-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| marketinguys/awesome-gtm-engineering | https://github.com/marketinguys/awesome-gtm-engineering | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| paulbradish/awesome-digital-marketing | https://github.com/paulbradish/awesome-digital-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| ninjasort/awesome-marketing | https://github.com/ninjasort/awesome-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| tomaserben/awesome-marketing | https://github.com/tomaserben/awesome-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| FloDeclerck/awesome-marketing | https://github.com/FloDeclerck/awesome-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| tractiongroup/awesome-marketing-tools | https://github.com/tractiongroup/awesome-marketing-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| Launchpads Hub | https://launchpadshub.com/ | launch_sites | sonnet | UNKNOWN | 2026-11-25 |
-| Launch Product | https://launchproduct.online/ | launch_sites | sonnet | UNKNOWN | 2026-11-25 |
