@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| NZBusiness Directory | https://www.nzbusiness.co.nz/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-22 |
+| UK Press Office / Journalist enquiries | https://www.mediauk.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-22 |
+| Press Panda | https://www.presspanda.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-22 |
+| Pilot | https://www.pilot.com/ | ai_saas_directories | deepseek | UNKNOWN | 2026-12-22 |
 | University of Nebraska Omaha Libraries LibGuides | https://libguides.unomaha.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-22 |
 | The Expert List | https://www.theexpertlist.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-22 |
 | The Social Media Podcast | https://socialmediapodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-22 |
@@ -600,7 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | InnovationQuarter | https://innovationquarter.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-26 |
 | PressPage | https://www.presspage.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-26 |
 | Newswise | https://www.newswise.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-26 |
-| The Hustle | https://thehustle.co/ | resource_pages | deepseek | UNKNOWN | 2026-11-26 |
-| awesome-devtools | https://github.com/moimikey/awesome-devtools | github_awesome_lists | deepseek | FOLLOWED | 2026-11-26 |
-| awesome-saas | https://github.com/awesome-saas/awesome-saas | github_awesome_lists | deepseek | FOLLOWED | 2026-11-26 |
-| AI Collection | https://aicollection.io/ | ai_saas_directories | deepseek | UNKNOWN | 2026-11-26 |
