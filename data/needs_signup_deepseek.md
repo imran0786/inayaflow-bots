@@ -4,6 +4,11 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| SavvySME | https://www.savvysme.com.au/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-22 |
+| AirPR / OnPR | https://onpr.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-22 |
+| The Club of Odd Volumes? no | https://www.designcrowd.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-22 |
+| Vercel Community | https://vercel.com/community | communities_profiles | deepseek | FOLLOWED | 2026-12-22 |
+| LaunchHub | https://www.launchhub.io/ | launch_sites | deepseek | UNKNOWN | 2026-12-22 |
 | Skokie Public Library Digital Media | https://skokielibrary.info/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-21 |
 | Grand Rapids Community College Library | https://www.grcc.edu/library | edu_library_guides | deepseek | UNKNOWN | 2026-12-21 |
 | Bucks County Community College Library | https://www.bucks.edu/library/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-21 |
@@ -599,8 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Anewstip | https://anewstip.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-26 |
 | PressFriendly | https://www.pressfriendly.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-26 |
 | Build Your Tribe | https://www.chalenejohnson.com/podcast | podcasts_creators | deepseek | UNKNOWN | 2026-11-26 |
-| BitsDuJour | https://www.bitsdujour.com/ | communities_profiles | deepseek | FOLLOWED | 2026-11-26 |
-| Warrior Forum | https://www.warriorforum.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-26 |
-| CoSchedule Blog | https://coschedule.com/blog | resource_pages | deepseek | UNKNOWN | 2026-11-26 |
-| Missinglettr Blog | https://missinglettr.com/blog | resource_pages | deepseek | UNKNOWN | 2026-11-26 |
-| Skedsocial Blog | https://skedsocial.com/blog | resource_pages | deepseek | UNKNOWN | 2026-11-26 |
