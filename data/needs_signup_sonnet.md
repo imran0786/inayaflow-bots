@@ -4,6 +4,21 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Jobbit | https://jobbit.uk/en/blog/best-ai-video-tools-short-form-2026 | tool_roundups | sonnet | UNKNOWN | 2026-12-22 |
+| Somiibo Blog | https://somiibo.com/blog/5-best-ai-video-tools-for-short-form-content | tool_roundups | sonnet | UNKNOWN | 2026-12-22 |
+| Jicksons AI Journal | https://www.jicksons-ai-journal.com/short-form-video-without-the-grind-a-practical-ai-tool-roundup-and-workflow/ | tool_roundups | sonnet | UNKNOWN | 2026-12-22 |
+| Todays.tools | https://dev.to/tombakerbuilds/ai-tool-directories-where-to-submit-your-ai-tool-in-2026-free-and-paid-2kdn | ai_saas_directories | sonnet | UNKNOWN | 2026-12-22 |
+| Swipe to Launch AI Directories Guide | https://swipetolaunch.com/blog/submit-ai-tool-directories | ai_saas_directories | sonnet | FOLLOWED | 2026-12-22 |
+| LocalePak | https://www.localepak.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-22 |
+| PakBizDirectory | https://pakbizdirectory.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-22 |
+| ListPak | https://www.listpak.com/add-business/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-22 |
+| PakBizFindr | https://www.pakbizfindr.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-22 |
+| Findio.pk | https://www.findio.pk/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-22 |
+| InnoCollab | https://innocollab.pk/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-22 |
+| PakStartups | https://www.pakstartups.org/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-22 |
+| CSU San Bernardino Virtual Library Multimedia Center | https://www.csusb.edu/library/services/library-media-services/virtual-library-multimedia-center | edu_library_guides | sonnet | UNKNOWN | 2026-12-22 |
+| ExpertSources UK | https://www.expertsources.co.uk/media_find_out_more.php | journalist_platforms | sonnet | UNKNOWN | 2026-12-22 |
+| awesome-tiktok-tools | https://github.com/arseneHuot/awesome-tiktok-tools | resource_pages | sonnet | FOLLOWED | 2026-12-22 |
 | free-tools (litonarefin) | https://github.com/litonarefin/free-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-21 |
 | awesome-startup-credits | https://github.com/dakshshah96/awesome-startup-credits | github_awesome_lists | sonnet | FOLLOWED | 2026-12-21 |
 | IsraeliYP | https://www.israeliyp.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-21 |
@@ -589,18 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | tractiongroup/awesome-marketing-tools | https://github.com/tractiongroup/awesome-marketing-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
 | Launchpads Hub | https://launchpadshub.com/ | launch_sites | sonnet | UNKNOWN | 2026-11-25 |
 | Launch Product | https://launchproduct.online/ | launch_sites | sonnet | UNKNOWN | 2026-11-25 |
-| AIForVid | https://www.aiforvid.com/ | ai_saas_directories | sonnet | FOLLOWED | 2026-11-25 |
-| WooRank Free UK Business Directories | https://www.woorank.com/en/blog/free-business-directories-uk | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-25 |
-| UK Business List | https://www.ukbusinesslist.co.uk/how-to-list-a-uk-startup-in-a-startup-directory/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-25 |
-| Bizify | https://www.bizify.co.uk/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-25 |
-| The Business Listing | https://www.thebusinesslisting.co.uk/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-25 |
-| UK Small Business Directory | https://www.uksmallbusinessdirectory.co.uk/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-25 |
-| Business-directory.org.uk | https://www.business-directory.org.uk/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-25 |
-| Bizzr | https://bizzr.uk/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-25 |
-| EntrepreneurPlus UK Startup Directory | https://entrepreneurplus.co.uk/directory/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-25 |
-| Green River College – Media Making guide: Video | https://libguides.greenriver.edu/media-making/video | edu_library_guides | sonnet | UNKNOWN | 2026-11-25 |
-| Xavier University Digital Media Lab – Video Editing resource | https://www.xavier.edu/digital-media-lab/resources/video-editing | edu_library_guides | sonnet | UNKNOWN | 2026-11-25 |
-| ProfNet (PR Newswire) | https://profnet.prnewswire.com/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-25 |
-| PitchResponse | https://pitchresponse.com/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-25 |
-| Featured – Journalist Requests | https://featured.com/product/features/journalist-requests | journalist_platforms | sonnet | UNKNOWN | 2026-11-25 |
-| SourceBottle | https://www.sourcebottle.com/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-25 |
