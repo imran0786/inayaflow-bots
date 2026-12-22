@@ -54,7 +54,7 @@ DEEPSEEK_ON = os.environ.get("JOB_DEEPSEEK_FALLBACK", "false").strip().lower() =
 
 MODELS = {  # USD per million tokens, official pricing page read 19 Nov 2026. (in, out); long = Haiku prompts over 100K tokens
     "haiku": {"id": "claude-haiku-5-5", "in": 0.10, "out": 0.50, "long_in": 0.50, "long_out": 2.50, "cache_read": 0.01},
-    "sonnet": {"id": "claude-sonnet-5-5", "in": 2.00, "out": 10.00, "long_in": 2.00, "long_out": 10.00, "cache_read": 0.10},
+    "sonnet": {"id": "claude-sonnet-5-6", "in": 2.00, "out": 10.00, "long_in": 2.00, "long_out": 10.00, "cache_read": 0.10},
     # added 27 Nov 2026, platform.claude.com/docs/en/about-claude/pricing (read 27 Nov): flat price over the whole 1M context
     "opus": {"id": "claude-opus-5-5", "in": 4.00, "out": 20.00, "long_in": 4.00, "long_out": 20.00, "cache_read": 0.20},
     "fable": {"id": "claude-fable-5-2", "in": 8.00, "out": 40.00, "long_in": 8.00, "long_out": 40.00, "cache_read": 0.20},

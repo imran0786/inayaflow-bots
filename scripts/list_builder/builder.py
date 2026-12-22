@@ -76,7 +76,7 @@ if PROVIDER not in ("claude", "deepseek"):
     PROVIDER = "claude"
 FOUND_BY = {"claude": "sonnet", "deepseek": "deepseek"}
 DRY = os.environ.get("DRY_RUN", "true").strip().lower() != "false"
-MODEL = os.environ.get("LIST_BUILDER_MODEL", "claude-sonnet-5-5")
+MODEL = os.environ.get("LIST_BUILDER_MODEL", "claude-sonnet-5-6")
 DAY_CAP = _env_float("LIST_BUILDER_DAY_USD_CAP", "3.00")   # HARD cap per UTC day over all Sonnet runs (24 Nov: 1.00 -> 3.00, Imran "raise it to $3 a day"; listed robots now $16.98 a day)
 DEEPSEEK_DAY_CAP = _env_float("LIST_BUILDER_DEEPSEEK_DAY_USD_CAP", "1.00")   # SEPARATE cap of the DeepSeek twin; not part of the $16.98 of the listed robots
 DEEPSEEK_MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-flash")
@@ -99,7 +99,7 @@ TARGET_NEW = int(os.environ.get("LIST_BUILDER_TARGET", "450"))        # stop for
 MAX_NEW_PER_DAY = int(os.environ.get("LIST_BUILDER_MAX_NEW", "550"))  # never add more than this in one UTC day
 MAX_CALLS_PER_RUN = int(os.environ.get("LIST_BUILDER_MAX_CALLS", "12"))
 REJECTED_KEPT = 6000    # domains that failed a check, remembered so the same place is not paid for twice
-PRICES = {"claude-sonnet-5-5": (2.00, 10.00, 0.20)}     # USD per million tokens: fresh in, out, cache read (same table as dev_poster)
+PRICES = {"claude-sonnet-5-6": (2.00, 10.00, 0.20)}     # USD per million tokens: fresh in, out, cache read (same table as dev_poster)
 SEARCH_PRICE = 0.01
 UA_NOTE = "inayaflow-list-builder"
 

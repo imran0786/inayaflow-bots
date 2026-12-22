@@ -50,8 +50,8 @@ DRY = os.environ.get("DRY_RUN", "false").strip().lower() == "true"
 MAX_PER_DAY = int(os.environ.get("JOURNALIST_MAX_PER_DAY", "5"))
 DAY_USD_CAP = float(os.environ.get("JOURNALIST_DAY_USD_CAP", "0.50"))
 MAX_DIGESTS = int(os.environ.get("JOURNALIST_MAX_DIGESTS", "4"))
-WRITER = os.environ.get("JOURNALIST_WRITER_MODEL", "claude-sonnet-5-5")
-PRICES = {"claude-sonnet-5-5": (2.00, 10.00), "claude-haiku-5-5": (0.10, 0.50)}    # USD per million tokens (in, out); official page 19 Nov 2026
+WRITER = os.environ.get("JOURNALIST_WRITER_MODEL", "claude-sonnet-5-6")
+PRICES = {"claude-sonnet-5-6": (2.00, 10.00), "claude-haiku-5-5": (0.10, 0.50)}    # USD per million tokens (in, out); official page 19 Nov 2026
 IMAP_HOST = os.environ.get("IMAP_HOST", "mail.privateemail.com")
 CONTACT = os.environ.get("CONTACT_EMAIL", "contact@inayaflow.ai")
 SENDERS = ("sourceofsources.com", "qwoted.com", "mentionmatch.com", "helpareporter.com", "haro.com", "connectively.us", "featured.com",

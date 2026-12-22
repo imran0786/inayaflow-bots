@@ -1,7 +1,7 @@
 name: DEV poster (one article a day on dev.to)
 
 # 23 Nov 2026. Publishes ONE original article a day to DEV (dev.to, @inayaflow) through the official Forem API (POST /api/articles).
-# Writer: Claude Sonnet 5.5 + web search. QA: Haiku + offline checks. HARD cap $0.60 a UTC day over ALL runs (writer + QA + retry; the poster checks the
+# Writer: Claude Sonnet 5.6 + web search. QA: Haiku + offline checks. HARD cap $0.60 a UTC day over ALL runs (writer + QA + retry; the poster checks the
 # cost before each model call and keeps the day's spend in its state); at most 2 dry runs a day; one article a day (DEV is asked what we published today).
 # Any FAIL = nothing is published, the draft is saved to the PRIVATE repo (imran0786/genie, branch ops-dev-poster) for the Director.
 # SWITCH: NOTHING is published (scheduled OR manual run, dry_run input or not) unless the repository variable DEV_POSTER_LIVE is "true"; the poster

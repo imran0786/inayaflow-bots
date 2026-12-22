@@ -160,7 +160,7 @@ class Process(unittest.TestCase):
     def test_writer_is_sonnet_and_reader_is_haiku(self):
         calls = []
         jr.process(self.digests, {}, CFG, T, call=fake_call([REQ1], log=calls), queue=lambda j: True, send=True)
-        self.assertEqual(calls, ["claude-haiku-5-5", "claude-sonnet-5-5"])
+        self.assertEqual(calls, ["claude-haiku-5-5", "claude-sonnet-5-6"])
 
 
 class SafetyFixes13Dec(unittest.TestCase):

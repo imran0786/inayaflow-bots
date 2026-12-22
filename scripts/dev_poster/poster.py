@@ -31,7 +31,7 @@ STATE_PATH = os.path.join(OPS, "dev_poster_state.json")
 LOG_PATH = os.path.join(OPS, "dev_poster_log.md")
 DRAFT_DIR = os.path.join(OPS, "dev_drafts")
 DRY = os.environ.get("DRY_RUN", "true").strip().lower() != "false"
-WRITER = os.environ.get("DEV_WRITER_MODEL", "claude-sonnet-5-5")
+WRITER = os.environ.get("DEV_WRITER_MODEL", "claude-sonnet-5-6")
 QA_MODEL = os.environ.get("DEV_QA_MODEL", "claude-haiku-5-5")
 DAY_CAP = float(os.environ.get("DEV_DAY_USD_CAP", "0.60"))        # HARD cap per UTC day over ALL runs (dry and live), writer + QA + retry
 USD_CAP = DAY_CAP                                                  # (older name, same value)
@@ -45,7 +45,7 @@ MAX_SEARCHES = int(os.environ.get("DEV_MAX_SEARCHES", "3"))        # was 5 (23 N
 MAX_FETCHES = 3                                                    # was 4
 FETCH_TOKENS = 6000                                                # per fetched page, was 10000
 WRITER_MAX_TOKENS = 8000                                           # 700-950 words are ~1,300 tokens + Sonnet's thinking (26 Nov: 3500 -> 8000; 45k in x $2/M + 8000 x $10/M + 3 searches = $0.20 = WRITER_RESERVE)
-WRITER_EFFORT = os.environ.get("DEV_WRITER_EFFORT", "medium")      # 26 Nov: set explicitly (Sonnet 5.5 default is high); same as the platform poster writer
+WRITER_EFFORT = os.environ.get("DEV_WRITER_EFFORT", "medium")      # 26 Nov: set explicitly (5.6 default is medium); same as the platform poster writer
 # 26 Nov: claude-haiku-5-5 THINKS by default and the thinking counts toward max_tokens: the old QA max_tokens=700 often came back with
 # NO text ("QA answer not understood"). Effort is now explicit and the QA call has room to think; an empty reply is logged and asked
 # ONCE more with twice the room (12000 x $0.50/M = $0.006, inside QA_RESERVE).
@@ -54,7 +54,7 @@ QA_EFFORT = os.environ.get("DEV_QA_EFFORT", "medium")              # same as the
 REST_DAYS = 14
 MIN_WORDS, MAX_WORDS = 600, 1050
 # USD per million tokens (official pricing, same table as scripts/job_runner/runner.py); web search $10 per 1,000
-PRICES = {"claude-sonnet-5-5": (2.00, 10.00, 0.20), "claude-haiku-5-5": (0.10, 0.50, 0.01)}
+PRICES = {"claude-sonnet-5-6": (2.00, 10.00, 0.20), "claude-haiku-5-5": (0.10, 0.50, 0.01)}
 SEARCH_PRICE = 0.01
 API = "https://dev.to/api/articles"
 UA = "inayaflow-dev-poster/1.0 (+https://inayaflow.ai)"
