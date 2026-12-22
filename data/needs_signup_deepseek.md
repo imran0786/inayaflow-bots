@@ -4,6 +4,16 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Kickstart.ph | https://kickstart.ph/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-22 |
+| Mynimo | https://www.mynimo.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-22 |
+| Trabaho.com | https://www.trabaho.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-22 |
+| Thumbtack Philippines | https://www.thumbtack.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-22 |
+| Sonix | https://sonix.ai/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-22 |
+| Crevado | https://crevado.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-22 |
+| Beehiiv community | https://www.beehiiv.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-22 |
+| awesome-content-creation | https://github.com/topics/content-creation | github_awesome_lists | deepseek | FOLLOWED | 2026-12-22 |
+| LaunchDay | https://launchday.site/ | launch_sites | deepseek | UNKNOWN | 2026-12-22 |
+| LaunchStory | https://launchstory.org/ | launch_sites | deepseek | UNKNOWN | 2026-12-22 |
 | SavvySME | https://www.savvysme.com.au/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-22 |
 | AirPR / OnPR | https://onpr.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-22 |
 | The Club of Odd Volumes? no | https://www.designcrowd.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-22 |
@@ -594,13 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | ContentMender | https://contentmender.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-26 |
 | awesome-seo | https://github.com/marcobiedermann/search-engine-optimization | github_awesome_lists | deepseek | FOLLOWED | 2026-11-26 |
 | Awesome ChatGPT | https://github.com/f/awesome-chatgpt-prompts | ai_saas_directories | deepseek | FOLLOWED | 2026-11-26 |
-| Legalstart resources | https://www.legalstart.fr/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-26 |
-| Alternatives Economiques | https://www.alternatives-economiques.fr/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-26 |
-| Journal du Net | https://www.journaldunet.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-26 |
-| West Virginia University Libraries Guides | https://libguides.wvu.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-26 |
-| University of Delaware Library Guides | https://guides.lib.udel.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-26 |
-| Utah State University Libraries Guides | https://libguides.usu.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-26 |
-| PRLeap | https://www.prleap.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-26 |
-| Anewstip | https://anewstip.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-26 |
-| PressFriendly | https://www.pressfriendly.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-26 |
-| Build Your Tribe | https://www.chalenejohnson.com/podcast | podcasts_creators | deepseek | UNKNOWN | 2026-11-26 |
