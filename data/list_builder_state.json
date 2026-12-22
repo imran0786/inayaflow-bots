@@ -523,7 +523,7 @@
     "github_awesome_lists": 7,
     "saas_review_platforms": 1
    },
-   "runs": 2,
+   "runs": 3,
    "calls": 24,
    "providers": {
     "claude": {
@@ -541,9 +541,9 @@
      "needs_signup": 37
     }
    },
-   "category_summary": "list-builder: +67 new (total 5251; by category startup_directories_by_country 19, tool_roundups 13, ai_saas_directories 8, github_awesome_lists 7, guest_post_pages 6, resource_pages 4, communities_profiles 3, journalist_platforms 3, edu_library_guides 2, launch_sites 1, saas_review_platforms 1)",
-   "summary": "list-builder: sonnet +67 new (20 followed, $2.84) | deepseek +11 new (2 followed, $0.02)",
-   "total": 5251
+   "category_summary": "list-builder: +67 new (total 5271; by category startup_directories_by_country 19, tool_roundups 13, ai_saas_directories 8, github_awesome_lists 7, guest_post_pages 6, resource_pages 4, communities_profiles 3, journalist_platforms 3, edu_library_guides 2, launch_sites 1, saas_review_platforms 1)",
+   "summary": "list-builder: sonnet +67 new (20 followed, $2.84) | deepseek +31 new (3 followed, $0.05)",
+   "total": 5271
   }
  },
  "rejected": [
@@ -875,5 +875,5 @@
   "aitoolsinc.com",
   "earlibird.com"
  ],
- "last_summary": "list-builder: sonnet +67 new (20 followed, $2.84) | deepseek +11 new (2 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +67 new (20 followed, $2.84) | deepseek +31 new (3 followed, $0.05)"
 }
