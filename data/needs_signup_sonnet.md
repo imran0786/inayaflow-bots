@@ -4,6 +4,20 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| AIOneFrame | https://aioneframe.com/ | launch_sites | sonnet | FOLLOWED | 2026-12-23 |
+| Stepthrough AI Tools Directory | https://ynteractive.com/content/ai-tools/submit | ai_saas_directories | sonnet | UNKNOWN | 2026-12-23 |
+| US Companies List | https://www.uscompanieslist.com/list-your-business.html | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-23 |
+| FreeListingUSA | https://www.freelistingusa.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-23 |
+| ListAllBusiness US | https://listallbusiness.com/us/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-23 |
+| GetListedUSA | https://getlistedusa.com/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-23 |
+| List Your Business | https://listyourbusiness.us/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-23 |
+| BizBranches US | https://bizbranches.us/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-23 |
+| ZinnHub US Startups | https://zinnhub.com/launches/startups-in/us/san-francisco/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-23 |
+| OpenPR press desk (workers.dev) | https://openpr-web.consentfoundation.workers.dev/ | journalist_platforms | sonnet | UNKNOWN | 2026-12-23 |
+| Startup Media House (Startupticker) | https://www.startupticker.ch/en/startup-media-house | journalist_platforms | sonnet | UNKNOWN | 2026-12-23 |
+| Folloverse | https://folloverse.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-23 |
+| Zero To Creator | https://zerotocreator.co/ | communities_profiles | sonnet | UNKNOWN | 2026-12-23 |
+| AI Posting Pilot Resources | https://aipostingpilot.com/resources.html | resource_pages | sonnet | UNKNOWN | 2026-12-23 |
 | MakerAI Marketplace | https://getmakerai.com/marketplace/submit | saas_review_platforms | sonnet | UNKNOWN | 2026-12-23 |
 | PWA Directory | https://pwa.directory/submit | saas_review_platforms | sonnet | UNKNOWN | 2026-12-23 |
 | Awesome Content Creation | https://github.com/stark-ydq/awesome-content-creation | github_awesome_lists | sonnet | FOLLOWED | 2026-12-23 |
@@ -590,17 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | backblaze-labs/awesome-video-generation | https://github.com/backblaze-labs/awesome-video-generation | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
 | auroracapital/awesome-video-ai-tools | https://github.com/auroracapital/awesome-video-ai-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
 | appnzee/Awesome-AI | https://github.com/appnzee/Awesome-AI | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| rs545837/Awesome-AITools | https://github.com/rs545837/Awesome-AITools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| ikaijua/Awesome-AITools | https://github.com/ikaijua/Awesome-AITools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| Switcher Studio blog | https://www.switcherstudio.com/blog/ai-tools-for-content-creators | tool_roundups | sonnet | UNKNOWN | 2026-11-25 |
-| taap.bio blog | https://taap.bio/blog/ai-tools-for-content-creators | tool_roundups | sonnet | UNKNOWN | 2026-11-25 |
-| Hashtag Tools blog | https://hashtagtools.io/blog/best-ai-tools-social-media-content-creators-2026 | tool_roundups | sonnet | UNKNOWN | 2026-11-25 |
-| IndieAppCircle | https://www.indieappcircle.com/blog/how-to-get-beta-testers-for-your-app | launch_sites | sonnet | FOLLOWED | 2026-11-25 |
-| HelpMarq | https://www.helpmarq.com/blog/how-to-find-beta-testers.html | launch_sites | sonnet | UNKNOWN | 2026-11-25 |
-| Testers Community | https://www.testerscommunity.com/how-to-find-beta-testers-for-android-apps | launch_sites | sonnet | UNKNOWN | 2026-11-25 |
-| TesterBuddy | https://www.testerbuddy.app/ | launch_sites | sonnet | UNKNOWN | 2026-11-25 |
-| Beta Tester Hub | https://betatesterhub.com/ | launch_sites | sonnet | UNKNOWN | 2026-11-25 |
-| Betafy | https://www.placestolaunch.com/platform/betafy | launch_sites | sonnet | UNKNOWN | 2026-11-25 |
-| Beta Family | https://betafamily.com/ | launch_sites | sonnet | UNKNOWN | 2026-11-25 |
-| awesome-workflow-automation | https://github.com/dariubs/awesome-workflow-automation | ai_saas_directories | sonnet | FOLLOWED | 2026-11-25 |
-| best-of-ai/ai-directories | https://github.com/best-of-ai/ai-directories | ai_saas_directories | sonnet | FOLLOWED | 2026-11-25 |

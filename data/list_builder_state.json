@@ -1,5 +1,5 @@
 {
- "cursor": 342,
+ "cursor": 350,
  "spent": {
   "2026-11-26": 2.8165,
   "2026-11-27": 2.8843,
@@ -14,7 +14,7 @@
   "2026-12-20": 2.8237,
   "2026-12-21": 2.8328,
   "2026-12-22": 2.8441,
-  "2026-12-23": 1.7759
+  "2026-12-23": 2.9331
  },
  "days": {
   "2026-11-26": {
@@ -508,41 +508,41 @@
    "total": 5295
   },
   "2026-12-23": {
-   "added": 52,
+   "added": 82,
    "by_category": {
-    "resource_pages": 6,
-    "communities_profiles": 4,
-    "podcasts_creators": 5,
-    "journalist_platforms": 1,
-    "edu_library_guides": 2,
-    "startup_directories_by_country": 7,
-    "ai_saas_directories": 2,
-    "launch_sites": 7,
+    "resource_pages": 8,
+    "communities_profiles": 6,
+    "podcasts_creators": 12,
+    "journalist_platforms": 5,
+    "edu_library_guides": 3,
+    "startup_directories_by_country": 17,
+    "ai_saas_directories": 4,
+    "launch_sites": 9,
     "tool_roundups": 7,
     "github_awesome_lists": 5,
     "saas_review_platforms": 6
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 20,
    "providers": {
     "claude": {
-     "calls": 12,
-     "cost": 1.7759,
-     "proposed": 253,
-     "spam": 7,
-     "dup": 178,
-     "dead": 16,
-     "added": 52,
-     "followed": 16,
+     "calls": 20,
+     "cost": 2.9331,
+     "proposed": 412,
+     "spam": 12,
+     "dup": 294,
+     "dead": 24,
+     "added": 82,
+     "followed": 23,
      "nofollow": 1,
      "noindex": 1,
-     "unknown": 34,
-     "needs_signup": 22
+     "unknown": 57,
+     "needs_signup": 36
     }
    },
-   "category_summary": "list-builder: +52 new (total 5361; by category launch_sites 7, startup_directories_by_country 7, tool_roundups 7, resource_pages 6, saas_review_platforms 6, github_awesome_lists 5, podcasts_creators 5, communities_profiles 4, ai_saas_directories 2, edu_library_guides 2, journalist_platforms 1)",
-   "summary": "list-builder: sonnet +52 new (16 followed, $1.78)",
-   "total": 5361
+   "category_summary": "list-builder: +82 new (total 5405; by category startup_directories_by_country 17, podcasts_creators 12, launch_sites 9, resource_pages 8, tool_roundups 7, communities_profiles 6, saas_review_platforms 6, github_awesome_lists 5, journalist_platforms 5, ai_saas_directories 4, edu_library_guides 3)",
+   "summary": "list-builder: sonnet +82 new (23 followed, $2.93) | deepseek +14 new (1 followed, $0.02)",
+   "total": 5405
   }
  },
  "rejected": [
@@ -894,7 +894,16 @@
   "growcreator.pro",
   "webapp.house",
   "webapps.directory",
-  "ufumbuzi.com"
+  "ufumbuzi.com",
+  "sayahmedia.com",
+  "yttalk.com",
+  "creativeanalyticsdc.com",
+  "freeprnews.co.uk",
+  "presscenter.com",
+  "bizjournals.com",
+  "austinstartups.com",
+  "launchscaler.com",
+  "scriptandtools.com"
  ],
- "last_summary": "list-builder: sonnet +52 new (16 followed, $1.78)"
+ "last_summary": "list-builder: sonnet +82 new (23 followed, $2.93) | deepseek +14 new (1 followed, $0.02)"
 }
