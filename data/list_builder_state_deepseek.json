@@ -1,5 +1,5 @@
 {
- "cursor": 1332,
+ "cursor": 1344,
  "spent": {
   "2026-12-10": 0.0893,
   "2026-12-11": 0.0938,
@@ -14,7 +14,7 @@
   "2026-12-20": 0.0915,
   "2026-12-21": 0.0945,
   "2026-12-22": 0.0948,
-  "2026-12-23": 0.0643
+  "2026-12-23": 0.0871
  },
  "days": {
   "2026-12-10": {
@@ -505,40 +505,41 @@
    "total": 5309
   },
   "2026-12-23": {
-   "added": 30,
+   "added": 52,
    "by_category": {
-    "tool_roundups": 1,
-    "github_awesome_lists": 2,
-    "saas_review_platforms": 2,
-    "resource_pages": 2,
-    "communities_profiles": 3,
+    "tool_roundups": 2,
+    "github_awesome_lists": 3,
+    "saas_review_platforms": 4,
+    "resource_pages": 5,
+    "communities_profiles": 4,
     "podcasts_creators": 6,
-    "journalist_platforms": 2,
-    "startup_directories_by_country": 10,
-    "guest_post_pages": 1,
-    "ai_saas_directories": 1
+    "journalist_platforms": 3,
+    "startup_directories_by_country": 15,
+    "guest_post_pages": 7,
+    "ai_saas_directories": 1,
+    "edu_library_guides": 2
    },
-   "runs": 3,
-   "calls": 36,
+   "runs": 4,
+   "calls": 48,
    "providers": {
     "deepseek": {
-     "calls": 36,
-     "cost": 0.0643,
-     "proposed": 935,
-     "spam": 1,
-     "dup": 827,
-     "dead": 77,
-     "added": 30,
-     "followed": 6,
+     "calls": 48,
+     "cost": 0.0871,
+     "proposed": 1268,
+     "spam": 2,
+     "dup": 1114,
+     "dead": 100,
+     "added": 52,
+     "followed": 8,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 24,
-     "needs_signup": 12
+     "unknown": 44,
+     "needs_signup": 20
     }
    },
-   "category_summary": "list-builder: +30 new (total 5421; by category startup_directories_by_country 10, podcasts_creators 6, communities_profiles 3, github_awesome_lists 2, journalist_platforms 2, resource_pages 2, saas_review_platforms 2, ai_saas_directories 1, guest_post_pages 1, tool_roundups 1)",
-   "summary": "list-builder: sonnet +82 new (23 followed, $2.93) | deepseek +30 new (6 followed, $0.06)",
-   "total": 5421
+   "category_summary": "list-builder: +52 new (total 5443; by category startup_directories_by_country 15, guest_post_pages 7, podcasts_creators 6, resource_pages 5, communities_profiles 4, saas_review_platforms 4, github_awesome_lists 3, journalist_platforms 3, edu_library_guides 2, tool_roundups 2, ai_saas_directories 1)",
+   "summary": "list-builder: sonnet +82 new (23 followed, $2.93) | deepseek +52 new (8 followed, $0.09)",
+   "total": 5443
   }
  },
  "rejected": [
@@ -3657,7 +3658,31 @@
   "cylex.co.ke",
   "infoisinfo.co.ke",
   "afrikandirectory.com",
-  "kenyapages.co.ke"
+  "kenyapages.co.ke",
+  "github.com/kernix13/awesome-startup-tools",
+  "github.com/gokul595/awesome-saas-products",
+  "github.com/matteofortini/awesome-marketing-tools",
+  "github.com/ericvz/awesome-growth-marketing",
+  "github.com/fmerian/awesome-product-launches",
+  "github.com/someuser/awesome-indie-hackers",
+  "github.com/talhasheikh/awesome-social-media-marketing",
+  "github.com/abdelhamidba/awesome-growth-hacking",
+  "github.com/niemin95/awesome-no-code-tools",
+  "github.com/toolsdirectory/awesome-ai-tools",
+  "github.com/christian-fei/awesome-startup-resources",
+  "github.com/quantum9innovation/awesome-video-tools",
+  "github.com/robsontenorio/awesome-open-source-saas",
+  "samreach.com",
+  "topdevs.co",
+  "draftlist.com",
+  "reddit.com/r/betatesting",
+  "ericwsiu.com",
+  "edmondsmarketing.com",
+  "si.edu",
+  "annenbergclassroom.org",
+  "paginasamarelas.pt",
+  "reddit.com/r/portugal",
+  "infoempresas.pt"
  ],
- "last_summary": "list-builder: sonnet +82 new (23 followed, $2.93) | deepseek +30 new (6 followed, $0.06)"
+ "last_summary": "list-builder: sonnet +82 new (23 followed, $2.93) | deepseek +52 new (8 followed, $0.09)"
 }

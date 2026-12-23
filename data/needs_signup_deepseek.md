@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| SAPO Empresas | https://empresas.sapo.pt/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-23 |
+| OLX Portugal | https://www.olx.pt/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-23 |
+| GuestFinder | https://guestfinder.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-23 |
+| Nathalie Lussier Tools | https://nathalielussier.com/ | resource_pages | deepseek | UNKNOWN | 2026-12-23 |
+| Graphite | https://graphitehq.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-23 |
+| CroDir | https://www.crodirectory.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-23 |
+| awesome-awesomeness | https://github.com/bayandin/awesome-awesomeness | github_awesome_lists | deepseek | FOLLOWED | 2026-12-23 |
+| Impact | https://impact.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-23 |
 | HARO | https://www.haro.com/ | journalist_platforms | deepseek | FOLLOWED | 2026-12-23 |
 | Jawad Business Directory | https://www.jawad.pk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-23 |
 | Daraz Seller | https://www.daraz.pk/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-23 |
@@ -596,11 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Vidpros Blog | https://vidpros.com/blog/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-27 |
 | Practical Ecommerce | https://www.practicalecommerce.com/ | tool_roundups | deepseek | UNKNOWN | 2026-11-27 |
 | Wamda | https://www.wamda.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-27 |
-| Arabnet | https://www.arabnet.me/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-27 |
-| UAE Government Portal | https://u.ae/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-27 |
-| Nieman Lab | https://www.niemanlab.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-27 |
-| Wikiversity | https://en.wikiversity.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-27 |
-| AgencyAnalytics Blog | https://agencyanalytics.com/blog | resource_pages | deepseek | FOLLOWED | 2026-11-27 |
-| Awesome Machine Learning | https://github.com/josephmisiti/awesome-machine-learning | github_awesome_lists | deepseek | FOLLOWED | 2026-11-27 |
-| SGInnovate | https://www.sginnovate.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-26 |
-| Singapore Business Directory | https://www.singaporebusinessdirectory.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-26 |
