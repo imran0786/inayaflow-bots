@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| IVC Research Center | https://www.ivc-online.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-23 |
+| Profound | https://www.tryprofound.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-23 |
+| The Creator Mindset | https://www.thecreatormindset.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-23 |
+| Creator Circle Podcast | https://www.creatorcirclepodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-23 |
+| Women Make | https://womenmake.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-23 |
+| awesome-data-science | https://github.com/academic/awesome-datascience | github_awesome_lists | deepseek | FOLLOWED | 2026-12-23 |
 | NZBusiness Directory | https://www.nzbusiness.co.nz/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-22 |
 | UK Press Office / Journalist enquiries | https://www.mediauk.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-22 |
 | Press Panda | https://www.presspanda.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-22 |
@@ -598,9 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Awesome Marketing (GitHub) | https://github.com/topics/marketing | resource_pages | deepseek | FOLLOWED | 2026-11-26 |
 | Awesome Social Media (GitHub) | https://github.com/topics/social-media | resource_pages | deepseek | FOLLOWED | 2026-11-26 |
 | ReelnReel | https://www.reelnreel.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-26 |
-| Contentrow Blog | https://www.contentrow.com/blog | guest_post_pages | deepseek | UNKNOWN | 2026-11-26 |
-| BizCommunity | https://www.bizcommunity.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-26 |
-| SelectSoftware Reviews | https://www.selectsoftwarereviews.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-11-26 |
-| InnovationQuarter | https://innovationquarter.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-26 |
-| PressPage | https://www.presspage.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-26 |
-| Newswise | https://www.newswise.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-26 |
