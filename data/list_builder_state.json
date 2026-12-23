@@ -522,7 +522,7 @@
     "github_awesome_lists": 5,
     "saas_review_platforms": 6
    },
-   "runs": 3,
+   "runs": 4,
    "calls": 20,
    "providers": {
     "claude": {
@@ -540,9 +540,9 @@
      "needs_signup": 36
     }
    },
-   "category_summary": "list-builder: +82 new (total 5414; by category startup_directories_by_country 17, podcasts_creators 12, launch_sites 9, resource_pages 8, tool_roundups 7, communities_profiles 6, saas_review_platforms 6, github_awesome_lists 5, journalist_platforms 5, ai_saas_directories 4, edu_library_guides 3)",
-   "summary": "list-builder: sonnet +82 new (23 followed, $2.93) | deepseek +23 new (4 followed, $0.04)",
-   "total": 5414
+   "category_summary": "list-builder: +82 new (total 5421; by category startup_directories_by_country 17, podcasts_creators 12, launch_sites 9, resource_pages 8, tool_roundups 7, communities_profiles 6, saas_review_platforms 6, github_awesome_lists 5, journalist_platforms 5, ai_saas_directories 4, edu_library_guides 3)",
+   "summary": "list-builder: sonnet +82 new (23 followed, $2.93) | deepseek +30 new (6 followed, $0.06)",
+   "total": 5421
   }
  },
  "rejected": [
@@ -905,5 +905,5 @@
   "launchscaler.com",
   "scriptandtools.com"
  ],
- "last_summary": "list-builder: sonnet +82 new (23 followed, $2.93) | deepseek +23 new (4 followed, $0.04)"
+ "last_summary": "list-builder: sonnet +82 new (23 followed, $2.93) | deepseek +30 new (6 followed, $0.06)"
 }
