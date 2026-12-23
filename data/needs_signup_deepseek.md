@@ -4,6 +4,11 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Jawad Business Directory | https://www.jawad.pk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-23 |
+| Daraz Seller | https://www.daraz.pk/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-23 |
+| Business Directory Pakistan | https://www.businessdirectory.com.pk/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-23 |
+| SoloHackers | https://solohackers.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-23 |
+| awesome-indie-hackers | https://github.com/kilimchoi/engineering-blogs | github_awesome_lists | deepseek | FOLLOWED | 2026-12-23 |
 | IVC Research Center | https://www.ivc-online.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-23 |
 | Profound | https://www.tryprofound.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-23 |
 | The Creator Mindset | https://www.thecreatormindset.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-23 |
@@ -599,8 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | SGInnovate | https://www.sginnovate.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-26 |
 | Singapore Business Directory | https://www.singaporebusinessdirectory.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-26 |
 | The Prompt Warrior | https://thepromptwarrior.com/ | podcasts_creators | deepseek | FOLLOWED | 2026-11-26 |
-| AI Applied | https://www.youtube.com/@AIApplied | podcasts_creators | deepseek | UNKNOWN | 2026-11-26 |
-| Last Week in AI | https://lastweekin.ai/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-26 |
-| Awesome Marketing (GitHub) | https://github.com/topics/marketing | resource_pages | deepseek | FOLLOWED | 2026-11-26 |
-| Awesome Social Media (GitHub) | https://github.com/topics/social-media | resource_pages | deepseek | FOLLOWED | 2026-11-26 |
-| ReelnReel | https://www.reelnreel.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-26 |
