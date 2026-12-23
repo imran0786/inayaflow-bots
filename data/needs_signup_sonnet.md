@@ -4,6 +4,27 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| MakerAI Marketplace | https://getmakerai.com/marketplace/submit | saas_review_platforms | sonnet | UNKNOWN | 2026-12-23 |
+| PWA Directory | https://pwa.directory/submit | saas_review_platforms | sonnet | UNKNOWN | 2026-12-23 |
+| Awesome Content Creation | https://github.com/stark-ydq/awesome-content-creation | github_awesome_lists | sonnet | FOLLOWED | 2026-12-23 |
+| Awesome AI Shorts | https://github.com/Djackey/awesome-ai-shorts | github_awesome_lists | sonnet | FOLLOWED | 2026-12-23 |
+| Awesome TikTok AI Tools | https://github.com/mrchen1225/awesome-tiktok-ai | github_awesome_lists | sonnet | FOLLOWED | 2026-12-23 |
+| Awesome Social Media (Ditectrev) | https://github.com/Ditectrev/awesome-social-media | github_awesome_lists | sonnet | FOLLOWED | 2026-12-23 |
+| Social Media Hacker List | https://github.com/Social-Tap-Dev/social-media-hacker-list | github_awesome_lists | sonnet | FOLLOWED | 2026-12-23 |
+| Wave Vision | https://www.wavevision.io/blog/best-youtube-analytics-tools-for-creators-in-2026 | tool_roundups | sonnet | UNKNOWN | 2026-12-23 |
+| Taja AI | https://www.taja.ai/blog/video-analytics-tools | tool_roundups | sonnet | UNKNOWN | 2026-12-23 |
+| Yehiweb | https://yehiweb.com/best-tiktok-analytics-tools-in-2026-features-for-tracking-reach-engagement-and-creator-growth/ | tool_roundups | sonnet | UNKNOWN | 2026-12-23 |
+| Science of Apps Launchpad | https://scienceofapps.com/blog/product-hunt-alternatives/ | launch_sites | sonnet | UNKNOWN | 2026-12-23 |
+| MegaLaunch | https://megalaun.ch/alternatives/product-hunt | launch_sites | sonnet | FOLLOWED | 2026-12-23 |
+| SubmitMySaas | https://submitmysaas.com/ | launch_sites | sonnet | FOLLOWED | 2026-12-23 |
+| Liga Empresas | https://www.ligaempresas.pt/registar-empresa | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-23 |
+| Central Catholic High School: Digital Learning | https://libguides.centralcatholichigh.org/professional/digitallearning | edu_library_guides | sonnet | UNKNOWN | 2026-12-23 |
+| ICONS Hub | https://iconsofrealestate.com/ | journalist_platforms | sonnet | FOLLOWED | 2026-12-23 |
+| PodMatch | https://podmatch.com/ | podcasts_creators | sonnet | UNKNOWN | 2026-12-23 |
+| Leveraging AI (Multiplai) | https://multiplai.ai/ | podcasts_creators | sonnet | UNKNOWN | 2026-12-23 |
+| Product Launch Platforms (benatsf) | https://github.com/benatsf/product-launch-platforms | communities_profiles | sonnet | FOLLOWED | 2026-12-23 |
+| SpaceHey Forum | https://forum.spacehey.com/topic?id=20 | communities_profiles | sonnet | UNKNOWN | 2026-12-23 |
+| Yellowfin Development: Useful Links | https://yfdev.com/useful-links-resources/ | resource_pages | sonnet | UNKNOWN | 2026-12-23 |
 | Free Guest Posts | https://freeguestposts.com/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-22 |
 | Awesome Social Media Skills | https://github.com/UnderleveledBuilder/awesome-social-media-skills | github_awesome_lists | sonnet | FOLLOWED | 2026-12-22 |
 | Awesome Marketing (gokepelemo) | https://github.com/gokepelemo/awesome-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-12-22 |
@@ -583,24 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Beta Family | https://betafamily.com/ | launch_sites | sonnet | UNKNOWN | 2026-11-25 |
 | awesome-workflow-automation | https://github.com/dariubs/awesome-workflow-automation | ai_saas_directories | sonnet | FOLLOWED | 2026-11-25 |
 | best-of-ai/ai-directories | https://github.com/best-of-ai/ai-directories | ai_saas_directories | sonnet | FOLLOWED | 2026-11-25 |
-| AgentList | https://agentlist.nanocorp.app/ | ai_saas_directories | sonnet | UNKNOWN | 2026-11-25 |
-| AI Agent Store | https://www.aiagentstore.io/ | ai_saas_directories | sonnet | UNKNOWN | 2026-11-25 |
-| LiveBusiness.ca | https://livebusiness.ca/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-25 |
-| Canadian Business Directory | https://www.canadianbusinessdirectory.ca/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-25 |
-| Arizona State University – New College Writing Program Guide | https://libguides.asu.edu/c.php?g=264286&p=4314950 | edu_library_guides | sonnet | UNKNOWN | 2026-11-25 |
-| JournoRequests.co.uk (BlueBoo Media) | https://blueboomedia.co.uk/journo-request-more-details/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-25 |
-| Marketing Channels - Indie Hackers | https://marketingchannels.co/channels/indie-hackers | communities_profiles | sonnet | UNKNOWN | 2026-11-25 |
-| GrowthMentor Best Marketing Communities | https://www.growthmentor.com/blog/best-marketing-communities | communities_profiles | sonnet | UNKNOWN | 2026-11-25 |
-| Webmaster Sun Social Media Marketing Forum | https://www.webmastersun.com/forums/11-social-media-marketing/ | communities_profiles | sonnet | UNKNOWN | 2026-11-25 |
-| MarketersClique | https://marketersclique.com/ | communities_profiles | sonnet | UNKNOWN | 2026-11-25 |
-| EvergreenFeed Best Tools for Content Creators | https://www.evergreenfeed.com/blog/best-tools-for-content-creators/ | resource_pages | sonnet | UNKNOWN | 2026-11-25 |
-| ADD AT TikTok Creator Hub | https://www.attiktok.com/ | resource_pages | sonnet | FOLLOWED | 2026-11-25 |
-| Benjamin Craske Content Tools | https://www.benjamincraske.com/9-content-tools-and-editorial-resources/ | resource_pages | sonnet | UNKNOWN | 2026-11-25 |
-| Toolscase | https://toolscase.com/submit-tool | resource_pages | sonnet | UNKNOWN | 2026-11-25 |
-| Marketer Tools | https://www.marketertools.co/ | resource_pages | sonnet | UNKNOWN | 2026-11-25 |
-| Escape the Village | https://escapethevillage.com/guest-blog-guidelines/ | guest_post_pages | sonnet | UNKNOWN | 2026-11-25 |
-| SaaS Browser | https://getsaasbrowser.com/ | saas_review_platforms | sonnet | UNKNOWN | 2026-11-25 |
-| SaaS Tools Dir | https://saastoolsdir.com/ | saas_review_platforms | sonnet | FOLLOWED | 2026-11-25 |
-| Software Finder | https://softwarefinder.com/vendor-terms-of-service | saas_review_platforms | sonnet | UNKNOWN | 2026-11-25 |
-| bassemawhoob/awesome-startup-tools | https://github.com/bassemawhoob/awesome-startup-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| avinash201199/founders-kit | https://github.com/avinash201199/founders-kit | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |

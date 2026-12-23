@@ -1,7 +1,6 @@
 {
- "cursor": 330,
+ "cursor": 342,
  "spent": {
-  "2026-11-25": 2.9326,
   "2026-11-26": 2.8165,
   "2026-11-27": 2.8843,
   "2026-11-28": 2.8237,
@@ -14,47 +13,10 @@
   "2026-12-19": 2.8085,
   "2026-12-20": 2.8237,
   "2026-12-21": 2.8328,
-  "2026-12-22": 2.8441
+  "2026-12-22": 2.8441,
+  "2026-12-23": 1.7759
  },
  "days": {
-  "2026-11-25": {
-   "added": 171,
-   "by_category": {
-    "podcasts_creators": 6,
-    "journalist_platforms": 8,
-    "edu_library_guides": 12,
-    "startup_directories_by_country": 20,
-    "ai_saas_directories": 17,
-    "launch_sites": 15,
-    "tool_roundups": 17,
-    "github_awesome_lists": 42,
-    "saas_review_platforms": 4,
-    "guest_post_pages": 8,
-    "resource_pages": 13,
-    "communities_profiles": 9
-   },
-   "runs": 5,
-   "calls": 20,
-   "providers": {
-    "claude": {
-     "calls": 20,
-     "cost": 2.9326,
-     "proposed": 322,
-     "spam": 8,
-     "dup": 131,
-     "dead": 12,
-     "added": 171,
-     "followed": 66,
-     "nofollow": 3,
-     "noindex": 1,
-     "unknown": 101,
-     "needs_signup": 94
-    }
-   },
-   "category_summary": "list-builder: +171 new (total 2281; by category github_awesome_lists 42, startup_directories_by_country 20, ai_saas_directories 17, tool_roundups 17, launch_sites 15, resource_pages 13, edu_library_guides 12, communities_profiles 9, guest_post_pages 8, journalist_platforms 8, podcasts_creators 6, saas_review_platforms 4)",
-   "summary": "list-builder: sonnet +171 new (66 followed, $2.93) | deepseek +153 new (35 followed, $0.12)",
-   "total": 2281
-  },
   "2026-11-26": {
    "added": 141,
    "by_category": {
@@ -544,6 +506,43 @@
    "category_summary": "list-builder: +67 new (total 5295; by category startup_directories_by_country 19, tool_roundups 13, ai_saas_directories 8, github_awesome_lists 7, guest_post_pages 6, resource_pages 4, communities_profiles 3, journalist_platforms 3, edu_library_guides 2, launch_sites 1, saas_review_platforms 1)",
    "summary": "list-builder: sonnet +67 new (20 followed, $2.84) | deepseek +55 new (7 followed, $0.07)",
    "total": 5295
+  },
+  "2026-12-23": {
+   "added": 52,
+   "by_category": {
+    "resource_pages": 6,
+    "communities_profiles": 4,
+    "podcasts_creators": 5,
+    "journalist_platforms": 1,
+    "edu_library_guides": 2,
+    "startup_directories_by_country": 7,
+    "ai_saas_directories": 2,
+    "launch_sites": 7,
+    "tool_roundups": 7,
+    "github_awesome_lists": 5,
+    "saas_review_platforms": 6
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.7759,
+     "proposed": 253,
+     "spam": 7,
+     "dup": 178,
+     "dead": 16,
+     "added": 52,
+     "followed": 16,
+     "nofollow": 1,
+     "noindex": 1,
+     "unknown": 34,
+     "needs_signup": 22
+    }
+   },
+   "category_summary": "list-builder: +52 new (total 5361; by category launch_sites 7, startup_directories_by_country 7, tool_roundups 7, resource_pages 6, saas_review_platforms 6, github_awesome_lists 5, podcasts_creators 5, communities_profiles 4, ai_saas_directories 2, edu_library_guides 2, journalist_platforms 1)",
+   "summary": "list-builder: sonnet +52 new (16 followed, $1.78)",
+   "total": 5361
   }
  },
  "rejected": [
@@ -873,7 +872,29 @@
   "africalistings.com",
   "businesslistingkenya.com",
   "aitoolsinc.com",
-  "earlibird.com"
+  "earlibird.com",
+  "thepulsefeed.com",
+  "connectboard.space",
+  "build-in-public.net",
+  "foundaro.io",
+  "openbuild.space",
+  "projectmela.com",
+  "builders.to",
+  "podbooker.com",
+  "guestio.com",
+  "digiliteratelibrarian.weebly.com",
+  "portugalio.com",
+  "pickthistool.com",
+  "techidea.online",
+  "tools.cafe",
+  "launchtrailer.app",
+  "launchaf.com",
+  "pixflow.net",
+  "topstreamingreview.com",
+  "growcreator.pro",
+  "webapp.house",
+  "webapps.directory",
+  "ufumbuzi.com"
  ],
- "last_summary": "list-builder: sonnet +67 new (20 followed, $2.84) | deepseek +55 new (7 followed, $0.07)"
+ "last_summary": "list-builder: sonnet +52 new (16 followed, $1.78)"
 }
