@@ -4,6 +4,7 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| HARO | https://www.haro.com/ | journalist_platforms | deepseek | FOLLOWED | 2026-12-23 |
 | Jawad Business Directory | https://www.jawad.pk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-23 |
 | Daraz Seller | https://www.daraz.pk/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-23 |
 | Business Directory Pakistan | https://www.businessdirectory.com.pk/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-23 |
@@ -603,4 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Awesome Machine Learning | https://github.com/josephmisiti/awesome-machine-learning | github_awesome_lists | deepseek | FOLLOWED | 2026-11-27 |
 | SGInnovate | https://www.sginnovate.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-26 |
 | Singapore Business Directory | https://www.singaporebusinessdirectory.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-26 |
-| The Prompt Warrior | https://thepromptwarrior.com/ | podcasts_creators | deepseek | FOLLOWED | 2026-11-26 |
