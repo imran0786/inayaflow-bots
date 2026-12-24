@@ -3535,7 +3535,7 @@
    "has_form_on_page": false,
    "quality": "relevant",
    "usable": true,
-   "status": "TRIED OTHER 2026-11-24",
+   "status": "TRIED OTHER 2026-12-24",
    "checked": "2026-11-23"
   },
   {
@@ -33012,7 +33012,7 @@
    "free_check": "freemium",
    "quality": "DR 71",
    "usable": true,
-   "status": "TRIED CAPTCHA 2026-11-24",
+   "status": "TRIED OTHER 2026-12-24",
    "their_notes": "link reported: unknown"
   },
   {
@@ -46681,7 +46681,7 @@
    "usable": true,
    "followed": "unknown",
    "checked": "2026-11-26",
-   "status": "TRIED CAPTCHA 2026-11-24",
+   "status": "TRIED OTHER 2026-12-24",
    "type": "launch_site",
    "found_by": "sonnet",
    "proof": "FOLLOWED",
@@ -72913,7 +72913,7 @@
    "usable": true,
    "followed": "unknown",
    "checked": "2026-12-21",
-   "status": "TRIED OTHER 2026-12-21",
+   "status": "TRIED OTHER 2026-12-24",
    "type": "country_directory",
    "found_by": "sonnet",
    "proof": "UNKNOWN",
@@ -73723,7 +73723,7 @@
    "usable": true,
    "followed": "unknown",
    "checked": "2026-12-21",
-   "status": "TRIED OTHER 2026-12-21",
+   "status": "TRIED OTHER 2026-12-24",
    "type": "directory",
    "found_by": "sonnet",
    "proof": "FOLLOWED",
@@ -73804,7 +73804,7 @@
    "usable": true,
    "followed": "unknown",
    "checked": "2026-12-21",
-   "status": "TRIED OTHER 2026-12-21",
+   "status": "TRIED OTHER 2026-12-24",
    "type": "directory",
    "found_by": "sonnet",
    "proof": "UNKNOWN",
