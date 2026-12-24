@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Indie Makes | https://indiemakes.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-24 |
+| awesome-advertising | https://github.com/topics/advertising | github_awesome_lists | deepseek | FOLLOWED | 2026-12-24 |
+| Sprout Launch | https://sproutlaunch.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-24 |
+| AI Hub (GitHub) | https://github.com/vercel/ai | ai_saas_directories | deepseek | FOLLOWED | 2026-12-24 |
 | Silicon Roundabout | https://www.siliconroundabout.co.uk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-24 |
 | University of Calgary Library | https://library.ucalgary.ca/guides | edu_library_guides | deepseek | UNKNOWN | 2026-12-24 |
 | Coverager | https://coverager.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-24 |
@@ -600,7 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Vocus / Cision | https://www.cision.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
 | Gorkana | https://www.gorkana.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
 | NASW (science writers) | https://www.nasw.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
-| Education Writers Association | https://www.ewa.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
-| SEJournal (SEJ) | https://www.sej.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
-| Covering Health (AHCJ) | https://healthjournalism.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
-| IRE Resources | https://www.ire.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
