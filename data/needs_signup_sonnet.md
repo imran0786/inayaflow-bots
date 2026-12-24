@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Nocode-Alley | https://www.nocodealley.org/ | communities_profiles | sonnet | UNKNOWN | 2026-12-24 |
+| Nocodecreative.io Community | https://blog.nocodecreative.io/introducing-the-nocodecreative-io-community/ | communities_profiles | sonnet | UNKNOWN | 2026-12-24 |
+| ForumRix AI Showcase | https://forumrix.com/ai-showcase | communities_profiles | sonnet | UNKNOWN | 2026-12-24 |
+| Nonprofit Tech for Good | https://www.nptechforgood.com/2022/09/05/94-free-or-low-cost-tools-and-resources-for-nonprofits/ | resource_pages | sonnet | UNKNOWN | 2026-12-24 |
+| Awesome Product Launch Platforms (nicklaunches) | https://github.com/nicklaunches/awesome-product-launch-platforms | github_awesome_lists | sonnet | FOLLOWED | 2026-12-24 |
+| LitCommerce | https://litcommerce.com/blog/tiktok-shop-tools/ | tool_roundups | sonnet | UNKNOWN | 2026-12-24 |
 | ShowMeYourSaaS | https://showmeyoursaas.com/ | launch_sites | sonnet | FOLLOWED | 2026-12-24 |
 | LaunchOrbit | https://launchorbit.co/ | launch_sites | sonnet | UNKNOWN | 2026-12-24 |
 | UKlistingz | https://uklistingz.co.uk/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-24 |
@@ -598,9 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | UNC Wilmington – Teaching Info & Media Literacy K-12 | https://libguides.uncw.edu/k12infolit | edu_library_guides | sonnet | UNKNOWN | 2026-11-26 |
 | AnchorGuest | https://anchorguest.com/guests-directory/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-26 |
 | Talks.co | https://talks.co/ | journalist_platforms | sonnet | FOLLOWED | 2026-11-26 |
-| BookAGuest | https://bookaguest.com/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-26 |
-| AIHosts.fm | https://www.aihosts.fm/ | podcasts_creators | sonnet | UNKNOWN | 2026-11-26 |
-| AI Universe Explorer - AI Communities | https://aiuniverseexplorer.com/ai-communities/ | communities_profiles | sonnet | UNKNOWN | 2026-11-26 |
-| Noloco - Top No-Code Communities | https://noloco.io/blog/top-11-no-code-communities-slack-groups | communities_profiles | sonnet | FOLLOWED | 2026-11-26 |
-| AI Builders Hub (Discord listing) | https://discord.me/aibuildershub | communities_profiles | sonnet | UNKNOWN | 2026-11-26 |
-| AI Forum X | https://www.aiforumx.com/ | communities_profiles | sonnet | UNKNOWN | 2026-11-26 |
