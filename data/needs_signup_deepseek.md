@@ -4,6 +4,9 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Founderly | https://founderly.co/ | communities_profiles | deepseek | UNKNOWN | 2026-12-24 |
+| Solo Founder Slack | https://solofounders.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-24 |
+| Young Entrepreneur Council | https://yec.co/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-24 |
 | SAPO Empresas | https://empresas.sapo.pt/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-23 |
 | OLX Portugal | https://www.olx.pt/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-23 |
 | GuestFinder | https://guestfinder.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-23 |
@@ -601,6 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Press Hook | https://www.presshook.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
 | The Marketing Book Podcast | https://themarketingbookpodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-27 |
 | Awario Blog | https://awario.com/blog | resource_pages | deepseek | UNKNOWN | 2026-11-27 |
-| Vidpros Blog | https://vidpros.com/blog/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-27 |
-| Practical Ecommerce | https://www.practicalecommerce.com/ | tool_roundups | deepseek | UNKNOWN | 2026-11-27 |
-| Wamda | https://www.wamda.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-27 |
