@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| AffLIFT | https://afflift.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-24 |
+| Streams of Content | https://www.streamsofcontent.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-24 |
+| awesome-vector-databases | https://github.com/erikbern/ann-benchmarks | github_awesome_lists | deepseek | FOLLOWED | 2026-12-24 |
+| awesome-ai-for-developers | https://github.com/datastacktv/data-engineer-roadmap | github_awesome_lists | deepseek | FOLLOWED | 2026-12-24 |
+| awesome-deep-learning-papers | https://github.com/terryum/awesome-deep-learning-papers | github_awesome_lists | deepseek | FOLLOWED | 2026-12-24 |
+| awesome-ai-in-finance | https://github.com/georgezouq/awesome-ai-in-finance | github_awesome_lists | deepseek | FOLLOWED | 2026-12-24 |
+| Awesome-GPTs | https://github.com/ai-boost/awesome-prompts | github_awesome_lists | deepseek | FOLLOWED | 2026-12-24 |
+| Awesome-AI | https://github.com/lnishan/awesome-competitive-programming | github_awesome_lists | deepseek | FOLLOWED | 2026-12-24 |
 | Indie Makes | https://indiemakes.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-24 |
 | awesome-advertising | https://github.com/topics/advertising | github_awesome_lists | deepseek | FOLLOWED | 2026-12-24 |
 | Sprout Launch | https://sproutlaunch.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-24 |
@@ -596,11 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Chief Marketer | https://www.chiefmarketer.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-27 |
 | Constant Content Blog | https://www.constant-content.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-27 |
 | awesome-marketing-tools | https://github.com/awesome-marketing/awesome-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-11-27 |
-| awesome-lowcode | https://github.com/taowen/awesome-lowcode | github_awesome_lists | deepseek | FOLLOWED | 2026-11-27 |
-| Saudi YP | https://www.saudiyp.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-27 |
-| First Draft News | https://firstdraftnews.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-27 |
-| PRX Podcast Garage Resources | https://www.prx.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-27 |
-| Pressat | https://pressat.co.uk/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
-| Vocus / Cision | https://www.cision.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
-| Gorkana | https://www.gorkana.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
-| NASW (science writers) | https://www.nasw.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
