@@ -4,6 +4,30 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| ShowMeYourSaaS | https://showmeyoursaas.com/ | launch_sites | sonnet | FOLLOWED | 2026-12-24 |
+| LaunchOrbit | https://launchorbit.co/ | launch_sites | sonnet | UNKNOWN | 2026-12-24 |
+| UKlistingz | https://uklistingz.co.uk/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-24 |
+| UK Locate | https://uk-locate.co.uk/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-24 |
+| LinkUp NI | https://linkupni.co.uk/business-directory-ni/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-24 |
+| NiFed | https://www.nifed.co.uk/add-business.php | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-24 |
+| Business Directory List | https://www.businessdirectorylist.co.uk/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-24 |
+| Arkansas State University: Video and Audio Tools | https://libguides.astate.edu/oer/videos | edu_library_guides | sonnet | UNKNOWN | 2026-12-24 |
+| Journo | https://journo.com/ | journalist_platforms | sonnet | UNKNOWN | 2026-12-24 |
+| RevGenius | https://revgenius.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-24 |
+| ForumWeb.Hosting | https://forumweb.hosting/108-internet-marketing/ | communities_profiles | sonnet | UNKNOWN | 2026-12-24 |
+| Digital Marketers Forum | https://digitalmarketersforum.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-24 |
+| Internet Marketing Star | https://www.internetmarketingstar.com/forums/social-media.6/ | communities_profiles | sonnet | UNKNOWN | 2026-12-24 |
+| Forum Promotion | https://forumpromotion.net/ | communities_profiles | sonnet | UNKNOWN | 2026-12-24 |
+| Evanston Small Businesses | https://evanstonsmallbusinesses.wordpress.com/social-media-links/ | resource_pages | sonnet | UNKNOWN | 2026-12-24 |
+| Consulting NWA | https://www.consultingnwa.com/blog/resources-for-starting-and-running-a-small-business | resource_pages | sonnet | UNKNOWN | 2026-12-24 |
+| Romona Foster | https://romonafoster.com/small-business-resources/ | resource_pages | sonnet | UNKNOWN | 2026-12-24 |
+| ShortVids | https://shortvids.co/write-for-us/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-24 |
+| FindSaaS | https://www.findsaas.online/ | saas_review_platforms | sonnet | UNKNOWN | 2026-12-24 |
+| SaaS Switcher | https://www.saasswitcher.com/ | saas_review_platforms | sonnet | UNKNOWN | 2026-12-24 |
+| Brandlisted | https://brandlisted.com/software-directories/ | saas_review_platforms | sonnet | UNKNOWN | 2026-12-24 |
+| avenikolay/creator-economy-tools-list | https://github.com/avenikolay/creator-economy-tools-list | github_awesome_lists | sonnet | FOLLOWED | 2026-12-24 |
+| patwalls/awesome-creator-economy | https://github.com/patwalls/awesome-creator-economy | github_awesome_lists | sonnet | FOLLOWED | 2026-12-24 |
+| Stackranked (Marketing Tools Ranked) | https://marketingtoolsranked.com/articles/best-influencer-marketing-tools.html | tool_roundups | sonnet | UNKNOWN | 2026-12-24 |
 | AIOneFrame | https://aioneframe.com/ | launch_sites | sonnet | FOLLOWED | 2026-12-23 |
 | Stepthrough AI Tools Directory | https://ynteractive.com/content/ai-tools/submit | ai_saas_directories | sonnet | UNKNOWN | 2026-12-23 |
 | US Companies List | https://www.uscompanieslist.com/list-your-business.html | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-23 |
@@ -580,27 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Noloco - Top No-Code Communities | https://noloco.io/blog/top-11-no-code-communities-slack-groups | communities_profiles | sonnet | FOLLOWED | 2026-11-26 |
 | AI Builders Hub (Discord listing) | https://discord.me/aibuildershub | communities_profiles | sonnet | UNKNOWN | 2026-11-26 |
 | AI Forum X | https://www.aiforumx.com/ | communities_profiles | sonnet | UNKNOWN | 2026-11-26 |
-| AI Forums | https://aiforums.co/ | communities_profiles | sonnet | UNKNOWN | 2026-11-26 |
-| Target Internet free marketing toolkit | https://targetinternet.com/resources/free-digital-marketing-toolkit/ | resource_pages | sonnet | UNKNOWN | 2026-11-26 |
-| Marketing Tool Online | https://www.marketingtool.online/en/tools/ | resource_pages | sonnet | FOLLOWED | 2026-11-26 |
-| Socialfix | https://www.socialfix.com/write-for-us/ | guest_post_pages | sonnet | FOLLOWED | 2026-11-26 |
-| SoftwareReviews (Info-Tech) | https://www.softwarereviews.com/ | saas_review_platforms | sonnet | UNKNOWN | 2026-11-26 |
-| tankvn/awesome-ai-tools | https://github.com/tankvn/awesome-ai-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| DivJangid/AI-tools | https://github.com/DivJangid/AI-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| ProductivityDirectory/awesome-ai-productivity-tools | https://github.com/ProductivityDirectory/awesome-ai-productivity-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| ProductivityDirectory/awesome-productivity-tools | https://github.com/ProductivityDirectory/awesome-productivity-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| tioraicom/awesome-ai-productivity-tools | https://github.com/tioraicom/awesome-ai-productivity-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| tioraicom/awesome-ai-tools | https://github.com/tioraicom/awesome-ai-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| ToolkitlyAI/awesome-ai-tools | https://github.com/ToolkitlyAI/awesome-ai-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| Madhavkabra/awesome-generative-ai-resources | https://github.com/Madhavkabra/awesome-generative-ai-resources | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| filipecalegario/awesome-generative-ai | https://github.com/filipecalegario/awesome-generative-ai | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| natnew/Awesome-Generative-AI | https://github.com/natnew/Awesome-Generative-AI | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| freejacklee/Awesome-AI-Video-Projects | https://github.com/freejacklee/Awesome-AI-Video-Projects | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| Supersynergy/awesome-ai-video-editing | https://github.com/Supersynergy/awesome-ai-video-editing | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| hydope/awesome-ai-video-tools-2 | https://github.com/hydope/awesome-ai-video-tools-2 | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| sasateguh/awesome-ai-video-for-creators | https://github.com/sasateguh/awesome-ai-video-for-creators | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| awesome-ai-tools/curated-ai-image-video | https://github.com/awesome-ai-tools/curated-ai-image-video | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| bytenone/awesome-ai-video | https://github.com/bytenone/awesome-ai-video | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| backblaze-labs/awesome-video-generation | https://github.com/backblaze-labs/awesome-video-generation | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| auroracapital/awesome-video-ai-tools | https://github.com/auroracapital/awesome-video-ai-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |
-| appnzee/Awesome-AI | https://github.com/appnzee/Awesome-AI | github_awesome_lists | sonnet | FOLLOWED | 2026-11-25 |

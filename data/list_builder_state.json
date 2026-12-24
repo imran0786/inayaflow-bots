@@ -1,7 +1,6 @@
 {
- "cursor": 350,
+ "cursor": 362,
  "spent": {
-  "2026-11-26": 2.8165,
   "2026-11-27": 2.8843,
   "2026-11-28": 2.8237,
   "2026-11-29": 2.8877,
@@ -14,47 +13,10 @@
   "2026-12-20": 2.8237,
   "2026-12-21": 2.8328,
   "2026-12-22": 2.8441,
-  "2026-12-23": 2.9331
+  "2026-12-23": 2.9331,
+  "2026-12-24": 1.8071
  },
  "days": {
-  "2026-11-26": {
-   "added": 141,
-   "by_category": {
-    "saas_review_platforms": 8,
-    "guest_post_pages": 17,
-    "resource_pages": 10,
-    "communities_profiles": 8,
-    "podcasts_creators": 8,
-    "journalist_platforms": 10,
-    "edu_library_guides": 15,
-    "startup_directories_by_country": 24,
-    "ai_saas_directories": 7,
-    "launch_sites": 8,
-    "tool_roundups": 6,
-    "github_awesome_lists": 20
-   },
-   "runs": 4,
-   "calls": 21,
-   "providers": {
-    "claude": {
-     "calls": 21,
-     "cost": 2.8165,
-     "proposed": 381,
-     "spam": 15,
-     "dup": 206,
-     "dead": 19,
-     "added": 141,
-     "followed": 44,
-     "nofollow": 6,
-     "noindex": 0,
-     "unknown": 91,
-     "needs_signup": 77
-    }
-   },
-   "category_summary": "list-builder: +141 new (total 2601; by category startup_directories_by_country 24, github_awesome_lists 20, guest_post_pages 17, edu_library_guides 15, journalist_platforms 10, resource_pages 10, communities_profiles 8, launch_sites 8, podcasts_creators 8, saas_review_platforms 8, ai_saas_directories 7, tool_roundups 6)",
-   "summary": "list-builder: sonnet +141 new (44 followed, $2.82) | deepseek +122 new (15 followed, $0.07)",
-   "total": 2601
-  },
   "2026-11-27": {
    "added": 137,
    "by_category": {
@@ -543,6 +505,44 @@
    "category_summary": "list-builder: +82 new (total 5421; by category startup_directories_by_country 17, podcasts_creators 12, launch_sites 9, resource_pages 8, tool_roundups 7, communities_profiles 6, saas_review_platforms 6, github_awesome_lists 5, journalist_platforms 5, ai_saas_directories 4, edu_library_guides 3)",
    "summary": "list-builder: sonnet +82 new (23 followed, $2.93) | deepseek +30 new (6 followed, $0.06)",
    "total": 5421
+  },
+  "2026-12-24": {
+   "added": 63,
+   "by_category": {
+    "tool_roundups": 8,
+    "github_awesome_lists": 2,
+    "saas_review_platforms": 7,
+    "guest_post_pages": 2,
+    "resource_pages": 10,
+    "communities_profiles": 6,
+    "podcasts_creators": 5,
+    "journalist_platforms": 1,
+    "edu_library_guides": 4,
+    "startup_directories_by_country": 10,
+    "ai_saas_directories": 6,
+    "launch_sites": 2
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.8071,
+     "proposed": 234,
+     "spam": 10,
+     "dup": 151,
+     "dead": 10,
+     "added": 63,
+     "followed": 6,
+     "nofollow": 0,
+     "noindex": 1,
+     "unknown": 56,
+     "needs_signup": 24
+    }
+   },
+   "category_summary": "list-builder: +63 new (total 5506; by category resource_pages 10, startup_directories_by_country 10, tool_roundups 8, saas_review_platforms 7, ai_saas_directories 6, communities_profiles 6, podcasts_creators 5, edu_library_guides 4, github_awesome_lists 2, guest_post_pages 2, launch_sites 2, journalist_platforms 1)",
+   "summary": "list-builder: sonnet +63 new (6 followed, $1.81)",
+   "total": 5506
   }
  },
  "rejected": [
@@ -903,7 +903,22 @@
   "bizjournals.com",
   "austinstartups.com",
   "launchscaler.com",
-  "scriptandtools.com"
+  "scriptandtools.com",
+  "saastalky.com",
+  "getsaasvs.com",
+  "smallbusinessesdoitbetter.com",
+  "virginiasbdc.org",
+  "tmcfinancing.com",
+  "eyemagnetmgt.com",
+  "bcassociatesmarketing.com",
+  "farmersmarketing.ca",
+  "sosrcs.com",
+  "free-press-release.com",
+  "listing.org.uk",
+  "usemyai.pro",
+  "nextrankhq.com",
+  "dodolaunch.com",
+  "firstscrolls.live"
  ],
- "last_summary": "list-builder: sonnet +82 new (23 followed, $2.93) | deepseek +30 new (6 followed, $0.06)"
+ "last_summary": "list-builder: sonnet +63 new (6 followed, $1.81)"
 }
