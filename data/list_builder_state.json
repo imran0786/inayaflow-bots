@@ -522,7 +522,7 @@
     "ai_saas_directories": 6,
     "launch_sites": 2
    },
-   "runs": 2,
+   "runs": 3,
    "calls": 19,
    "providers": {
     "claude": {
@@ -540,9 +540,9 @@
      "needs_signup": 30
     }
    },
-   "category_summary": "list-builder: +89 new (total 5545; by category resource_pages 17, guest_post_pages 15, startup_directories_by_country 10, communities_profiles 9, tool_roundups 9, saas_review_platforms 8, ai_saas_directories 6, podcasts_creators 5, edu_library_guides 4, github_awesome_lists 3, launch_sites 2, journalist_platforms 1)",
-   "summary": "list-builder: sonnet +89 new (9 followed, $2.86) | deepseek +13 new (0 followed, $0.03)",
-   "total": 5545
+   "category_summary": "list-builder: +89 new (total 5555; by category resource_pages 17, guest_post_pages 15, startup_directories_by_country 10, communities_profiles 9, tool_roundups 9, saas_review_platforms 8, ai_saas_directories 6, podcasts_creators 5, edu_library_guides 4, github_awesome_lists 3, launch_sites 2, journalist_platforms 1)",
+   "summary": "list-builder: sonnet +89 new (9 followed, $2.86) | deepseek +23 new (1 followed, $0.05)",
+   "total": 5555
   }
  },
  "rejected": [
@@ -928,5 +928,5 @@
   "lounge.ai",
   "sparkpromotion.net"
  ],
- "last_summary": "list-builder: sonnet +89 new (9 followed, $2.86) | deepseek +13 new (0 followed, $0.03)"
+ "last_summary": "list-builder: sonnet +89 new (9 followed, $2.86) | deepseek +23 new (1 followed, $0.05)"
 }
