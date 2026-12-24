@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Silicon Roundabout | https://www.siliconroundabout.co.uk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-24 |
+| University of Calgary Library | https://library.ucalgary.ca/guides | edu_library_guides | deepseek | UNKNOWN | 2026-12-24 |
+| Coverager | https://coverager.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-24 |
+| awesome-product-design | https://github.com/klaufel/awesome-design-systems | github_awesome_lists | deepseek | FOLLOWED | 2026-12-24 |
 | Founderly | https://founderly.co/ | communities_profiles | deepseek | UNKNOWN | 2026-12-24 |
 | Solo Founder Slack | https://solofounders.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-24 |
 | Young Entrepreneur Council | https://yec.co/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-24 |
@@ -600,7 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | SEJournal (SEJ) | https://www.sej.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
 | Covering Health (AHCJ) | https://healthjournalism.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
 | IRE Resources | https://www.ire.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
-| EIN Presswire | https://www.einpresswire.com/ | journalist_platforms | deepseek | FOLLOWED | 2026-11-27 |
-| Press Hook | https://www.presshook.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
-| The Marketing Book Podcast | https://themarketingbookpodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-27 |
-| Awario Blog | https://awario.com/blog | resource_pages | deepseek | UNKNOWN | 2026-11-27 |
