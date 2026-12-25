@@ -1,7 +1,6 @@
 {
- "cursor": 369,
+ "cursor": 381,
  "spent": {
-  "2026-11-27": 2.8843,
   "2026-11-28": 2.8237,
   "2026-11-29": 2.8877,
   "2026-11-30": 2.8438,
@@ -14,47 +13,10 @@
   "2026-12-21": 2.8328,
   "2026-12-22": 2.8441,
   "2026-12-23": 2.9331,
-  "2026-12-24": 2.863
+  "2026-12-24": 2.863,
+  "2026-12-25": 1.8159
  },
  "days": {
-  "2026-11-27": {
-   "added": 137,
-   "by_category": {
-    "launch_sites": 8,
-    "tool_roundups": 11,
-    "github_awesome_lists": 29,
-    "saas_review_platforms": 7,
-    "guest_post_pages": 16,
-    "resource_pages": 12,
-    "communities_profiles": 9,
-    "podcasts_creators": 11,
-    "journalist_platforms": 9,
-    "edu_library_guides": 5,
-    "startup_directories_by_country": 18,
-    "ai_saas_directories": 2
-   },
-   "runs": 4,
-   "calls": 23,
-   "providers": {
-    "claude": {
-     "calls": 23,
-     "cost": 2.8843,
-     "proposed": 382,
-     "spam": 14,
-     "dup": 213,
-     "dead": 18,
-     "added": 137,
-     "followed": 48,
-     "nofollow": 3,
-     "noindex": 0,
-     "unknown": 86,
-     "needs_signup": 63
-    }
-   },
-   "category_summary": "list-builder: +137 new (total 2869; by category github_awesome_lists 29, startup_directories_by_country 18, guest_post_pages 16, resource_pages 12, podcasts_creators 11, tool_roundups 11, communities_profiles 9, journalist_platforms 9, launch_sites 8, saas_review_platforms 7, edu_library_guides 5, ai_saas_directories 2)",
-   "summary": "list-builder: sonnet +137 new (48 followed, $2.88) | deepseek +102 new (13 followed, $0.07)",
-   "total": 2869
-  },
   "2026-11-28": {
    "added": 82,
    "by_category": {
@@ -543,6 +505,43 @@
    "category_summary": "list-builder: +89 new (total 5569; by category resource_pages 17, guest_post_pages 15, startup_directories_by_country 10, communities_profiles 9, tool_roundups 9, saas_review_platforms 8, ai_saas_directories 6, podcasts_creators 5, edu_library_guides 4, github_awesome_lists 3, launch_sites 2, journalist_platforms 1)",
    "summary": "list-builder: sonnet +89 new (9 followed, $2.86) | deepseek +37 new (3 followed, $0.07)",
    "total": 5569
+  },
+  "2026-12-25": {
+   "added": 54,
+   "by_category": {
+    "edu_library_guides": 2,
+    "startup_directories_by_country": 15,
+    "ai_saas_directories": 1,
+    "launch_sites": 8,
+    "tool_roundups": 6,
+    "github_awesome_lists": 4,
+    "saas_review_platforms": 1,
+    "guest_post_pages": 6,
+    "resource_pages": 8,
+    "communities_profiles": 2,
+    "podcasts_creators": 1
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.8159,
+     "proposed": 287,
+     "spam": 2,
+     "dup": 216,
+     "dead": 15,
+     "added": 54,
+     "followed": 12,
+     "nofollow": 2,
+     "noindex": 2,
+     "unknown": 38,
+     "needs_signup": 27
+    }
+   },
+   "category_summary": "list-builder: +54 new (total 5637; by category startup_directories_by_country 15, launch_sites 8, resource_pages 8, guest_post_pages 6, tool_roundups 6, github_awesome_lists 4, communities_profiles 2, edu_library_guides 2, ai_saas_directories 1, podcasts_creators 1, saas_review_platforms 1)",
+   "summary": "list-builder: sonnet +54 new (12 followed, $1.82)",
+   "total": 5637
   }
  },
  "rejected": [
@@ -926,7 +925,23 @@
   "flyingcatmarketing.com",
   "eyes-down.net",
   "lounge.ai",
-  "sparkpromotion.net"
+  "sparkpromotion.net",
+  "helpasource.com",
+  "biznisdirectory.com",
+  "entrprises.ca",
+  "github.com/null-man/awesome-video-ai-tools-submit",
+  "github.com/jayeshmepani/media-ai",
+  "bizolaunch.com",
+  "9blogtips.com",
+  "einsteinmarketer.com",
+  "terrybrock.com",
+  "thecontentunlimited.com",
+  "anelamalik.com",
+  "saasfriends.com",
+  "pinkary.com",
+  "reddit.com/r/startups",
+  "reddit.com/r/micro_saas",
+  "facebook.com/groups/startupfounderforum"
  ],
- "last_summary": "list-builder: sonnet +89 new (9 followed, $2.86) | deepseek +37 new (3 followed, $0.07)"
+ "last_summary": "list-builder: sonnet +54 new (12 followed, $1.82)"
 }

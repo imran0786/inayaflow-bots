@@ -4,6 +4,32 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| FreebieFlux | https://freebieflux.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-25 |
+| SaaSiest | https://saasiest.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-25 |
+| Awesome Creator Tools (hboon) | https://github.com/hboon/awesome-creator-tools | resource_pages | sonnet | FOLLOWED | 2026-12-25 |
+| Wordable | https://wordable.io/write-for-us/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-25 |
+| best-ai-tools-for-marketing (open-ai-directory) | https://github.com/open-ai-directory/best-ai-tools-for-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-12-25 |
+| awesome-ai-marketing (alentodorov) | https://github.com/alentodorov/awesome-ai-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-12-25 |
+| awesome-ai-content-creation (jannahuang123) | https://github.com/jannahuang123/awesome-ai-content-creation | github_awesome_lists | sonnet | FOLLOWED | 2026-12-25 |
+| Awesome-AITools (jaweii) | https://github.com/jaweii/Awesome-AITools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-25 |
+| toofast1 awesome-product-launch-platforms | https://github.com/toofast1/awesome-product-launch-platforms | launch_sites | sonnet | FOLLOWED | 2026-12-25 |
+| suhailroushan13 awesome-launch-platforms | https://github.com/suhailroushan13/awesome-launch-platforms | launch_sites | sonnet | FOLLOWED | 2026-12-25 |
+| nyyhao Awesome-Startup-Launch | https://github.com/nyyhao/Awesome-Startup-Launch | launch_sites | sonnet | FOLLOWED | 2026-12-25 |
+| launchboost | https://launchboost.dev/ | launch_sites | sonnet | UNKNOWN | 2026-12-25 |
+| Agent Search Engine | https://agentsearchengine.app/submit | ai_saas_directories | sonnet | UNKNOWN | 2026-12-25 |
+| Alberta Directory | https://albertadirectory.com/list-business | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-25 |
+| toncrm.io Quebec Directory | https://toncrm.io/en/annuaire/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-25 |
+| DMPG Canadian Business Directory | https://dmprosperitygroup.com/business-directory | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-25 |
+| GetListedCanada | https://www.getlistedcanada.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-25 |
+| Free Local Business Directory | https://freelocalbusinessdirectory.ca/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-25 |
+| ShopLocal.website | https://shoplocal.website/add-listing | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-25 |
+| TheBusiness.ca | https://thebusiness.ca/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-25 |
+| TechHelp Canadian Business Directory | https://directory.techhelp.ca/business-directory-canada/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-25 |
+| Easy Startup (CSBSC Directory) | https://easystartup.ca/add-listing/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-25 |
+| Start Alberta | https://startalberta.ca/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-25 |
+| CanadianSoftware.ca | https://canadiansoftware.ca/software/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-25 |
+| Boston University: TikTok Best Practices | https://www.bu.edu/prsocial/best-practices/social-media/tiktok-best-practices/ | edu_library_guides | sonnet | UNKNOWN | 2026-12-25 |
+| Greenburgh Public Library: Marketing Guide Tools | https://greenburghlibrary.org/marketing_guide/tools | edu_library_guides | sonnet | UNKNOWN | 2026-12-25 |
 | Nocode-Alley | https://www.nocodealley.org/ | communities_profiles | sonnet | UNKNOWN | 2026-12-24 |
 | Nocodecreative.io Community | https://blog.nocodecreative.io/introducing-the-nocodecreative-io-community/ | communities_profiles | sonnet | UNKNOWN | 2026-12-24 |
 | ForumRix AI Showcase | https://forumrix.com/ai-showcase | communities_profiles | sonnet | UNKNOWN | 2026-12-24 |
@@ -578,29 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Awesome Indiehackers SaaS Books (dongyubin) | https://github.com/dongyubin/Awesome-Indiehackers-SaaS-Books | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
 | Awesome Launch Platforms (DirectorySurf) | https://github.com/DirectorySurf/awesome-launch-platforms | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
 | Indie Hacker Tools Plus (XiaomingX) | https://github.com/XiaomingX/indie-hacker-tools-plus | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Indie Dev Toolkit (thedaviddias) | https://github.com/thedaviddias/indie-dev-toolkit | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Indie Hacker Tools (iAmCorey) | https://github.com/iAmCorey/awesome-indie-hacker-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Independent Tools (yaolifeng0629) | https://github.com/yaolifeng0629/Awesome-independent-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Indiehackers (johackim) | https://github.com/johackim/awesome-indiehackers | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Indie Hacking (okendoken) | https://github.com/okendoken/awesome-indie-hacking | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Indies (PancheI) | https://github.com/PancheI/awesome-indies | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| OutlierKit – YouTube Analytics Tools | https://outlierkit.com/resources/best-youtube-analytics-tools/ | tool_roundups | sonnet | UNKNOWN | 2026-11-26 |
-| AllyHub – TikTok Analytics Tools | https://allyhub.com/blog/best-tiktok-analytics-tools | tool_roundups | sonnet | UNKNOWN | 2026-11-26 |
-| Product Launch Sites list (AIIDEList) | https://aiidelist.com/product-launch-sites | launch_sites | sonnet | UNKNOWN | 2026-11-26 |
-| Open Launch | https://openlaunch.co/ | launch_sites | sonnet | FOLLOWED | 2026-11-26 |
-| Toolaunch | https://toolaunch.app/ | launch_sites | sonnet | FOLLOWED | 2026-11-26 |
-| Ignlab Launch | https://launch.ignlab.net/submit.html | launch_sites | sonnet | UNKNOWN | 2026-11-26 |
-| NoCode.mba Tools | https://nocode.mba/tools | ai_saas_directories | sonnet | UNKNOWN | 2026-11-26 |
-| listing.sh | https://listing.sh/categories/no-code | ai_saas_directories | sonnet | FOLLOWED | 2026-11-26 |
-| QLD Business Directory | https://qldbusinessdirectory.com.au/add-business-listing/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-26 |
-| Word of Mouth | https://www.wordofmouth.com.au/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-26 |
-| Aussieweb MyListing | https://mylisting.aussieweb.com.au/add-listing.aspx | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-26 |
-| StartLocal | https://www.startlocal.com.au/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-26 |
-| CitiInfo | https://citiinfo.com.au/add-listing | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-26 |
-| FreeListingAustralia | https://www.freelistingaustralia.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-26 |
-| The Local List | https://thelocallist.com.au/add-business | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-26 |
-| Overnight Success | https://www.overnightsuccess.vc/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-11-26 |
-| Startup Australia wiki list | https://startup-australia.wikidot.com/startups | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-26 |
-| UNC Wilmington – Teaching Info & Media Literacy K-12 | https://libguides.uncw.edu/k12infolit | edu_library_guides | sonnet | UNKNOWN | 2026-11-26 |
-| AnchorGuest | https://anchorguest.com/guests-directory/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-26 |
-| Talks.co | https://talks.co/ | journalist_platforms | sonnet | FOLLOWED | 2026-11-26 |
