@@ -1,7 +1,6 @@
 {
- "cursor": 1392,
+ "cursor": 1404,
  "spent": {
-  "2026-12-11": 0.0938,
   "2026-12-12": 0.0876,
   "2026-12-13": 0.0877,
   "2026-12-14": 0.091,
@@ -14,47 +13,10 @@
   "2026-12-21": 0.0945,
   "2026-12-22": 0.0948,
   "2026-12-23": 0.0871,
-  "2026-12-24": 0.0975
+  "2026-12-24": 0.0975,
+  "2026-12-25": 0.025
  },
  "days": {
-  "2026-12-11": {
-   "added": 53,
-   "by_category": {
-    "launch_sites": 2,
-    "github_awesome_lists": 8,
-    "communities_profiles": 4,
-    "podcasts_creators": 6,
-    "edu_library_guides": 1,
-    "startup_directories_by_country": 20,
-    "tool_roundups": 3,
-    "journalist_platforms": 2,
-    "ai_saas_directories": 1,
-    "saas_review_platforms": 1,
-    "guest_post_pages": 2,
-    "resource_pages": 3
-   },
-   "runs": 4,
-   "calls": 48,
-   "providers": {
-    "deepseek": {
-     "calls": 48,
-     "cost": 0.0938,
-     "proposed": 1419,
-     "spam": 4,
-     "dup": 1291,
-     "dead": 71,
-     "added": 53,
-     "followed": 17,
-     "nofollow": 0,
-     "noindex": 1,
-     "unknown": 35,
-     "needs_signup": 21
-    }
-   },
-   "category_summary": "list-builder: +53 new (total 4039; by category startup_directories_by_country 20, github_awesome_lists 8, podcasts_creators 6, communities_profiles 4, resource_pages 3, tool_roundups 3, guest_post_pages 2, journalist_platforms 2, launch_sites 2, ai_saas_directories 1, edu_library_guides 1, saas_review_platforms 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +53 new (17 followed, $0.09)",
-   "total": 4039
-  },
   "2026-12-12": {
    "added": 43,
    "by_category": {
@@ -539,6 +501,38 @@
    "category_summary": "list-builder: +51 new (total 5583; by category guest_post_pages 9, github_awesome_lists 8, podcasts_creators 6, communities_profiles 5, edu_library_guides 4, startup_directories_by_country 4, ai_saas_directories 3, journalist_platforms 3, launch_sites 3, resource_pages 3, saas_review_platforms 3)",
    "summary": "list-builder: sonnet +89 new (9 followed, $2.86) | deepseek +51 new (9 followed, $0.10)",
    "total": 5583
+  },
+  "2026-12-25": {
+   "added": 8,
+   "by_category": {
+    "ai_saas_directories": 1,
+    "launch_sites": 1,
+    "tool_roundups": 1,
+    "guest_post_pages": 1,
+    "podcasts_creators": 2,
+    "startup_directories_by_country": 2
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "deepseek": {
+     "calls": 12,
+     "cost": 0.025,
+     "proposed": 367,
+     "spam": 0,
+     "dup": 329,
+     "dead": 30,
+     "added": 8,
+     "followed": 0,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 8,
+     "needs_signup": 1
+    }
+   },
+   "category_summary": "list-builder: +8 new (total 5645; by category podcasts_creators 2, startup_directories_by_country 2, ai_saas_directories 1, guest_post_pages 1, launch_sites 1, tool_roundups 1)",
+   "summary": "list-builder: sonnet +54 new (12 followed, $1.82) | deepseek +8 new (0 followed, $0.03)",
+   "total": 5645
   }
  },
  "rejected": [
@@ -3805,7 +3799,37 @@
   "chrisducker.com",
   "sellyou.com",
   "udayton.edu",
-  "startupaustralia.com"
+  "startupaustralia.com",
+  "growmancer.com",
+  "lailap.com",
+  "github.com/awesome-selfhosted/awesome-productivity",
+  "github.com/mezod/awesome-indie-hackers",
+  "github.com/awesome-startups/awesome-startup-resources",
+  "github.com/social-tools/awesome-social-media-tools",
+  "github.com/indie-tools/awesome-indie-maker-tools",
+  "github.com/awesome-marketing/awesome-ai-marketing-tools",
+  "github.com/awesome-startups/awesome-startup-tools",
+  "github.com/awesome-seo/awesome-seo",
+  "github.com/awesome-startup-resources/awesome-startup-resources",
+  "github.com/awesome-marketing-analytics/awesome-marketing-analytics",
+  "github.com/awesome-community-marketing/awesome-community-marketing",
+  "github.com/awesome-email-marketing/awesome-email-marketing",
+  "github.com/awesome-affiliate-marketing/awesome-affiliate-marketing",
+  "github.com/awesome-podcasting/awesome-podcasting",
+  "github.com/awesome-freelance-tools/awesome-freelance-tools",
+  "github.com/awesome-productivity/awesome-productivity",
+  "github.com/awesome-marketing-attribution/awesome-marketing-attribution",
+  "github.com/awesome-ugc/awesome-ugc",
+  "github.com/awesome-social-commerce/awesome-social-commerce",
+  "trendy.so",
+  "askaspire.com",
+  "the-dots.com",
+  "createdpodcast.com",
+  "podcastguestauthority.com",
+  "ltdhunt.com",
+  "petershankman.com",
+  "startupuniverse.com",
+  "startuprepo.com"
  ],
- "last_summary": "list-builder: sonnet +89 new (9 followed, $2.86) | deepseek +51 new (9 followed, $0.10)"
+ "last_summary": "list-builder: sonnet +54 new (12 followed, $1.82) | deepseek +8 new (0 followed, $0.03)"
 }

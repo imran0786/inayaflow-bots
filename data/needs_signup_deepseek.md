@@ -4,6 +4,7 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| ToolStack | https://toolstack.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-25 |
 | AffLIFT | https://afflift.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-24 |
 | Streams of Content | https://www.streamsofcontent.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-24 |
 | awesome-vector-databases | https://github.com/erikbern/ann-benchmarks | github_awesome_lists | deepseek | FOLLOWED | 2026-12-24 |
@@ -603,4 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | LessWrong | https://www.lesswrong.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-27 |
 | Chief Marketer | https://www.chiefmarketer.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-27 |
 | Constant Content Blog | https://www.constant-content.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-27 |
-| awesome-marketing-tools | https://github.com/awesome-marketing/awesome-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-11-27 |

@@ -4,7 +4,7 @@ Each cell: calls / $ / proposed URLs / dropped dead, spam, duplicate / new rows 
 
 | Date | Sonnet (web search) | DeepSeek (no web search) |
 |---|---|---|
-| 2026-12-25 | calls 12 / $1.82 / proposed 287 / dead 15, spam 2, dup 216 / new 54 / followed 12 / signup 27 | - |
+| 2026-12-25 | calls 12 / $1.82 / proposed 287 / dead 15, spam 2, dup 216 / new 54 / followed 12 / signup 27 | calls 12 / $0.03 / proposed 367 / dead 30, spam 0, dup 329 / new 8 / followed 0 / signup 1 |
 | 2026-12-24 | calls 19 / $2.86 / proposed 383 / dead 15, spam 13, dup 266 / new 89 / followed 9 / signup 30 | calls 48 / $0.10 / proposed 1416 / dead 121, spam 2, dup 1242 / new 51 / followed 9 / signup 19 |
 | 2026-12-23 | calls 20 / $2.93 / proposed 412 / dead 24, spam 12, dup 294 / new 82 / followed 23 / signup 36 | calls 48 / $0.09 / proposed 1268 / dead 100, spam 2, dup 1114 / new 52 / followed 8 / signup 20 |
 | 2026-12-22 | calls 24 / $2.84 / proposed 409 / dead 17, spam 2, dup 323 / new 67 / followed 20 / signup 37 | calls 48 / $0.09 / proposed 1382 / dead 96, spam 6, dup 1211 / new 69 / followed 9 / signup 27 |
