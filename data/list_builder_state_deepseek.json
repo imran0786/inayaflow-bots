@@ -1,5 +1,5 @@
 {
- "cursor": 1428,
+ "cursor": 1440,
  "spent": {
   "2026-12-12": 0.0876,
   "2026-12-13": 0.0877,
@@ -14,7 +14,7 @@
   "2026-12-22": 0.0948,
   "2026-12-23": 0.0871,
   "2026-12-24": 0.0975,
-  "2026-12-25": 0.0767
+  "2026-12-25": 0.1026
  },
  "days": {
   "2026-12-12": {
@@ -503,40 +503,41 @@
    "total": 5583
   },
   "2026-12-25": {
-   "added": 33,
+   "added": 45,
    "by_category": {
     "ai_saas_directories": 3,
-    "launch_sites": 4,
-    "tool_roundups": 1,
+    "launch_sites": 5,
+    "tool_roundups": 2,
     "guest_post_pages": 3,
-    "podcasts_creators": 3,
-    "startup_directories_by_country": 7,
+    "podcasts_creators": 5,
+    "startup_directories_by_country": 8,
     "github_awesome_lists": 1,
-    "saas_review_platforms": 3,
-    "communities_profiles": 3,
-    "journalist_platforms": 5
+    "saas_review_platforms": 4,
+    "communities_profiles": 4,
+    "journalist_platforms": 9,
+    "resource_pages": 1
    },
-   "runs": 3,
-   "calls": 36,
+   "runs": 4,
+   "calls": 48,
    "providers": {
     "deepseek": {
-     "calls": 36,
-     "cost": 0.0767,
-     "proposed": 1125,
-     "spam": 4,
-     "dup": 983,
-     "dead": 105,
-     "added": 33,
+     "calls": 48,
+     "cost": 0.1026,
+     "proposed": 1504,
+     "spam": 5,
+     "dup": 1302,
+     "dead": 152,
+     "added": 45,
      "followed": 4,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 29,
-     "needs_signup": 14
+     "unknown": 41,
+     "needs_signup": 16
     }
    },
-   "category_summary": "list-builder: +33 new (total 5690; by category startup_directories_by_country 7, journalist_platforms 5, launch_sites 4, ai_saas_directories 3, communities_profiles 3, guest_post_pages 3, podcasts_creators 3, saas_review_platforms 3, github_awesome_lists 1, tool_roundups 1)",
-   "summary": "list-builder: sonnet +74 new (22 followed, $2.88) | deepseek +33 new (4 followed, $0.08)",
-   "total": 5690
+   "category_summary": "list-builder: +45 new (total 5702; by category journalist_platforms 9, startup_directories_by_country 8, launch_sites 5, podcasts_creators 5, communities_profiles 4, saas_review_platforms 4, ai_saas_directories 3, guest_post_pages 3, tool_roundups 2, github_awesome_lists 1, resource_pages 1)",
+   "summary": "list-builder: sonnet +74 new (22 followed, $2.88) | deepseek +45 new (4 followed, $0.10)",
+   "total": 5702
   }
  },
  "rejected": [
@@ -3912,7 +3913,56 @@
   "journalistrequests.com",
   "techpr.com.au",
   "propelpr.com",
-  "wormson.com"
+  "wormson.com",
+  "ossa.ai",
+  "aiheaders.com",
+  "github.com/awesome-chatbots/awesome-chatbots",
+  "startuprank.io",
+  "github.com/matteo-mei/awesome-social-media-tools",
+  "github.com/nicholasgasior/awesome-influencer-marketing",
+  "github.com/karthikrdy/awesome-social-media-marketing",
+  "github.com/nathanmckinley/awesome-growth-marketing",
+  "github.com/digital-marketing/awesome-digital-marketing",
+  "github.com/producthunt/awesome-producthunt",
+  "github.com/no-code/awesome-no-code",
+  "github.com/smm/awesome-smm",
+  "github.com/ecommerce-tools/awesome-ecommerce-tools",
+  "github.com/growth-hacking-tools/awesome-growth-hacking-tools",
+  "github.com/sales-tools/awesome-sales-tools",
+  "github.com/crm/awesome-crm",
+  "github.com/ai-writing/awesome-ai-writing",
+  "github.com/ai-video/awesome-ai-video",
+  "github.com/ai-image/awesome-ai-image",
+  "github.com/ai-audio/awesome-ai-audio",
+  "github.com/ai-agents/awesome-ai-agents",
+  "openbase.com",
+  "reelseo.com",
+  "smartinsights.com",
+  "intuit.com",
+  "saasforums.com",
+  "copywriting.org",
+  "seoforums.org",
+  "github.com/akashrajpurohit/awesome-saas",
+  "brandboostpodcast.com",
+  "standoutpodcast.fm",
+  "recipeforseosuccess.com",
+  "craftofcontent.com",
+  "unstoppableceo.net",
+  "marketingnerdspodcast.com",
+  "drivenentrepreneur.com",
+  "fullstackcreative.com",
+  "savvysocialmedia.com",
+  "journalists.co.uk",
+  "newworks.uk",
+  "beerswithjournalists.com",
+  "sabew.org",
+  "onlinereporter.com",
+  "localnewsnetwork.com",
+  "mdx.ac.uk",
+  "empresas.es",
+  "infobel.com",
+  "betechub.com",
+  "startupspain.es"
  ],
- "last_summary": "list-builder: sonnet +74 new (22 followed, $2.88) | deepseek +33 new (4 followed, $0.08)"
+ "last_summary": "list-builder: sonnet +74 new (22 followed, $2.88) | deepseek +45 new (4 followed, $0.10)"
 }

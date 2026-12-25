@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| WarriorForum Marketing | https://www.wickedfire.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-25 |
+| Croft | https://www.getcroft.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-25 |
 | Startups.be | https://startups.be/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-25 |
 | NewsWhip | https://www.newswhip.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-25 |
 | PRWeb | https://www.prweb.com/ | journalist_platforms | deepseek | FOLLOWED | 2026-12-25 |
@@ -602,5 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | AWeber Blog | https://blog.aweber.com/ | resource_pages | deepseek | UNKNOWN | 2026-11-28 |
 | awesome-ai-tools (alt) | https://github.com/awesome-ai-tools/awesome-ai-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-11-28 |
 | Made with Vue.js | https://madewithvuejs.com/ | launch_sites | deepseek | UNKNOWN | 2026-11-28 |
-| TechCabal | https://techcabal.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-27 |
-| Journo Requests (Twitter/X) | https://twitter.com/journorequest | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
