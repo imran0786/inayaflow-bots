@@ -1,5 +1,5 @@
 {
- "cursor": 381,
+ "cursor": 388,
  "spent": {
   "2026-11-28": 2.8237,
   "2026-11-29": 2.8877,
@@ -14,7 +14,7 @@
   "2026-12-22": 2.8441,
   "2026-12-23": 2.9331,
   "2026-12-24": 2.863,
-  "2026-12-25": 1.8159
+  "2026-12-25": 2.8804
  },
  "days": {
   "2026-11-28": {
@@ -507,41 +507,41 @@
    "total": 5569
   },
   "2026-12-25": {
-   "added": 54,
+   "added": 74,
    "by_category": {
-    "edu_library_guides": 2,
-    "startup_directories_by_country": 15,
-    "ai_saas_directories": 1,
-    "launch_sites": 8,
-    "tool_roundups": 6,
-    "github_awesome_lists": 4,
+    "edu_library_guides": 4,
+    "startup_directories_by_country": 21,
+    "ai_saas_directories": 2,
+    "launch_sites": 12,
+    "tool_roundups": 10,
+    "github_awesome_lists": 7,
     "saas_review_platforms": 1,
     "guest_post_pages": 6,
     "resource_pages": 8,
     "communities_profiles": 2,
     "podcasts_creators": 1
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 19,
    "providers": {
     "claude": {
-     "calls": 12,
-     "cost": 1.8159,
-     "proposed": 287,
-     "spam": 2,
-     "dup": 216,
-     "dead": 15,
-     "added": 54,
-     "followed": 12,
-     "nofollow": 2,
+     "calls": 19,
+     "cost": 2.8804,
+     "proposed": 452,
+     "spam": 6,
+     "dup": 353,
+     "dead": 19,
+     "added": 74,
+     "followed": 22,
+     "nofollow": 4,
      "noindex": 2,
-     "unknown": 38,
-     "needs_signup": 27
+     "unknown": 46,
+     "needs_signup": 36
     }
    },
-   "category_summary": "list-builder: +54 new (total 5637; by category startup_directories_by_country 15, launch_sites 8, resource_pages 8, guest_post_pages 6, tool_roundups 6, github_awesome_lists 4, communities_profiles 2, edu_library_guides 2, ai_saas_directories 1, podcasts_creators 1, saas_review_platforms 1)",
-   "summary": "list-builder: sonnet +54 new (12 followed, $1.82)",
-   "total": 5637
+   "category_summary": "list-builder: +74 new (total 5665; by category startup_directories_by_country 21, launch_sites 12, tool_roundups 10, resource_pages 8, github_awesome_lists 7, guest_post_pages 6, edu_library_guides 4, ai_saas_directories 2, communities_profiles 2, podcasts_creators 1, saas_review_platforms 1)",
+   "summary": "list-builder: sonnet +74 new (22 followed, $2.88) | deepseek +8 new (0 followed, $0.03)",
+   "total": 5665
   }
  },
  "rejected": [
@@ -941,7 +941,11 @@
   "pinkary.com",
   "reddit.com/r/startups",
   "reddit.com/r/micro_saas",
-  "facebook.com/groups/startupfounderforum"
+  "facebook.com/groups/startupfounderforum",
+  "sourcewire.com",
+  "valleyforge.edu",
+  "auburn.edu",
+  "upplaunch.com"
  ],
- "last_summary": "list-builder: sonnet +54 new (12 followed, $1.82)"
+ "last_summary": "list-builder: sonnet +74 new (22 followed, $2.88) | deepseek +8 new (0 followed, $0.03)"
 }

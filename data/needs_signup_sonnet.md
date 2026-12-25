@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| alohe/launch | https://github.com/alohe/launch | github_awesome_lists | sonnet | FOLLOWED | 2026-12-25 |
+| alvinunreal/awesome-submitlist | https://github.com/alvinunreal/awesome-submitlist | github_awesome_lists | sonnet | FOLLOWED | 2026-12-25 |
+| avinash201199/Awesome-Startup-Launch | https://github.com/avinash201199/Awesome-Startup-Launch | github_awesome_lists | sonnet | FOLLOWED | 2026-12-25 |
+| Awesome Online Tools | https://github.com/utilzyhubtools/awesome-online-tools | tool_roundups | sonnet | FOLLOWED | 2026-12-25 |
+| Traffiklist | https://www.traffiklist.com/ | launch_sites | sonnet | FOLLOWED | 2026-12-25 |
+| Best Business Connect | https://bestbusiness.com.au/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-25 |
+| Online Directory | https://onlinedirectory.au/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-25 |
+| TradieQuote Business Directory | https://tradiequote.com.au/business-directory | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-25 |
 | FreebieFlux | https://freebieflux.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-25 |
 | SaaSiest | https://saasiest.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-25 |
 | Awesome Creator Tools (hboon) | https://github.com/hboon/awesome-creator-tools | resource_pages | sonnet | FOLLOWED | 2026-12-25 |
@@ -596,11 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Indie Web Tools (MrMikeAde) | https://github.com/MrMikeAde/Indie-Web-Tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
 | Awesome Indie Hackers Tools (Alex0x47) | https://github.com/Alex0x47/awesome-indie-hackers-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
 | Ultimate List of Startup Resources (GitCodeCareer) | https://github.com/GitCodeCareer/The-Ultimate-List-of-Startup-Resources | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Free Startup Resources (jasonnoahchoi) | https://github.com/jasonnoahchoi/awesome-free-startup-resources | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Startup Resources (ahmadnassri) | https://github.com/ahmadnassri/awesome-startup-resources | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Indie Hacker Right Tools (Mr-JoE1) | https://github.com/Mr-JoE1/Indie-Hacker-Right-Tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Newsletters (yuxiaoy1) | https://github.com/yuxiaoy1/awesome-newsletters | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Bootstrapped Software (preetmishra) | https://github.com/preetmishra/awesome-bootstrapped-software | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Indiehackers SaaS Books (dongyubin) | https://github.com/dongyubin/Awesome-Indiehackers-SaaS-Books | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Launch Platforms (DirectorySurf) | https://github.com/DirectorySurf/awesome-launch-platforms | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Indie Hacker Tools Plus (XiaomingX) | https://github.com/XiaomingX/indie-hacker-tools-plus | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
