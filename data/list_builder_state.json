@@ -521,7 +521,7 @@
     "communities_profiles": 2,
     "podcasts_creators": 1
    },
-   "runs": 3,
+   "runs": 4,
    "calls": 19,
    "providers": {
     "claude": {
@@ -539,9 +539,9 @@
      "needs_signup": 36
     }
    },
-   "category_summary": "list-builder: +74 new (total 5678; by category startup_directories_by_country 21, launch_sites 12, tool_roundups 10, resource_pages 8, github_awesome_lists 7, guest_post_pages 6, edu_library_guides 4, ai_saas_directories 2, communities_profiles 2, podcasts_creators 1, saas_review_platforms 1)",
-   "summary": "list-builder: sonnet +74 new (22 followed, $2.88) | deepseek +21 new (2 followed, $0.05)",
-   "total": 5678
+   "category_summary": "list-builder: +74 new (total 5690; by category startup_directories_by_country 21, launch_sites 12, tool_roundups 10, resource_pages 8, github_awesome_lists 7, guest_post_pages 6, edu_library_guides 4, ai_saas_directories 2, communities_profiles 2, podcasts_creators 1, saas_review_platforms 1)",
+   "summary": "list-builder: sonnet +74 new (22 followed, $2.88) | deepseek +33 new (4 followed, $0.08)",
+   "total": 5690
   }
  },
  "rejected": [
@@ -947,5 +947,5 @@
   "auburn.edu",
   "upplaunch.com"
  ],
- "last_summary": "list-builder: sonnet +74 new (22 followed, $2.88) | deepseek +21 new (2 followed, $0.05)"
+ "last_summary": "list-builder: sonnet +74 new (22 followed, $2.88) | deepseek +33 new (4 followed, $0.08)"
 }
