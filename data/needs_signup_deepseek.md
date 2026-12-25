@@ -4,6 +4,13 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Startups.be | https://startups.be/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-25 |
+| NewsWhip | https://www.newswhip.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-25 |
+| PRWeb | https://www.prweb.com/ | journalist_platforms | deepseek | FOLLOWED | 2026-12-25 |
+| Press Hunt | https://www.presshunt.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-25 |
+| Maker's Corner | https://www.makerscorners.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-25 |
+| Soloist | https://soloist.ai/ | communities_profiles | deepseek | UNKNOWN | 2026-12-25 |
+| AI Depot | https://aidepot.ai/ | ai_saas_directories | deepseek | UNKNOWN | 2026-12-25 |
 | The Heart of Marketing | https://heartsoulhustle.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-25 |
 | awesome-video-editing | https://github.com/topics/awesome-video-editing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-25 |
 | Startup Guide | https://startupguide.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-25 |
@@ -597,10 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Made with Vue.js | https://madewithvuejs.com/ | launch_sites | deepseek | UNKNOWN | 2026-11-28 |
 | TechCabal | https://techcabal.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-27 |
 | Journo Requests (Twitter/X) | https://twitter.com/journorequest | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
-| Source of Sources (SOS) | https://www.publicityhound.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-27 |
-| Social Media Escapes (a.k.a. Social Media Marketing Podcast) | https://www.socialsecrets.co/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-27 |
-| MicroStartup | https://microstartup.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-27 |
-| Startup Mindset | https://startupmindset.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-27 |
-| awesome-analytics | https://github.com/onurakpolat/awesome-analytics | github_awesome_lists | deepseek | FOLLOWED | 2026-11-27 |
-| awesome-gpt4 | https://github.com/radi-cho/awesome-gpt4 | github_awesome_lists | deepseek | FOLLOWED | 2026-11-27 |
-| awesome-github-profile-readme | https://github.com/abhisheknaiidu/awesome-github-profile-readme | github_awesome_lists | deepseek | FOLLOWED | 2026-11-27 |
