@@ -342,5 +342,59 @@ class HaikuRoom26Nov(unittest.TestCase):
                              {"rcpt": "", "reason": "delivery failed (details unreadable)"})
         self.assertEqual(R.bounce_fields(Msg(), "a@b", "OTHER_NEEDS_IMRAN"), {})
 
+    def test_contact_form_is_a_persons_mail(self):
+        from contact_form import form_sender
+        ours, subj = '"ViralRocket" <creators@inayaflow.ai>', "New contact message (general) from Pat.Doe@example.com"
+        self.assertEqual(run(ours, subj, "Name: Pat")[:2], ("OTHER_NEEDS_IMRAN", "our contact form: a person wrote"))
+        self.assertEqual(form_sender(ours, subj, "pat@example.org"), "pat@example.org")       # Reply-To first
+        self.assertEqual(form_sender(ours, subj), "pat.doe@example.com")
+        self.assertEqual(form_sender(ours, "New contact message"), "")                       # still a person's mail
+        self.assertEqual(form_sender(ours, subj, "creators@inayaflow.ai"), "pat.doe@example.com")
+        for frm, s in ((ours, "Your weekly tips"), (ours, "Re: " + subj), ("x@shop.example", subj), ("x@notinayaflow.ai", subj)):
+            self.assertIsNone(form_sender(frm, s))
+        self.assertEqual(run("InayaFlow <contact@inayaflow.ai>", "robots report")[0], "NEWSLETTER_PROMO")
+
+    def test_contact_form_reaches_imran_with_the_persons_address(self):
+        """The whole run on a made-up mailbox: one new mail, one that was filed as a newsletter before the fix, one of our own notices."""
+        import tempfile
+        from email.utils import format_datetime
+        when = format_datetime(datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=1))
+        def raw(n, subj, reply):
+            return ("From: ViralRocket <creators@inayaflow.ai>\r\nTo: contact@inayaflow.ai\r\nReply-To: %s\r\nSubject: %s\r\nDate: %s\r\n"
+                    "Message-ID: <%s@mail.example>\r\n\r\nSECRETTEXT\r\n" % (reply, subj, when, n)).encode()
+        box = {b"1": (b"", raw("a", "New contact message (general) from new@example.com", "new@example.com")),
+               b"2": (b"IFRouted IFRoute_NEWSLETTER_PROMO", raw("b", "New contact message (bug) from old@example.com", "old@example.com")),
+               b"3": (b"", raw("c", "Your weekly plan", "contact@inayaflow.ai"))}
+        stored = {}
+        class Imap:
+            def __init__(self, *a): pass
+            def login(self, *a): pass
+            def logout(self): pass
+            def list(self): return "OK", []
+            def select(self, *a, **k): return "OK", [b"3"]
+            def uid(self, cmd, *a):
+                if cmd == "SEARCH":
+                    return "OK", [b" ".join(box)]
+                if cmd == "STORE":
+                    stored[a[0]] = a[2]
+                    return "OK", []
+                f, r = box[a[0]]
+                return "OK", [(b"1 (UID " + a[0] + b" FLAGS (" + f + b") BODY[] {1}", r), b")"]
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as d, unittest.mock.patch.object(R.imaplib, "IMAP4_SSL", Imap), \
+                unittest.mock.patch.object(R, "OUT_DIR", d), unittest.mock.patch.dict(os.environ, {"CONTACT_EMAIL_PASSWORD": "x"}), \
+                contextlib.redirect_stdout(out):
+            self.assertEqual(R.main(), 0)
+            audit, log = (open(os.path.join(d, f), encoding="utf-8").read() for f in ("mail_audit.md", "mail_router_log.md"))
+        imran = audit.split("## FOR IMRAN")[1].split("\n## ")[0]
+        self.assertIn("| new@example.com (our contact form) | New contact message (general)", imran)
+        self.assertIn("| old@example.com (our contact form) |", imran)
+        self.assertNotIn("weekly plan", imran)
+        self.assertIn("| OTHER_NEEDS_IMRAN | our contact form: a person wrote | Imran |", log)
+        self.assertEqual(stored, {b"1": "(IFRouted IFRoute_OTHER_NEEDS_IMRAN)", b"3": "(IFRouted IFRoute_NEWSLETTER_PROMO)"})
+        self.assertNotIn("SECRETTEXT", audit + log)
+        self.assertNotIn("@", out.getvalue())                    # the public log: counts only
+
+
 if __name__ == "__main__":
     unittest.main()

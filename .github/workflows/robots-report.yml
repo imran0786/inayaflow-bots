@@ -40,6 +40,9 @@ jobs:
           SOCIAL_READ_TOKEN: ${{ secrets.SOCIAL_READ_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || vars.SUPABASE_URL }}                  # one COUNT of contact form messages, nothing else
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY || vars.SUPABASE_ANON_KEY }}
+          FUNNEL_READ_TOKEN: ${{ secrets.FUNNEL_READ_TOKEN }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
         run: |
           echo "::add-mask::$GENIE_LOGS_TOKEN"

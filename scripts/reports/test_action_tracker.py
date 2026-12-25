@@ -336,6 +336,36 @@ class MailHealth(unittest.TestCase):
 CRLF = bytes([13, 10])
 
 
+class ContactForm(unittest.TestCase):
+    """25 Dec 2026 (board row 1003): our own contact form's mail is a person's mail."""
+
+    def head(self, **k):
+        from email.message import EmailMessage
+        h = EmailMessage()
+        for a, v in dict({"From": "ViralRocket <creators@inayaflow.ai>", "Subject": "New contact message (general) from pat@example.com",
+                          "Reply-To": "pat@example.com", "Date": "Sat, 21 Nov 2026 12:00:00 +0000", "Message-ID": "<1@mail.example>"}, **k).items():
+            h[a] = v
+        return at.mail_from_headers(h, "INBOX", "1")
+
+    def test_for_imran_until_answered(self):
+        m = self.head()
+        self.assertEqual(m["addr"], "pat@example.com")
+        said_no = {m["key"]: {"needs_action": False, "kind": "other", "ask": "", "link": "none"}}
+        rows, _s, _st = at.build_rows([m], {"mails": said_no}, INPUTS, NOW)
+        self.assertEqual((rows[0]["status"], rows[0]["owner"], rows[0]["who"]), ("FOR IMRAN", "Imran", "contact form, pat@example.com (example.com)"))
+        sent = {"outbox/sent/z.json": json.dumps({"to": ["pat@example.com"], "sent_at": "20261121T150000Z"})}
+        rows, _s, _st = at.build_rows([m], {"mails": said_no}, dict(INPUTS, outbox=sent), NOW)
+        self.assertEqual(rows[0]["status"], "REPLIED")
+
+    def test_our_other_mails_unchanged(self):
+        m = self.head(Subject="Your weekly plan")
+        self.assertEqual((m["addr"], m["form"]), ("creators@inayaflow.ai", False))
+
+    def test_reply_to_is_read(self):
+        src = open(at.__file__, encoding="utf-8").read()
+        self.assertIn("BODY.PEEK[HEADER.FIELDS (FROM REPLY-TO TO SUBJECT", src)
+
+
 class ReadOnlyMailbox(unittest.TestCase):
     def test_readonly_and_peek_only(self):
         import email.message

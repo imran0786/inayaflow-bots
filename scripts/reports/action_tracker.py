@@ -16,6 +16,8 @@ from email.utils import parseaddr, parsedate_to_datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as c
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mail_router"))
+from contact_form import form_sender
 
 STATE = "ops/actions_state.json"
 OPEN_FILE = "ops/actions_open.md"
@@ -92,6 +94,10 @@ def is_newsletter_domain(d):
 def mail_from_headers(h, folder, uid):
     """dict from an email.message header object, or None when it cannot be dated."""
     name, addr = parseaddr(str(h.get("From", "")))
+    # 25 Dec 2026 (board row 1003): our own contact form's mail is the mail of the person who filled it in.
+    form = form_sender(str(h.get("From", "")), str(h.get("Subject", "")), str(h.get("Reply-To", "")))
+    if form is not None:
+        name, addr = "contact form, " + (form or "no address"), form or addr
     try:
         d = parsedate_to_datetime(str(h.get("Date", "")))
         d = d.astimezone(dt.timezone.utc) if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
@@ -100,7 +106,7 @@ def mail_from_headers(h, folder, uid):
     subj = re.sub(r"\s+", " ", str(h.get("Subject", ""))).strip()
     m = {"folder": folder, "uid": uid, "name": name.strip().strip('"'), "addr": addr.lower(), "subject": subj, "date": d,
          "date_s": d.strftime("%Y-%m-%d %H:%M"), "mid": str(h.get("Message-ID", "")).strip(),
-         "to": str(h.get("To", "")).lower(),
+         "to": str(h.get("To", "")).lower(), "form": form is not None,
          "bulk": bool(h.get("List-Unsubscribe") or h.get("List-Id") or re.search(r"bulk|list|junk", str(h.get("Precedence", "")), re.I) or re.search(r"auto-", str(h.get("Auto-Submitted", "")), re.I)), "reply_to_id": str(h.get("In-Reply-To", "")).strip()}
     m["key"] = key_of(m)
     return m
@@ -109,6 +115,8 @@ def mail_from_headers(h, folder, uid):
 def is_candidate(m, known_domains):
     """Rules only (no AI): does this mail deserve a row? Returns (bool, hint) hint = 'reply' | 'listing' | 'person'."""
     a, s = m["addr"], m["subject"]
+    if m.get("form"):
+        return True, "person"
     if not a or a == CONTACT.lower() or AUTO_SENDER.search(a) or AUTO_SUBJECT.search(s):
         return False, ""
     d = dom(a)
@@ -194,7 +202,7 @@ def replied_by_outbox(m, sent):
         if not was_sent or when is None or when <= m["date"]:
             continue
         for t in to:
-            if t == a or (d not in FREE_MAIL and regd(t) == d):
+            if t == a or (d not in FREE_MAIL and not m.get("form") and regd(t) == d):      # a form mail: the exact person only
                 return True
     return False
 
@@ -320,6 +328,10 @@ def decide(m, hint, cls, ctx, now):
     if vo in VERIFY_INFO:
         row["status"], row["owner"], row["note"] = "IGNORED-info", "-", "our own app"
         return row
+    if m.get("form"):       # a person wrote on our own form: his call until we answered, whatever the model says
+        done = replied_by_outbox(m, ctx["sent"])
+        row["status"], row["owner"], row["note"] = ("REPLIED", "-", "our reply found") if done else ("FOR IMRAN", "Imran", "our contact form")
+        return row
     if (cls and cls.get("needs_action") is False) or vo in VERIFY_IGNORE:
         row["status"], row["owner"], row["note"] = "IGNORED-newsletter", "-", vo.lower() if vo in VERIFY_IGNORE else ""
         return row
@@ -426,7 +438,7 @@ class Box:
             uids = (data[0].split() if data and data[0] else [])[-limit:]
             for i in range(0, len(uids), 80):
                 chunk = b",".join(uids[i:i + 80]).decode()
-                typ, d = self.imap.uid("FETCH", chunk, "(UID BODY.PEEK[HEADER.FIELDS (FROM TO SUBJECT DATE MESSAGE-ID IN-REPLY-TO LIST-UNSUBSCRIBE LIST-ID PRECEDENCE AUTO-SUBMITTED)])")
+                typ, d = self.imap.uid("FETCH", chunk, "(UID BODY.PEEK[HEADER.FIELDS (FROM REPLY-TO TO SUBJECT DATE MESSAGE-ID IN-REPLY-TO LIST-UNSUBSCRIBE LIST-ID PRECEDENCE AUTO-SUBMITTED)])")
                 for p in d or []:
                     if not isinstance(p, tuple):
                         continue

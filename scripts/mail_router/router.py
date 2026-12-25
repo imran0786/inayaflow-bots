@@ -9,6 +9,7 @@ import datetime, email, email.header, imaplib, json, os, re, sys, urllib.request
 from email import policy
 from email.utils import parseaddr, parsedate_to_datetime
 from bounce import is_bounce, bounce_details, dsn_text
+from contact_form import form_sender, REASON as FORM_REASON
 
 HOST = os.environ.get("IMAP_HOST", "mail.privateemail.com")
 USER = os.environ.get("CONTACT_EMAIL", "contact@inayaflow.ai")
@@ -180,6 +181,8 @@ def classify_det(frm, subject, body, in_reply_to, references, dir_domains, outre
                  list_unsub=False):
     """Return (bucket, reason) or None. No network."""
     sd = domain_of(frm)
+    if form_sender(frm, subject) is not None:
+        return "OTHER_NEEDS_IMRAN", FORM_REASON
     if sd == "inayaflow.ai" or sd.endswith(".inayaflow.ai"):
         return "NEWSLETTER_PROMO", "our own automated mail"
     if is_bounce(frm, subject):
@@ -477,15 +480,17 @@ def main():
                 continue
             frm, subj = dec(m.get("From")), dec(m.get("Subject"))
             prior = [f[len(PREFIX):] for f in flags if f.startswith(PREFIX)]
+            form = form_sender(frm, subj, dec(m.get("Reply-To")))
+            who = "%s (our contact form)" % form if form else frm      # the person to answer, not our own sender
             if prior and domain_of(frm).endswith("inayaflow.ai"):
-                prior = ["NEWSLETTER_PROMO"]
+                prior = ["NEWSLETTER_PROMO" if form is None else "OTHER_NEEDS_IMRAN"]
             if ROUTED in flags and prior:
                 bucket, body = prior[0], ""
                 if bucket.startswith("DIRECTORY_"):          # 12 Dec 2026: re-check mails routed before the store / no-directory guards
                     body = body_text(m)
                     if store_notice(frm, subj, body) or (dir_d and not has_dir_domain(frm, body, dir_d)):
                         bucket = "OTHER_NEEDS_IMRAN"
-                items.append(dict({"date": d, "frm": frm, "subj": subj, "bucket": bucket, "flags": flags,
+                items.append(dict({"date": d, "frm": who, "subj": subj, "bucket": bucket, "flags": flags,
                                    "mid": str(m.get("Message-ID", "")).strip(), "body": body[:600] if bucket == "DIRECTORY_STATUS" else ""},
                                   **bounce_fields(m, frm, bucket)))
                 continue
@@ -504,10 +509,10 @@ def main():
             r = imap.uid("STORE", uid, "+FLAGS", "(%s %s%s)" % (ROUTED, PREFIX, bucket))
             if r[0] != "OK":
                 continue
-            items.append(dict({"date": d, "frm": frm, "subj": subj, "bucket": bucket, "flags": flags + [ROUTED],
+            items.append(dict({"date": d, "frm": who, "subj": subj, "bucket": bucket, "flags": flags + [ROUTED],
                                "mid": str(m.get("Message-ID", "")).strip(), "body": body[:600] if bucket == "DIRECTORY_STATUS" else ""},
                               **bounce_fields(m, frm, bucket)))
-            new_rows.append(fmt_row(d, frm, subj, bucket, reason, OWNER.get(bucket, "-")))
+            new_rows.append(fmt_row(d, who, subj, bucket, reason, OWNER.get(bucket, "-")))
     imap.logout()
     os.makedirs(OUT_DIR, exist_ok=True)
     logp = os.path.join(OUT_DIR, "mail_router_log.md")

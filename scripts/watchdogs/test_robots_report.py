@@ -292,7 +292,7 @@ class CiReaders(unittest.TestCase):
 
     def test_report_from_ci_reads_has_no_false_red(self):
         inp = rr.read_private(self.reader)
-        inp.update({"commits": rr.parse_git_log(GITLOG), "social": rr.social_inputs(NOW, self.reader),
+        inp.update({"commits": rr.parse_git_log(GITLOG), "social": rr.social_inputs(NOW, self.reader), "contact_rows": 0,
                     "runs": {w: [run(30)] for w in ("inbox-digest.yml", "funnel-daily.yml", "link-checker.yml", "backlink-watchdog.yml",
                                                      "badge-watchdog.yml", "email-replier.yml")}})
         robots = [(w, 1440, {}) for w in inp["runs"]]
@@ -317,6 +317,55 @@ class CiReaders(unittest.TestCase):
         inp = {"social": {"source": "docs copy on genie ops-jobs up to 2026-12-01", "today_md": "## PIPELINE: DO FIRST (2026-12-01 19:15 UTC)",
                           "seo_report": "", "accounts": ""}}
         self.assertEqual({x["status"] for x in rr.offline_lines(inp, NOW)}, {"AMBER"})
+
+
+class ContactForm(unittest.TestCase):
+    """25 Dec 2026 (board row 1003): what people wrote on our contact form is in the 07:30 report."""
+    LOG = ("| date (UTC) | from | subject | bucket | reason | who acts |\n|---|---|---|---|---|---|\n"
+           "| 12-12 19:26 | pat@example.com (our contact form) | New contact message (general) from pat@example.com | OTHER_NEEDS_IMRAN | our contact form: a person wrote | Imran |\n"
+           "| 12-12 09:00 | x | Some other mail | OTHER_NEEDS_IMRAN | r | Imran |\n"
+           "| 12-11 19:26 | y | New contact message (bug) from old@example.com | OTHER_NEEDS_IMRAN | our contact form: a person wrote | Imran |\n")
+
+    def lines(self, **inp):
+        return [(x["status"], x["text"]) for x in rr.contact_lines(inp, DAY)]
+
+    def test_lines(self):
+        first = ("AMBER", "Messages from people on our contact form yesterday: 1")
+        answer = ("AMBER", "Answer this person: New contact message (general) from pat@example.com")
+        self.assertEqual(self.lines(router_log=self.LOG, contact_rows=1), [first, answer])
+        self.assertEqual(self.lines(router_log="", contact_rows=0), [("GREEN", "Messages from people on our contact form yesterday: 0")])
+        # a row without a mail (the notice mail failed) is never silent
+        lost = self.lines(router_log=self.LOG, contact_rows=3)
+        self.assertEqual(lost[0][1][-3:], ": 3")
+        self.assertEqual(lost[-1][0], "RED")
+        self.assertIn("2 contact form message(s) without a mail", lost[-1][1])
+        # not readable is said, never shown as "none"
+        self.assertEqual(self.lines(router_log=self.LOG)[0][1], first[1] + " (could not read the database count)")
+        self.assertEqual(self.lines()[0], ("AMBER", "Messages from people on our contact form yesterday: 0 (could not read the mail router's log and the database count)"))
+
+    def test_in_the_email(self):
+        body = rr.build(dict(INPUTS, router_log=self.LOG, contact_rows=1), NOW, ROBOTS, set())[1]
+        self.assertIn("New contact message (general) from pat@example.com", body.split("\nEMAILS\n")[1].split("\n\n")[0])
+
+    def test_count_reads_one_number(self):
+        import io
+        env = {"SUPABASE_URL": "https://db.example.com/", "SUPABASE_ANON_KEY": "k", "FUNNEL_READ_TOKEN": "t"}
+        got = {}
+        def opener(req, timeout):
+            got.update(json.loads(req.data), url=req.full_url)
+            return io.BytesIO(b"2")
+        self.assertEqual(rr.contact_count(DAY, env, opener), 2)
+        self.assertEqual(got, {"p_token": "t", "p_day": "2026-12-12", "url": "https://db.example.com/rest/v1/rpc/ops_contact_count"})
+        def broken(req, timeout):
+            raise OSError("down")
+        self.assertIsNone(rr.contact_count(DAY, env, broken))
+        self.assertIsNone(rr.contact_count(DAY, {}, opener))
+
+    def test_sql_gives_a_number_only(self):
+        sql = open(os.path.join(HERE, "..", "..", "sql", "ROBOTS_CONTACT_COUNT_v1.sql"), encoding="utf-8").read()
+        self.assertIn("returns integer", sql)
+        self.assertIn("raise exception 'not allowed'", sql)
+        self.assertIn("revoke all on function public.ops_contact_count(text, date) from public, anon, authenticated;", sql)
 
 
 class Delivery(unittest.TestCase):

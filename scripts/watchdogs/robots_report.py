@@ -7,7 +7,7 @@ working / yes the guides watchdog who writes guides and upgrades on guides and t
 ONE plain-English email a day (~07:30 UTC), one RED / AMBER / GREEN line per item:
   (a) guides yesterday (UTC day) from genie main commits: new guides (target 5), guide upgrades (6), buyer/tool page upgrades (2)
   (b) every robot workflow of this repo: did it run in the last 24 h, did it fail, and its OUTPUT where one can be counted
-  (c) emails: replies the robots sent yesterday, items waiting for Imran
+  (c) emails: messages from our own contact form, replies the robots sent yesterday, items waiting for Imran
   (d) backlinks: new outside FOLLOWED links found yesterday (target 5-10)
   (e) badges: followed / not followed / not listed (badge watchdog)
   (f) the jobs GitHub cannot see (claude.ai SEO routine, pipeline routine, the PC Chrome task): their evidence files
@@ -32,9 +32,11 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "reports"))
 sys.path.insert(0, os.path.join(HERE, "..", "keepalive"))
+sys.path.insert(0, os.path.join(HERE, "..", "mail_router"))
 import common as c          # noqa: E402
 import keepalive as ka      # noqa: E402
 import output_alarms as oa  # noqa: E402
+from contact_form import REASON as FORM_REASON  # noqa: E402
 
 UTC = dt.timezone.utc
 REPO = os.environ.get("GITHUB_REPOSITORY", "imran0786/inayaflow-bots")
@@ -379,8 +381,23 @@ def repair_lines(inp, now):
 
 # ---------- (c) emails, (d) backlinks, (e) badges ----------
 
+def contact_lines(inp, day):
+    """25 Dec 2026 (board row 1003): what people wrote on our contact form. Count = the rows of contact_messages (a count from the
+    database, never a text); the subject lines come from the mail router's private log. This report is private; stdout has none of it."""
+    log, rows = inp.get("router_log"), inp.get("contact_rows")
+    mails = [r for r in md_dated_rows(log or "", day, 0, "%m-%d") if len(r) > 4 and r[4].strip() == FORM_REASON]
+    n = max(len(mails), rows or 0)
+    missing = [w for w, x in (("the mail router's log", log), ("the database count", rows)) if x is None]
+    L = [mark(AMBER if n or missing else GREEN, "Messages from people on our contact form yesterday: %d%s" % (
+        n, " (could not read %s)" % " and ".join(missing) if missing else ""))]
+    L += [mark(AMBER, "Answer this person: %s" % r[2].strip()) for r in mails]
+    if log is not None and (rows or 0) > len(mails):
+        L.append(mark(RED, "%d contact form message(s) without a mail to contact@: read them in the database table contact_messages" % (rows - len(mails))))
+    return L
+
+
 def email_lines(inp, day):
-    L = []
+    L = contact_lines(inp, day)
     if inp.get("replier_log") is None:
         L.append(mark(AMBER, "Replies sent by the robots yesterday: could not read ops-email-logs ops/email_replier_log.md"))
     rows = md_dated_rows(inp.get("replier_log") or "", day)
@@ -716,6 +733,22 @@ FILES = {   # input key: (private branch, path). The badge line reads the badge 
 }
 
 
+def contact_count(day, env=os.environ, opener=urllib.request.urlopen):
+    """How many rows contact_messages got on that UTC day, or None. One read-only database function that returns ONE number
+    (sql/ROBOTS_CONTACT_COUNT_v1.sql), with the public key and the read token of the funnel robot."""
+    url, anon, tok = (env.get(n, "").strip() for n in ("SUPABASE_URL", "SUPABASE_ANON_KEY", "FUNNEL_READ_TOKEN"))
+    if not (url and anon and tok):
+        return None
+    try:
+        req = urllib.request.Request(url.rstrip("/") + "/rest/v1/rpc/ops_contact_count",
+                                     data=json.dumps({"p_token": tok, "p_day": day.isoformat()}).encode(),
+                                     headers={"apikey": anon, "Authorization": "Bearer " + anon, "content-type": "application/json"})
+        with opener(req, timeout=40) as r:
+            return int(json.load(r))
+    except Exception:
+        return None
+
+
 def make_reader():
     return FixtureReader(c.FIXTURE_DIR) if c.FIXTURE_DIR else PrivateReader()
 
@@ -738,6 +771,7 @@ def gather(now, robots):
     reader = make_reader()
     inp = {"commits": genie_commits(now), "runs": fetch_runs(robots, token, now)}
     inp.update(read_private(reader))
+    inp["contact_rows"] = contact_count(day_of(now))
     inp["social"] = social_inputs(now, reader)
     inp["outreach_off"] = ka.outreach_off()
     try:
