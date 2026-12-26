@@ -354,6 +354,16 @@ class HaikuRoom26Nov(unittest.TestCase):
             self.assertIsNone(form_sender(frm, s))
         self.assertEqual(run("InayaFlow <contact@inayaflow.ai>", "robots report")[0], "NEWSLETTER_PROMO")
 
+    def test_tikhub_alert_from_our_own_app_is_important(self):
+        ours, subj = '"ViralRocket alerts" <creators@inayaflow.ai>', "TikHub alert: only $0.80 left, top up now"
+        want = ("OTHER_NEEDS_IMRAN", "our own alert: TikHub balance or spending")
+        self.assertEqual(run(ours, subj)[:2], want)                                           # by rule: `run` fails when the AI is asked
+        self.assertEqual(run(ours, "TikHub alert: $6.10 spent today, more than normal")[:2], want)
+        for frm, s in ((ours, "Re: " + subj), (ours, "Your TikHub alert"), (ours, "TikHub alerting")):
+            self.assertEqual(run(frm, s)[0], "NEWSLETTER_PROMO", s)
+        ai = lambda u: '{"bucket":"NEWSLETTER_PROMO","reason":"promo","action":"none"}'
+        self.assertEqual(run("x@notinayaflow.ai", subj, ai=ai)[0], "NEWSLETTER_PROMO")         # a stranger's mail with our words
+
     def test_contact_form_reaches_imran_with_the_persons_address(self):
         """The whole run on a made-up mailbox: one new mail, one that was filed as a newsletter before the fix, one of our own notices."""
         import tempfile
@@ -364,7 +374,9 @@ class HaikuRoom26Nov(unittest.TestCase):
                     "Message-ID: <%s@mail.example>\r\n\r\nSECRETTEXT\r\n" % (reply, subj, when, n)).encode()
         box = {b"1": (b"", raw("a", "New contact message (general) from new@example.com", "new@example.com")),
                b"2": (b"IFRouted IFRoute_NEWSLETTER_PROMO", raw("b", "New contact message (bug) from old@example.com", "old@example.com")),
-               b"3": (b"", raw("c", "Your weekly plan", "contact@inayaflow.ai"))}
+               b"3": (b"", raw("c", "Your weekly plan", "contact@inayaflow.ai")),
+               b"4": (b"", raw("d", "TikHub alert: $4.20 left, top up soon", "")),
+               b"5": (b"IFRouted IFRoute_NEWSLETTER_PROMO", raw("e", "TikHub alert: only $0.80 left, top up now", ""))}
         stored = {}
         class Imap:
             def __init__(self, *a): pass
@@ -390,8 +402,11 @@ class HaikuRoom26Nov(unittest.TestCase):
         self.assertIn("| new@example.com (our contact form) | New contact message (general)", imran)
         self.assertIn("| old@example.com (our contact form) |", imran)
         self.assertNotIn("weekly plan", imran)
+        for left in ("$4.20 left, top up soon", "only $0.80 left, top up now"):               # our own alerts, the already filed one too
+            self.assertRegex(imran, r"TikHub alert: %s \| OTHER_NEEDS_IMRAN \| Imran \| WAITING" % left.replace("$", r"\$").replace(".", r"\."))
         self.assertIn("| OTHER_NEEDS_IMRAN | our contact form: a person wrote | Imran |", log)
-        self.assertEqual(stored, {b"1": "(IFRouted IFRoute_OTHER_NEEDS_IMRAN)", b"3": "(IFRouted IFRoute_NEWSLETTER_PROMO)"})
+        self.assertEqual(stored, {b"1": "(IFRouted IFRoute_OTHER_NEEDS_IMRAN)", b"3": "(IFRouted IFRoute_NEWSLETTER_PROMO)",
+                                  b"4": "(IFRouted IFRoute_OTHER_NEEDS_IMRAN)"})
         self.assertNotIn("SECRETTEXT", audit + log)
         self.assertNotIn("@", out.getvalue())                    # the public log: counts only
 

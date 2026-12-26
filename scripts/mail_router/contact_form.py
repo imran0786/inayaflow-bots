@@ -9,6 +9,10 @@ from email.utils import parseaddr
 
 OURS = ("inayaflow.ai", "viralrocket.ai")
 SUBJECT_RE = re.compile(r"^\s*new contact message\b", re.I)
+# 26 Dec 2026 (board row 1013): the app mails contact@ when the TikHub balance is low or the day's spending is unusual. Those notices come
+# from our own sender too and must be seen: the paid reader stopped on 25 Dec and nobody was told.
+ALERT_RE = re.compile(r"^\s*tikhub alert\b", re.I)
+ALERT_REASON = "our own alert: TikHub balance or spending"      # the reason column of mail_router_log.md; the 07:30 report shows these rows
 ADDR_RE = re.compile(r"[^\s@<>()\",;:]+@[^\s@<>()\",;:]+\.[a-z0-9-]{2,}", re.I)
 REASON = "our contact form: a person wrote"      # the reason column of mail_router_log.md; the 07:30 report counts by it
 
@@ -16,6 +20,11 @@ REASON = "our contact form: a person wrote"      # the reason column of mail_rou
 def ours(addr):
     d = addr.rsplit("@", 1)[-1].lower().strip(" >")
     return any(d == o or d.endswith("." + o) for o in OURS)
+
+
+def own_alert(frm, subject):
+    """True for a TikHub alert mail our own app sent."""
+    return ours(parseaddr(frm or "")[1]) and bool(ALERT_RE.match(subject or ""))
 
 
 def form_sender(frm, subject, reply_to=""):

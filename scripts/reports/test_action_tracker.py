@@ -361,6 +361,16 @@ class ContactForm(unittest.TestCase):
         m = self.head(Subject="Your weekly plan")
         self.assertEqual((m["addr"], m["form"]), ("creators@inayaflow.ai", False))
 
+    def test_our_tikhub_alert_waits_for_imran_two_days_without_ai(self):
+        def no_ai(*a, **k):
+            raise AssertionError("no AI for our own alert")
+        m = self.head(Subject="TikHub alert: only $0.80 left, top up now", **{"Reply-To": ""})
+        got = lambda hours: at.build_rows([m], {}, INPUTS, m["date"] + dt.timedelta(hours=hours), read_body=no_ai, ai=no_ai)
+        rows, _s, st = got(3)
+        self.assertEqual((rows[0]["status"], rows[0]["owner"], rows[0]["note"], st["ai_calls"], st["unread"]), ("FOR IMRAN", "Imran", "our own alert", 0, 0))
+        self.assertIn("TikHub alert: only $0.80 left", rows[0]["subject"])
+        self.assertEqual(got(49)[0][0]["status"], "DONE")
+
     def test_reply_to_is_read(self):
         src = open(at.__file__, encoding="utf-8").read()
         self.assertIn("BODY.PEEK[HEADER.FIELDS (FROM REPLY-TO TO SUBJECT", src)

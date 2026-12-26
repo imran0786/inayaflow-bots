@@ -17,7 +17,7 @@ from email.utils import parseaddr, parsedate_to_datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as c
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mail_router"))
-from contact_form import form_sender
+from contact_form import form_sender, own_alert
 
 STATE = "ops/actions_state.json"
 OPEN_FILE = "ops/actions_open.md"
@@ -42,6 +42,7 @@ ACTION_WORDS = re.compile(r"confirm|verify|verif|complete|finish|badge|backlink|
 AUTO_SUBJECT = re.compile(r"out of office|automatic reply|auto-?reply|autoreply|away from|undeliverable|delivery status|failure notice", re.I)
 AUTO_SENDER = re.compile(r"mailer-daemon|postmaster", re.I)
 NOREPLY = re.compile(r"no-?reply|do-?not-?reply|notifications?@|noreply|newsletter|digest@|mailer@|bounce", re.I)
+ALERT_HOURS = 48     # our own TikHub alert: a new one comes every day while it is true, so an older one is finished
 VERIFY_DONE = ("CONFIRMED_LINK_OPENED",)
 VERIFY_IGNORE = ("SKIPPED_NEWSLETTER", "SITE_CLOSED", "SKIPPED_PAID_OFFER", "SESSION_ONLY_SITE_FINISHED")
 VERIFY_INFO = ("IGNORE_OUR_APP",)            # supabase.io mail = our own app's auth, not a platform
@@ -106,7 +107,7 @@ def mail_from_headers(h, folder, uid):
     subj = re.sub(r"\s+", " ", str(h.get("Subject", ""))).strip()
     m = {"folder": folder, "uid": uid, "name": name.strip().strip('"'), "addr": addr.lower(), "subject": subj, "date": d,
          "date_s": d.strftime("%Y-%m-%d %H:%M"), "mid": str(h.get("Message-ID", "")).strip(),
-         "to": str(h.get("To", "")).lower(), "form": form is not None,
+         "to": str(h.get("To", "")).lower(), "form": form is not None, "alert": own_alert(str(h.get("From", "")), str(h.get("Subject", ""))),
          "bulk": bool(h.get("List-Unsubscribe") or h.get("List-Id") or re.search(r"bulk|list|junk", str(h.get("Precedence", "")), re.I) or re.search(r"auto-", str(h.get("Auto-Submitted", "")), re.I)), "reply_to_id": str(h.get("In-Reply-To", "")).strip()}
     m["key"] = key_of(m)
     return m
@@ -115,7 +116,7 @@ def mail_from_headers(h, folder, uid):
 def is_candidate(m, known_domains):
     """Rules only (no AI): does this mail deserve a row? Returns (bool, hint) hint = 'reply' | 'listing' | 'person'."""
     a, s = m["addr"], m["subject"]
-    if m.get("form"):
+    if m.get("form") or m.get("alert"):
         return True, "person"
     if not a or a == CONTACT.lower() or AUTO_SENDER.search(a) or AUTO_SUBJECT.search(s):
         return False, ""
@@ -328,6 +329,10 @@ def decide(m, hint, cls, ctx, now):
     if vo in VERIFY_INFO:
         row["status"], row["owner"], row["note"] = "IGNORED-info", "-", "our own app"
         return row
+    if m.get("alert"):      # our own app's warning: nobody answers it, so it closes by age
+        row["ask"] = "check TikHub (balance / spending)"
+        row["status"], row["owner"], row["note"] = ("FOR IMRAN", "Imran", "our own alert") if age <= ALERT_HOURS else ("DONE", "-", "old alert")
+        return row
     if m.get("form"):       # a person wrote on our own form: his call until we answered, whatever the model says
         done = replied_by_outbox(m, ctx["sent"])
         row["status"], row["owner"], row["note"] = ("REPLIED", "-", "our reply found") if done else ("FOR IMRAN", "Imran", "our contact form")
@@ -520,7 +525,7 @@ def build_rows(mails, state, inputs, now, read_body=None, ai=c.haiku, max_calls=
             uniq.append((m, h))
 
     # read NEW mails (not in memory), people's replies first, newest first, capped
-    todo = [(m, h) for m, h in uniq if m["key"] not in memory]
+    todo = [(m, h) for m, h in uniq if m["key"] not in memory and not m.get("alert")]      # our own alert needs no AI
     todo.sort(key=lambda x: (0 if x[1] == "reply" else 1, -x[0]["date"].timestamp()))
     calls = failed = 0
     errors = {}
@@ -557,7 +562,7 @@ def build_rows(mails, state, inputs, now, read_body=None, ai=c.haiku, max_calls=
     rows.sort(key=lambda r: (ORDER.get(r["status"], 9), -r["age"]))
     new_state = {"mails": {k: v for k, v in memory.items() if k in seen_keys}, "last_run": now.strftime("%Y-%m-%d %H:%M")}
     stats = {"candidates": len(uniq), "ai_calls": calls,
-             "unread": sum(1 for m, h in uniq if m["key"] not in memory), "failed": failed, "errors": errors}
+             "unread": sum(1 for m, h in uniq if m["key"] not in memory and not m.get("alert")), "failed": failed, "errors": errors}
     return rows, new_state, stats
 
 

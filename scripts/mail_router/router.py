@@ -9,7 +9,7 @@ import datetime, email, email.header, imaplib, json, os, re, sys, urllib.request
 from email import policy
 from email.utils import parseaddr, parsedate_to_datetime
 from bounce import is_bounce, bounce_details, dsn_text
-from contact_form import form_sender, REASON as FORM_REASON
+from contact_form import ALERT_REASON, form_sender, REASON as FORM_REASON, own_alert
 
 HOST = os.environ.get("IMAP_HOST", "mail.privateemail.com")
 USER = os.environ.get("CONTACT_EMAIL", "contact@inayaflow.ai")
@@ -183,6 +183,8 @@ def classify_det(frm, subject, body, in_reply_to, references, dir_domains, outre
     sd = domain_of(frm)
     if form_sender(frm, subject) is not None:
         return "OTHER_NEEDS_IMRAN", FORM_REASON
+    if own_alert(frm, subject):
+        return "OTHER_NEEDS_IMRAN", ALERT_REASON
     if sd == "inayaflow.ai" or sd.endswith(".inayaflow.ai"):
         return "NEWSLETTER_PROMO", "our own automated mail"
     if is_bounce(frm, subject):
@@ -483,7 +485,7 @@ def main():
             form = form_sender(frm, subj, dec(m.get("Reply-To")))
             who = "%s (our contact form)" % form if form else frm      # the person to answer, not our own sender
             if prior and domain_of(frm).endswith("inayaflow.ai"):
-                prior = ["NEWSLETTER_PROMO" if form is None else "OTHER_NEEDS_IMRAN"]
+                prior = ["NEWSLETTER_PROMO" if form is None and not own_alert(frm, subj) else "OTHER_NEEDS_IMRAN"]
             if ROUTED in flags and prior:
                 bucket, body = prior[0], ""
                 if bucket.startswith("DIRECTORY_"):          # 12 Dec 2026: re-check mails routed before the store / no-directory guards

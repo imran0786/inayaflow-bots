@@ -347,6 +347,14 @@ class ContactForm(unittest.TestCase):
         body = rr.build(dict(INPUTS, router_log=self.LOG, contact_rows=1), NOW, ROBOTS, set())[1]
         self.assertIn("New contact message (general) from pat@example.com", body.split("\nEMAILS\n")[1].split("\n\n")[0])
 
+    def test_tikhub_alert_is_red_and_first(self):
+        row = "| 12-%s | ViralRocket alerts <creators@inayaflow.ai> | TikHub alert: %s | OTHER_NEEDS_IMRAN | our own alert: TikHub balance or spending | Imran |\n"
+        log = self.LOG + row % ("12 21:05", "$4.20 left, top up soon") + row % ("13 06:05", "only $0.80 left, top up now") + row % ("11 21:05", "old one")
+        L = [(x["status"], x["text"]) for x in rr.email_lines({"router_log": log, "contact_rows": 1}, DAY)]
+        self.assertEqual(L[:2], [("RED", "12-13 06:05 UTC: TikHub alert: only $0.80 left, top up now"), ("RED", "12-12 21:05 UTC: TikHub alert: $4.20 left, top up soon")])
+        self.assertNotIn("old one", str(L))
+        self.assertEqual(rr.alert_lines({}, DAY), [])
+
     def test_count_reads_one_number(self):
         import io
         env = {"SUPABASE_URL": "https://db.example.com/", "SUPABASE_ANON_KEY": "k", "FUNNEL_READ_TOKEN": "t"}

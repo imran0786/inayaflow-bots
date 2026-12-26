@@ -36,7 +36,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "mail_router"))
 import common as c          # noqa: E402
 import keepalive as ka      # noqa: E402
 import output_alarms as oa  # noqa: E402
-from contact_form import REASON as FORM_REASON  # noqa: E402
+from contact_form import ALERT_REASON, REASON as FORM_REASON  # noqa: E402
 
 UTC = dt.timezone.utc
 REPO = os.environ.get("GITHUB_REPOSITORY", "imran0786/inayaflow-bots")
@@ -396,8 +396,15 @@ def contact_lines(inp, day):
     return L
 
 
+def alert_lines(inp, day):
+    """26 Dec 2026 (board row 1013): our own app's TikHub alerts of yesterday and this morning, first thing in EMAILS."""
+    log = inp.get("router_log") or ""
+    rows = [r for d in (day + dt.timedelta(days=1), day) for r in md_dated_rows(log, d, 0, "%m-%d")]
+    return [mark(RED, "%s UTC: %s" % (r[0].strip(), r[2].strip())) for r in rows if len(r) > 4 and r[4].strip() == ALERT_REASON]
+
+
 def email_lines(inp, day):
-    L = contact_lines(inp, day)
+    L = alert_lines(inp, day) + contact_lines(inp, day)
     if inp.get("replier_log") is None:
         L.append(mark(AMBER, "Replies sent by the robots yesterday: could not read ops-email-logs ops/email_replier_log.md"))
     rows = md_dated_rows(inp.get("replier_log") or "", day)
