@@ -4,6 +4,11 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Saudi Directory | https://saudidirectory.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-26 |
+| PodcastGuestHub | https://www.podcastguesthub.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-26 |
+| OpenReview | https://openreview.net/ | communities_profiles | deepseek | UNKNOWN | 2026-12-26 |
+| awesome-side-projects | https://github.com/awesome-side-projects | github_awesome_lists | deepseek | FOLLOWED | 2026-12-26 |
+| Awesome Agents | https://github.com/kyrolabs/awesome-agents | ai_saas_directories | deepseek | FOLLOWED | 2026-12-26 |
 | Dubai Directory | https://www.dubaionline.ae/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-26 |
 | Nieman Reports (Harvard) | https://niemanreports.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-26 |
 | The Daily Pitch | https://www.thedailypitch.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-26 |
@@ -599,8 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Enterprise Ireland | https://www.enterprise-ireland.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-28 |
 | PodcastAlley | https://www.podcastalley.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
 | iHeart Podcasts | https://www.iheart.com/podcast/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
-| Deezer Podcasts | https://www.deezer.com/ | journalist_platforms | deepseek | FOLLOWED | 2026-11-28 |
-| Castbox | https://castbox.fm/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
-| Great Pods | https://greatpods.co/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
-| The Podcast Exchange | https://www.thepodcastexchange.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
-| Podbean Podcast Directory | https://www.podbean.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
