@@ -4,6 +4,16 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Dubai Directory | https://www.dubaionline.ae/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-26 |
+| Nieman Reports (Harvard) | https://niemanreports.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-26 |
+| The Daily Pitch | https://www.thedailypitch.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-26 |
+| MediaConnect | https://www.mediaconnect.com.au/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-26 |
+| Growth Today Podcast | https://www.growthtoday.co/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-26 |
+| Canny Community | https://canny.io/ | communities_profiles | deepseek | UNKNOWN | 2026-12-26 |
+| Frontend Mentor | https://www.frontendmentor.io/ | communities_profiles | deepseek | UNKNOWN | 2026-12-26 |
+| CodeNewbie Community | https://dev.to/codenewbie | communities_profiles | deepseek | UNKNOWN | 2026-12-26 |
+| Design Wizard | https://www.designwizard.com/blog | tool_roundups | deepseek | FOLLOWED | 2026-12-26 |
+| Web App Rise | https://webapprise.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-26 |
 | Alignable | https://www.alignable.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-26 |
 | Females in Tech | https://femalesintech.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-26 |
 | Storemapper Blog | https://www.storemapper.com/blog/ | resource_pages | deepseek | UNKNOWN | 2026-12-26 |
@@ -594,13 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Great Pods | https://greatpods.co/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
 | The Podcast Exchange | https://www.thepodcastexchange.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
 | Podbean Podcast Directory | https://www.podbean.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
-| Podnews | https://podnews.net/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-28 |
-| Superpath | https://www.superpath.co/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-28 |
-| The Knowledge Project | https://fs.blog/knowledge-project-podcast/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-28 |
-| Minds | https://www.minds.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-28 |
-| Weetracker | https://weetracker.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-28 |
-| TechCentral | https://techcentral.co.za/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-28 |
-| Snupit | https://www.snupit.co.za/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-28 |
-| Newsbox | https://newsbox.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
-| Asource | https://www.asource.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
-| PitchRate | https://pitchrate.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |

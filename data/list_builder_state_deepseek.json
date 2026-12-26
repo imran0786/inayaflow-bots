@@ -1,5 +1,5 @@
 {
- "cursor": 1464,
+ "cursor": 1476,
  "spent": {
   "2026-12-13": 0.0877,
   "2026-12-14": 0.091,
@@ -14,7 +14,7 @@
   "2026-12-23": 0.0871,
   "2026-12-24": 0.0975,
   "2026-12-25": 0.1026,
-  "2026-12-26": 0.0484
+  "2026-12-26": 0.0723
  },
  "days": {
   "2026-12-13": {
@@ -505,40 +505,41 @@
    "total": 5702
   },
   "2026-12-26": {
-   "added": 16,
+   "added": 32,
    "by_category": {
-    "launch_sites": 2,
-    "tool_roundups": 2,
+    "launch_sites": 4,
+    "tool_roundups": 3,
     "github_awesome_lists": 1,
     "resource_pages": 1,
-    "podcasts_creators": 2,
-    "edu_library_guides": 2,
-    "startup_directories_by_country": 3,
-    "ai_saas_directories": 1,
-    "guest_post_pages": 1,
-    "journalist_platforms": 1
+    "podcasts_creators": 3,
+    "edu_library_guides": 5,
+    "startup_directories_by_country": 4,
+    "ai_saas_directories": 2,
+    "guest_post_pages": 2,
+    "journalist_platforms": 3,
+    "communities_profiles": 4
    },
-   "runs": 2,
-   "calls": 24,
+   "runs": 3,
+   "calls": 36,
    "providers": {
     "deepseek": {
-     "calls": 24,
-     "cost": 0.0484,
-     "proposed": 696,
+     "calls": 36,
+     "cost": 0.0723,
+     "proposed": 1046,
      "spam": 0,
-     "dup": 606,
-     "dead": 74,
-     "added": 16,
-     "followed": 1,
+     "dup": 910,
+     "dead": 104,
+     "added": 32,
+     "followed": 2,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 15,
-     "needs_signup": 4
+     "unknown": 30,
+     "needs_signup": 14
     }
    },
-   "category_summary": "list-builder: +16 new (total 5802; by category startup_directories_by_country 3, edu_library_guides 2, launch_sites 2, podcasts_creators 2, tool_roundups 2, ai_saas_directories 1, github_awesome_lists 1, guest_post_pages 1, journalist_platforms 1, resource_pages 1)",
-   "summary": "list-builder: sonnet +84 new (16 followed, $2.81) | deepseek +16 new (1 followed, $0.05)",
-   "total": 5802
+   "category_summary": "list-builder: +32 new (total 5818; by category edu_library_guides 5, communities_profiles 4, launch_sites 4, startup_directories_by_country 4, journalist_platforms 3, podcasts_creators 3, tool_roundups 3, ai_saas_directories 2, guest_post_pages 2, github_awesome_lists 1, resource_pages 1)",
+   "summary": "list-builder: sonnet +84 new (16 followed, $2.81) | deepseek +32 new (2 followed, $0.07)",
+   "total": 5818
   }
  },
  "rejected": [
@@ -4037,7 +4038,38 @@
   "businessblogs.com",
   "writeforstartup.com",
   "github.com/tesseractcollective/awesome-social-media-tools",
-  "growthstoriespodcast.com"
+  "growthstoriespodcast.com",
+  "drafthub.io",
+  "aihunter.app",
+  "launchr.io",
+  "launchit.dev",
+  "github.com/himself65/awesome-ai-tools",
+  "github.com/jack000/awesome-ai-research",
+  "github.com/wshobson/awesome-ai-tools",
+  "github.com/nickynickymo/awesome-video-generation",
+  "github.com/eddieob/awesome-speech-and-audio",
+  "github.com/photorealistic/awesome-image-generation",
+  "github.com/dragonsely/awesome-marketing-tools",
+  "github.com/shreyasvinod/awesome-creator-tools",
+  "github.com/ganapati/awesome-social-media-marketing",
+  "github.com/brandontoner/awesome-startup-tools",
+  "phlaunch.com",
+  "flypchart.com",
+  "freepressrelease.com",
+  "prnewsnow.com",
+  "mediapitchr.com",
+  "businesswire.com",
+  "expertguide.com",
+  "pitchpublic.com",
+  "startupdirectory.ae",
+  "dubaiyellowpages.ae",
+  "connectdubai.ae",
+  "businessdirectoryuae.com",
+  "uaefreebusinesslisting.com",
+  "abudhabibusinessdirectory.com",
+  "sharjahbusinessdirectory.com",
+  "uaebusinesslistings.com",
+  "uae-directory.com"
  ],
- "last_summary": "list-builder: sonnet +84 new (16 followed, $2.81) | deepseek +16 new (1 followed, $0.05)"
+ "last_summary": "list-builder: sonnet +84 new (16 followed, $2.81) | deepseek +32 new (2 followed, $0.07)"
 }
