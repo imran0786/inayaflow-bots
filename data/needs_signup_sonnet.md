@@ -4,6 +4,38 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| wanrong451-tech/awesome-sea-tiktok | https://github.com/wanrong451-tech/awesome-sea-tiktok | github_awesome_lists | sonnet | FOLLOWED | 2026-12-26 |
+| badjilounes/awesome-social-media-tools | https://github.com/badjilounes/awesome-social-media-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-26 |
+| tidytools/awesome-nocode-lowcode | https://github.com/tidytools/awesome-nocode-lowcode | github_awesome_lists | sonnet | FOLLOWED | 2026-12-26 |
+| mathewlewallen/awesome-free-tools | https://github.com/mathewlewallen/awesome-free-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-26 |
+| elfbrg/awesome-tools | https://github.com/elfbrg/awesome-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-26 |
+| ToolsRadar | https://toolsradar.net/best-ai-tools-reels-shorts-2026/ | tool_roundups | sonnet | UNKNOWN | 2026-12-26 |
+| Meregate | https://meregate.com/best-ai-tools-for-tiktok-creators/ | tool_roundups | sonnet | UNKNOWN | 2026-12-26 |
+| AI Tool Chooser | https://aitoolchooser.com/write-for-us-ai-tools/ | tool_roundups | sonnet | UNKNOWN | 2026-12-26 |
+| Quoleady | https://www.quoleady.com/how-to-find-beta-testers/ | launch_sites | sonnet | UNKNOWN | 2026-12-26 |
+| Reviewder | https://reviewder.app/en/guides/find-beta-testers-for-your-app | launch_sites | sonnet | UNKNOWN | 2026-12-26 |
+| Favors.dev | https://favors.dev/blog/how-to-find-beta-testers | launch_sites | sonnet | FOLLOWED | 2026-12-26 |
+| Foundevo | https://www.foundevo.com/best-free-places-to-launch-your-startup-online/ | launch_sites | sonnet | UNKNOWN | 2026-12-26 |
+| DOER | https://itsadoerthing.com/blog/find-beta-testers | launch_sites | sonnet | UNKNOWN | 2026-12-26 |
+| FirstUsers.club | https://firstusers.club/guides/where-to-find-beta-testers | launch_sites | sonnet | UNKNOWN | 2026-12-26 |
+| AI Jumble | https://aijumble.com/ | ai_saas_directories | sonnet | UNKNOWN | 2026-12-26 |
+| FindSEOTools | https://findseotools.org/categories/ai-copywriting/ | ai_saas_directories | sonnet | UNKNOWN | 2026-12-26 |
+| AI Talent Space | https://aitalentspace.com/ai-tools/text-writing/copywriting/page-12/sort-rating-low | ai_saas_directories | sonnet | UNKNOWN | 2026-12-26 |
+| AIFindr | https://aifindr.org/ | ai_saas_directories | sonnet | FOLLOWED | 2026-12-26 |
+| DialIndia | https://dialindia.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-26 |
+| IndiaOnline | https://indiaonline.in/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-26 |
+| Yelu India | https://yelu.in/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-26 |
+| PoweredIndia | https://poweredindia.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-26 |
+| Maharashtra Directory | https://maharashtradirectory.com/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-26 |
+| Vanik | https://vanik.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-26 |
+| SrankBazaar | https://srankbazaar.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-12-26 |
+| SuperLaunch | https://superlaunch.in/submit | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-26 |
+| IndianAIapps | https://www.indianaiapps.com/submit | startup_directories_by_country | sonnet | FOLLOWED | 2026-12-26 |
+| Creators Toolbox | https://creatorstoolbox.com/products/on-design | communities_profiles | sonnet | FOLLOWED | 2026-12-26 |
+| sideProjeQ | https://sideprojeq.com/blog/where-to-share-your-side-project | communities_profiles | sonnet | UNKNOWN | 2026-12-26 |
+| BuildBros | https://buildbros.space/ | communities_profiles | sonnet | UNKNOWN | 2026-12-26 |
+| Maker Alley | https://makeralley.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-26 |
+| StakZest | https://stakzest.com/vendors | saas_review_platforms | sonnet | FOLLOWED | 2026-12-26 |
 | alohe/launch | https://github.com/alohe/launch | github_awesome_lists | sonnet | FOLLOWED | 2026-12-25 |
 | alvinunreal/awesome-submitlist | https://github.com/alvinunreal/awesome-submitlist | github_awesome_lists | sonnet | FOLLOWED | 2026-12-25 |
 | avinash201199/Awesome-Startup-Launch | https://github.com/avinash201199/Awesome-Startup-Launch | github_awesome_lists | sonnet | FOLLOWED | 2026-12-25 |
@@ -572,35 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | awesome-free-tools-for-creators | https://github.com/kbwzy/awesome-free-tools-for-creators-mrrandom-0 | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
 | awesome-lowcode (antdimot) | https://github.com/antdimot/awesome-lowcode | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
 | awesome-nocode (pashkatrick) | https://github.com/pashkatrick/awesome-nocode | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| Awesome-no-code-tools (ElijT) | https://github.com/ElijT/Awesome-no-code-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| awesome-nocode-tools (Stevemillerai5) | https://github.com/Stevemillerai5/awesome-nocode-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| awesome-nocode-lowcode (kairichard) | https://github.com/kairichard/awesome-nocode-lowcode | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| InstantDM Blog – Best Free Influencer Tools | https://instantdm.com/blog/best-free-influencer-marketing-platforms-2026 | tool_roundups | sonnet | UNKNOWN | 2026-11-27 |
-| AI Tool Curator | https://www.aitoolcurator.com/submit-a-tool/ | ai_saas_directories | sonnet | UNKNOWN | 2026-11-26 |
-| AiToolsObserver | https://aitoolsobserver.com/ | ai_saas_directories | sonnet | UNKNOWN | 2026-11-26 |
-| Guest Post India | https://guestpostindia.com/write-for-us/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-26 |
-| Super Directory India | https://superdirectoryindia.com/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-11-26 |
-| ListMyBusinesses | https://www.listmybusinesses.com/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-11-26 |
-| India Listing Portal | https://indialistingportal.com/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-26 |
-| FreeListingIndia | https://www.freelistingindia.in/ | startup_directories_by_country | sonnet | UNKNOWN | 2026-11-26 |
-| FreeFind Business Directory | https://www.efreefind.com/ | startup_directories_by_country | sonnet | FOLLOWED | 2026-11-26 |
-| St. Louis Community College – Careers & Career Development | https://guides.stlcc.edu/c.php?g=154442&p=7080865 | edu_library_guides | sonnet | UNKNOWN | 2026-11-26 |
-| Best Places to Post Your Startup (GitHub) | https://github.com/EM5813/best-places-to-post-your-startup | journalist_platforms | sonnet | FOLLOWED | 2026-11-26 |
-| Free Press Release | https://freepressrelease.io/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-26 |
-| JournalistDB | https://journalistdb.com/best-free-journalist-database/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-26 |
-| Ripoter | https://ripoter.com/ | journalist_platforms | sonnet | UNKNOWN | 2026-11-26 |
-| Feel the Boot | https://www.feeltheboot.com/podcast-guest-info | podcasts_creators | sonnet | UNKNOWN | 2026-11-26 |
-| Code Story | https://www.codestory.co/guest-intake/ | podcasts_creators | sonnet | FOLLOWED | 2026-11-26 |
-| Foundinity | https://www.foundinity.com/compare/best-founder-communities/ | communities_profiles | sonnet | UNKNOWN | 2026-11-26 |
-| Awesome TikTok Tools (GitHub) | https://github.com/tomaserben/awesome-tiktok-tools | resource_pages | sonnet | FOLLOWED | 2026-11-26 |
-| Heyo Blog | https://blog.heyo.com/guest-post-guidelines/ | guest_post_pages | sonnet | UNKNOWN | 2026-11-26 |
-| Stripe App Marketplace | https://marketplace.stripe.com/ | saas_review_platforms | sonnet | UNKNOWN | 2026-11-26 |
-| JetBrains Marketplace | https://plugins.jetbrains.com/docs/marketplace/freemium.html | saas_review_platforms | sonnet | UNKNOWN | 2026-11-26 |
-| BigCommerce App Marketplace | https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/publishing-apps | saas_review_platforms | sonnet | FOLLOWED | 2026-11-26 |
-| OpenText Marketplace | https://marketplace.opentext.com/appdelivery/join | saas_review_platforms | sonnet | UNKNOWN | 2026-11-26 |
-| RadarMakers: 48 GitHub lists and 44 PRs | https://dev.to/radarmakers/what-we-learned-from-48-github-lists-and-44-pull-requests-1npa | github_awesome_lists | sonnet | UNKNOWN | 2026-11-26 |
-| Awesome Creator Economy LATAM (hxkenneth) | https://github.com/hxkenneth/awesome-creator-economy-latam | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Creator Economy (michael0127) | https://github.com/michael0127/awesome-creator-economy | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Indie Web Tools (MrMikeAde) | https://github.com/MrMikeAde/Indie-Web-Tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Awesome Indie Hackers Tools (Alex0x47) | https://github.com/Alex0x47/awesome-indie-hackers-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |
-| Ultimate List of Startup Resources (GitCodeCareer) | https://github.com/GitCodeCareer/The-Ultimate-List-of-Startup-Resources | github_awesome_lists | sonnet | FOLLOWED | 2026-11-26 |

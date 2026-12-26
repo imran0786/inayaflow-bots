@@ -1,7 +1,6 @@
 {
- "cursor": 388,
+ "cursor": 400,
  "spent": {
-  "2026-11-28": 2.8237,
   "2026-11-29": 2.8877,
   "2026-11-30": 2.8438,
   "2026-12-15": 1.3852,
@@ -14,47 +13,10 @@
   "2026-12-22": 2.8441,
   "2026-12-23": 2.9331,
   "2026-12-24": 2.863,
-  "2026-12-25": 2.8804
+  "2026-12-25": 2.8804,
+  "2026-12-26": 1.7864
  },
  "days": {
-  "2026-11-28": {
-   "added": 82,
-   "by_category": {
-    "ai_saas_directories": 5,
-    "launch_sites": 4,
-    "tool_roundups": 11,
-    "github_awesome_lists": 6,
-    "saas_review_platforms": 2,
-    "guest_post_pages": 11,
-    "resource_pages": 9,
-    "communities_profiles": 8,
-    "podcasts_creators": 3,
-    "journalist_platforms": 3,
-    "edu_library_guides": 5,
-    "startup_directories_by_country": 15
-   },
-   "runs": 3,
-   "calls": 24,
-   "providers": {
-    "claude": {
-     "calls": 24,
-     "cost": 2.8237,
-     "proposed": 381,
-     "spam": 8,
-     "dup": 270,
-     "dead": 21,
-     "added": 82,
-     "followed": 14,
-     "nofollow": 1,
-     "noindex": 1,
-     "unknown": 66,
-     "needs_signup": 43
-    }
-   },
-   "category_summary": "list-builder: +82 new (total 3031; by category startup_directories_by_country 15, guest_post_pages 11, tool_roundups 11, resource_pages 9, communities_profiles 8, github_awesome_lists 6, ai_saas_directories 5, edu_library_guides 5, launch_sites 4, journalist_platforms 3, podcasts_creators 3, saas_review_platforms 2)",
-   "summary": "list-builder: sonnet +82 new (14 followed, $2.82) | deepseek +52 new (3 followed, $0.04)",
-   "total": 3031
-  },
   "2026-11-29": {
    "added": 95,
    "by_category": {
@@ -542,6 +504,42 @@
    "category_summary": "list-builder: +74 new (total 5690; by category startup_directories_by_country 21, launch_sites 12, tool_roundups 10, resource_pages 8, github_awesome_lists 7, guest_post_pages 6, edu_library_guides 4, ai_saas_directories 2, communities_profiles 2, podcasts_creators 1, saas_review_platforms 1)",
    "summary": "list-builder: sonnet +74 new (22 followed, $2.88) | deepseek +33 new (4 followed, $0.08)",
    "total": 5690
+  },
+  "2026-12-26": {
+   "added": 57,
+   "by_category": {
+    "saas_review_platforms": 2,
+    "guest_post_pages": 3,
+    "resource_pages": 3,
+    "communities_profiles": 6,
+    "edu_library_guides": 1,
+    "startup_directories_by_country": 16,
+    "ai_saas_directories": 4,
+    "launch_sites": 9,
+    "tool_roundups": 8,
+    "github_awesome_lists": 5
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "claude": {
+     "calls": 12,
+     "cost": 1.7864,
+     "proposed": 231,
+     "spam": 5,
+     "dup": 156,
+     "dead": 13,
+     "added": 57,
+     "followed": 15,
+     "nofollow": 1,
+     "noindex": 1,
+     "unknown": 40,
+     "needs_signup": 34
+    }
+   },
+   "category_summary": "list-builder: +57 new (total 5759; by category startup_directories_by_country 16, launch_sites 9, tool_roundups 8, communities_profiles 6, github_awesome_lists 5, ai_saas_directories 4, guest_post_pages 3, resource_pages 3, saas_review_platforms 2, edu_library_guides 1)",
+   "summary": "list-builder: sonnet +57 new (15 followed, $1.79)",
+   "total": 5759
   }
  },
  "rejected": [
@@ -945,7 +943,25 @@
   "sourcewire.com",
   "valleyforge.edu",
   "auburn.edu",
-  "upplaunch.com"
+  "upplaunch.com",
+  "admd.substack.com",
+  "seocares.com",
+  "neliosoftware.com",
+  "emeraldstrategicmarketing.com",
+  "francaise-du-numerique.fr",
+  "profilex.uk",
+  "bestproductivityresources.com",
+  "marketingdribble.com",
+  "founderssigma.com",
+  "startupnewswire.in",
+  "localfrog.in",
+  "sholay.in",
+  "webindia123.com",
+  "acidtools.com",
+  "aitechviral.com",
+  "whatsnewinpublishing.substack.com",
+  "earlyaccess.io",
+  "youraichoice.com"
  ],
- "last_summary": "list-builder: sonnet +74 new (22 followed, $2.88) | deepseek +33 new (4 followed, $0.08)"
+ "last_summary": "list-builder: sonnet +57 new (15 followed, $1.79)"
 }
