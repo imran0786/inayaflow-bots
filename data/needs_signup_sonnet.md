@@ -4,6 +4,15 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| OnAirPass | https://onairpass.com/ | journalist_platforms | sonnet | FOLLOWED | 2026-12-26 |
+| Delphi Forums: Share your short videos | https://forums.delphiforums.com/shortvids/start/ | communities_profiles | sonnet | UNKNOWN | 2026-12-26 |
+| Tiktok Community (Discord) | https://discord.com/invite/Guy4Af7 | communities_profiles | sonnet | UNKNOWN | 2026-12-26 |
+| Creator Circle | https://www.creatify-agency.com/blog/tiktok-shop-creator-community | communities_profiles | sonnet | UNKNOWN | 2026-12-26 |
+| ShortVi | https://www.shortvi.com/ | communities_profiles | sonnet | UNKNOWN | 2026-12-26 |
+| Tartol | https://tartol.com/resources/best-free-marketing-tools | resource_pages | sonnet | UNKNOWN | 2026-12-26 |
+| The Creator Perks | https://www.thecreatorperks.com/blog/free-tools-for-content-creators | resource_pages | sonnet | UNKNOWN | 2026-12-26 |
+| JC Social Marketing | https://jcsocialmarketing.com/tools-of-the-trade/ | resource_pages | sonnet | UNKNOWN | 2026-12-26 |
+| Conversioner | https://conversioner.com/ | guest_post_pages | sonnet | UNKNOWN | 2026-12-26 |
 | wanrong451-tech/awesome-sea-tiktok | https://github.com/wanrong451-tech/awesome-sea-tiktok | github_awesome_lists | sonnet | FOLLOWED | 2026-12-26 |
 | badjilounes/awesome-social-media-tools | https://github.com/badjilounes/awesome-social-media-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-12-26 |
 | tidytools/awesome-nocode-lowcode | https://github.com/tidytools/awesome-nocode-lowcode | github_awesome_lists | sonnet | FOLLOWED | 2026-12-26 |
@@ -595,12 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | TopAutomationTools (iamramanarora) | https://github.com/iamramanarora/TopAutomationTools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
 | awesome-ai-marketing (alternbits) | https://github.com/alternbits/awesome-ai-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
 | awesome-ai-marketing (jmedia65) | https://github.com/jmedia65/awesome-ai-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| awesome-marketing (MrZone) | https://github.com/MrZone/awesome-marketing | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| best-of-ai | https://github.com/best-of-ai/best-of-ai | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| free-ai-tools (ShaikhWarsi) | https://github.com/ShaikhWarsi/free-ai-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| awesome-ai (openbestof) | https://github.com/openbestof/awesome-ai | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| awesome-ai-tools (JMcrafter26) | https://github.com/JMcrafter26/awesome-ai-tools | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| awesome-content-creation (sampositif) | https://github.com/sampositif/awesome-content-creation | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| awesome-free-tools-for-creators | https://github.com/kbwzy/awesome-free-tools-for-creators-mrrandom-0 | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| awesome-lowcode (antdimot) | https://github.com/antdimot/awesome-lowcode | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
-| awesome-nocode (pashkatrick) | https://github.com/pashkatrick/awesome-nocode | github_awesome_lists | sonnet | FOLLOWED | 2026-11-27 |
