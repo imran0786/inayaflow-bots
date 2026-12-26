@@ -1,5 +1,5 @@
 {
- "cursor": 1452,
+ "cursor": 1464,
  "spent": {
   "2026-12-13": 0.0877,
   "2026-12-14": 0.091,
@@ -14,7 +14,7 @@
   "2026-12-23": 0.0871,
   "2026-12-24": 0.0975,
   "2026-12-25": 0.1026,
-  "2026-12-26": 0.0243
+  "2026-12-26": 0.0484
  },
  "days": {
   "2026-12-13": {
@@ -505,37 +505,40 @@
    "total": 5702
   },
   "2026-12-26": {
-   "added": 10,
+   "added": 16,
    "by_category": {
-    "launch_sites": 1,
+    "launch_sites": 2,
     "tool_roundups": 2,
     "github_awesome_lists": 1,
     "resource_pages": 1,
-    "podcasts_creators": 1,
-    "edu_library_guides": 1,
-    "startup_directories_by_country": 3
+    "podcasts_creators": 2,
+    "edu_library_guides": 2,
+    "startup_directories_by_country": 3,
+    "ai_saas_directories": 1,
+    "guest_post_pages": 1,
+    "journalist_platforms": 1
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 24,
    "providers": {
     "deepseek": {
-     "calls": 12,
-     "cost": 0.0243,
-     "proposed": 350,
+     "calls": 24,
+     "cost": 0.0484,
+     "proposed": 696,
      "spam": 0,
-     "dup": 295,
-     "dead": 45,
-     "added": 10,
+     "dup": 606,
+     "dead": 74,
+     "added": 16,
      "followed": 1,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 9,
-     "needs_signup": 3
+     "unknown": 15,
+     "needs_signup": 4
     }
    },
-   "category_summary": "list-builder: +10 new (total 5769; by category startup_directories_by_country 3, tool_roundups 2, edu_library_guides 1, github_awesome_lists 1, launch_sites 1, podcasts_creators 1, resource_pages 1)",
-   "summary": "list-builder: sonnet +57 new (15 followed, $1.79) | deepseek +10 new (1 followed, $0.02)",
-   "total": 5769
+   "category_summary": "list-builder: +16 new (total 5802; by category startup_directories_by_country 3, edu_library_guides 2, launch_sites 2, podcasts_creators 2, tool_roundups 2, ai_saas_directories 1, github_awesome_lists 1, guest_post_pages 1, journalist_platforms 1, resource_pages 1)",
+   "summary": "list-builder: sonnet +84 new (16 followed, $2.81) | deepseek +16 new (1 followed, $0.05)",
+   "total": 5802
   }
  },
  "rejected": [
@@ -4005,7 +4008,36 @@
   "cpl.org",
   "bouncespace.com",
   "dutchstartupassociation.nl",
-  "startupfesteurope.com"
+  "startupfesteurope.com",
+  "allai.tools",
+  "sprout.io",
+  "github.com/tpemartin/awesome-digital-marketing",
+  "github.com/martinsundberg/awesome-growth-marketing",
+  "github.com/maguayo/awesome-saas",
+  "github.com/jbhuang0604/awesome-indie-hackers",
+  "github.com/arjunmahajan/awesome-social-media-marketing",
+  "github.com/awesome-marketing/awesome-video-marketing",
+  "github.com/awesome-marketing/awesome-content-marketing",
+  "github.com/awesome-marketing/awesome-influencer-marketing",
+  "github.com/awesome-ai-marketing/awesome-ai-marketing-tools",
+  "github.com/awesome-ai-tools/awesome-ai-tools-for-marketing",
+  "github.com/awesome-growth/awesome-growth-tools",
+  "github.com/awesome-marketing/awesome-marketing-automation",
+  "github.com/awesome-product-marketing/awesome-product-marketing",
+  "github.com/awesome-content-creator/awesome-content-creator-tools",
+  "github.com/awesome-digital-marketing/awesome-digital-marketing-tools",
+  "github.com/awesome-marketing/awesome-marketing-resources",
+  "github.com/awesome-influencer/awesome-influencer-tools",
+  "github.com/awesome-ai-tools-list/awesome-ai-tools-list",
+  "github.com/awesome-indie/awesome-indie-tools",
+  "github.com/awesome-marketing/awesome-marketing-books",
+  "github.com/awesome-ai-tools/awesome-ai-tools-for-creators",
+  "github.com/awesome-marketing-lists/awesome-marketing-lists",
+  "github.com/awesome-ai-marketing/awesome-ai-marketing-resources",
+  "businessblogs.com",
+  "writeforstartup.com",
+  "github.com/tesseractcollective/awesome-social-media-tools",
+  "growthstoriespodcast.com"
  ],
- "last_summary": "list-builder: sonnet +57 new (15 followed, $1.79) | deepseek +10 new (1 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +84 new (16 followed, $2.81) | deepseek +16 new (1 followed, $0.05)"
 }
