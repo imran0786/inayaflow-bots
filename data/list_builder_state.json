@@ -521,7 +521,7 @@
     "podcasts_creators": 4,
     "journalist_platforms": 2
    },
-   "runs": 2,
+   "runs": 3,
    "calls": 19,
    "providers": {
     "claude": {
@@ -539,9 +539,9 @@
      "needs_signup": 43
     }
    },
-   "category_summary": "list-builder: +84 new (total 5796; by category startup_directories_by_country 16, resource_pages 14, communities_profiles 10, launch_sites 9, tool_roundups 8, guest_post_pages 6, github_awesome_lists 5, ai_saas_directories 4, edu_library_guides 4, podcasts_creators 4, journalist_platforms 2, saas_review_platforms 2)",
-   "summary": "list-builder: sonnet +84 new (16 followed, $2.81) | deepseek +10 new (1 followed, $0.02)",
-   "total": 5796
+   "category_summary": "list-builder: +84 new (total 5802; by category startup_directories_by_country 16, resource_pages 14, communities_profiles 10, launch_sites 9, tool_roundups 8, guest_post_pages 6, github_awesome_lists 5, ai_saas_directories 4, edu_library_guides 4, podcasts_creators 4, journalist_platforms 2, saas_review_platforms 2)",
+   "summary": "list-builder: sonnet +84 new (16 followed, $2.81) | deepseek +16 new (1 followed, $0.05)",
+   "total": 5802
   }
  },
  "rejected": [
@@ -974,5 +974,5 @@
   "aimagnetpodcast.com",
   "edublogs.org"
  ],
- "last_summary": "list-builder: sonnet +84 new (16 followed, $2.81) | deepseek +10 new (1 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +84 new (16 followed, $2.81) | deepseek +16 new (1 followed, $0.05)"
 }
