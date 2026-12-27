@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Irish Business and Employers Confederation | https://www.ibec.ie/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-27 |
+| Makerbase | https://makerbase.co/ | communities_profiles | deepseek | UNKNOWN | 2026-12-27 |
+| Openvc | https://www.openvc.app/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-27 |
+| awesome-launch | https://github.com/topics/launch | github_awesome_lists | deepseek | FOLLOWED | 2026-12-27 |
+| awesome-side-project | https://github.com/topics/side-project | github_awesome_lists | deepseek | FOLLOWED | 2026-12-27 |
+| awesome-product-hunt | https://github.com/topics/product-hunt | github_awesome_lists | deepseek | FOLLOWED | 2026-12-27 |
+| awesome-video-tools | https://github.com/topics/video-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-27 |
+| AiBooster | https://aibooster.io/ | launch_sites | deepseek | UNKNOWN | 2026-12-27 |
 | Global Entrepreneurship Network | https://www.genglobal.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-27 |
 | The Daring Creative Podcast | https://www.daringcreative.com/podcast | podcasts_creators | deepseek | UNKNOWN | 2026-12-27 |
 | The Creative Exchange | https://www.thecreativeexchange.co/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-27 |
@@ -596,11 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Springshare LibGuides | https://www.springshare.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-29 |
 | PressQueue | https://pressqueue.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-29 |
 | The Unstoppable Show | https://www.sigrun.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-29 |
-| Creative Mornings Podcast | https://creativemornings.com/podcast | podcasts_creators | deepseek | UNKNOWN | 2026-11-29 |
-| AI Collection | https://github.com/ai-collection/ai-collection | ai_saas_directories | deepseek | FOLLOWED | 2026-11-29 |
-| The Heart Warsaw | https://theheart.tech/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
-| Hub Hub Warsaw | https://hubhub.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
-| Infor.pl | https://infor.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
-| My Company Polska | https://mycompanypolska.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
-| MicroMentor | https://www.micromentor.org/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
-| The Balance Small Business | https://www.thebalancesmb.com/ | resource_pages | deepseek | UNKNOWN | 2026-11-29 |
