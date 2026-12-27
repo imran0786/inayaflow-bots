@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Global Entrepreneurship Network | https://www.genglobal.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-27 |
+| The Daring Creative Podcast | https://www.daringcreative.com/podcast | podcasts_creators | deepseek | UNKNOWN | 2026-12-27 |
+| The Creative Exchange | https://www.thecreativeexchange.co/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-27 |
+| SuitePlugins AI Directory | https://suiteplugins.com/ | ai_saas_directories | deepseek | UNKNOWN | 2026-12-27 |
 | Local Independent Online News | https://www.lionpublishers.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-27 |
 | Podcast Guest Exchange | https://podcastguestexchange.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-27 |
 | The Tech Edvocate | https://www.thetechedvocate.org/ | resource_pages | deepseek | UNKNOWN | 2026-12-27 |
@@ -600,7 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | My Company Polska | https://mycompanypolska.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
 | MicroMentor | https://www.micromentor.org/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
 | The Balance Small Business | https://www.thebalancesmb.com/ | resource_pages | deepseek | UNKNOWN | 2026-11-29 |
-| Squarespace Resources | https://www.squarespace.com/blog | resource_pages | deepseek | FOLLOWED | 2026-11-29 |
-| awesome-chatgpt | https://github.com/sindresorhus/awesome-chatgpt | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
-| awesome-generative-ai-guide | https://github.com/aishwaryanr/awesome-generative-ai-guide | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
-| awesome-production-ml | https://github.com/EthicalML/awesome-production-machine-learning | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
