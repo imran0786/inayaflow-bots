@@ -115,7 +115,7 @@ class Plan(unittest.TestCase):
         runs = {w: [run(1, "failure", 1)] for w in rp.ka.PAUSED}
         acts, red, left = rp.plan(NOW, wfs, runs, state(), {w: "0" for w in rp.ka.PAUSED})
         self.assertEqual((acts, red, left), ([], [], []))
-        self.assertEqual(rp.ka.PAUSED, {"hunter.yml", "dev-poster.yml"})   # 15 Dec: list-builder + directory-agent are back on (Imran)
+        self.assertEqual(rp.ka.PAUSED, {"hunter.yml", "dev-poster.yml", "list-builder.yml", "directory-agent.yml"})   # 27 Dec: the last two paused again (Imran: "Yes, pause both")
         acts, _, left = rp.plan(NOW, {w: "disabled_manually" for w in rp.ka.PAUSED}, {}, state())
         self.assertEqual(left, [])                                    # paused = PAUSED, not "left alone"
 
