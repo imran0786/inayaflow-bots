@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Local Independent Online News | https://www.lionpublishers.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-27 |
+| Podcast Guest Exchange | https://podcastguestexchange.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-27 |
+| The Tech Edvocate | https://www.thetechedvocate.org/ | resource_pages | deepseek | UNKNOWN | 2026-12-27 |
+| The SaaS Directory | https://thesaasdirectory.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-27 |
 | Startup Caucus | https://startupcaucus.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-27 |
 | Lunchclub | https://lunchclub.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-27 |
 | Pavilion | https://www.joinpavilion.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-27 |
@@ -600,7 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | awesome-chatgpt | https://github.com/sindresorhus/awesome-chatgpt | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
 | awesome-generative-ai-guide | https://github.com/aishwaryanr/awesome-generative-ai-guide | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
 | awesome-production-ml | https://github.com/EthicalML/awesome-production-machine-learning | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
-| awesome-ai-sdks | https://github.com/e2b-dev/awesome-ai-sdks | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
-| Awesome-Prompt-Engineering | https://github.com/promptslab/Awesome-Prompt-Engineering | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
-| Tailwind Blog | https://www.tailwindapp.com/blog | tool_roundups | deepseek | FOLLOWED | 2026-11-29 |
-| The Hub (Nordic startup community) | https://thehub.io/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-28 |
