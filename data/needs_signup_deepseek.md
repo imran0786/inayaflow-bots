@@ -4,6 +4,15 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Startup Caucus | https://startupcaucus.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-27 |
+| Lunchclub | https://lunchclub.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-27 |
+| Pavilion | https://www.joinpavilion.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-27 |
+| JustRetweet | https://www.justretweet.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-27 |
+| Miro Marketplace | https://miro.com/marketplace/ | saas_review_platforms | deepseek | FOLLOWED | 2026-12-27 |
+| Intercom App Store | https://www.intercom.com/app-store | saas_review_platforms | deepseek | UNKNOWN | 2026-12-27 |
+| Startup Talks | https://www.startuptalks.in/ | launch_sites | deepseek | UNKNOWN | 2026-12-27 |
+| Stacker News | https://stacker.news/ | launch_sites | deepseek | UNKNOWN | 2026-12-27 |
+| NoCode Society | https://nocodesociety.com/ | ai_saas_directories | deepseek | UNKNOWN | 2026-12-27 |
 | Saudi Directory | https://saudidirectory.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-26 |
 | PodcastGuestHub | https://www.podcastguesthub.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-26 |
 | OpenReview | https://openreview.net/ | communities_profiles | deepseek | UNKNOWN | 2026-12-26 |
@@ -595,12 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Awesome-Prompt-Engineering | https://github.com/promptslab/Awesome-Prompt-Engineering | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
 | Tailwind Blog | https://www.tailwindapp.com/blog | tool_roundups | deepseek | FOLLOWED | 2026-11-29 |
 | The Hub (Nordic startup community) | https://thehub.io/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-28 |
-| Micro.so | https://micro.so/ | communities_profiles | deepseek | UNKNOWN | 2026-11-28 |
-| Google Workspace Marketplace | https://workspace.google.com/marketplace | saas_review_platforms | deepseek | FOLLOWED | 2026-11-28 |
-| Slack App Directory | https://slack.com/apps | saas_review_platforms | deepseek | UNKNOWN | 2026-11-28 |
-| Firefox Add-ons | https://addons.mozilla.org/ | saas_review_platforms | deepseek | UNKNOWN | 2026-11-28 |
-| Fáilte Ireland | https://www.failteireland.ie/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-28 |
-| The Currency | https://thecurrency.news/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-28 |
-| Enterprise Ireland | https://www.enterprise-ireland.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-28 |
-| PodcastAlley | https://www.podcastalley.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
-| iHeart Podcasts | https://www.iheart.com/podcast/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-28 |
