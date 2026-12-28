@@ -4,6 +4,9 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Klipfolio Resources | https://www.klipfolio.com/resources | resource_pages | deepseek | UNKNOWN | 2026-12-28 |
+| ClickUp Blog | https://clickup.com/blog/ | tool_roundups | deepseek | UNKNOWN | 2026-12-28 |
+| LoopBoard | https://www.loopboard.io/ | launch_sites | deepseek | UNKNOWN | 2026-12-28 |
 | Zaufane.pl | https://zaufane.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-28 |
 | Katalog B2B | https://katalogb2b.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-28 |
 | Startupjobs.pl | https://startupjobs.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-28 |
@@ -601,6 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | awesome-growth-marketing | https://github.com/nikitavoloboev/knowledge | github_awesome_lists | deepseek | FOLLOWED | 2026-11-30 |
 | ClickZ | https://www.clickz.com/ | tool_roundups | deepseek | UNKNOWN | 2026-11-30 |
 | Founder Institute Istanbul | https://fi.co/istanbul | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
-| Discourse Meta | https://meta.discourse.org/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
-| Twitter/X (not single profile) | https://x.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
-| CreatorKit Community | https://creatorkit.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
