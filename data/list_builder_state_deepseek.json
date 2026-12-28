@@ -1,7 +1,6 @@
 {
- "cursor": 1536,
+ "cursor": 1548,
  "spent": {
-  "2026-12-14": 0.091,
   "2026-12-15": 0.0726,
   "2026-12-16": 0.1389,
   "2026-12-17": 0.1008,
@@ -14,47 +13,10 @@
   "2026-12-24": 0.0975,
   "2026-12-25": 0.1026,
   "2026-12-26": 0.0963,
-  "2026-12-27": 0.0979
+  "2026-12-27": 0.0979,
+  "2026-12-28": 0.0226
  },
  "days": {
-  "2026-12-14": {
-   "added": 50,
-   "by_category": {
-    "ai_saas_directories": 3,
-    "resource_pages": 2,
-    "podcasts_creators": 5,
-    "journalist_platforms": 6,
-    "startup_directories_by_country": 21,
-    "saas_review_platforms": 2,
-    "guest_post_pages": 3,
-    "github_awesome_lists": 2,
-    "launch_sites": 1,
-    "tool_roundups": 1,
-    "communities_profiles": 2,
-    "edu_library_guides": 2
-   },
-   "runs": 4,
-   "calls": 48,
-   "providers": {
-    "deepseek": {
-     "calls": 48,
-     "cost": 0.091,
-     "proposed": 1348,
-     "spam": 4,
-     "dup": 1213,
-     "dead": 81,
-     "added": 50,
-     "followed": 7,
-     "nofollow": 0,
-     "noindex": 0,
-     "unknown": 43,
-     "needs_signup": 12
-    }
-   },
-   "category_summary": "list-builder: +50 new (total 4196; by category startup_directories_by_country 21, journalist_platforms 6, podcasts_creators 5, ai_saas_directories 3, guest_post_pages 3, communities_profiles 2, edu_library_guides 2, github_awesome_lists 2, resource_pages 2, saas_review_platforms 2, launch_sites 1, tool_roundups 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +50 new (7 followed, $0.09)",
-   "total": 4196
-  },
   "2026-12-15": {
    "added": 48,
    "by_category": {
@@ -542,6 +504,37 @@
    "category_summary": "list-builder: +57 new (total 5892; by category ai_saas_directories 10, communities_profiles 7, startup_directories_by_country 7, journalist_platforms 5, podcasts_creators 5, saas_review_platforms 5, github_awesome_lists 4, launch_sites 4, resource_pages 4, edu_library_guides 3, tool_roundups 2, guest_post_pages 1)",
    "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +57 new (8 followed, $0.10)",
    "total": 5892
+  },
+  "2026-12-28": {
+   "added": 8,
+   "by_category": {
+    "launch_sites": 1,
+    "saas_review_platforms": 1,
+    "podcasts_creators": 1,
+    "journalist_platforms": 3,
+    "edu_library_guides": 2
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "deepseek": {
+     "calls": 12,
+     "cost": 0.0226,
+     "proposed": 337,
+     "spam": 1,
+     "dup": 311,
+     "dead": 17,
+     "added": 8,
+     "followed": 1,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 7,
+     "needs_signup": 4
+    }
+   },
+   "category_summary": "list-builder: +8 new (total 5900; by category journalist_platforms 3, edu_library_guides 2, launch_sites 1, podcasts_creators 1, saas_review_platforms 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +8 new (1 followed, $0.02)",
+   "total": 5900
   }
  },
  "rejected": [
@@ -4221,7 +4214,25 @@
   "ineedasource.com",
   "startupireland.ie",
   "yellowpages.ie",
-  "dublincity.ie"
+  "dublincity.ie",
+  "makers.substack.com",
+  "github.com/nairuzabulhul/awesome-digital-marketing",
+  "github.com/nocodelist/awesome-no-code",
+  "github.com/thinkwithbots/awesome-marketing-tools",
+  "github.com/anshu-gupta-1/awesome-social-media",
+  "github.com/tesseractone/awesome-social-media-marketing",
+  "creatorsscience.com",
+  "video-marketingshow.com",
+  "reeltalkpod.com",
+  "shortformcontentpodcast.com",
+  "socialmediapulse.com",
+  "thestrategyhourpodcast.com",
+  "agencyspan.com",
+  "newsbusters.org",
+  "smithpublicity.com",
+  "swedishtechdirectory.se",
+  "startupecosystem.se",
+  "sef.nu"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +57 new (8 followed, $0.10)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +8 new (1 followed, $0.02)"
 }

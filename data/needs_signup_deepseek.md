@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Loyola Marymount University Library | https://library.lmu.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-28 |
+| SOLV Events - Source of Sources | https://www.solv.ca/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-28 |
+| SaaS Manual | https://saasmanual.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-28 |
+| Launching.pro | https://launching.pro/ | launch_sites | deepseek | UNKNOWN | 2026-12-28 |
 | Irish Business and Employers Confederation | https://www.ibec.ie/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-27 |
 | Makerbase | https://makerbase.co/ | communities_profiles | deepseek | UNKNOWN | 2026-12-27 |
 | Openvc | https://www.openvc.app/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-27 |
@@ -600,7 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Awesome Free Software | https://github.com/johnjago/awesome-free-software | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
 | Europages Italy | https://www.europages.it/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-29 |
 | Cribis Business Directory | https://www.cribis.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
-| Cruscotto Startup (Italian Ministry) | https://startup.registroimprese.it/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
-| Springshare LibGuides | https://www.springshare.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-11-29 |
-| PressQueue | https://pressqueue.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-29 |
-| The Unstoppable Show | https://www.sigrun.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-29 |
