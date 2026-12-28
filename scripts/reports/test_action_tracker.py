@@ -134,6 +134,42 @@ class Status(unittest.TestCase):
         self.assertEqual(by["Hello"]["status"], "IGNORED-newsletter")
         self.assertEqual((by["Re: deal"]["status"], by["Re: deal"]["owner"]), ("FOR IMRAN", "Imran"))
 
+    def test_customer_is_never_closed_as_newsletter(self):
+        """The customer rule beats the model's newsletter: by subject, by the whole mail, or by the model's kind (made-up mails)."""
+        no = [{"n": 1, "needs_action": False, "kind": "newsletter", "ask": "", "link": "none"}]
+        r = self.rows([mail("pat@example.org", "Comment avoir plus de vues ?", 30)], no)[0][0]
+        self.assertEqual((r["status"], r["owner"]), ("FOR IMRAN", "Imran"))
+        r = self.rows([mail("pat@example.org", "What does your tool do", 30)], [dict(no[0], kind="customer")])[0][0]
+        self.assertEqual(r["status"], "FOR IMRAN")
+        m = mail("pat@example.org", "Bonjour", 30)
+        rows = at.build_rows([m], {}, INPUTS, NOW, read_body=lambda _m: "Je veux plus de vues sur mes vidéos", ai=ai_answer(no))[0]
+        self.assertEqual(rows[0]["status"], "FOR IMRAN")
+        r = self.rows([dict(mail("pat@example.org", "Viral", 30), bulk=True)], no)[0]
+        self.assertFalse(r and r[0]["status"] == "FOR IMRAN")
+        ctx = {"sent": at.sent_index_ledger(json.dumps([{"ts": (NOW - dt.timedelta(hours=2)).timestamp(), "to": ["pat@example.org"]}])),
+               "live": [], "listing": [], "verify": [], "replier": [], "imran": []}
+        self.assertEqual(at.decide(mail("pat@example.org", "Viral", 30), "person", no[0], ctx, NOW)["status"], "REPLIED")
+
+    def test_customer_note_names_a_draft_only_when_it_is_on_the_list(self):
+        import pitch as pc
+        ans = [{"n": 1, "needs_action": True, "kind": "customer", "ask": "", "link": "none"}]
+        block = pc.draft_block("2026-11-21", "example.org", "pat@example.org", "en", "Pro pitch ready", pc.render("en")[1], "", "2026-11-21 10:00 UTC")
+        listed = pc.put_on_top("", "# For Imran\n\n| a | b | c | d |\n|---|---|---|---|\n", [block], [pc.list_row("2026-11-21", "example.org", "pat@example.org", "en", "Pro pitch ready", "x")])
+        gone = pc.drop_answered(listed, {"pat@example.org": NOW.timestamp()})
+        for text, addr, want in ((listed, "pat@example.org", True), (listed, "ana@example.org", False), (gone, "pat@example.org", False), ("", "pat@example.org", False)):
+            r = self.rows([mail(addr, "Viral", 30)], ans, dict(INPUTS, for_imran=text))[0][0]
+            self.assertEqual(r["status"], "FOR IMRAN")
+            self.assertEqual(r["note"], "Pro pitch draft is at the top of ops/for_imran.md" if want else "no Pro pitch draft on the list", (addr, want))
+
+    def test_payment_and_creator_mails_are_not_relabelled_as_customer(self):
+        for kind in ("payment_legal", "creator_partner"):
+            ans = [{"n": 1, "needs_action": True, "kind": kind, "ask": "their ask", "link": "none"}]
+            for subj, body in (("How can I get more views?", ""), ("Hello", "I want more views on my videos")):
+                m = mail("pat@example.org", subj, 30)
+                rows, st, _ = at.build_rows([m], {}, INPUTS, NOW, read_body=lambda _m: body, ai=ai_answer(ans))
+                self.assertEqual((rows[0]["status"], rows[0]["ask"], rows[0]["note"]), ("FOR IMRAN", "their ask", ""), (kind, subj))
+                self.assertNotIn('"kind": "customer"', json.dumps(st))
+
     def test_failed_ai_keeps_open_not_read_and_retries(self):
         m = mail("a@example2.com", "Re: x", 10)
 

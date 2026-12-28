@@ -88,6 +88,14 @@ class T(unittest.TestCase):
                            DIRS | {"sideprojectors.com"}, OUTR | {"sideprojectors.com"}, SENT)
         self.assertEqual(d[0], "DIRECTORY_STATUS")
 
+    def test_customer_is_never_a_newsletter(self):
+        """The customer rule beats the model's NEWSLETTER_PROMO (made-up mails)."""
+        ai = lambda u: '{"bucket":"NEWSLETTER_PROMO","reason":"promo","action":"none"}'
+        for subj in ("Comment avoir plus de vues ?", "Viral", "Quiero más seguidores"):
+            self.assertEqual(run("pat@example.org", subj, ai=ai)[0], "OTHER_NEEDS_IMRAN", subj)
+        self.assertEqual(run("pat@example.org", "Viral", unsub=True, ai=ai)[0], "NEWSLETTER_PROMO")            # a real newsletter
+        self.assertEqual(run("pat@example.org", "We help brands go viral", ai=ai)[0], "NEWSLETTER_PROMO")      # a seller
+
     def test_own_mail_skipped(self):
         d = R.classify_det("InayaFlow Team <contact@inayaflow.ai>", "watchdog all clear", "", "", "", DIRS, OUTR, SENT)
         self.assertEqual(d[0], "NEWSLETTER_PROMO")
