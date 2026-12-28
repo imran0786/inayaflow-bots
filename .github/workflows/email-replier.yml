@@ -37,6 +37,7 @@ jobs:
         run: |
           python3 scripts/email_replier/test_replier.py
           python3 scripts/email_replier/test_founder.py
+          python3 scripts/email_replier/test_pitch.py
           python3 scripts/email_replier/test_backlink_actions.py
           python3 scripts/email_replier/test_listing_threads.py
           python3 scripts/email_replier/test_promises.py
@@ -101,6 +102,9 @@ jobs:
           # FOUNDER_SINCE empty = founder path OFF (no model call, nothing marked). Set = drafts only, until REPLIER_FOUNDER_LIVE is "true".
           FOUNDER_SINCE: ${{ vars.REPLIER_FOUNDER_SINCE || '' }}
           REPLIER_FOUNDER_LIVE: ${{ vars.REPLIER_FOUNDER_LIVE || 'false' }}
+          # 28 Dec 2026 (Imran: a customer gets a sales pitch, never the free analysis): a mail of a person who wants to go viral / grow gets
+          # the fixed Pro pitch (scripts/email_replier/pitch.py) as a DRAFT at the top of ops/for_imran.md. "true" = sent at once.
+          CUSTOMER_PITCH_LIVE: ${{ vars.CUSTOMER_PITCH_LIVE || 'false' }}
           # 17 Dec 2026 (board row 704): with the founder config on, every mail (replies to our outreach too) is read by the founder
           # path; SEO mails are answered also inside a thread. Unanswered mail it has not read yet is looked at this many days back
           # (never before REPLIER_FOUNDER_SINCE).

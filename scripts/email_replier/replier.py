@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from bounce import is_bounce, bounce_details, dsn_text      # 12 Dec 2026: shared with the mail router
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import founder as fd                                         # 13 Dec 2026: founder-signed answers (board row 605)
+import pitch as pc                                           # 28 Dec 2026: customers get the fixed Pro pitch (a draft on top of Imran's list)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "backlink_watchdog"))
 import actions as ba                                         # 13 Dec 2026: listing / badge mail asks -> backlink watchdog
 import promises as pr                                        # 18 Dec 2026: sent ledger + promises + follow-ups (board row 720)
@@ -454,6 +455,9 @@ def founder_llm(mail_text, cfg, earlier=""):
 
 
 FOUNDER_LIVE = os.environ.get("REPLIER_FOUNDER_LIVE", "").strip().lower() == "true"
+# 28 Dec 2026: "true" = a customer gets the Pro pitch at once (inside every limit below). Default OFF: the pitch is a draft for Imran
+# (CORE_RULES: sales / money mails are drafts). Repo variable CUSTOMER_PITCH_LIVE; REPLIER_FOUNDER_LIVE must be on too.
+CUSTOMER_PITCH_LIVE = os.environ.get("CUSTOMER_PITCH_LIVE", "").strip().lower() == "true"
 FOUNDER_CALLS_PER_DAY = int(os.environ.get("FOUNDER_CALLS_PER_DAY", "40"))   # own sub-cap: the founder path can never starve the outreach replier
 FOUNDER_COUNT_PATH = os.environ.get("FOUNDER_COUNT_PATH", "ops/ai_calls_founder.json")
 FOUNDER_TEXT_CUT = 2500                                                     # a longer mail is never auto-answered (except SEO, below)
@@ -529,6 +533,27 @@ def address_guard(sender, msg_ts, sent):
     if len(to_addr) >= ADDR_MAX_60D:
         return "%d or more mails of ours to this address in 60 days" % ADDR_MAX_60D
     return None
+
+
+def pitched_before(msg, sender, sent):
+    """True if one of our mails in this thread, or to this address, already is the Pro pitch: never a second one."""
+    ids = thread_ids(msg, sent)
+    return any(pc.is_pitch(s_.get("text")) and (sender in (s_.get("to_addrs") or set()) or sid in ids or (s_.get("parents") or set()) & ids)
+               for sid, s_ in (sent or {}).items())
+
+
+def answered_since(msg, sender, sent):
+    """True if we wrote to this exact address after their mail arrived (also in another thread, e.g. by the outbox robot)."""
+    ts = received_ts(msg)
+    return bool(ts) and any(sender in (s_.get("to_addrs") or set()) and s_.get("ts", 0.0) > ts for s_ in (sent or {}).values())
+
+
+def read_text(path):
+    try:
+        with open(path, encoding="utf-8") as f_:
+            return f_.read()
+    except OSError:
+        return ""
 
 
 def declined_before(msg, sent):
@@ -1201,6 +1226,7 @@ def main():
             print("listing scan failed: %s" % type(e).__name__)          # QA 13 Dec: scan AND its file writes; never stops the replier
     print("candidates: %d, sends today so far: %d" % (len(uids), sent_today))
     log, drafts, imran = list(listing_log), [], []
+    pitch_blocks, pitch_rows, pitch_known = [], [], read_text("ops/email_replier_drafts.md")      # customers: newest first, top of Imran's list
     sends = bounces = imran_now = 0
     bounce_rows, watch_b = [], (load_watch() if ACTIONS_ON else set())
     stamp = today.isoformat()
@@ -1268,8 +1294,28 @@ def main():
                 continue
             if fcat == fd.DECLINE_CAT:
                 fdraft = fd.DECLINE_TEXT                          # never a model text for a paid-link ask
+            # 28 Dec 2026: a customer gets the fixed Pro pitch, in their language; the model only sorts and names the language
+            subj_h, plang, psubj, cut_free = html.unescape(str(msg.get("Subject", "") or "")), "en", "", False
+            fcat = fd.customer_category(fcat, dom, subj_h, whole, listing=uid in listing_kinds)
+            if fcat == fd.CUSTOMER_CAT:
+                plang = pc.language(subj_h, whole, fd.parse_lang(raw_f))
+                psubj, fdraft = pc.render(plang, parseaddr(str(msg.get("From", "")))[0])
+            elif fcat not in fd.THREAD_OK_CATS:
+                fdraft, cut_free = pc.drop_free_push(fdraft)      # no answer to a person pushes the free analysis
             mtext = html.unescape(str(msg.get("Subject", ""))) + "\n" + whole + "\n" + html.unescape(full)
-            act, why = fd.decide(fcat, dom, mtext, fdraft, fcfg, we_pay=fx["we_pay"], ours=ours_in_thread(msg, sent) > 0 or quoted_from_us(full))
+            act, why = fd.decide(fcat, dom, mtext, fdraft, fcfg, we_pay=fx["we_pay"], ours=ours_in_thread(msg, sent) > 0 or quoted_from_us(full),
+                                 pitch_lang=plang, pitch_live=CUSTOMER_PITCH_LIVE)
+            if cut_free and act == "send":
+                act, why = "imran", "the model's answer pushed the free analysis: that part was taken out, Imran decides"
+            if fcat == fd.CUSTOMER_CAT:
+                if answered_since(msg, sender, sent):
+                    act, why, fdraft = "ignore", "we already wrote to this customer after their mail", ""
+                elif pitched_before(msg, sender, sent):
+                    act, why, fdraft = "imran", "customer wrote again after our Pro pitch: Imran decides", ""
+                elif pc.waiting(pitch_known, sender):
+                    act, why, fdraft = "imran", "another mail of a customer who already has a Pro pitch draft: Imran decides", ""
+                elif act == "imran" and not why.startswith(("Pro pitch", "a reply in a thread we started")):
+                    fdraft = ""                                   # legal words, an agency, a failed check: no sales text
             act, why, fdraft = listing_override(listing_kinds.get(uid), act, why, fcat, fdraft, whole, fcfg, in_thread)
             cut = SEO_TEXT_CUT if fcat in fd.THREAD_OK_CATS else FOUNDER_TEXT_CUT
             if act == "send" and len(whole) > cut:
@@ -1288,7 +1334,7 @@ def main():
                     act, why = "imran", guard + ": Imran decides"
             if act == "send":
                 fdraft = fd.seo_text(fcat, mtext, fdraft)        # money words in their mail: code adds "We will stay with the free option."
-            if act == "send" and fdraft and received_ts(msg) and time.time() - received_ts(msg) > LATE_DAYS * 86400:
+            if act == "send" and fcat != fd.CUSTOMER_CAT and fdraft and received_ts(msg) and time.time() - received_ts(msg) > LATE_DAYS * 86400:
                 fdraft = fd.with_late_line(fdraft)
             if act == "send" and (sends >= CFG["max_run"] or sent_today + sends >= CFG["max_day"]):
                 log.append("| %s | %s | FOUNDER:%s | deferred (send cap reached) | %s |" % (stamp, dom, fcat, fsum))
@@ -1297,7 +1343,13 @@ def main():
                 act, why = "draft", "founder replies switched off (REPLIER_FOUNDER_LIVE)"
             fmark_answered = False
             if act == "send" and not CFG["dry"]:
-                out = build_reply(msg, fdraft, from_name=fcfg["signature"]["name"], signoff=fd.signature(fcfg))
+                if fcat == fd.CUSTOMER_CAT:                       # signed as the team, not as the founder
+                    out = build_reply(msg, fdraft, from_name=pc.FROM_NAME, signoff=pc.CONTACT)
+                    if not subj_h.strip():
+                        del out["Subject"]
+                        out["Subject"] = psubj
+                else:
+                    out = build_reply(msg, fdraft, from_name=fcfg["signature"]["name"], signoff=fd.signature(fcfg))
                 assert parseaddr(out["To"])[1].lower() == sender
                 try:
                     with smtplib.SMTP_SSL(CFG["smtp_host"], 465, context=ssl.create_default_context()) as s:
@@ -1319,6 +1371,17 @@ def main():
             elif act in ("imran", "draft", "send"):
                 key = "imran" if act == "imran" else "drafts"
                 fstats[key] += 1
+                if fcat == fd.CUSTOMER_CAT and fdraft:            # the whole draft (+ English) at the TOP of Imran's list
+                    when = datetime.datetime.fromtimestamp(received_ts(msg), datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC") if received_ts(msg) else ""
+                    block = pc.draft_block(stamp, dom, sender, plang, why, fdraft, pc.english_of(plang, parseaddr(str(msg.get("From", "")))[0]),
+                                           when, "" if subj_h.strip() else psubj)
+                    pitch_blocks.insert(0, block)
+                    pitch_known += block
+                    pitch_rows.insert(0, "| %s | %s | CUSTOMER | %s (%s), draft at the top of this list: %s |" % (stamp, dom, why, plang, fsum))
+                    log.append("| %s | %s | FOUNDER:%s | DRAFT for Imran (Pro pitch, %s) | %s |" % (stamp, dom, fcat, plang, fsum))
+                    if not CFG["dry"]:
+                        imap.uid("STORE", uid, "+FLAGS", "(%s)" % FOUNDER_KW)
+                    continue
                 drafts.append("### %s - %s (FOUNDER %s; %s)\n\n%s\n" % (stamp, dom, fcat, why, fdraft or "(no draft: Imran writes it)"))
                 if act == "imran":
                     imran.append("| %s | %s | %s | founder draft waiting (%s): %s |" % (stamp, dom, fcat, why, fsum))
@@ -1418,11 +1481,16 @@ def main():
 
     append_lines("ops/email_replier_log.md", "# Email replier log\n\n| date | from domain | category | action | summary |\n|---|---|---|---|---|\n", log)
     append_lines(FOR_IMRAN_PATH, FOR_IMRAN_HEADER, imran)
-    append_lines("ops/email_replier_drafts.md", "# Dry-run drafts (our text only)\n\n", drafts)
+    if pitch_blocks:
+        top = pc.put_on_top(read_text(FOR_IMRAN_PATH), FOR_IMRAN_HEADER, pitch_blocks, pitch_rows)
+        with open(FOR_IMRAN_PATH, "w", encoding="utf-8") as f_:
+            f_.write(top)
+    append_lines("ops/email_replier_drafts.md", "# Dry-run drafts (our text only)\n\n", drafts + pitch_blocks)
     print("model_used haiku=%d deepseek=%d" % (MODEL_USED["haiku"], MODEL_USED["deepseek"]))
-    print("checked=%d handled=%d replied=%d for_imran=%d bounces=%d" % (checked, len(log), sends, len(imran) + imran_now, bounces))
+    print("checked=%d handled=%d replied=%d for_imran=%d bounces=%d" % (checked, len(log), sends, len(imran) + len(pitch_rows) + imran_now, bounces))
     print("founder: on=%s live=%s sent=%d for_imran=%d drafts=%d ignored=%d waiting_20h=%d" % (bool(fcfg), FOUNDER_LIVE, fstats["sent"],
                                                                                  fstats["imran"], fstats["drafts"], fstats["ignored"], fstats["waiting"]))
+    print("customers: pitch live=%s drafts=%d" % (CUSTOMER_PITCH_LIVE, len(pitch_blocks)))
     print("promises: mode=%s follow-ups sent=%d" % (PROMISE_FOLLOWUPS, p_sends))
     print("listing threads: mode=%s sent=%d logged=%d dry_rows=%d bounce_rows=%d" % (LISTING_THREADS, listing_sends, len(listing_log), len(listing_dry), len(bounce_rows)))
     print("listing mails: on=%s read=%d action=%d said_done=%d info=%d new_rows=%d" % (ACTIONS_ON, lstats["mails"], lstats[ACTION_KIND],

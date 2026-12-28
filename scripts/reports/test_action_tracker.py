@@ -134,6 +134,22 @@ class Status(unittest.TestCase):
         self.assertEqual(by["Hello"]["status"], "IGNORED-newsletter")
         self.assertEqual((by["Re: deal"]["status"], by["Re: deal"]["owner"]), ("FOR IMRAN", "Imran"))
 
+    def test_customer_is_never_closed_as_newsletter(self):
+        """28 Dec 2026: a person who wants to go viral was filed IGNORED-newsletter. By subject, by the whole mail, or by the model's kind."""
+        no = [{"n": 1, "needs_action": False, "kind": "newsletter", "ask": "", "link": "none"}]
+        r = self.rows([mail("pat@mail-example.org", "Moi vouloir être viral sur TikTok", 30)], no)[0][0]
+        self.assertEqual((r["status"], r["owner"]), ("FOR IMRAN", "Imran"))
+        r = self.rows([mail("pat@mail-example.org", "What does your tool do", 30)], [dict(no[0], kind="customer")])[0][0]
+        self.assertEqual(r["status"], "FOR IMRAN")
+        m = mail("pat@mail-example.org", "Bonjour", 30)
+        rows = at.build_rows([m], {}, INPUTS, NOW, read_body=lambda _m: "Je veux plus de vues sur mes vidéos", ai=ai_answer(no))[0]
+        self.assertEqual(rows[0]["status"], "FOR IMRAN")
+        r = self.rows([dict(mail("pat@mail-example.org", "Viral", 30), bulk=True)], no)[0]
+        self.assertFalse(r and r[0]["status"] == "FOR IMRAN")
+        ctx = {"sent": at.sent_index_ledger(json.dumps([{"ts": (NOW - dt.timedelta(hours=2)).timestamp(), "to": ["pat@mail-example.org"]}])),
+               "live": [], "listing": [], "verify": [], "replier": [], "imran": []}
+        self.assertEqual(at.decide(mail("pat@mail-example.org", "Viral", 30), "person", no[0], ctx, NOW)["status"], "REPLIED")
+
     def test_failed_ai_keeps_open_not_read_and_retries(self):
         m = mail("a@example2.com", "Re: x", 10)
 
