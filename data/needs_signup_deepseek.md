@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Zaufane.pl | https://zaufane.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-28 |
+| Katalog B2B | https://katalogb2b.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-28 |
+| Startupjobs.pl | https://startupjobs.pl/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-28 |
+| Project Look Sharp | https://www.projectlooksharp.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-28 |
 | Loyola Marymount University Library | https://library.lmu.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-28 |
 | SOLV Events - Source of Sources | https://www.solv.ca/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-28 |
 | SaaS Manual | https://saasmanual.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-28 |
@@ -600,7 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Discourse Meta | https://meta.discourse.org/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
 | Twitter/X (not single profile) | https://x.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
 | CreatorKit Community | https://creatorkit.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
-| Micro.blog | https://micro.blog/ | communities_profiles | deepseek | UNKNOWN | 2026-11-29 |
-| Awesome Free Software | https://github.com/johnjago/awesome-free-software | github_awesome_lists | deepseek | FOLLOWED | 2026-11-29 |
-| Europages Italy | https://www.europages.it/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-29 |
-| Cribis Business Directory | https://www.cribis.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
