@@ -4,6 +4,15 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Jurnal.id | https://www.jurnal.id/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-29 |
+| awesome-saas-marketing | https://github.com/topics/awesome-saas-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-29 |
+| awesome-creator-tools | https://github.com/topics/awesome-creator-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-29 |
+| awesome-growth-marketing | https://github.com/topics/awesome-growth-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-29 |
+| awesome-b2b-saas | https://github.com/topics/awesome-b2b-saas | github_awesome_lists | deepseek | FOLLOWED | 2026-12-29 |
+| awesome-community-management | https://github.com/topics/awesome-community-management | github_awesome_lists | deepseek | FOLLOWED | 2026-12-29 |
+| awesome-influencer-marketing | https://github.com/topics/awesome-influencer-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-29 |
+| awesome-affiliate-marketing | https://github.com/topics/awesome-affiliate-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-29 |
+| Lainey | https://lainey.ai/ | launch_sites | deepseek | UNKNOWN | 2026-12-29 |
 | K-12 Open Educational Resources commons (WikiEducator) | https://wikieducator.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-29 |
 | NAR Contact a Journalist | https://www.nar.realtor/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-29 |
 | Klipfolio Resources | https://www.klipfolio.com/resources | resource_pages | deepseek | UNKNOWN | 2026-12-28 |
@@ -595,12 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Exit Five (B2B marketing community) | https://www.exitfive.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-30 |
 | IndieHackers-style Hackerstash | https://hackerstash.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-30 |
 | Awesome Social Media - GitHub | https://github.com/topics/awesome-social-media | tool_roundups | deepseek | FOLLOWED | 2026-11-30 |
-| uTest | https://www.utest.com/ | launch_sites | deepseek | UNKNOWN | 2026-11-30 |
-| TLDR AI | https://tldr.tech/ai | ai_saas_directories | deepseek | UNKNOWN | 2026-11-30 |
-| AngelList | https://www.angellist.com/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-11-30 |
-| DailySocial | https://dailysocial.id/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-30 |
-| TinySeed Launch | https://tinyseed.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-30 |
-| Bored Panda Community | https://www.boredpanda.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-30 |
-| OkDork | https://okdork.com/ | resource_pages | deepseek | UNKNOWN | 2026-11-30 |
-| awesome-seo | https://github.com/teles/awesome-seo | github_awesome_lists | deepseek | FOLLOWED | 2026-11-30 |
-| awesome-growth-marketing | https://github.com/nikitavoloboev/knowledge | github_awesome_lists | deepseek | FOLLOWED | 2026-11-30 |
