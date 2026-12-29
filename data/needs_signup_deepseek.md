@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| K-12 Open Educational Resources commons (WikiEducator) | https://wikieducator.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-29 |
+| NAR Contact a Journalist | https://www.nar.realtor/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-29 |
 | Klipfolio Resources | https://www.klipfolio.com/resources | resource_pages | deepseek | UNKNOWN | 2026-12-28 |
 | ClickUp Blog | https://clickup.com/blog/ | tool_roundups | deepseek | UNKNOWN | 2026-12-28 |
 | LoopBoard | https://www.loopboard.io/ | launch_sites | deepseek | UNKNOWN | 2026-12-28 |
@@ -602,5 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | OkDork | https://okdork.com/ | resource_pages | deepseek | UNKNOWN | 2026-11-30 |
 | awesome-seo | https://github.com/teles/awesome-seo | github_awesome_lists | deepseek | FOLLOWED | 2026-11-30 |
 | awesome-growth-marketing | https://github.com/nikitavoloboev/knowledge | github_awesome_lists | deepseek | FOLLOWED | 2026-11-30 |
-| ClickZ | https://www.clickz.com/ | tool_roundups | deepseek | UNKNOWN | 2026-11-30 |
-| Founder Institute Istanbul | https://fi.co/istanbul | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-29 |
