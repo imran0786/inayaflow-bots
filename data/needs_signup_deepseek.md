@@ -4,6 +4,7 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Emprende Mexico | https://emprendemexico.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-29 |
 | The Muse | https://www.themuse.com/ | resource_pages | deepseek | UNKNOWN | 2026-12-29 |
 | Jurnal.id | https://www.jurnal.id/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-29 |
 | awesome-saas-marketing | https://github.com/topics/awesome-saas-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-29 |
@@ -603,4 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Startup PH | https://www.startup.ph/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-30 |
 | Blubrry Podcast Directory | https://blubrry.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-30 |
 | Exit Five (B2B marketing community) | https://www.exitfive.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-30 |
-| IndieHackers-style Hackerstash | https://hackerstash.com/ | communities_profiles | deepseek | UNKNOWN | 2026-11-30 |
