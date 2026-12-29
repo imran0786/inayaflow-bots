@@ -4,6 +4,11 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Castos | https://castos.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-29 |
+| Wonder Hunt | https://wonderhunt.co/ | communities_profiles | deepseek | UNKNOWN | 2026-12-29 |
+| BetterStack Alternatives | https://betterstack.com/community/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-29 |
+| Launchgiant | https://launchgiant.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-29 |
+| Agency Toolbox | https://agencytoolbox.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-29 |
 | Emprende Mexico | https://emprendemexico.org/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-29 |
 | The Muse | https://www.themuse.com/ | resource_pages | deepseek | UNKNOWN | 2026-12-29 |
 | Jurnal.id | https://www.jurnal.id/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-29 |
@@ -599,8 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Heidi Cohen | https://heidicohen.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-30 |
 | Smart Hustle | https://smarthustle.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-30 |
 | Slack App Directory | https://api.slack.com/apps | saas_review_platforms | deepseek | UNKNOWN | 2026-11-30 |
-| awesome-nocode | https://github.com/kelseyhightower/nocode | github_awesome_lists | deepseek | FOLLOWED | 2026-11-30 |
-| Podcastle Blog | https://podcastle.ai/blog | tool_roundups | deepseek | UNKNOWN | 2026-11-30 |
-| Startup PH | https://www.startup.ph/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-11-30 |
-| Blubrry Podcast Directory | https://blubrry.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-30 |
-| Exit Five (B2B marketing community) | https://www.exitfive.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-30 |
