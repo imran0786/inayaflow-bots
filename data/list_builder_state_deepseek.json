@@ -1,7 +1,6 @@
 {
- "cursor": 1632,
+ "cursor": 1644,
  "spent": {
-  "2026-12-16": 0.1389,
   "2026-12-17": 0.1008,
   "2026-12-18": 0.0954,
   "2026-12-19": 0.0943,
@@ -14,47 +13,10 @@
   "2026-12-26": 0.0963,
   "2026-12-27": 0.0979,
   "2026-12-28": 0.0676,
-  "2026-12-29": 0.112
+  "2026-12-29": 0.112,
+  "2026-12-30": 0.0235
  },
  "days": {
-  "2026-12-16": {
-   "added": 105,
-   "by_category": {
-    "ai_saas_directories": 6,
-    "launch_sites": 1,
-    "podcasts_creators": 16,
-    "edu_library_guides": 18,
-    "startup_directories_by_country": 21,
-    "saas_review_platforms": 2,
-    "guest_post_pages": 6,
-    "communities_profiles": 8,
-    "journalist_platforms": 4,
-    "github_awesome_lists": 10,
-    "resource_pages": 11,
-    "tool_roundups": 2
-   },
-   "runs": 6,
-   "calls": 72,
-   "providers": {
-    "deepseek": {
-     "calls": 72,
-     "cost": 0.1389,
-     "proposed": 2005,
-     "spam": 7,
-     "dup": 1711,
-     "dead": 182,
-     "added": 105,
-     "followed": 23,
-     "nofollow": 0,
-     "noindex": 0,
-     "unknown": 82,
-     "needs_signup": 41
-    }
-   },
-   "category_summary": "list-builder: +105 new (total 4499; by category startup_directories_by_country 21, edu_library_guides 18, podcasts_creators 16, resource_pages 11, github_awesome_lists 10, communities_profiles 8, ai_saas_directories 6, guest_post_pages 6, journalist_platforms 4, saas_review_platforms 2, tool_roundups 2, launch_sites 1)",
-   "summary": "list-builder: sonnet +93 new (23 followed, $2.85) | deepseek +105 new (23 followed, $0.14)",
-   "total": 4499
-  },
   "2026-12-17": {
    "added": 86,
    "by_category": {
@@ -540,6 +502,36 @@
    "category_summary": "list-builder: +65 new (total 5992; by category startup_directories_by_country 13, github_awesome_lists 7, guest_post_pages 7, ai_saas_directories 6, saas_review_platforms 6, launch_sites 5, resource_pages 5, communities_profiles 4, podcasts_creators 4, edu_library_guides 3, journalist_platforms 3, tool_roundups 2)",
    "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +65 new (14 followed, $0.11)",
    "total": 5992
+  },
+  "2026-12-30": {
+   "added": 7,
+   "by_category": {
+    "github_awesome_lists": 3,
+    "resource_pages": 1,
+    "podcasts_creators": 1,
+    "edu_library_guides": 2
+   },
+   "runs": 1,
+   "calls": 12,
+   "providers": {
+    "deepseek": {
+     "calls": 12,
+     "cost": 0.0235,
+     "proposed": 349,
+     "spam": 3,
+     "dup": 317,
+     "dead": 22,
+     "added": 7,
+     "followed": 3,
+     "nofollow": 0,
+     "noindex": 0,
+     "unknown": 4,
+     "needs_signup": 4
+    }
+   },
+   "category_summary": "list-builder: +7 new (total 5999; by category github_awesome_lists 3, edu_library_guides 2, podcasts_creators 1, resource_pages 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +7 new (3 followed, $0.02)",
+   "total": 5999
   }
  },
  "rejected": [
@@ -4470,7 +4462,31 @@
   "icehouse.org.nz",
   "startupnz.co.nz",
   "cylex.co.nz",
-  "natureandtech.co.nz"
+  "natureandtech.co.nz",
+  "aifinder.pro",
+  "launchbase.co",
+  "launchlist.tools",
+  "producthunt.com/topics/video-tools",
+  "producthunt.com/topics/tiktok",
+  "github.com/zeno-ml/awesome-video-ai",
+  "github.com/awesome-ai-tools/awesome-ai-marketing-tools",
+  "github.com/alternbits/awesome-ai-tools",
+  "github.com/notofonts/awesome-ai-tools",
+  "github.com/tornix/awesome-ai-tools",
+  "github.com/best-of-ai/awesome-free-ai-tools",
+  "github.com/ai-for-video/awesome-ai-video-tools",
+  "github.com/naptha/awesome-ai-startups",
+  "github.com/jimmylv/awesome-ai-tools",
+  "saasninja.co",
+  "thatstartups.com",
+  "saasboilerplate.com",
+  "about.instagram.com/blog",
+  "auntie.fm",
+  "fractl.co",
+  "biblioottawalibrary.ca",
+  "israeltech.org",
+  "secrettelaviv.com",
+  "israelinnovation.com"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +65 new (14 followed, $0.11)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +7 new (3 followed, $0.02)"
 }

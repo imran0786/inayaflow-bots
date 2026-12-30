@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Calgary Public Library | https://calgarylibrary.ca/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-30 |
+| awesome-ai-tools-12 | https://github.com/yzfly/awesome-chatgpt-zh | github_awesome_lists | deepseek | FOLLOWED | 2026-12-30 |
+| awesome-ai-tools-8 | https://github.com/WangRongsheng/awesome-LLM-resources | github_awesome_lists | deepseek | FOLLOWED | 2026-12-30 |
+| awesome-ai-tools-aging | https://github.com/luo-junyu/Awesome-Agent-Papers | github_awesome_lists | deepseek | FOLLOWED | 2026-12-30 |
 | Castos | https://castos.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-29 |
 | Wonder Hunt | https://wonderhunt.co/ | communities_profiles | deepseek | UNKNOWN | 2026-12-29 |
 | BetterStack Alternatives | https://betterstack.com/community/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-29 |
@@ -600,7 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Terkel | https://terkel.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-30 |
 | OnStartups | https://www.onstartups.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-30 |
 | Wave.video Blog | https://wave.video/blog | resource_pages | deepseek | FOLLOWED | 2026-11-30 |
-| Vertical Response Blog | https://www.verticalresponse.com/blog | guest_post_pages | deepseek | UNKNOWN | 2026-11-30 |
-| Heidi Cohen | https://heidicohen.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-30 |
-| Smart Hustle | https://smarthustle.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-11-30 |
-| Slack App Directory | https://api.slack.com/apps | saas_review_platforms | deepseek | UNKNOWN | 2026-11-30 |
