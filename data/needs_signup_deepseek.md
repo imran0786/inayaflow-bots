@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Press Loft | https://www.pressloft.com/ | journalist_platforms | deepseek | FOLLOWED | 2026-12-30 |
+| I Love Marketing Podcast | https://ilovemarketing.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-30 |
+| Blog Engage | https://www.blogengage.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-30 |
+| awesome-startup-tools | https://github.com/Ileriayo/markdown-badges | github_awesome_lists | deepseek | FOLLOWED | 2026-12-30 |
 | African Business Directory | https://www.africa-business.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-30 |
 | SaaS Adventures | https://saasadventures.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-30 |
 | Bizbilla | https://www.bizbilla.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-30 |
@@ -600,7 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Makerlog | https://makers.dev/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
 | Kickstarter Startups | https://www.thingiverse.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-01 |
 | Israel Tech Directory | https://www.israeltech.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
-| Startup Genome | https://startupgenome.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
-| Israel Innovation Authority | https://innovationisrael.org.il/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
-| Creator Economy Podcast (Podium) | https://podiumpodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-01 |
-| Yellow NZ | https://www.yellow.co.nz/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
