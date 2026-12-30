@@ -32,6 +32,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       REPO: ${{ github.repository }}
+      CHATGPT_PROBE_ON: ${{ vars.CHATGPT_PROBE_ON }}
     steps:
       - name: Nudge robots every 10 minutes for ~5h40m
         shell: bash {0}     # NOT bash -e: one failed API call must never end the loop
@@ -50,6 +51,8 @@ jobs:
             nudge outbox.yml
             nudge reader.yml
             nudge job-runner.yml
+            # ChatGPT probe (30 Dec 2026, domain move): OFF until the repo variable CHATGPT_PROBE_ON is "true"
+            if [ "$CHATGPT_PROBE_ON" = "true" ]; then nudge chatgpt-probe.yml -f dry_run=false; fi
             if [ $((n % 6)) = 0 ]; then nudge inbox-digest.yml; fi
             h=$(date -u +%H%M)
             # directory verify sweeper (24 Nov 2026): its own cron (13,43 * * * *) is best effort and was 62+ min late; start it when the last run is 40+ min old

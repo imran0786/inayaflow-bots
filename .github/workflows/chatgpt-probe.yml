@@ -1,0 +1,35 @@
+name: ChatGPT probe (tool, token page, report link)
+
+# 30 Dec 2026, domain move (social board row 1052). scripts/chatgpt_probe/probe.py says what it looks at. No AI, $0, no TikTok look-up.
+# SWITCHED OFF: no schedule here on purpose. The heartbeat starts it every 10 minutes only while the repo variable CHATGPT_PROBE_ON is
+# "true" (after setting it, start the heartbeat once by hand: it reads the variable when it starts). Off again: any other value.
+# A red run = a fault; mail at the 2nd red run in a row, then every 3 hours.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = look and print, never mail"
+        default: "true"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: chatgpt-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GENIE_LOGS_TOKEN: ${{ secrets.GENIE_LOGS_TOKEN }}
+          PROBE_DRY: ${{ github.event.inputs.dry_run || 'true' }}
+        run: |
+          echo "::add-mask::$GENIE_LOGS_TOKEN"
+          python3 scripts/chatgpt_probe/probe.py
