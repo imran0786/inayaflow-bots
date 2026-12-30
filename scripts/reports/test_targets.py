@@ -1,4 +1,5 @@
 """Offline tests for the 22 Nov 2026 backlink targets: page rotation, per-page report table (no network, no secrets)."""
+import os; os.environ["SITE_HOST"] = "inayaflow.ai"  # noqa: E702  (the examples below use the old address; scripts/test_site_host.py tests the new one)
 import datetime as dt, os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

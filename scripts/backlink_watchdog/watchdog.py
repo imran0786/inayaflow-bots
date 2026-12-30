@@ -26,6 +26,8 @@ Never: signs up, fills forms, solves CAPTCHAs, pays, sends mail itself. PUBLIC s
 """
 import datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from html.parser import HTMLParser
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 
 LOGS = os.environ.get("LOGS_DIR", "/tmp/logs")
 OPS = os.path.join(LOGS, "ops")
@@ -51,7 +53,7 @@ TIMEOUT = 20
 MAX_CHECKS = int(os.environ.get("MAX_CHECKS", "400"))
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 OURS = ("inayaflow.ai", "viralrocket.ai")
-HOME_PAGES = ("https://inayaflow.ai/", "https://inayaflow.ai/featured")
+HOME_PAGES = SH.moved(("https://inayaflow.ai/", "https://inayaflow.ai/featured"))
 # own platforms (RULEBOOK §0): pages we write ourselves are "own posts", never counted as outside backlinks
 OWN = {"blogspot.com", "medium.com", "dev.to", "wordpress.com", "notion.site", "gitbook.io", "linkedin.com", "site123.me",
        "rentry.co", "google.com", "wixsite.com", "hashnode.dev", "telegra.ph", "write.as", "codepen.io", "diigo.com",
@@ -559,17 +561,17 @@ def render_followup(site, kind, f):
     url = f.get("listing_url") or ""
     sub = f.get("submitted") or ""
     lines = {
-        "SCHEDULED_PASSED": "Our listing was scheduled to go live on %s, and we cannot find a followed link to inayaflow.ai on it yet%s." % (
-            f.get("live_date"), " (we checked %s)" % url if url else ""),
+        "SCHEDULED_PASSED": "Our listing was scheduled to go live on %s, and we cannot find a followed link to %s on it yet%s." % (
+            f.get("live_date"), SH.NAME, " (we checked %s)" % url if url else ""),
         "REVIEW_OVERDUE": "We submitted InayaFlow%s and we cannot find the listing live yet%s." % (
             " on %s" % sub if sub else "", " (we checked %s)" % url if url else ""),
-        "NOFOLLOW_BUT_PROMISED": "Thank you for listing InayaFlow at %s. The link to inayaflow.ai on that page is marked %s, and we expected a followed link." % (
-            url, f.get("rel") or "nofollow"),
-        "TURNED_NOFOLLOW": "Thank you for listing InayaFlow at %s. The link to inayaflow.ai on that page changed to %s recently." % (url, f.get("rel") or "nofollow"),
-        "LOST": "Our listing at %s no longer shows a link to inayaflow.ai." % url,
-        BADGE_KIND: ("Thank you for listing InayaFlow at %s. The link to inayaflow.ai on that page is marked %s, and we expected a followed link." % (url, f.get("rel"))
+        "NOFOLLOW_BUT_PROMISED": "Thank you for listing InayaFlow at %s. The link to %s on that page is marked %s, and we expected a followed link." % (
+            url, SH.NAME, f.get("rel") or "nofollow"),
+        "TURNED_NOFOLLOW": "Thank you for listing InayaFlow at %s. The link to %s on that page changed to %s recently." % (url, SH.NAME, f.get("rel") or "nofollow"),
+        "LOST": "Our listing at %s no longer shows a link to %s." % (url, SH.NAME),
+        BADGE_KIND: ("Thank you for listing InayaFlow at %s. The link to %s on that page is marked %s, and we expected a followed link." % (url, SH.NAME, f.get("rel"))
                      if url and f.get("rel") in ("nofollow", "ugc", "sponsored") else
-                     "We cannot find a followed link to inayaflow.ai on our listing yet (we checked %s)." % url if url else
+                     "We cannot find a followed link to %s on our listing yet (we checked %s)." % (SH.NAME, url) if url else
                      "We cannot find our InayaFlow listing on %s yet." % name),
     }
     ask = {"SCHEDULED_PASSED": "Could you let us know if anything is still needed from our side for the listing to go live?",
@@ -580,7 +582,7 @@ def render_followup(site, kind, f):
            BADGE_KIND: "Could you let us know if anything is still needed from our side for the listing to be live with a followed link?"}
     body = ["Hello %s team," % name, "", lines[kind]]
     if f.get("badge"):
-        body.append("Your badge is live on our homepage: https://inayaflow.ai/")
+        body.append("Your badge is live on our homepage: %s/" % SH.ORIGIN)
     if f.get("promise"):
         body.append('Your site says: "%s"' % f["promise"])
     body += ["", ask[kind], "", "Thank you,", "The InayaFlow team", "contact@inayaflow.ai"]
@@ -600,7 +602,7 @@ def guardrail(subject, body, site_domain):
         bad.append("first person")
     for u in URL_RE.findall(text):
         dom = reg_domain(u.rstrip(".,;:"))
-        if dom not in ("inayaflow.ai", site_domain):
+        if dom not in SH.HOSTS + (site_domain,):
             bad.append("link to " + dom)
     if len(body) > 1400 or len(subject) > 120:
         bad.append("too long")
@@ -824,7 +826,7 @@ def main():
             badge_chrome.append([dom, "BADGE: OUR STEP", b_["needs_us"], b_.get("dashboard") or where])
         elif s_ == "UNCHECKED":
             badge_chrome.append([dom, "BADGE: READ IN CHROME", b_.get("hold") or "the robot cannot read this listing (bot wall, built by script, or no listing page known): "
-                                 "open it, read the rel of the link to inayaflow.ai, record the listing URL", where])
+                                 "open it, read the rel of the link to %s, record the listing URL" % SH.NAME, where])
         elif s_ in ("CHASE", "NO_ANSWER") and best is not None:
             alerts.append({"code": BADGE_KIND, "domain": dom, "url": e_.get("listing_url", ""), "key": entry_key(e_),
                            "detail": "their badge is on our homepage, %s" % human_state(best)})

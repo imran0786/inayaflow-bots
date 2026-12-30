@@ -11,8 +11,12 @@ path is OFF (fail closed). Nothing in this file holds a name, address or link of
 Shared by the email replier (scripts/email_replier/replier.py) and the journalist responder (scripts/journalist_responder/responder.py).
 """
 import json
+import os
 import re
+import sys
 from urllib.parse import urlparse
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 
 # 17 Dec 2026 (board row 704, Imran: "tell the email helper to reply the emails related to seo part which it should automatically"):
 # SEO mails (listing admin, free links / mentions, guest articles) are answered at once, also inside a thread and also when their mail
@@ -27,6 +31,7 @@ CATEGORIES = AUTO_CATS | IMRAN_CATS | IGNORE_CATS
 # the ONLY text a paid-link / paid-placement ask gets (no model text; checked with money_ok because it names what we decline)
 DECLINE_TEXT = ("Thank you for getting in touch. We do not accept paid links, link insertions or sponsored posts on inayaflow.ai, "
                 "so we will pass on this one. All the best with your project.")
+DECLINE_TEXT = SH.moved(DECLINE_TEXT)
 LATE_LINE = "Sorry for the late reply."
 GREETING_RE = re.compile(r"^\s*(?:hello|hi|hey|dear)\b[^\n]{0,60},?\s*\n", re.I)
 
@@ -112,7 +117,7 @@ def load_config(path):
     s = (cfg or {}).get("signature") or {}
     if not (s.get("name") and s.get("title") and s.get("website") and str(cfg.get("profile", "")).strip()):
         return None
-    return cfg
+    return SH.moved(cfg)      # the private facts and the signature follow data/site.json
 
 
 def signature(cfg):
@@ -244,6 +249,7 @@ Output ONLY JSON: {"category": "...", "summary": "max 15 words, no personal data
 
 FACTS (the only facts you may use):
 """
+SYSTEM = SH.moved(SYSTEM)
 
 
 def system_prompt(cfg):

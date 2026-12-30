@@ -18,6 +18,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as c
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mail_router"))
 from contact_form import form_sender, own_alert
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 
 STATE = "ops/actions_state.json"
 OPEN_FILE = "ops/actions_open.md"
@@ -71,6 +73,7 @@ kind: person_reply = a person answering our outreach, link swap or backlink / ci
 creator_partner = creator, agency or influencer deals ONLY; payment_legal = invoices, contracts, legal, press.
 link = what the sender says about a backlink to inayaflow.ai for us: followed (dofollow), nofollow, unknown (a link is
 mentioned or offered but not which type), none (no link talk). Never invent: when unsure use unknown or none."""
+SYSTEM = SH.moved(SYSTEM)
 
 
 # ---------------- helpers ----------------

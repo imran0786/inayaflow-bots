@@ -25,6 +25,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, "scripts", "reports"))
 import common as c  # noqa: E402  (http_get, html_text, json_obj)
 import targets as tg  # noqa: E402  (QUICK_WIN_PATHS: the one shared quick-win list; Director updates weekly from Search Console, last 24 Nov 2026)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 
 OPS = os.environ.get("DEV_OPS_DIR", os.path.join(ROOT, "ops"))
 STATE_PATH = os.path.join(OPS, "dev_poster_state.json")
@@ -57,7 +59,7 @@ MIN_WORDS, MAX_WORDS = 600, 1050
 PRICES = {"claude-sonnet-5-6": (2.00, 10.00, 0.20), "claude-haiku-5-5": (0.10, 0.50, 0.01)}
 SEARCH_PRICE = 0.01
 API = "https://dev.to/api/articles"
-UA = "inayaflow-dev-poster/1.0 (+https://inayaflow.ai)"
+UA = SH.moved("inayaflow-dev-poster/1.0 (+https://inayaflow.ai)")
 
 # (slug, url, kind, what it is, topic)
 PAGES = [
@@ -87,6 +89,7 @@ PAGES = [
     ("guide-growth-tool", "https://inayaflow.ai/blog/tiktok-growth-tool", "guide", "our guide to choosing a TikTok growth tool", "TikTok growth tools"),
     ("analyze", "https://inayaflow.ai/analyze", "tool", "free TikTok account analyzer: paste any @username for a full report", "analysing a TikTok account"),
 ]
+PAGES = SH.moved(PAGES)      # directory_agent reads the plain list above and does the same
 
 # ---------- push priority (24 Nov 2026): data/push_priority.json, edited by the Director, no code change ----------
 PRIORITY_PATH = os.path.join(ROOT, "data", "push_priority.json")
@@ -296,19 +299,19 @@ def check_article(art, target_url, page_text, source_texts, first_person_ok=Fals
     if not (1 <= len(tags) <= 4) or any(not re.fullmatch(r"[a-z0-9]{1,30}", t) for t in tags):
         p.append("tags must be 1-4 lowercase letters/digits")
     links = LINK_RE.findall(body)
-    ours = [u for _, u in links if "inayaflow.ai" in u]
+    ours = [u for _, u in links if SH.mentions(u)]
     if ours.count(target_url) != 1:
         p.append("target link missing or repeated (%d)" % ours.count(target_url))
     if len(ours) > 2:
-        p.append("more than 2 inayaflow.ai links")
+        p.append("more than 2 %s links" % SH.HOST)
     scan = re.sub(r"\[[^\]]*\]\(" + re.escape(target_url) + r"\)", " LINK ", body) if anchor else body      # the address as LINK TEXT is allowed; bare unlinked text never
-    if re.search(r"inayaflow\.ai", re.sub(r"\]\(https?://[^)\s]+\)", "]", scan)):
-        p.append("bare inayaflow.ai text outside a link")
+    if re.search(SH.IN_TEXT, re.sub(r"\]\(https?://[^)\s]+\)", "]", scan)):
+        p.append("bare %s text outside a link" % SH.HOST)
     if anchor:
         txt = [t for t, u in links if u == target_url]
         if len(txt) == 1:
             p += anchor_problems(txt[0], anchor)
-    ext = [u for _, u in links if "inayaflow.ai" not in u]
+    ext = [u for _, u in links if not SH.mentions(u)]
     if len(set(ext)) < 2:
         p.append("fewer than 2 external source links")
     allowed = {u.rstrip("/") for u in (art.get("sources") or [])}
@@ -343,7 +346,7 @@ def check_article(art, target_url, page_text, source_texts, first_person_ok=Fals
                 p.append("number '%s' not found in the fetched sources" % m.group(0).strip()[:30])
     ov = seven_word_overlap(re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", body), own)
     if ov:
-        p.append("7-word overlap with the inayaflow.ai page: '%s' (rewrite that sentence in your own words)" % ov)
+        p.append("7-word overlap with the %s page: '%s' (rewrite that sentence in your own words)" % (SH.HOST, ov))
     # promotional density (DEV terms s.11: "not designed primarily for the purposes of promotion or creating backlinks"):
     paras = [x for x in re.split(r"\n\s*\n", re.sub(r"```.*?```", " ", body, flags=re.S)) if x.strip() and not x.lstrip().startswith("#")]
     at = [i for i, x in enumerate(paras) if target_url in x]
@@ -485,6 +488,7 @@ TAGS: tag1,tag2,tag3,tag4
 SOURCES: <url1> | <url2> | <url3>
 ===BODY===
 <markdown body, no title line>"""
+WRITER_SYSTEM = SH.moved(WRITER_SYSTEM)
 
 
 def parse_writer(text):
@@ -744,7 +748,7 @@ def run(post_ai=None, post_dev=None, getter=None, sleeper=time.sleep, lister=Non
         if not art:
             problems = ["writer output not in the required format"]
             continue
-        ext = sorted({u for _, u in LINK_RE.findall(art["body"]) if "inayaflow.ai" not in u})[:8]
+        ext = sorted({u for _, u in LINK_RE.findall(art["body"]) if not SH.mentions(u)})[:8]
         source_texts = {}
         for u in ext:
             s2, _, h2 = getter(u)

@@ -21,6 +21,8 @@ from email.utils import parseaddr, parsedate_to_datetime
 from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 HOST = os.environ.get("IMAP_HOST", "mail.privateemail.com")
 USER = os.environ.get("CONTACT_EMAIL", "contact@inayaflow.ai")
 HOURS = int(os.environ.get("VERIFY_HOURS", "336"))   # 14 days (24 Nov 2026: was 72 h, so mail older than 3 days was never looked at)
@@ -262,7 +264,7 @@ def decide(subject, sender_dom, text, known, site_status, age_min, routed_verify
     if sender_dom in OUR_APP_SENDERS:
         # our own app's auth mail: never opened. A link that sends the reader to ANOTHER site means it is some platform's
         # sign-up mail sent through Supabase Auth: a person looks at it.
-        others = {supabase_redirect_domain(u) for u in all_links(text)} - {"", "inayaflow.ai"}
+        others = {supabase_redirect_domain(u) for u in all_links(text)} - {"", *SH.HOSTS}
         return ("UNKNOWN_SENDER" if others else "IGNORE_OUR_APP"), None
     if sender_dom in DIRECTOR_ONLY:
         return "ACCOUNT_MAIL_DIRECTOR", None  # github / gitlab / google / openai account mail: the Director decides
@@ -353,7 +355,7 @@ def selftest():
     """Proves the browser path works on the runner: opens our own homepage, touches no mail."""
     pw_ctx, browser, ctx = start_browser()
     try:
-        outcome, detail = open_link(ctx, "https://inayaflow.ai/", "inayaflow.ai")
+        outcome, detail = open_link(ctx, SH.ORIGIN + "/", SH.HOST)
         print("SELFTEST | %s | %s" % (outcome, detail[:120]))
         return 0 if outcome == "CONFIRMED_LINK_OPENED" else 1
     finally:
@@ -497,7 +499,7 @@ def main():
                 elif outcome == "SITE_CLOSED":
                     detail = "site status %s: nothing to confirm" % st
                 elif outcome == "BADGE_ASK":
-                    detail = "listing waits for their badge / a link back on inayaflow.ai (website change: genie + Director decide)"
+                    detail = "listing waits for their badge / a link back on %s (website change: genie + Director decide)" % SH.HOST
                 elif outcome == "IGNORE_OUR_APP":
                     detail = "our own app"
                 elif outcome == "ACCOUNT_MAIL_DIRECTOR":
