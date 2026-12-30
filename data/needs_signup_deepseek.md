@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| African Business Directory | https://www.africa-business.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-30 |
+| SaaS Adventures | https://saasadventures.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-30 |
 | Bizbilla | https://www.bizbilla.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-30 |
 | Awesome Business Intelligence | https://github.com/thenaturalist/awesome-business-intelligence | resource_pages | deepseek | FOLLOWED | 2026-12-30 |
 | awesome-no-code-tools | https://github.com/keshavgbpecdelhi/Web-Development | github_awesome_lists | deepseek | FOLLOWED | 2026-12-30 |
@@ -602,5 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Israel Innovation Authority | https://innovationisrael.org.il/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
 | Creator Economy Podcast (Podium) | https://podiumpodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-01 |
 | Yellow NZ | https://www.yellow.co.nz/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
-| Finda | https://www.finda.co.nz/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-01 |
-| Georgia State University Library — Research Guides | https://research.library.gsu.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-01 |
