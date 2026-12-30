@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Bizbilla | https://www.bizbilla.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-30 |
+| Awesome Business Intelligence | https://github.com/thenaturalist/awesome-business-intelligence | resource_pages | deepseek | FOLLOWED | 2026-12-30 |
+| awesome-no-code-tools | https://github.com/keshavgbpecdelhi/Web-Development | github_awesome_lists | deepseek | FOLLOWED | 2026-12-30 |
+| awesome-growth-hacking-resources | https://github.com/ProductHired/open-product-management | github_awesome_lists | deepseek | FOLLOWED | 2026-12-30 |
+| AI Tools Board | https://aitoolsboard.com/ | ai_saas_directories | deepseek | UNKNOWN | 2026-12-30 |
+| AI Tools Directory by AllinAI | https://allinai.tools/ | ai_saas_directories | deepseek | FOLLOWED | 2026-12-30 |
 | Calgary Public Library | https://calgarylibrary.ca/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-30 |
 | awesome-ai-tools-12 | https://github.com/yzfly/awesome-chatgpt-zh | github_awesome_lists | deepseek | FOLLOWED | 2026-12-30 |
 | awesome-ai-tools-8 | https://github.com/WangRongsheng/awesome-LLM-resources | github_awesome_lists | deepseek | FOLLOWED | 2026-12-30 |
@@ -598,9 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Yellow NZ | https://www.yellow.co.nz/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
 | Finda | https://www.finda.co.nz/ | startup_directories_by_country | deepseek | FOLLOWED | 2026-12-01 |
 | Georgia State University Library — Research Guides | https://research.library.gsu.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-01 |
-| Mastodon (tech instances) | https://mastodon.social/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
-| Sourcehut | https://sr.ht/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
-| public-apis | https://github.com/public-apis/public-apis | github_awesome_lists | deepseek | FOLLOWED | 2026-12-01 |
-| Terkel | https://terkel.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-11-30 |
-| OnStartups | https://www.onstartups.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-11-30 |
-| Wave.video Blog | https://wave.video/blog | resource_pages | deepseek | FOLLOWED | 2026-11-30 |
