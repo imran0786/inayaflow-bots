@@ -4,6 +4,14 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Phoenix Public Library Research | https://www.phoenixpubliclibrary.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-31 |
+| Newsroom - PR.co | https://pr.co/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-31 |
+| The Local Marketing Podcast | https://www.localsearchsummit.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-31 |
+| tonybanters/oxwm | https://github.com/tonybanters/oxwm | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| underlines/awesome-marketing-datascience | https://github.com/underlines/awesome-marketing-datascience | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| GokuMohandas/Made-With-ML | https://github.com/GokuMohandas/Made-With-ML | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| eugeneyan/applied-ml | https://github.com/eugeneyan/applied-ml | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| microsoft/ML-For-Beginners | https://github.com/microsoft/ML-For-Beginners | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
 | Hotfrog Canada | https://www.hotfrog.ca/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-31 |
 | SourceDay | https://www.sourceday.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-31 |
 | Side Hustle School | https://sidehustleschool.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-31 |
@@ -596,11 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | UK Business Forums | https://www.ukbusinessforums.co.uk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
 | University of Notre Dame Libraries | https://www.library.nd.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-02 |
 | Folk App | https://folk.app/ | communities_profiles | deepseek | FOLLOWED | 2026-12-02 |
-| Women's Business Enterprise National Council | https://www.wbenc.org/ | resource_pages | deepseek | UNKNOWN | 2026-12-02 |
-| BusinessUSA | https://business.usa.gov/ | resource_pages | deepseek | UNKNOWN | 2026-12-02 |
-| Capterra Germany | https://www.capterra.de/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-02 |
-| Awesome Developer First | https://github.com/agamm/awesome-developer-first | github_awesome_lists | deepseek | FOLLOWED | 2026-12-02 |
-| Journalist's Resource | https://journalistsresource.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-02 |
-| LaunchBase | https://www.launchbase.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-02 |
-| Media Education Lab | https://mediaeducationlab.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-02 |
-| Podcast Ally | https://podcastally.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-02 |
