@@ -1,5 +1,5 @@
 {
- "cursor": 1692,
+ "cursor": 1704,
  "spent": {
   "2026-12-18": 0.0954,
   "2026-12-19": 0.0943,
@@ -14,7 +14,7 @@
   "2026-12-28": 0.0676,
   "2026-12-29": 0.112,
   "2026-12-30": 0.1004,
-  "2026-12-31": 0.023
+  "2026-12-31": 0.0466
  },
  "days": {
   "2026-12-18": {
@@ -503,36 +503,38 @@
    "total": 6030
   },
   "2026-12-31": {
-   "added": 21,
+   "added": 27,
    "by_category": {
     "launch_sites": 1,
     "github_awesome_lists": 12,
     "resource_pages": 1,
-    "communities_profiles": 3,
+    "communities_profiles": 5,
     "podcasts_creators": 2,
-    "startup_directories_by_country": 2
+    "startup_directories_by_country": 3,
+    "guest_post_pages": 2,
+    "edu_library_guides": 1
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 24,
    "providers": {
     "deepseek": {
-     "calls": 12,
-     "cost": 0.023,
-     "proposed": 345,
+     "calls": 24,
+     "cost": 0.0466,
+     "proposed": 694,
      "spam": 2,
-     "dup": 310,
-     "dead": 12,
-     "added": 21,
-     "followed": 12,
+     "dup": 625,
+     "dead": 40,
+     "added": 27,
+     "followed": 13,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 9,
-     "needs_signup": 15
+     "unknown": 14,
+     "needs_signup": 17
     }
    },
-   "category_summary": "list-builder: +21 new (total 6051; by category github_awesome_lists 12, communities_profiles 3, podcasts_creators 2, startup_directories_by_country 2, launch_sites 1, resource_pages 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +21 new (12 followed, $0.02)",
-   "total": 6051
+   "category_summary": "list-builder: +27 new (total 6097; by category github_awesome_lists 12, communities_profiles 5, startup_directories_by_country 3, guest_post_pages 2, podcasts_creators 2, edu_library_guides 1, launch_sites 1, resource_pages 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +27 new (13 followed, $0.05)",
+   "total": 6097
   }
  },
  "rejected": [
@@ -4625,7 +4627,35 @@
   "reddit.com/r/machinelearning",
   "thecreativepen.com",
   "uwm.edu",
-  "saasland.com"
+  "saasland.com",
+  "github.com/charlesdoiron/awesome-creator-economy",
+  "github.com/jcollins42/awesome-influencer-marketing",
+  "github.com/akashgiricse/awesome-saas",
+  "github.com/the-open-ai/awesome-ai-tools",
+  "github.com/ellojess/awesome-no-code",
+  "github.com/shreyasgaonkar/awesome-growth-marketing",
+  "github.com/tomastraum/awesome-productized-services",
+  "github.com/shreyasgaonkar/awesome-startup-resources",
+  "github.com/anmol-baranwal/awesome-digital-marketing",
+  "github.com/abhishekraut02/awesome-influencer-marketing",
+  "github.com/pawanosman/chatgpt-awesome",
+  "github.com/the-open-ai/awesome-ai-marketing-tools",
+  "saasrater.com",
+  "omgowe.com",
+  "coolors.co",
+  "reddit.com/r/smallyoutubers",
+  "pond5.com",
+  "podcastguestpromo.com",
+  "podcastersclub.com",
+  "sparkmedianetwork.com",
+  "guestinnpodcast.com",
+  "ukstartupdirectory.co.uk",
+  "gb-business-directory.co.uk",
+  "smenews.co.uk",
+  "businessdirectoryuk.co.uk",
+  "theukbusinessdirectory.co.uk",
+  "ukdirectory.co.uk",
+  "startupuk.co.uk"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +21 new (12 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +27 new (13 followed, $0.05)"
 }
