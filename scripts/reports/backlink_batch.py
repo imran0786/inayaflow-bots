@@ -26,6 +26,8 @@ from urllib.parse import urljoin, urlparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as c
 import targets as tg   # QUICK_WIN_PATHS: the one shared quick-win list (Director updates weekly from Search Console; last 24 Nov 2026)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CANDS = os.path.join(ROOT, "data", "directories_candidates.json")
@@ -124,7 +126,7 @@ def new_domains(links, known):
     for name, url in links:
         host = (urlparse(url).hostname or "").lower()
         d = c.reg_domain(host)
-        if not host_ok(host) or d in known or d in mine or d == OWN:
+        if not host_ok(host) or d in known or d in mine or d in SH.HOSTS:
             continue
         mine.add(d)
         out.append((name or d, url, d))
@@ -347,6 +349,7 @@ TARGET_PAGES = ["https://inayaflow.ai/", "https://inayaflow.ai/blog/tiktok-hasht
                                                 "tiktok-hashtag-counter", "tiktok-engagement-rate-calculator", "best-time-to-post-on-tiktok-today",
                                                 "tiktok-coins-to-usd", "tiktok-username-generator")] + [
     "https://inayaflow.ai" + p for p in tg.QUICK_WIN_PATHS if p != "/blog/tiktok-hashtag-strategy"]   # the 6 other quick-win pages (24 Nov 2026)
+TARGET_PAGES = SH.moved(TARGET_PAGES)
 
 
 def page_load(u, counts):
@@ -430,6 +433,7 @@ MATCH = {  # our page per topic: url, topic words for the judge, one TRUE line a
     "scripts": ("https://inayaflow.ai/blog/tiktok-scripts-chatgpt-plugin", "writing TikTok scripts or hooks with ChatGPT / AI prompts for TikTok scripts",
                 "We published a guide on getting TikTok scripts inside ChatGPT: it writes scripts, hooks and captions from a public TikTok account's best recent videos.", "our guide"),
 }
+MATCH = SH.moved(MATCH)
 SUBJECT = {"hashtag-counter": "A free hashtag counter to go with your TikTok caption article", "username": "A free username generator to go with your TikTok name article", "home": "A TikTok growth tool for your readers", "hashtag-strategy": "A hashtag guide to go with your TikTok hashtag article",
            "followers": "A free follower count checker to go with your article", "/tools": "Free TikTok tools for your list", "hashtags": "A free hashtag tool to go with your TikTok hashtag article",
            "best-time tool": "A free tool to go with your best time to post article", "engagement": "A free calculator to go with your engagement rate article",
@@ -550,7 +554,7 @@ def judge_page(match, title, text, ai=c.haiku):
 
 def build_email(match, title, covers):
     url, _topic, line, thing = MATCH[match]
-    body = ("Hello,\n\nWe read your page '%s'. %s\n\nWe are InayaFlow (inayaflow.ai). %s\n%s\n\n"
+    body = ("Hello,\n\nWe read your page '%s'. %s\n\nWe are " + SH.BRAND + ". %s\n%s\n\n"
             "We would be glad to swap links. We link to your page from a matching page of ours, and you link to %s from yours. "
             "Both links would go up on the same day.\n\nThank you for your time.\n\nThe InayaFlow team\ncontact@inayaflow.ai") % (
         title, covers.rstrip(".") + ".", line, url, thing)
@@ -573,7 +577,7 @@ def guard(subject, body, covers=""):
             return "banned word: " + pat
     for u in re.findall(r"https?://[^\s)>\]]+", text):
         host = (urlparse(u).hostname or "").lower()
-        if not (host == OWN or host.endswith("." + OWN)):
+        if not SH.is_ours(host):
             return "foreign link"
     if "google.com/url" in text:
         return "wrapped link"

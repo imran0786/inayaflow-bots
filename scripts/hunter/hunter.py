@@ -21,6 +21,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "reports"))
 import common as c
 import targets as tg   # QUICK_WIN_PATHS: the one shared quick-win list (Director updates weekly from Search Console; last 24 Nov 2026)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 
 BRANCH = "ops-jobs"
 WORK = os.environ.get("HUNTER_WORK", "/tmp/ops_jobs_hunter")
@@ -67,6 +69,7 @@ PAGES = [  # (slug used in the job id and the result's "page" field, URL, what i
     ("captions", "https://inayaflow.ai/blog/tiktok-captions", "our guide: how to write TikTok captions (length, hashtags, a simple formula, examples)",
      "writing TikTok captions / caption length"),
 ]
+PAGES = SH.moved(PAGES)
 # Rotation: every page once, then the quick-win pages again, so a quick-win page gets TWICE the slots (tools and homepage keep theirs).
 ROTATION = list(PAGES) + [p for p in PAGES if tg.is_quick_win(p[1])] * (tg.QUICK_WIN_WEIGHT - 1)
 TYPES = [  # (type value in the result, what to find)
@@ -140,6 +143,7 @@ The "page" value must be exactly: %s. Use the type values: blog_article, directo
 Open the article, then its author page, /contact and /about: read the address from the page TEXT (a printed address or an obfuscated one such as name [at] site [dot] com; write it normally). A site with only a contact form: leave email empty.
 If you find nothing verifiable, write "HUNT %s DONE" and "COUNT 0" - never pad the list.
 Company voice "we" in any note; true claims only; no Arabic.""" % (url, what, topic, listicle_note(tkey, slug), tfind, relax_note(tkey), pid, tkey, slug, slug, pid)
+    job = SH.moved(job)
     allowed = "read, write_result, web"
     return "\n".join(["---", "id: " + pid, "role: research", "model: sonnet", "max_cost: %.2f" % MAX_COST, "allowed: " + allowed,
                       "max_searches: %d" % MAX_SEARCHES, "output: " + pid, "submitted: " + now.isoformat(), "---", "",

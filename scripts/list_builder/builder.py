@@ -43,6 +43,8 @@ from urllib.parse import urlparse
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "reports"))
 import common as c  # noqa: E402  (http_get, html_text)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 
 DATA = os.environ.get("LIST_BUILDER_DATA", os.path.join(ROOT, "data"))
 CAND_PATH = os.path.join(DATA, "directories_candidates.json")
@@ -523,6 +525,7 @@ RULES:
 OUTPUT: first line "LIST DONE", then ONLY JSON lines (no markdown fence, no comment), then a last line "COUNT n". One object per line:
 {"name": "<site name>", "url": "<https url>", "type": "<directory|launch_site|roundup|awesome_list|review_platform|guest_post|resource_page|community|podcast|journalist|edu_guide|country_directory>", "free": "yes|no|unknown", "signup": "yes|no|unknown (yes = an account is needed to submit)", "note": "<12 words max: what it is>"}
 Give up to 40 places. If you find fewer, give fewer; never pad."""
+SYSTEM = SH.moved(SYSTEM)
 
 
 DEEPSEEK_NOTE = """
@@ -757,7 +760,7 @@ def run(post=None, getter=None, today=None, workers=8, provider=None, proof=None
         todo, seen_here = [], set()
         for it in items:
             url = norm_url(it.get("url"))
-            if not url or "inayaflow.ai" in url:
+            if not url or SH.mentions(url):
                 continue
             if is_spam(it.get("name"), url, it.get("note")):
                 stats["spam"] += 1

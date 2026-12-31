@@ -10,10 +10,14 @@ outbox; the batch's own live checks (prepare_first for e-mails, the directory ag
 Public repo: this code never prints addresses, links or names (counts only).
 """
 import json
+import os
 import re
+import sys
 from urllib.parse import urlparse
 
 import common as c
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 
 PAGE_MATCH = {"homepage": "home", "hashtag-strategy": "hashtag-strategy", "follower-checker": "followers", "money-calculator": "money",
               "shadowban-checker": "shadowban", "hashtag-generator": "hashtags", "hashtag-counter": "hashtag-counter",
@@ -87,7 +91,7 @@ def directory_row(d, job_id, today):
     if rel != "unknown" and not str(d.get("rel_evidence", "")).strip():
         return None
     dom = _host(url)
-    if not dom or dom == "inayaflow.ai":
+    if not dom or dom in SH.HOSTS:
         return None
     name = clean(d.get("name"), 60) or dom
     return {"name": name, "domain": dom, "submit_url": url, "source": "hunter %s" % job_id, "their_category": "", "their_auto_flag": "",

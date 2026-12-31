@@ -17,6 +17,8 @@ import founder as fd                                         # 13 Dec 2026: foun
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "backlink_watchdog"))
 import actions as ba                                         # 13 Dec 2026: listing / badge mail asks -> backlink watchdog
 import promises as pr                                        # 18 Dec 2026: sent ledger + promises + follow-ups (board row 720)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 
 KEYWORD = "IFBotHandled"
 FOUNDER_KW = "IFFounderSeen"     # 13 Dec: the founder path read this mail (draft / ignore). NOT a "handled" flag: the mail router still lists it for Imran
@@ -157,7 +159,7 @@ def check_guardrails(draft):
         return "too long"
     for url in re.findall(r"https?://[^\s)>\]]+", draft):
         host = re.sub(r"^https?://", "", url).split("/")[0].lower()
-        if not (host == OWN_DOMAIN or host.endswith("." + OWN_DOMAIN)):
+        if not SH.is_ours(host):
             return "foreign url: " + host
     return None
 

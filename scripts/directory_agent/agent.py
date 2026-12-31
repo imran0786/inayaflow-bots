@@ -17,6 +17,8 @@ logging.disable(logging.CRITICAL)
 
 # 24 Nov 2026: follow-proof pre-check (Imran: no proof, no sign-up)
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 MODEL = os.environ.get("AGENT_MODEL", "claude-haiku-5-5")  # primary; no temperature is ever set
 FALLBACK_MODEL = os.environ.get("FALLBACK_MODEL", "claude-sonnet-5-5")  # used when the primary ends OTHER/ERROR/TIMEOUT
 SUCCESS_CAP = int(os.environ.get("DAILY_SUCCESS_CAP", "30"))   # 22 Nov 2026: 10 -> 30 (Imran: increase the limit as much as you want)
@@ -77,9 +79,11 @@ FACTS = {
                               "https://raw.githubusercontent.com/imran0786/inayaflow-bots/main/data/assets/screenshot-tool-hashtag-generator.png"],
     "banner_og_image_url": "https://raw.githubusercontent.com/imran0786/inayaflow-bots/main/data/assets/og-1200x630.png",
 }
+FACTS = SH.moved(FACTS)
 ASSET_NOTE = """FILES you may upload (real images of our product, in your workspace): logo-512.png (square logo 512x512), og-1200x630.png (banner / OG image),
 screenshot-home.png and screenshot-tool-hashtag-generator.png (real screenshots of inayaflow.ai). Where a form asks for an image FILE, upload the matching one with
 upload_file(selector, path). Where it asks for an image URL, use logo_image_url / screenshot_image_urls / banner_og_image_url from the facts. Use no other images and never create fake ones."""
+ASSET_NOTE = SH.moved(ASSET_NOTE)
 WITH_TOOLS = os.environ.get("WITH_TOOLS", "false").strip().lower() == "true"  # batch/manual mode: also do the per-tool listings
 LISTINGS_PATH = os.path.join(ROOT, "data", "listings.json")
 
@@ -99,7 +103,7 @@ def _shared_pages(path=None):
         tree = ast.parse(open(path or PAGES_SOURCE, encoding="utf8").read())
         for node in tree.body:
             if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "PAGES" for t in node.targets):
-                return [tuple(x) for x in ast.literal_eval(node.value) if isinstance(x, (list, tuple)) and len(x) >= 5]
+                return [SH.moved(tuple(x)) for x in ast.literal_eval(node.value) if isinstance(x, (list, tuple)) and len(x) >= 5]
     except Exception:
         pass
     return []
@@ -113,19 +117,19 @@ def _clip(s, n):
 def page_product(page):
     """A listing product built ONLY from the shared page list's own true words (what the page is). None for a kind we do not list."""
     slug, url, kind, what, topic = page[:5]
-    if not str(url).startswith("https://inayaflow.ai/") or kind not in ("tool", "guide"):
+    if not str(url).startswith(SH.ORIGIN + "/") or kind not in ("tool", "guide"):
         return None
     if kind == "guide":
         subject = re.sub(r"(?i)^our guide to\s+", "", what).strip() or topic
         return {"id": slug, "name": _clip("InayaFlow Guide: " + subject[:1].upper() + subject[1:], 70), "url": url,
                 "short_description": _clip("Free guide: " + topic, 50),
-                "long_description": _clip("A free guide on inayaflow.ai about %s, written by the InayaFlow team for TikTok creators." % topic, 150),
+                "long_description": _clip("A free guide on %s about %s, written by the InayaFlow team for TikTok creators." % (SH.HOST, topic), 150),
                 "category": "Guides / Resources / Social media marketing", "pricing": "Free", "keywords": _clip(topic, 80), "kind": "guide"}
     head, _, tail = what.partition(":")
     head, tail = head.strip(), tail.strip()
     return {"id": slug, "name": _clip(" ".join(w[:1].upper() + w[1:] for w in head.split()), 70), "url": url,
             "short_description": _clip(head[:1].upper() + head[1:], 50),
-            "long_description": _clip((tail[:1].upper() + tail[1:] + ".") if tail else "A free tool on inayaflow.ai for " + topic + ".", 150),
+            "long_description": _clip((tail[:1].upper() + tail[1:] + ".") if tail else "A free tool on " + SH.HOST + " for " + topic + ".", 150),
             "category": "Social media / Creator tools", "pricing": "Free", "keywords": _clip(topic, 80), "kind": "tool"}
 
 
@@ -144,7 +148,7 @@ def load_products(listings_path=None, pages_path=None, priority_path=None):
     """Products we list: the homepage first (fallback only), then every TOOL page, then every GUIDE page, each group in push-priority order.
     data/listings.json wins for a page it describes; the shared page list adds the pages it does not have (e.g. /analyze and the guides)."""
     try:
-        items = json.load(open(listings_path or LISTINGS_PATH, encoding="utf8")).get("products", [])
+        items = SH.moved(json.load(open(listings_path or LISTINGS_PATH, encoding="utf8")).get("products", []))
     except Exception:
         items = []
     items = [p for p in items if p.get("id") and p.get("url") and p.get("name")]
@@ -207,7 +211,7 @@ def facts_for(product):
               "keywords": product.get("keywords", FACTS["keywords"])})
     f["screenshot_image_urls"] = FACTS["screenshot_image_urls"][:1]
     what = "free guide (an article)" if product.get("kind") == "guide" else "free tool"
-    f["brand_note"] = "This is one %s made by the company InayaFlow (inayaflow.ai). Use the name exactly as given in 'name'." % what
+    f["brand_note"] = SH.moved("This is one %s made by the company InayaFlow (inayaflow.ai). Use the name exactly as given in 'name'.") % what
     return f
 
 
@@ -1110,7 +1114,7 @@ def write_needs_badge(state, today, path=None):
     rows = badge_rows(state, today)
     out = ["# NEEDS BADGE (updated %s)" % today, "",
            "Free directories that list us only when their badge / backlink is on our site. %d rows. Followed ones first." % len(rows), "",
-           "Director: (1) check the snippet is a plain link / image to that directory only (no script), (2) put it on inayaflow.ai, "
+           "Director: (1) check the snippet is a plain link / image to that directory only (no script), (2) put it on " + SH.HOST + ", "
            "(3) add the domain to data/badges_added.json as {\"domains\": {\"<domain>\": {\"date\": \"YYYY-MM-DD\", \"where\": \"<our page URL>\"}}}. "
            "The robot then tries that site once more and tells the form where the badge is. Empty snippet = not captured (older row): open the submit page.", "",
            "| site | submit page | product | date | followed? | badge added? | badge snippet / URL (copied by the robot; check before use) |", "|---|---|---|---|---|---|---|"]

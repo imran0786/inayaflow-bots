@@ -1,4 +1,5 @@
 """Offline tests for the DEV poster. No network, no keys. Run: python3 scripts/dev_poster/test_poster.py"""
+import os; os.environ["SITE_HOST"] = "inayaflow.ai"  # noqa: E702  (the examples below use the old address; scripts/test_site_host.py tests the new one)
 import json, os, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))

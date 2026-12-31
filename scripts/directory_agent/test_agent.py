@@ -1,4 +1,5 @@
 """Offline tests for the per-tool listings of the directory agent (22 Nov 2026). No browser, no network."""
+import os; os.environ["SITE_HOST"] = "inayaflow.ai"  # noqa: E702  (the examples below use the old address; scripts/test_site_host.py tests the new one)
 import json, os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

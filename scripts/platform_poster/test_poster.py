@@ -1,4 +1,5 @@
 """Offline tests for the platform poster. No network, no keys. Run: python3 scripts/platform_poster/test_poster.py"""
+import os; os.environ["SITE_HOST"] = "inayaflow.ai"  # noqa: E702  (the examples below use the old address; scripts/test_site_host.py tests the new one)
 import contextlib, io, json, os, re, sys, tempfile, unittest, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))

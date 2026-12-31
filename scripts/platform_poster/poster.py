@@ -19,6 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 import importlib.util  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "scripts", "reports"))
 import common as c  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 _spec = importlib.util.spec_from_file_location("dev_poster_mod", os.path.join(ROOT, "scripts", "dev_poster", "poster.py"))
 D = importlib.util.module_from_spec(_spec)      # the DEV poster (same file name as this one, so it is loaded under its own name): writer, meter, QA, overlap, link_rel
 _spec.loader.exec_module(D)
@@ -37,13 +39,13 @@ NOTION_SITE = "https://breezy-split-a72.notion.site/"
 NOTION_VERSION = os.environ.get("NOTION_VERSION", "2026-03-11")      # newest concrete version in Notion's docs (24 Nov); override with the repo variable if it misbehaves
 WP_SITE = os.environ.get("WPCOM_SITE", "inayaflow.wordpress.com")
 BLOG_URL = os.environ.get("BLOGGER_URL", "https://inayaflow.blogspot.com/")
-UA = "inayaflow-platform-poster/1.0 (+https://inayaflow.ai)"
+UA = SH.moved("inayaflow-platform-poster/1.0 (+https://inayaflow.ai)")
 D.MAX_SEARCHES, D.MAX_FETCHES, D.WRITER_MAX_TOKENS = 2, 2, 2500        # short articles: cheaper than the DEV poster
 PLATFORMS = ["wordpress", "blogger", "notion"]
 
 # (slug, url, kind, what it is, topic): tools first, then hub guides, then the homepage
 TARGETS = [p for p in D.PAGES if p[2] == "tool"] + [p for p in D.PAGES if p[2] == "guide"] + [
-    ("homepage", "https://inayaflow.ai/", "home", "InayaFlow, free TikTok tools and guides for creators", "growing on TikTok with free tools")]
+    ("homepage", SH.ORIGIN + "/", "home", "InayaFlow, free TikTok tools and guides for creators", "growing on TikTok with free tools")]
 
 SPECS = {
     "wordpress": dict(words=(350, 650), style="a practical how-to for a creator: a clear problem, numbered or step-by-step advice, one worked example. Friendly blog tone."),
@@ -125,17 +127,17 @@ def check_post(art, target_url, platform, page_full, source_texts, site_corpus="
     if not title or len(title) > 80:
         p.append("title missing or over 80 characters")
     links = LINK_RE.findall(body)
-    ours = [u for _, u in links if "inayaflow.ai" in u]
+    ours = [u for _, u in links if SH.mentions(u)]
     if len(ours) != 1 or ours[0].rstrip("/") != target_url.rstrip("/"):
-        p.append("need exactly one inayaflow.ai link and it must be the target (%d found)" % len(ours))
+        p.append("need exactly one %s link and it must be the target (%d found)" % (SH.HOST, len(ours)))
     scan = re.sub(r"\[[^\]]*\]\(" + re.escape(target_url) + r"\)", " LINK ", body) if anchor else body      # the address as LINK TEXT is allowed; bare unlinked text never
-    if re.search(r"inayaflow\.ai", re.sub(r"\]\(https?://[^)\s]+\)", "]", scan), re.I):
-        p.append("bare inayaflow.ai text outside a link")
+    if re.search(SH.IN_TEXT, re.sub(r"\]\(https?://[^)\s]+\)", "]", scan), re.I):
+        p.append("bare %s text outside a link" % SH.HOST)
     if anchor:
         txt = [t for t, u in links if u == target_url]
         if len(txt) == 1:
             p += D.anchor_problems(txt[0], anchor)
-    ext = [u for _, u in links if "inayaflow.ai" not in u]
+    ext = [u for _, u in links if not SH.mentions(u)]
     allowed = {u.rstrip("/") for u in (art.get("sources") or [])}
     for u in set(ext):
         if u.rstrip("/") not in allowed:
@@ -164,7 +166,7 @@ def check_post(art, target_url, platform, page_full, source_texts, site_corpus="
             unit = (m.group(1) or m.group(2) or "").lower()[:4]
             if not n or any(n in nums_in(l) and unit in l for l in fact_lines):     # number AND unit printed in one FACT (from our target page, which the article links)
                 continue
-            if not [u for _, u in LINK_RE.findall(para) if "inayaflow.ai" not in u]:
+            if not [u for _, u in LINK_RE.findall(para) if not SH.mentions(u)]:
                 p.append("number '%s' in a paragraph with no source link" % m.group(0).strip()[:30])
             elif n not in nums:
                 p.append("number '%s' not found in the fetched sources" % m.group(0).strip()[:30])
@@ -226,12 +228,12 @@ def normalize_links(art, target_url, web=None):
     out, pos = [], 0
     for m in ms:
         u = m.group(2)
-        drop = (m is not keep and u in [t.group(2) for t in tgt]) or ("inayaflow.ai" in u and m is not keep) or \
-               ("inayaflow.ai" not in u and (not web or u.rstrip("/") not in srcs))
+        drop = (m is not keep and u in [t.group(2) for t in tgt]) or (SH.mentions(u) and m is not keep) or \
+               (not SH.mentions(u) and (not web or u.rstrip("/") not in srcs))
         if drop:
             text = m.group(1)
-            if "inayaflow.ai" in text.lower() or re.match(r"https?://", text):
-                text = "the same free tool" if "inayaflow.ai" in text.lower() else "that page"
+            if SH.mentions(text.lower()) or re.match(r"https?://", text):
+                text = "the same free tool" if SH.mentions(text.lower()) else "that page"
             out.append(body[pos:m.start()] + text)
             pos = m.end()
     out.append(body[pos:])
@@ -689,7 +691,7 @@ def writer_system(platform):
         sources = ("- You have NO web access and no outside sources: do not link any page except the one target link, and use NO number, percent, price, date or "
                    "statistic unless it is printed in the FACTS. Write useful, general how-to advice and reasoning instead.")
         out_sources = "SOURCES: none"
-    return ("""You write one short article for the company InayaFlow, to be posted on %s. Voice: "we" (never I, me, my, mine, myself). Plain, friendly, specific English. The product is called InayaFlow (never "Genie").
+    return SH.moved("""You write one short article for the company InayaFlow, to be posted on %s. Voice: "we" (never I, me, my, mine, myself). Plain, friendly, specific English. The product is called InayaFlow (never "Genie").
 FORMAT OF THE ARTICLE: %s
 RULES (all checked by code afterwards; a break means nothing is published):
 - %d to %d words of Markdown (## headings, short paragraphs, "- " lists, [text](url) links, **bold**). Your OWN angle and wording: add examples and reasoning of your own.
@@ -998,7 +1000,7 @@ def run(post_ai=None, publishers=None, getter=None, sleeper=time.sleep):
             """-> (article after link normalising, problems, source texts)."""
             a = normalize_links(a, url)
             st = {}
-            for u in sorted({u for _, u in LINK_RE.findall(a["body"]) if "inayaflow.ai" not in u})[:6]:
+            for u in sorted({u for _, u in LINK_RE.findall(a["body"]) if not SH.mentions(u)})[:6]:
                 s2, _, h2 = getter(u)
                 ours = c.html_text(h2, 20000) if s2 == 200 else ""
                 theirs = fetched.get(u, "")[:20000]

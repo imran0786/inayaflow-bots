@@ -4,17 +4,19 @@ Reads the submitted sites from the PRIVATE logs checkout (LOGS_DIR, default /tmp
 looks for our listing on each site and for an <a href> to inayaflow.ai, and writes
 ops/live_links.md and ops/live_links_new.md in LOGS_DIR. PUBLIC stdout = counts only (no site names, no URLs).
 """
-import datetime, json, os, re, time, urllib.request, urllib.error, urllib.parse
+import datetime, json, os, re, sys, time, urllib.request, urllib.error, urllib.parse
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 LOGS = os.environ.get("LOGS_DIR", "/tmp/logs")
 OPS = os.path.join(LOGS, "ops")
-UA = "Mozilla/5.0 (compatible; InayaFlowLinkChecker/1.0; +https://inayaflow.ai)"
+UA = SH.moved("Mozilla/5.0 (compatible; InayaFlowLinkChecker/1.0; +https://inayaflow.ai)")
 TIMEOUT = 15
 GAP = float(os.environ.get("REQ_GAP", "1.0"))
 MAX_REQ_PER_SITE = 24
-OURS = ("inayaflow.ai",)
+OURS = SH.HOSTS
 SEED = ["aitoolsdirectory.com", "thesaasdir.com", "tinylaunch.com", "launchingnext.com", "alternativeto.net",
         "saashub.com", "sourceforge.net", "starterstory.com", "startupstash.com", "uneed.best",
         "sideprojectors.com", "producthunt.com", "crunchbase.com", "peerlist.io", "indiehackers.com",
@@ -67,7 +69,7 @@ def is_ours(href):
         h = (urllib.parse.urlparse(href).hostname or "").lower()
     except Exception:
         return False
-    return h in OURS or h.endswith(".inayaflow.ai")
+    return SH.is_ours(h)
 
 
 def our_page(links):

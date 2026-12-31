@@ -13,6 +13,8 @@ from email import policy
 from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import site_host as SH  # noqa: E402  (30 Dec 2026: the one setting for our website's address, data/site.json)
 KEYWORD = "IFDirHandled"
 FIX_VERSION = "2026-11-18d"  # bump when a failure cause was fixed: lets fixable failures be retried once more
 LIST_LOW_BELOW = 60
@@ -36,6 +38,7 @@ LISTING = {
     "keywords": "TikTok tools, TikTok hashtag generator, creator tools, TikTok analytics",
     "logo_file": "data/inayaflow-icon-512.png",
 }
+LISTING = SH.moved(LISTING)
 LISTING_VALUES = [v for k, v in LISTING.items() if k != "logo_file"]
 
 CFG = {
