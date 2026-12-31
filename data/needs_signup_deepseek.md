@@ -4,6 +4,21 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Chamber of Commerce | https://www.chamberofcommerce.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-31 |
+| Dribbble alternatives: Cosmos | https://cosmos.so/ | communities_profiles | deepseek | UNKNOWN | 2026-12-31 |
+| Online Marketing Institute | https://www.onlinemarketinginstitute.org/ | resource_pages | deepseek | UNKNOWN | 2026-12-31 |
+| awesome-influencer-tools | https://github.com/topics/awesome-influencer-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| awesome-indie-hackers | https://github.com/topics/awesome-indie-hackers | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| awesome-content-creation-tools | https://github.com/topics/awesome-content-creation-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| awesome-ai-agents | https://github.com/topics/awesome-ai-agents | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| awesome-no-code-tools | https://github.com/topics/awesome-no-code-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| awesome-open-source-marketing | https://github.com/topics/awesome-open-source-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| awesome-social-media-marketing | https://github.com/topics/awesome-social-media-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| awesome-video-marketing | https://github.com/topics/awesome-video-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| awesome-startup-tools | https://github.com/topics/awesome-startup-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| awesome-saas-tools | https://github.com/topics/awesome-saas-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| awesome-content-marketing | https://github.com/topics/awesome-content-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| awesome-tiktok | https://github.com/topics/awesome-tiktok | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
 | Press Loft | https://www.pressloft.com/ | journalist_platforms | deepseek | FOLLOWED | 2026-12-30 |
 | I Love Marketing Podcast | https://ilovemarketing.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-30 |
 | Blog Engage | https://www.blogengage.com/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-30 |
@@ -589,18 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Lnk.Bio | https://lnk.bio/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
 | Mastodon | https://joinmastodon.org/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
 | Bsky (Bluesky) | https://bsky.app/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
-| Awesome Digital Marketing | https://github.com/topics/digital-marketing | resource_pages | deepseek | FOLLOWED | 2026-12-01 |
-| Loomly Blog | https://www.loomly.com/blog | guest_post_pages | deepseek | UNKNOWN | 2026-12-01 |
-| MavSocial Blog | https://mavsocial.com/blog/ | guest_post_pages | deepseek | UNKNOWN | 2026-12-01 |
-| free-programming-books | https://github.com/EbookFoundation/free-programming-books | github_awesome_lists | deepseek | FOLLOWED | 2026-12-01 |
-| awesome-mcp-servers | https://github.com/punkpeye/awesome-mcp-servers | github_awesome_lists | deepseek | FOLLOWED | 2026-12-01 |
-| awesome-growth | https://github.com/sindresorhus/awesome-nodejs | github_awesome_lists | deepseek | FOLLOWED | 2026-12-01 |
-| awesome-tools | https://github.com/pbnj/awesome-podcasts | github_awesome_lists | deepseek | FOLLOWED | 2026-12-01 |
-| awesome-marketing | https://github.com/search?q=awesome-marketing | github_awesome_lists | deepseek | FOLLOWED | 2026-12-01 |
-| Pakistan Software Export Board | https://www.pseb.org.pk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
-| edX | https://www.edx.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-01 |
-| EurekAlert (AAAS) | https://www.eurekalert.org/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-01 |
-| The Conversation | https://theconversation.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-01 |
-| Makerlog | https://makers.dev/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
-| Kickstarter Startups | https://www.thingiverse.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-01 |
-| Israel Tech Directory | https://www.israeltech.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
