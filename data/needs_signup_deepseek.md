@@ -4,6 +4,12 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Hotfrog Canada | https://www.hotfrog.ca/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-31 |
+| SourceDay | https://www.sourceday.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-31 |
+| Side Hustle School | https://sidehustleschool.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-31 |
+| Warrior Forum Resource | https://www.forum.st/ | communities_profiles | deepseek | UNKNOWN | 2026-12-31 |
+| awesome-maker-tools | https://github.com/topics/indie-hacker | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
+| awesome-ai-for-marketers | https://github.com/topics/ai-marketing-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-31 |
 | IndieHackers Discord alternatives | https://discord.com/invite/indiehackers | communities_profiles | deepseek | UNKNOWN | 2026-12-31 |
 | SEO Signals Lab | https://seosignalslab.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-31 |
 | Chamber of Commerce | https://www.chamberofcommerce.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-31 |
@@ -598,9 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | LaunchBase | https://www.launchbase.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-02 |
 | Media Education Lab | https://mediaeducationlab.com/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-02 |
 | Podcast Ally | https://podcastally.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-02 |
-| CMSWire | https://www.cmswire.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-02 |
-| F5Bot | https://f5bot.com/ | launch_sites | deepseek | UNKNOWN | 2026-12-02 |
-| Africa Tech Summit | https://www.africatechsummit.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
-| BusinessList Kenya | https://www.businesslist.co.ke/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-01 |
-| DEV Community (ShowDEV) | https://dev.to/t/showdev | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
-| Lnk.Bio | https://lnk.bio/ | communities_profiles | deepseek | UNKNOWN | 2026-12-01 |
