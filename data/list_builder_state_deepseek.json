@@ -1,5 +1,5 @@
 {
- "cursor": 1752,
+ "cursor": 1764,
  "spent": {
   "2026-12-19": 0.0943,
   "2026-12-20": 0.0915,
@@ -14,7 +14,7 @@
   "2026-12-29": 0.112,
   "2026-12-30": 0.1004,
   "2026-12-31": 0.0943,
-  "2027-01-01": 0.0482
+  "2027-01-01": 0.0733
  },
  "days": {
   "2026-12-19": {
@@ -502,33 +502,36 @@
    "total": 6250
   },
   "2027-01-01": {
-   "added": 10,
+   "added": 21,
    "by_category": {
-    "guest_post_pages": 4,
-    "podcasts_creators": 4,
-    "startup_directories_by_country": 2
+    "guest_post_pages": 5,
+    "podcasts_creators": 7,
+    "startup_directories_by_country": 5,
+    "tool_roundups": 1,
+    "resource_pages": 1,
+    "journalist_platforms": 2
    },
-   "runs": 2,
-   "calls": 24,
+   "runs": 3,
+   "calls": 36,
    "providers": {
     "deepseek": {
-     "calls": 24,
-     "cost": 0.0482,
-     "proposed": 703,
+     "calls": 36,
+     "cost": 0.0733,
+     "proposed": 1066,
      "spam": 3,
-     "dup": 643,
-     "dead": 47,
-     "added": 10,
+     "dup": 937,
+     "dead": 105,
+     "added": 21,
      "followed": 1,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 9,
-     "needs_signup": 2
+     "unknown": 20,
+     "needs_signup": 4
     }
    },
-   "category_summary": "list-builder: +10 new (total 6260; by category guest_post_pages 4, podcasts_creators 4, startup_directories_by_country 2)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +10 new (1 followed, $0.05)",
-   "total": 6260
+   "category_summary": "list-builder: +21 new (total 6271; by category podcasts_creators 7, guest_post_pages 5, startup_directories_by_country 5, journalist_platforms 2, resource_pages 1, tool_roundups 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +21 new (1 followed, $0.07)",
+   "total": 6271
   }
  },
  "rejected": [
@@ -4738,7 +4741,65 @@
   "das-verzeichnis.de",
   "beliebte-seiten.de",
   "verzeichnis.de",
-  "branchenbuch-deutschland.de"
+  "branchenbuch-deutschland.de",
+  "github.com/awesome-video-generation/awesome-video-generation",
+  "reddit.com/r/editors",
+  "github.com/starlight-glow/awesome-editing",
+  "createifwriting.com",
+  "producthunt.com/newsletter",
+  "github.com/aeldaly/awesome-saas",
+  "github.com/cristian1503/awesome-saas-boilerplates",
+  "github.com/paulmillr/awesome-growth-hacking",
+  "github.com/karlhorky/awesome-saas-products",
+  "github.com/engineering-management/awesome-marketing",
+  "github.com/jmcfarlane/awesome-indie-hackers",
+  "github.com/btw-so/awesome-bootstrapping",
+  "github.com/stripe-samples/awesome-stripe",
+  "github.com/lexmartinez/awesome-b2b-saas",
+  "github.com/jonathandion/awesome-startup-tools",
+  "github.com/kamalnrf/awesome-saas-starter-kits",
+  "github.com/onurakpolat/awesome-growth-marketing",
+  "github.com/hitenpratap/awesome-micromarketing",
+  "github.com/perpetualpeter/awesome-content-marketing",
+  "github.com/iamissa/awesome-saas-security",
+  "github.com/waseem1234/awesome-product-led-growth",
+  "github.com/vanessa-opensource/awesome-saas-pricing",
+  "github.com/abhishekverma/awesome-influencer-marketing",
+  "github.com/kylehqcom/awesome-creator-economy",
+  "github.com/m3lles/awesome-social-media-marketing",
+  "github.com/colineberhardt/awesome-bootstrapped-startups",
+  "github.com/imjohnbo/awesome-saas-marketing",
+  "github.com/davidgf/awesome-growth",
+  "github.com/thatguysam/awesome-solopreneur",
+  "github.com/lukasz-madon/awesome-saas-tools",
+  "github.com/offuttj/awesome-startups",
+  "github.com/richlefkowitz/awesome-founder-tools",
+  "github.com/themefisher/awesome-digital-marketing",
+  "github.com/krissie/awesome-saas-metrics",
+  "github.com/aviaryan/awesome-growth-strategies",
+  "github.com/magnetis/awesome-saas-design",
+  "github.com/mariocarrion/awesome-saas-dev",
+  "github.com/colinwooo/awesome-indiehackers",
+  "github.com/jaydp17/awesome-saas-customers",
+  "github.com/onurakpolat/awesome-marketing-automation",
+  "github.com/matthewling/awesome-saas-revenue",
+  "github.com/awesome-influencer-tools/list",
+  "croixel.co",
+  "cyberclick.net",
+  "marketers-podcast.com",
+  "underconsideration.com",
+  "doubleyourfreelancing.com",
+  "primointranet.com",
+  "frenchtechhub.com",
+  "cnstartup.fr",
+  "startups-rennes.com",
+  "petitesentreprises.fr",
+  "eurotechstartup.com",
+  "producthunt.com/topics/france",
+  "frenchdirectory.com",
+  "bienvenue-en-france-tech.fr",
+  "startup-founders.fr",
+  "gofrancoamericain.fr"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +10 new (1 followed, $0.05)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +21 new (1 followed, $0.07)"
 }

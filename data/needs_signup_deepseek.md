@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| Experts: Source of Sources | https://www.sos.org/ | journalist_platforms | deepseek | UNKNOWN | 2027-01-01 |
+| Traction Podcast (NextView) | https://tractionpodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2027-01-01 |
 | German Startup Monitor | https://www.gruendungsmonitor.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2027-01-01 |
 | The Content Bureau | https://www.contentbureau.com/ | guest_post_pages | deepseek | UNKNOWN | 2027-01-01 |
 | Phoenix Public Library Research | https://www.phoenixpubliclibrary.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-31 |
@@ -602,5 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Publish0x | https://www.publish0x.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-03 |
 | Croak It | https://www.croakit.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-03 |
 | Silicon Milkroundabout | https://www.siliconmilkroundabout.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
-| GOV.UK Business Support | https://www.gov.uk/business | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
-| UK Business Forums | https://www.ukbusinessforums.co.uk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
