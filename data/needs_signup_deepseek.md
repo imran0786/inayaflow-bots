@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| German Startup Monitor | https://www.gruendungsmonitor.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2027-01-01 |
+| The Content Bureau | https://www.contentbureau.com/ | guest_post_pages | deepseek | UNKNOWN | 2027-01-01 |
 | Phoenix Public Library Research | https://www.phoenixpubliclibrary.org/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-31 |
 | Newsroom - PR.co | https://pr.co/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-31 |
 | The Local Marketing Podcast | https://www.localsearchsummit.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-31 |
@@ -602,5 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Silicon Milkroundabout | https://www.siliconmilkroundabout.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
 | GOV.UK Business Support | https://www.gov.uk/business | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
 | UK Business Forums | https://www.ukbusinessforums.co.uk/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |
-| University of Notre Dame Libraries | https://www.library.nd.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-02 |
-| Folk App | https://folk.app/ | communities_profiles | deepseek | FOLLOWED | 2026-12-02 |
