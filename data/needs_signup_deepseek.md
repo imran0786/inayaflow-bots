@@ -4,6 +4,8 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| LangChain Forum | https://forum.langchain.com/ | communities_profiles | deepseek | UNKNOWN | 2027-01-01 |
+| SpyFu Blog | https://www.spyfu.com/blog/ | tool_roundups | deepseek | UNKNOWN | 2027-01-01 |
 | Experts: Source of Sources | https://www.sos.org/ | journalist_platforms | deepseek | UNKNOWN | 2027-01-01 |
 | Traction Podcast (NextView) | https://tractionpodcast.com/ | podcasts_creators | deepseek | UNKNOWN | 2027-01-01 |
 | German Startup Monitor | https://www.gruendungsmonitor.de/ | startup_directories_by_country | deepseek | UNKNOWN | 2027-01-01 |
@@ -602,5 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | The Ziglar Show | https://www.ziglar.com/podcast | podcasts_creators | deepseek | FOLLOWED | 2026-12-03 |
 | SpeakerHub | https://speakerhub.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-03 |
 | Publish0x | https://www.publish0x.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-03 |
-| Croak It | https://www.croakit.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-03 |
-| Silicon Milkroundabout | https://www.siliconmilkroundabout.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-02 |

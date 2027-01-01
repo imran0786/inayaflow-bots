@@ -1,5 +1,5 @@
 {
- "cursor": 1764,
+ "cursor": 1776,
  "spent": {
   "2026-12-19": 0.0943,
   "2026-12-20": 0.0915,
@@ -14,7 +14,7 @@
   "2026-12-29": 0.112,
   "2026-12-30": 0.1004,
   "2026-12-31": 0.0943,
-  "2027-01-01": 0.0733
+  "2027-01-01": 0.0957
  },
  "days": {
   "2026-12-19": {
@@ -502,36 +502,37 @@
    "total": 6250
   },
   "2027-01-01": {
-   "added": 21,
+   "added": 27,
    "by_category": {
     "guest_post_pages": 5,
-    "podcasts_creators": 7,
+    "podcasts_creators": 10,
     "startup_directories_by_country": 5,
-    "tool_roundups": 1,
-    "resource_pages": 1,
-    "journalist_platforms": 2
+    "tool_roundups": 2,
+    "resource_pages": 2,
+    "journalist_platforms": 2,
+    "communities_profiles": 1
    },
-   "runs": 3,
-   "calls": 36,
+   "runs": 4,
+   "calls": 48,
    "providers": {
     "deepseek": {
-     "calls": 36,
-     "cost": 0.0733,
-     "proposed": 1066,
-     "spam": 3,
-     "dup": 937,
-     "dead": 105,
-     "added": 21,
+     "calls": 48,
+     "cost": 0.0957,
+     "proposed": 1394,
+     "spam": 8,
+     "dup": 1230,
+     "dead": 129,
+     "added": 27,
      "followed": 1,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 20,
-     "needs_signup": 4
+     "unknown": 26,
+     "needs_signup": 6
     }
    },
-   "category_summary": "list-builder: +21 new (total 6271; by category podcasts_creators 7, guest_post_pages 5, startup_directories_by_country 5, journalist_platforms 2, resource_pages 1, tool_roundups 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +21 new (1 followed, $0.07)",
-   "total": 6271
+   "category_summary": "list-builder: +27 new (total 6277; by category podcasts_creators 10, guest_post_pages 5, startup_directories_by_country 5, journalist_platforms 2, resource_pages 2, tool_roundups 2, communities_profiles 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +27 new (1 followed, $0.10)",
+   "total": 6277
   }
  },
  "rejected": [
@@ -4799,7 +4800,33 @@
   "frenchdirectory.com",
   "bienvenue-en-france-tech.fr",
   "startup-founders.fr",
-  "gofrancoamericain.fr"
+  "gofrancoamericain.fr",
+  "findaitools.com",
+  "aitoolsdirectory.co",
+  "github.com/nathangathright/awesome-social-media-tools",
+  "github.com/liadl/awesome-growth-hacking",
+  "github.com/cyruslai/awesome-saas",
+  "github.com/themifikell/awesome-influencer-marketing",
+  "github.com/kaiwaehner/awesome-startup-building-blocks",
+  "github.com/indiehackers/awesome-indie",
+  "github.com/hamza-ali/awesome-ai-tools",
+  "github.com/no-code-tools/awesome-no-code",
+  "github.com/themifikell/awesome-content-marketing",
+  "b2bstack.com",
+  "socialmediahat.com",
+  "github.com/kimpascal/hey-lets-make-a-startup",
+  "github.com/serhii-berehovyi/awesome-saas",
+  "github.com/cristianturetta/awesome-growth-hacking",
+  "github.com/lukasz-madon/awesome-marketing",
+  "nocode list.com",
+  "reddit.com/r/ai_agents",
+  "crev.ai",
+  "growtheshow.io",
+  "theweb3podcast.com",
+  "drivenentrepreneurpodcast.com",
+  "viralcontentpodcast.com",
+  "guestbookingacademy.com",
+  "unh.edu"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +21 new (1 followed, $0.07)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +27 new (1 followed, $0.10)"
 }
