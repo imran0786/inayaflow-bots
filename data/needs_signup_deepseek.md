@@ -4,6 +4,10 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| BibSonomy | https://www.bibsonomy.org/ | edu_library_guides | deepseek | UNKNOWN | 2027-01-02 |
+| Codecademy | https://www.codecademy.com/ | edu_library_guides | deepseek | UNKNOWN | 2027-01-02 |
+| Product-Led Alliance | https://productledalliance.com/ | podcasts_creators | deepseek | UNKNOWN | 2027-01-02 |
+| Discord App Directory | https://discord.com/developers/applications | saas_review_platforms | deepseek | UNKNOWN | 2027-01-02 |
 | LangChain Forum | https://forum.langchain.com/ | communities_profiles | deepseek | UNKNOWN | 2027-01-01 |
 | SpyFu Blog | https://www.spyfu.com/blog/ | tool_roundups | deepseek | UNKNOWN | 2027-01-01 |
 | Experts: Source of Sources | https://www.sos.org/ | journalist_platforms | deepseek | UNKNOWN | 2027-01-01 |
@@ -600,7 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | University of Nevada Reno Libraries LibGuides | https://guides.library.unr.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-03 |
 | Wake Forest University LibGuides | https://guides.zsr.wfu.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-03 |
 | MediaSource | https://www.mediasource.net/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-03 |
-| PressPlanner | https://pressplanner.com/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-03 |
-| The Ziglar Show | https://www.ziglar.com/podcast | podcasts_creators | deepseek | FOLLOWED | 2026-12-03 |
-| SpeakerHub | https://speakerhub.com/ | podcasts_creators | deepseek | UNKNOWN | 2026-12-03 |
-| Publish0x | https://www.publish0x.com/ | communities_profiles | deepseek | UNKNOWN | 2026-12-03 |
