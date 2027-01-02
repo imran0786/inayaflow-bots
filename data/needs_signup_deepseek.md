@@ -4,6 +4,13 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 
 | Site | URL | Category | Found by | Proof | Added |
 |---|---|---|---|---|---|
+| SGSME | https://www.sgsme.sg/ | startup_directories_by_country | deepseek | UNKNOWN | 2027-01-02 |
+| LeadIQ Singapore Directory | https://www.leadiq.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2027-01-02 |
+| Travel Massive | https://travelmassive.com/ | journalist_platforms | deepseek | UNKNOWN | 2027-01-02 |
+| ADPList | https://adplist.org/ | communities_profiles | deepseek | UNKNOWN | 2027-01-02 |
+| Hackster.io | https://www.hackster.io/ | communities_profiles | deepseek | UNKNOWN | 2027-01-02 |
+| Heepsy Blog | https://www.heepsy.com/blog | tool_roundups | deepseek | UNKNOWN | 2027-01-02 |
+| MakerLog | https://makersend.com/ | launch_sites | deepseek | UNKNOWN | 2027-01-02 |
 | BibSonomy | https://www.bibsonomy.org/ | edu_library_guides | deepseek | UNKNOWN | 2027-01-02 |
 | Codecademy | https://www.codecademy.com/ | edu_library_guides | deepseek | UNKNOWN | 2027-01-02 |
 | Product-Led Alliance | https://productledalliance.com/ | podcasts_creators | deepseek | UNKNOWN | 2027-01-02 |
@@ -597,10 +604,3 @@ Places that need an account to list or post, with a followed link (FOLLOWED), no
 | Awesome Creator Economy | https://github.com/creator-economy | resource_pages | deepseek | FOLLOWED | 2026-12-03 |
 | Nuclino Software Directory | https://www.nuclino.com/ | saas_review_platforms | deepseek | UNKNOWN | 2026-12-03 |
 | awesome-ai-tooling | https://github.com/ai-for-developers/awesome-ai-coding-tools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-03 |
-| awesome-devtools | https://github.com/devtoolsd/awesome-devtools | github_awesome_lists | deepseek | FOLLOWED | 2026-12-03 |
-| Marketer Milk | https://www.marketermilk.com/ | tool_roundups | deepseek | UNKNOWN | 2026-12-03 |
-| Product Hype | https://www.producthype.co/ | launch_sites | deepseek | UNKNOWN | 2026-12-03 |
-| Toronto Region Board of Trade | https://www.bot.com/ | startup_directories_by_country | deepseek | UNKNOWN | 2026-12-03 |
-| University of Nevada Reno Libraries LibGuides | https://guides.library.unr.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-03 |
-| Wake Forest University LibGuides | https://guides.zsr.wfu.edu/ | edu_library_guides | deepseek | UNKNOWN | 2026-12-03 |
-| MediaSource | https://www.mediasource.net/ | journalist_platforms | deepseek | UNKNOWN | 2026-12-03 |

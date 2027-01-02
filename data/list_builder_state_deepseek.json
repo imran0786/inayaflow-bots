@@ -1,5 +1,5 @@
 {
- "cursor": 1788,
+ "cursor": 1800,
  "spent": {
   "2026-12-20": 0.0915,
   "2026-12-21": 0.0945,
@@ -14,7 +14,7 @@
   "2026-12-30": 0.1004,
   "2026-12-31": 0.0943,
   "2027-01-01": 0.0957,
-  "2027-01-02": 0.0218
+  "2027-01-02": 0.0441
  },
  "days": {
   "2026-12-20": {
@@ -497,35 +497,39 @@
    "total": 6277
   },
   "2027-01-02": {
-   "added": 14,
+   "added": 28,
    "by_category": {
     "saas_review_platforms": 1,
     "guest_post_pages": 1,
-    "podcasts_creators": 2,
+    "podcasts_creators": 4,
     "edu_library_guides": 4,
-    "startup_directories_by_country": 6
+    "startup_directories_by_country": 11,
+    "launch_sites": 1,
+    "tool_roundups": 3,
+    "communities_profiles": 2,
+    "journalist_platforms": 1
    },
-   "runs": 1,
-   "calls": 12,
+   "runs": 2,
+   "calls": 24,
    "providers": {
     "deepseek": {
-     "calls": 12,
-     "cost": 0.0218,
-     "proposed": 321,
-     "spam": 1,
-     "dup": 275,
-     "dead": 31,
-     "added": 14,
-     "followed": 0,
+     "calls": 24,
+     "cost": 0.0441,
+     "proposed": 648,
+     "spam": 3,
+     "dup": 560,
+     "dead": 57,
+     "added": 28,
+     "followed": 1,
      "nofollow": 0,
      "noindex": 0,
-     "unknown": 14,
-     "needs_signup": 4
+     "unknown": 27,
+     "needs_signup": 11
     }
    },
-   "category_summary": "list-builder: +14 new (total 6291; by category startup_directories_by_country 6, edu_library_guides 4, podcasts_creators 2, guest_post_pages 1, saas_review_platforms 1)",
-   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +14 new (0 followed, $0.02)",
-   "total": 6291
+   "category_summary": "list-builder: +28 new (total 6305; by category startup_directories_by_country 11, edu_library_guides 4, podcasts_creators 4, tool_roundups 3, communities_profiles 2, guest_post_pages 1, journalist_platforms 1, launch_sites 1, saas_review_platforms 1)",
+   "summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +28 new (1 followed, $0.04)",
+   "total": 6305
   }
  },
  "rejected": [
@@ -4853,7 +4857,34 @@
   "utrechtstartupcommunity.nl",
   "braventure.nl",
   "frankwatching.com",
-  "nvbb.nl"
+  "nvbb.nl",
+  "aitools.club",
+  "ideahunters.co",
+  "launchlist.io",
+  "insiderr.com",
+  "github.com/clearviewdev/awesome-saas",
+  "github.com/nicolasjannin/awesome-influencer-marketing",
+  "github.com/kubasinski/awesome-social-media",
+  "github.com/temporal-ai/awesome-ai-tools",
+  "github.com/knipferrc/awesome-no-code",
+  "github.com/troykelly/awesome-podcast-tools",
+  "github.com/hunterloftis/awesome-product-hunt",
+  "jasonswenk.com",
+  "jouno.com",
+  "replyforjournalists.com",
+  "etcpress.org",
+  "midlibrary.org",
+  "goldenpages.com.sg",
+  "sglocator.com",
+  "thegreenbook.com",
+  "singaporebusiness.fyi",
+  "yellowpages.my",
+  "sgcompanydirectory.com",
+  "businesslist.sg",
+  "sgpbusiness.com",
+  "companies.sg",
+  "mystartup.sg",
+  "businessdirectory.com.sg"
  ],
- "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +14 new (0 followed, $0.02)"
+ "last_summary": "list-builder: sonnet +0 new (0 followed, $0.00) | deepseek +28 new (1 followed, $0.04)"
 }
